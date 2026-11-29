@@ -83,6 +83,7 @@ reduceResults = function(fun, ids = NULL, init, ..., reg = getDefaultRegistry())
   if (missing(init)) {
     init = readRDS(fns[1L])
     fns = fns[-1L]
+    ids = ids[-1L]
     if (length(fns) == 0L)
       return(init)
   }
