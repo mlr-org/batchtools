@@ -7,6 +7,7 @@
 * Fixed `reduceResults()` passing the wrong `job` to `fun` when `init` is omitted: result `i + 1` was paired with job `i` (#336, @chenyangsu).
 * Fixed `Worker` (used by `makeClusterFunctionsSSH()`) failing on registry paths containing spaces.
 * The vignette and `?makeRegistry` now explain that temporary registries (`file.dir = NA`) are only suitable for local backends: on a cluster, the registry must be on a file system shared with the compute nodes (#237).
+* Fixed documentation of the Slurm resource `cluster` in `?submitJobs`, which was listed as `clusters` (#297).
 
 # batchtools 0.9.18
 
