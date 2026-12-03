@@ -6,6 +6,9 @@
 * Fixed documentation regarding `store.job.collection` behavior in `makeClusterFunctions()` (#333, @n3orma)
 * Fixed `reduceResults()` passing the wrong `job` to `fun` when `init` is omitted: result `i + 1` was paired with job `i` (#336, @chenyangsu).
 * Fixed `Worker` (used by `makeClusterFunctionsSSH()`) failing on registry paths containing spaces.
+* `runOSCommand()` gains arguments `stdout` and `stderr`, passed to `system2()`. With `stderr = NA`, standard error is returned separately as element `stderr` instead of being merged into `output`. The defaults keep the previous behavior (#331, @HenrikBengtsson).
+* `makeClusterFunctionsSlurm()` now submits with `sbatch --parsable` and parses only stdout, so informational messages printed by `sbatch` no longer corrupt the batch id (#243, #314, @bwcompton).
+* `makeClusterFunctionsLSF()` now extracts the batch id from the `Job <id>` part of the `bsub` output, ignoring messages on stderr (#244, @michaelmayer2).
 
 # batchtools 0.9.18
 

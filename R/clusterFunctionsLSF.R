@@ -38,12 +38,12 @@ makeClusterFunctionsLSF = function(template = "lsf", scheduler.latency = 1, fs.l
     assertRegistry(reg, writeable = TRUE)
     assertClass(jc, "JobCollection")
     outfile = cfBrewTemplate(reg, template, jc)
-    res = runOSCommand("bsub", stdin = outfile)
+    res = runOSCommand("bsub", stdin = outfile, stderr = NA)
+    batch.id = parseLSFBatchId(res$output)
 
-    if (res$exit.code > 0L) {
-      cfHandleUnknownSubmitError("bsub", res$exit.code, res$output)
+    if (res$exit.code > 0L || is.na(batch.id)) {
+      cfHandleUnknownSubmitError("bsub", res$exit.code, c(res$output, res$stderr))
     } else {
-      batch.id = stri_extract_first_regex(stri_flatten(res$output, " "), "\\d+")
       makeSubmitJobResult(status = 0L, batch.id = batch.id)
     }
   }
@@ -76,3 +76,8 @@ makeClusterFunctionsLSF = function(template = "lsf", scheduler.latency = 1, fs.l
   makeClusterFunctions(name = "LSF", submitJob = submitJob, killJob = killJob, listJobsQueued = listJobsQueued,
     listJobsRunning = listJobsRunning, store.job.collection = TRUE, scheduler.latency = scheduler.latency, fs.latency = fs.latency)
 } # nocov end
+
+# `bsub` prints "Job <jobid> is submitted to queue <queue>."
+parseLSFBatchId = function(output) {
+  stri_match_first_regex(stri_flatten(output, " "), "Job <([0-9]+)>")[, 2L]
+}
