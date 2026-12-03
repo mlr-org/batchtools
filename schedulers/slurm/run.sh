@@ -56,7 +56,8 @@ elif ! docker image inspect "$image" > /dev/null 2>&1; then
 fi
 
 # The mount is read-only and the package has compiled code, so install from a copy.
-install='cp -a /src/. /tmp/batchtools-src && R CMD INSTALL --no-docs /tmp/batchtools-src > /tmp/install.log 2>&1 || { cat /tmp/install.log >&2; exit 1; }'
+# --preclean drops object files built on the host.
+install='cp -a /src/. /tmp/batchtools-src && R CMD INSTALL --preclean --no-docs /tmp/batchtools-src > /tmp/install.log 2>&1 || { cat /tmp/install.log >&2; exit 1; }'
 test_cmd='Rscript -e "testthat::test_file(\"/tmp/batchtools-src/tests/testthat/test_ClusterFunctionsSlurm.R\", package = \"batchtools\", load_package = \"installed\", stop_on_failure = TRUE)"'
 
 docker_args=(--rm --hostname slurm -v "${repo_root}:/src:ro" -e BATCHTOOLS_TEST_SCHEDULER=slurm)
