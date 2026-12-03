@@ -60,7 +60,7 @@ fi
 install='cp -a /src/. /tmp/batchtools-src && R CMD INSTALL --preclean --no-docs /tmp/batchtools-src > /tmp/install.log 2>&1 || { cat /tmp/install.log >&2; exit 1; }'
 test_cmd='Rscript -e "testthat::test_file(\"/tmp/batchtools-src/tests/testthat/test_ClusterFunctionsSlurm.R\", package = \"batchtools\", load_package = \"installed\", stop_on_failure = TRUE)"'
 
-docker_args=(--rm --hostname slurm -v "${repo_root}:/src:ro" -e BATCHTOOLS_TEST_SCHEDULER=slurm)
+docker_args=(--rm --hostname batchtools-slurm -v "${repo_root}:/src:ro" -e BATCHTOOLS_TEST_SCHEDULER=slurm)
 if [[ "$mode" == "shell" ]]; then
   docker run -it "${docker_args[@]}" "$image" bash -c "${install} && cd /home/tester && exec runuser -u tester -- bash"
 else
