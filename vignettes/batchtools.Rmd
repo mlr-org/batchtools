@@ -109,9 +109,8 @@ conda activate <%= resources$conda.env %>
 Older conda installations use `source activate <%= resources$conda.env %>` instead.
 Environment modules work the same way, e.g. `module load R/4.4.1` or `<%= paste("module load", resources$modules) %>`.
 Set a default in your configuration file, e.g. `default.resources = list(conda.env = "my-env")`, and override it in `submitJobs()` when needed.
-Note that the variables inside the template come from the `?JobCollection`, so write `resources$conda.env` and not `conda.env`.
-If the environment cannot be activated on the node, R does not start and the job is reported as expired.
-Check the log file of the job for the error from the shell.
+Write `resources$conda.env`, not `conda.env`: resources are not available as top-level variables.
+If activation fails, the job is reported as expired and the shell error is only in the job's log file.
 
 ### Custom cluster functions
 
