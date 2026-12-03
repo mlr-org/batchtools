@@ -8,6 +8,7 @@
 * Fixed `Worker` (used by `makeClusterFunctionsSSH()`) failing on registry paths containing spaces.
 * The vignette and `?makeRegistry` now explain that temporary registries (`file.dir = NA`) are only suitable for local backends: on a cluster, the registry must be on a file system shared with the compute nodes (#237).
 * Fixed documentation of the Slurm resource `cluster` in `?submitJobs`, which was listed as `clusters` (#297).
+* `submitJobs()` now warns if the registry is in `tempdir()` and the cluster functions are LSF, OpenLava, SGE, Slurm or TORQUE, as the compute nodes usually cannot access it (#237).
 
 # batchtools 0.9.18
 

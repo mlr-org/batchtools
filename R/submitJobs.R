@@ -212,6 +212,9 @@ submitJobs = function(ids = NULL, resources = list(), sleep = NULL, reg = getDef
   if (nrow(ids) == 0L)
     return(noIds())
 
+  if (isTempRegistryOnScheduler(reg))
+    warningf("Registry '%s' is in tempdir(), which the compute nodes of '%s' usually cannot access, so jobs will likely expire. Use a 'file.dir' on a file system shared with the nodes.", reg$file.dir, reg$cluster.functions$name)
+
   # handle chunks
   use.chunking = hasName(ids, "chunk") && anyDuplicated(ids, by = "chunk") > 0L
   if (use.chunking) {
@@ -352,4 +355,13 @@ addResources = function(reg, resources) {
     ai(reg$resources, "resource.id")
   }
   reg$resources[tab, "resource.id", on = "resource.hash"][[1L]]
+}
+
+# compute nodes of these schedulers usually cannot see the master's tempdir()
+isTempRegistryOnScheduler = function(reg) {
+  if (reg$cluster.functions$name %chnin% c("LSF", "OpenLava", "SGE", "Slurm", "TORQUE"))
+    return(FALSE)
+  tmp = fs::path_real(tempdir())
+  dir = fs::path_real(reg$file.dir)
+  dir == tmp || stri_startswith_fixed(dir, paste0(tmp, "/"))
 }
