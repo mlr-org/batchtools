@@ -67,7 +67,7 @@ case $CMD in
         # use ww for unlimited width in ps for command output
         # we count all R procs, all R50, and all where JOBDIR was in the call args
         ps -e -ww -o pcpu= -o ucomm= -o command= | \
-        awk -v j=$JOBDIR -v sysload=$LOAD '
+        awk -v j="$JOBDIR" -v sysload=$LOAD '
           BEGIN {rprocs=0;rprocs_50=0;njobs=0}
           $2 != "R" {next}
           {rprocs++}
@@ -77,7 +77,7 @@ case $CMD in
         ;;
     list-jobs)
         JOBDIR="$1/jobs"
-        ps -e -ww -o pid= -o ucomm= -o command= | awk -v j=$JOBDIR '$2 == "R" && $0 ~ j { print "[bt] " $1 }'
+        ps -e -ww -o pid= -o ucomm= -o command= | awk -v j="$JOBDIR" '$2 == "R" && $0 ~ j { print "[bt] " $1 }'
         ;;
     *)
 esac

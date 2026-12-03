@@ -102,7 +102,7 @@ Worker = R6Class("Worker",
     },
 
     run = function(args) {
-      private$filter_output(runOSCommand(self$script, args, nodename = self$nodename))
+      private$filter_output(runOSCommand(self$script, shQuote(args), nodename = self$nodename))
     }
   )
 )
