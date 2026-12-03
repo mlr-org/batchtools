@@ -290,6 +290,34 @@ res = btlapply(rep(1e5, 10), piApprox)
 mean(unlist(res))
 ```
 
+## Parameter Grids and Replications
+
+Suppose you want 10 replications of `piApprox()` for each of five values of `n`, and replication $i$ should use the same seed for every `n` so that the results are comparable.
+By default, each job uses the registry seed plus its job ID, so the seeds differ between values of `n`.
+One way is to make the seed a parameter and set it in a wrapper.
+`data.table::CJ()` builds the full grid, which `batchMap()` takes via its `args` argument:
+```{r, message = FALSE}
+reg = makeRegistry(file.dir = NA)
+piSeeded = function(n, seed) {
+  set.seed(seed)
+  piApprox(n)
+}
+batchMap(piSeeded, args = CJ(n = 1:5 * 1000, seed = 1:10))
+```
+
+The same design fits an `?ExperimentRegistry` (introduced in the next example) without a wrapper.
+The problem does not need a `data` argument: its function receives `data` and `job` and can generate the instance itself.
+If the problem has a `seed`, replication $r$ instantiates the problem with seed `seed + r - 1`, independent of the other parameters.
+The algorithm here just returns the instance:
+```{r, message = FALSE}
+reg = makeExperimentRegistry(file.dir = NA)
+addProblem("pi", fun = function(data, job, n) piApprox(n), seed = 1)
+addAlgorithm("identity", fun = function(data, job, instance) instance)
+addExperiments(prob.designs = list(pi = CJ(n = 1:5 * 1000)), repls = 10)
+summarizeExperiments(by = c("problem", "n"))
+```
+Replication $r$ in this registry gives the same result as `seed = r` in the previous one.
+
 # Example 2: Machine Learning
 
 We stick to a rather simple, but not unrealistic example to explain some further functionalities: Applying two classification learners to the famous iris data set (Anderson 1935), vary a few hyperparameters and evaluate the effect on the classification performance.
