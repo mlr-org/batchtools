@@ -41,6 +41,10 @@ test_that("submit array jobs", {
 test_that("banner on stderr does not break batch ids", {
   skip_if_not_scheduler("slurm")
   reg = makeSlurmTestRegistry()
+  res = runOSCommand("sbatch", c("--parsable", "--wrap=true"), stderr = NA)
+  expect_identical(res$exit.code, 0L)
+  expect_match(res$stderr, "batchtools test banner", all = FALSE)
+
   batchMap(identity, 1L, reg = reg)
   silent(submitJobs(reg = reg))
   batch.id = getJobTable(reg = reg)$batch.id
@@ -52,10 +56,11 @@ test_that("banner on stderr does not break batch ids", {
 test_that("killJobs and listing", {
   skip_if_not_scheduler("slurm")
   reg = makeSlurmTestRegistry()
-  batchMap(function(x) Sys.sleep(300), 1L, reg = reg)
+  # three single-cpu jobs on a two-cpu node: two run, one waits in the queue
+  batchMap(function(x) Sys.sleep(300), 1:3, reg = reg)
   silent(submitJobs(reg = reg))
-  expect_true(waitUntil(function() nrow(findRunning(reg = reg)) == 1L))
-  expect_data_table(killJobs(reg = reg), nrow = 1L)
-  expect_true(waitUntil(function() nrow(findRunning(reg = reg)) == 0L))
+  expect_true(waitUntil(function() nrow(findRunning(reg = reg)) == 2L && nrow(findQueued(reg = reg)) == 1L))
+  expect_data_table(silent(killJobs(reg = reg)), nrow = 3L)
+  expect_true(waitUntil(function() nrow(findRunning(reg = reg)) == 0L && nrow(findQueued(reg = reg)) == 0L))
   expect_data_table(findDone(reg = reg), nrow = 0L)
 })
