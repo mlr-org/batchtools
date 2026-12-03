@@ -122,7 +122,7 @@ tmp$status[ids, done := done + tab[ids, runtime(algorithm, x, y)]]
 #> 496:    496    496         NA         NA         NA   <NA>       NA          NA
 #> 497:    497    497         NA         NA         NA   <NA>       NA          NA
 #> 498:    498    498         NA         NA         NA   <NA>       NA          NA
-#> 499:    499    499 1796259009 1796259009 1796259509   <NA>       NA           1
+#> 499:    499    499 1796303124 1796303124 1796303624   <NA>       NA           1
 #> 500:    500    500         NA         NA         NA   <NA>       NA          NA
 #>           batch.id log.file                            job.hash job.name  repl
 #>             <char>   <char>                              <char>   <char> <int>
@@ -135,62 +135,62 @@ tmp$status[ids, done := done + tab[ids, runtime(algorithm, x, y)]]
 #> 496:          <NA>     <NA>                                <NA>     <NA>     1
 #> 497:          <NA>     <NA>                                <NA>     <NA>     1
 #> 498:          <NA>     <NA>                                <NA>     <NA>     1
-#> 499: cfInteractive     <NA> joba7fa4bc9f524f76b9bad68aa76ac3553     <NA>     1
+#> 499: cfInteractive     <NA> job99814521d6d3e5426531bba5ac970787     <NA>     1
 #> 500:          <NA>     <NA>                                <NA>     <NA>     1
 rjoin(sjoin(tab, ids), getJobStatus(ids, reg = tmp)[, c("job.id", "time.running")])
 #> Key: <job.id>
 #>     job.id problem algorithm     x      y   time.running
 #>      <int>  <char>    <char> <int> <char>     <difftime>
-#>  1:     32    iris      nrow     7      b 1100.0348 secs
-#>  2:     42    iris      nrow     9      b 1100.0348 secs
-#>  3:     47    iris      nrow    10      b 1100.0381 secs
-#>  4:     66    iris      nrow    14      a 1100.0347 secs
-#>  5:     73    iris      nrow    15      c  100.0345 secs
-#>  6:     75    iris      nrow    15      e  100.0340 secs
-#>  7:     86    iris      nrow    18      a 1100.0331 secs
-#>  8:    100    iris      nrow    20      e  100.0328 secs
-#>  9:    101    iris      nrow    21      a 1100.0342 secs
-#> 10:    103    iris      nrow    21      c  100.0350 secs
-#> 11:    123    iris      nrow    25      c  100.0345 secs
-#> 12:    125    iris      nrow    25      e  100.0332 secs
-#> 13:    161    iris      nrow    33      a 1100.0332 secs
-#> 14:    165    iris      nrow    33      e  100.0330 secs
-#> 15:    169    iris      nrow    34      d  100.0344 secs
-#> 16:    183    iris      nrow    37      c  100.0352 secs
-#> 17:    184    iris      nrow    37      d  100.0346 secs
-#> 18:    203    iris      nrow    41      c  100.0334 secs
-#> 19:    207    iris      nrow    42      b 1100.0329 secs
-#> 20:    209    iris      nrow    42      d  100.0383 secs
-#> 21:    220    iris      nrow    44      e  100.0351 secs
-#> 22:    227    iris      nrow    46      b 1100.0346 secs
-#> 23:    229    iris      nrow    46      d  100.0340 secs
-#> 24:    231    iris      nrow    47      a 1100.0330 secs
-#> 25:    244    iris      nrow    49      d  100.0328 secs
-#> 26:    260    iris      ncol     2      e  500.0345 secs
-#> 27:    276    iris      ncol     6      a 1500.0345 secs
-#> 28:    278    iris      ncol     6      c  500.0348 secs
-#> 29:    279    iris      ncol     6      d  500.0335 secs
-#> 30:    296    iris      ncol    10      a 1500.0339 secs
-#> 31:    320    iris      ncol    14      e  500.0379 secs
-#> 32:    340    iris      ncol    18      e  500.0348 secs
-#> 33:    347    iris      ncol    20      b 1500.0352 secs
-#> 34:    363    iris      ncol    23      c  500.0342 secs
-#> 35:    369    iris      ncol    24      d  500.0334 secs
-#> 36:    373    iris      ncol    25      c  500.0387 secs
-#> 37:    387    iris      ncol    28      b 1500.0352 secs
-#> 38:    410    iris      ncol    32      e  500.0350 secs
-#> 39:    421    iris      ncol    35      a 1500.0332 secs
-#> 40:    436    iris      ncol    38      a 1500.0333 secs
-#> 41:    444    iris      ncol    39      d  500.0386 secs
-#> 42:    448    iris      ncol    40      c  500.0347 secs
-#> 43:    456    iris      ncol    42      a 1500.0346 secs
-#> 44:    459    iris      ncol    42      d  500.0336 secs
-#> 45:    467    iris      ncol    44      b 1500.0331 secs
-#> 46:    468    iris      ncol    44      c  500.0392 secs
-#> 47:    475    iris      ncol    45      e  500.0344 secs
-#> 48:    482    iris      ncol    47      b 1500.0340 secs
-#> 49:    492    iris      ncol    49      b 1500.0331 secs
-#> 50:    499    iris      ncol    50      d  500.0378 secs
+#>  1:     32    iris      nrow     7      b 1100.0296 secs
+#>  2:     42    iris      nrow     9      b 1100.0289 secs
+#>  3:     47    iris      nrow    10      b 1100.0332 secs
+#>  4:     66    iris      nrow    14      a 1100.0304 secs
+#>  5:     73    iris      nrow    15      c  100.0303 secs
+#>  6:     75    iris      nrow    15      e  100.0293 secs
+#>  7:     86    iris      nrow    18      a 1100.0278 secs
+#>  8:    100    iris      nrow    20      e  100.0276 secs
+#>  9:    101    iris      nrow    21      a 1100.0277 secs
+#> 10:    103    iris      nrow    21      c  100.0293 secs
+#> 11:    123    iris      nrow    25      c  100.0296 secs
+#> 12:    125    iris      nrow    25      e  100.0284 secs
+#> 13:    161    iris      nrow    33      a 1100.0283 secs
+#> 14:    165    iris      nrow    33      e  100.0282 secs
+#> 15:    169    iris      nrow    34      d  100.0301 secs
+#> 16:    183    iris      nrow    37      c  100.0298 secs
+#> 17:    184    iris      nrow    37      d  100.0306 secs
+#> 18:    203    iris      nrow    41      c  100.0280 secs
+#> 19:    207    iris      nrow    42      b 1100.0280 secs
+#> 20:    209    iris      nrow    42      d  100.0323 secs
+#> 21:    220    iris      nrow    44      e  100.0296 secs
+#> 22:    227    iris      nrow    46      b 1100.0299 secs
+#> 23:    229    iris      nrow    46      d  100.0286 secs
+#> 24:    231    iris      nrow    47      a 1100.0280 secs
+#> 25:    244    iris      nrow    49      d  100.0275 secs
+#> 26:    260    iris      ncol     2      e  500.0299 secs
+#> 27:    276    iris      ncol     6      a 1500.0301 secs
+#> 28:    278    iris      ncol     6      c  500.0301 secs
+#> 29:    279    iris      ncol     6      d  500.0284 secs
+#> 30:    296    iris      ncol    10      a 1500.0277 secs
+#> 31:    320    iris      ncol    14      e  500.0334 secs
+#> 32:    340    iris      ncol    18      e  500.0309 secs
+#> 33:    347    iris      ncol    20      b 1500.0311 secs
+#> 34:    363    iris      ncol    23      c  500.0284 secs
+#> 35:    369    iris      ncol    24      d  500.0281 secs
+#> 36:    373    iris      ncol    25      c  500.0340 secs
+#> 37:    387    iris      ncol    28      b 1500.0311 secs
+#> 38:    410    iris      ncol    32      e  500.0315 secs
+#> 39:    421    iris      ncol    35      a 1500.0285 secs
+#> 40:    436    iris      ncol    38      a 1500.0278 secs
+#> 41:    444    iris      ncol    39      d  500.0339 secs
+#> 42:    448    iris      ncol    40      c  500.0305 secs
+#> 43:    456    iris      ncol    42      a 1500.0306 secs
+#> 44:    459    iris      ncol    42      d  500.0285 secs
+#> 45:    467    iris      ncol    44      b 1500.0285 secs
+#> 46:    468    iris      ncol    44      c  500.0391 secs
+#> 47:    475    iris      ncol    45      e  500.0311 secs
+#> 48:    482    iris      ncol    47      b 1500.0292 secs
+#> 49:    492    iris      ncol    49      b 1500.0280 secs
+#> 50:    499    iris      ncol    50      d  500.0349 secs
 #>     job.id problem algorithm     x      y   time.running
 #>      <int>  <char>    <char> <int> <char>     <difftime>
 
@@ -198,47 +198,47 @@ rjoin(sjoin(tab, ids), getJobStatus(ids, reg = tmp)[, c("job.id", "time.running"
 est = estimateRuntimes(tab, reg = tmp)
 print(est)
 #> Runtime Estimate for 500 jobs with 1 CPUs
-#>   Done     : 0d 09h 43m 21.7s
-#>   Remaining: 3d 17h 37m 36.2s
-#>   Total    : 4d 03h 20m 57.9s
+#>   Done     : 0d 09h 43m 21.5s
+#>   Remaining: 3d 17h 35m 8.6s
+#>   Total    : 4d 03h 18m 30.1s
 rjoin(tab, est$runtimes)
 #> Key: <job.id>
 #>      job.id problem algorithm     x      y      type   runtime
 #>       <int>  <char>    <char> <int> <char>    <fctr>     <num>
-#>   1:      1    iris      nrow     1      a estimated 1105.6485
-#>   2:      2    iris      nrow     1      b estimated 1089.6033
-#>   3:      3    iris      nrow     1      c estimated  337.8012
-#>   4:      4    iris      nrow     1      d estimated  318.5069
-#>   5:      5    iris      nrow     1      e estimated  318.7106
+#>   1:      1    iris      nrow     1      a estimated 1105.6434
+#>   2:      2    iris      nrow     1      b estimated 1089.5981
+#>   3:      3    iris      nrow     1      c estimated  337.6763
+#>   4:      4    iris      nrow     1      d estimated  317.7021
+#>   5:      5    iris      nrow     1      e estimated  317.3724
 #>  ---                                                          
-#> 496:    496    iris      ncol    50      a estimated 1386.9478
-#> 497:    497    iris      ncol    50      b estimated 1393.4775
-#> 498:    498    iris      ncol    50      c estimated  617.7335
-#> 499:    499    iris      ncol    50      d  observed  500.0378
-#> 500:    500    iris      ncol    50      e estimated  578.3519
+#> 496:    496    iris      ncol    50      a estimated 1385.9431
+#> 497:    497    iris      ncol    50      b estimated 1392.4729
+#> 498:    498    iris      ncol    50      c estimated  617.9303
+#> 499:    499    iris      ncol    50      d  observed  500.0349
+#> 500:    500    iris      ncol    50      e estimated  579.0818
 print(est, n = 10)
 #> Runtime Estimate for 500 jobs with 10 CPUs
-#>   Done     : 0d 09h 43m 21.7s
-#>   Remaining: 3d 17h 37m 36.2s
-#>   Parallel : 0d 08h 58m 26.6s
-#>   Total    : 4d 03h 20m 57.9s
+#>   Done     : 0d 09h 43m 21.5s
+#>   Remaining: 3d 17h 35m 8.6s
+#>   Parallel : 0d 08h 58m 12.1s
+#>   Total    : 4d 03h 18m 30.1s
 
 # Submit jobs with longest runtime first:
 ids = est$runtimes[type == "estimated"][order(runtime, decreasing = TRUE)]
 print(ids)
 #>      job.id      type   runtime
 #>       <int>    <fctr>     <num>
-#>   1:    466 estimated 1422.4083
-#>   2:    461 estimated 1421.0150
-#>   3:    462 estimated 1417.9542
-#>   4:    457 estimated 1417.9542
-#>   5:    472 estimated 1415.9075
+#>   1:    466 estimated 1423.2037
+#>   2:    461 estimated 1419.8104
+#>   3:    462 estimated 1416.7496
+#>   4:    472 estimated 1416.7029
+#>   5:    457 estimated 1415.9496
 #>  ---                           
-#> 446:    189 estimated  133.6795
-#> 447:    185 estimated  133.5677
-#> 448:    204 estimated  132.6893
-#> 449:    174 estimated  131.8620
-#> 450:    179 estimated  130.7154
+#> 446:    204 estimated  133.5909
+#> 447:    185 estimated  133.2961
+#> 448:    189 estimated  132.8747
+#> 449:    174 estimated  131.8572
+#> 450:    179 estimated  130.7106
 if (FALSE) { # \dontrun{
 submitJobs(ids, reg = tmp)
 } # }
@@ -249,126 +249,126 @@ ids[, chunk := binpack(runtime, 3600)]
 #> Key: <job.id>
 #>      job.id      type   runtime chunk
 #>       <int>    <fctr>     <num> <int>
-#>   1:      1 estimated 1105.6485    48
-#>   2:      2 estimated 1089.6033    51
-#>   3:      3 estimated  337.8012    37
-#>   4:      4 estimated  318.5069    70
-#>   5:      5 estimated  318.7106    33
+#>   1:      1 estimated 1105.6434    48
+#>   2:      2 estimated 1089.5981    51
+#>   3:      3 estimated  337.6763    45
+#>   4:      4 estimated  317.7021    31
+#>   5:      5 estimated  317.3724    68
 #>  ---                                 
-#> 446:    495 estimated  584.0863    15
-#> 447:    496 estimated 1386.9478    17
-#> 448:    497 estimated 1393.4775    13
-#> 449:    498 estimated  617.7335     4
-#> 450:    500 estimated  578.3519    22
+#> 446:    495 estimated  585.6162    14
+#> 447:    496 estimated 1385.9431    18
+#> 448:    497 estimated 1392.4729    13
+#> 449:    498 estimated  617.9303     4
+#> 450:    500 estimated  579.0818    18
 print(ids)
 #> Key: <job.id>
 #>      job.id      type   runtime chunk
 #>       <int>    <fctr>     <num> <int>
-#>   1:      1 estimated 1105.6485    48
-#>   2:      2 estimated 1089.6033    51
-#>   3:      3 estimated  337.8012    37
-#>   4:      4 estimated  318.5069    70
-#>   5:      5 estimated  318.7106    33
+#>   1:      1 estimated 1105.6434    48
+#>   2:      2 estimated 1089.5981    51
+#>   3:      3 estimated  337.6763    45
+#>   4:      4 estimated  317.7021    31
+#>   5:      5 estimated  317.3724    68
 #>  ---                                 
-#> 446:    495 estimated  584.0863    15
-#> 447:    496 estimated 1386.9478    17
-#> 448:    497 estimated 1393.4775    13
-#> 449:    498 estimated  617.7335     4
-#> 450:    500 estimated  578.3519    22
+#> 446:    495 estimated  585.6162    14
+#> 447:    496 estimated 1385.9431    18
+#> 448:    497 estimated 1392.4729    13
+#> 449:    498 estimated  617.9303     4
+#> 450:    500 estimated  579.0818    18
 print(ids[, list(runtime = sum(runtime)), by = chunk])
 #>     chunk  runtime
 #>     <int>    <num>
-#>  1:    48 3488.137
-#>  2:    51 3599.155
-#>  3:    37 3595.111
-#>  4:    70 3494.932
-#>  5:    33 3598.561
-#>  6:    49 3485.839
-#>  7:    53 3596.481
-#>  8:    71 3492.662
-#>  9:    34 3592.162
-#> 10:    52 3594.994
-#> 11:    54 3588.114
-#> 12:    72 3489.947
-#> 13:    68 3500.950
-#> 14:    55 3580.968
-#> 15:    73 3483.802
-#> 16:    69 3497.271
-#> 17:    46 3521.635
-#> 18:    50 3599.910
-#> 19:    38 3598.713
-#> 20:    66 3513.071
-#> 21:    63 3519.760
-#> 22:    43 3568.782
-#> 23:    67 3510.708
-#> 24:    64 3517.378
-#> 25:    42 3578.467
-#> 26:    62 3530.744
-#> 27:    36 3599.951
-#> 28:    47 3494.268
-#> 29:    39 3597.611
-#> 30:    57 3564.444
-#> 31:    56 3570.221
-#> 32:    41 3582.767
-#> 33:    60 3539.446
-#> 34:    61 3536.264
-#> 35:    40 3586.485
-#> 36:    58 3551.024
-#> 37:    59 3546.935
-#> 38:    44 3532.219
-#> 39:    35 3594.811
-#> 40:    45 3531.419
-#> 41:    65 3515.774
-#> 42:    27 3597.011
-#> 43:    26 3589.955
-#> 44:    25 3594.062
-#> 45:    28 3584.562
-#> 46:    30 3563.781
-#> 47:    29 3568.376
-#> 48:    75 3598.461
-#> 49:    31 3599.906
-#> 50:    74 3480.383
-#> 51:     9 3587.051
-#> 52:     5 3599.234
-#> 53:    12 3563.924
-#> 54:     8 3597.642
-#> 55:    20 3521.085
-#> 56:     6 3599.308
-#> 57:    11 3574.452
-#> 58:     7 3599.678
-#> 59:    32 3599.089
-#> 60:    81 3475.194
-#> 61:    83 3599.464
-#> 62:     4 3599.940
-#> 63:    82 3599.839
-#> 64:    79 3495.727
-#> 65:    80 3482.995
-#> 66:    77 3523.353
-#> 67:     2 3599.886
-#> 68:    87 3564.971
-#> 69:    91 2040.914
-#> 70:     3 3599.614
-#> 71:    89 3546.485
-#> 72:    88 3556.622
-#> 73:    76 3586.744
-#> 74:    78 3507.881
-#> 75:    90 3529.133
-#> 76:    84 3592.910
-#> 77:    86 3578.895
-#> 78:     1 3599.778
-#> 79:    85 3586.325
-#> 80:    10 3581.350
-#> 81:    22 3598.187
-#> 82:    18 3574.721
-#> 83:    14 3597.403
-#> 84:    21 3599.862
-#> 85:    19 3571.090
-#> 86:    17 3582.806
-#> 87:    23 3589.606
-#> 88:    13 3598.086
-#> 89:    24 3599.079
-#> 90:    16 3597.965
-#> 91:    15 3599.513
+#>  1:    48 3488.409
+#>  2:    51 3598.334
+#>  3:    45 3521.091
+#>  4:    31 3599.736
+#>  5:    68 3499.596
+#>  6:    49 3486.455
+#>  7:    53 3596.341
+#>  8:    32 3598.386
+#>  9:    69 3495.918
+#> 10:    52 3594.173
+#> 11:    54 3587.974
+#> 12:    33 3593.128
+#> 13:    70 3493.782
+#> 14:    55 3580.828
+#> 15:    67 3501.628
+#> 16:    71 3491.511
+#> 17:    46 3525.856
+#> 18:    50 3599.685
+#> 19:    42 3568.894
+#> 20:    63 3518.736
+#> 21:    65 3514.601
+#> 22:    43 3564.991
+#> 23:    64 3516.354
+#> 24:    66 3511.921
+#> 25:    38 3599.031
+#> 26:    35 3599.065
+#> 27:    61 3533.701
+#> 28:    47 3494.540
+#> 29:    39 3592.209
+#> 30:    36 3598.958
+#> 31:    57 3563.294
+#> 32:    41 3579.713
+#> 33:    59 3545.885
+#> 34:    60 3538.296
+#> 35:    40 3584.632
+#> 36:    56 3568.957
+#> 37:    58 3549.874
+#> 38:    44 3529.775
+#> 39:    34 3599.148
+#> 40:    37 3599.712
+#> 41:    62 3522.627
+#> 42:    27 3593.995
+#> 43:    26 3584.851
+#> 44:    24 3598.262
+#> 45:    25 3599.901
+#> 46:    23 3597.961
+#> 47:    28 3568.702
+#> 48:    75 3599.495
+#> 49:    20 3519.199
+#> 50:    74 3475.039
+#> 51:     8 3593.983
+#> 52:     6 3592.576
+#> 53:    72 3502.768
+#> 54:     7 3598.486
+#> 55:    12 3563.948
+#> 56:     5 3595.980
+#> 57:    10 3577.970
+#> 58:    11 3576.040
+#> 59:    73 3486.650
+#> 60:    80 3478.857
+#> 61:    82 3599.914
+#> 62:    83 3596.639
+#> 63:     4 3599.304
+#> 64:    81 3470.906
+#> 65:    78 3501.366
+#> 66:    79 3490.632
+#> 67:    76 3577.808
+#> 68:    86 3574.048
+#> 69:    88 3559.176
+#> 70:    91 2031.605
+#> 71:    77 3523.113
+#> 72:    89 3551.352
+#> 73:    87 3566.329
+#> 74:     2 3599.614
+#> 75:    90 3533.438
+#> 76:    84 3588.867
+#> 77:     3 3599.675
+#> 78:    85 3583.382
+#> 79:     1 3599.214
+#> 80:     9 3587.183
+#> 81:    22 3596.934
+#> 82:    18 3572.207
+#> 83:    14 3596.078
+#> 84:    21 3598.809
+#> 85:    19 3568.937
+#> 86:    17 3579.641
+#> 87:    30 3549.103
+#> 88:    13 3598.014
+#> 89:    29 3563.914
+#> 90:    16 3599.490
+#> 91:    15 3599.509
 #>     chunk  runtime
 #>     <int>    <num>
 if (FALSE) { # \dontrun{
@@ -381,28 +381,28 @@ ids[, chunk := lpt(runtime, 10)]
 #> Key: <job.id>
 #>      job.id      type   runtime chunk
 #>       <int>    <fctr>     <num> <int>
-#>   1:      1 estimated 1105.6485     1
-#>   2:      2 estimated 1089.6033     1
-#>   3:      3 estimated  337.8012     2
-#>   4:      4 estimated  318.5069     3
-#>   5:      5 estimated  318.7106     7
+#>   1:      1 estimated 1105.6434     7
+#>   2:      2 estimated 1089.5981     4
+#>   3:      3 estimated  337.6763     6
+#>   4:      4 estimated  317.7021     3
+#>   5:      5 estimated  317.3724     5
 #>  ---                                 
-#> 446:    495 estimated  584.0863     1
-#> 447:    496 estimated 1386.9478     2
-#> 448:    497 estimated 1393.4775     5
-#> 449:    498 estimated  617.7335     9
-#> 450:    500 estimated  578.3519     8
+#> 446:    495 estimated  585.6162     1
+#> 447:    496 estimated 1385.9431     5
+#> 448:    497 estimated 1392.4729     7
+#> 449:    498 estimated  617.9303     8
+#> 450:    500 estimated  579.0818     3
 print(ids[, list(runtime = sum(runtime)), by = chunk])
 #>     chunk  runtime
 #>     <int>    <num>
-#>  1:     1 32291.51
-#>  2:     2 32230.08
-#>  3:     3 32291.98
-#>  4:     7 32235.63
-#>  5:     4 32229.33
-#>  6:     8 32306.00
-#>  7:    10 32229.23
-#>  8:     6 32230.04
-#>  9:     5 32306.59
-#> 10:     9 32305.79
+#>  1:     7 32214.44
+#>  2:     4 32292.13
+#>  3:     6 32213.97
+#>  4:     3 32218.56
+#>  5:     5 32291.24
+#>  6:     9 32215.01
+#>  7:     8 32215.24
+#>  8:     1 32278.16
+#>  9:    10 32291.91
+#> 10:     2 32277.94
 ```
