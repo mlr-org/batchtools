@@ -25,6 +25,9 @@
   `i + 1` was paired with job `i`
   ([\#336](https://github.com/mlr-org/batchtools/issues/336),
   [@chenyangsu](https://github.com/chenyangsu)).
+- Fixed `Worker` (used by
+  [`makeClusterFunctionsSSH()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSSH.md))
+  failing on registry paths containing spaces.
 
 ## batchtools 0.9.18
 

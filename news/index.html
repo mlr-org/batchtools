@@ -55,6 +55,7 @@
 <li>Fixed a faulty length check on the output of <code>docker</code> in the <code>submitJob()</code> of <code>ClusterFunctionsDocker</code> (<a href="https://github.com/mlr-org/batchtools/issues/328" class="external-link">#328</a>, <a href="https://github.com/sims1253" class="external-link">@sims1253</a>).</li>
 <li>Fixed documentation regarding <code>store.job.collection</code> behavior in <code><a href="../reference/makeClusterFunctions.html">makeClusterFunctions()</a></code> (<a href="https://github.com/mlr-org/batchtools/issues/333" class="external-link">#333</a>, <a href="https://github.com/n3orma" class="external-link">@n3orma</a>)</li>
 <li>Fixed <code><a href="../reference/reduceResults.html">reduceResults()</a></code> passing the wrong <code>job</code> to <code>fun</code> when <code>init</code> is omitted: result <code>i + 1</code> was paired with job <code>i</code> (<a href="https://github.com/mlr-org/batchtools/issues/336" class="external-link">#336</a>, <a href="https://github.com/chenyangsu" class="external-link">@chenyangsu</a>).</li>
+<li>Fixed <code>Worker</code> (used by <code><a href="../reference/makeClusterFunctionsSSH.html">makeClusterFunctionsSSH()</a></code>) failing on registry paths containing spaces.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.18" id="batchtools-0918">batchtools 0.9.18<a class="anchor" aria-label="anchor" href="#batchtools-0918"></a></h2><p class="text-muted">CRAN release: 2025-08-20</p>
