@@ -12,6 +12,7 @@
 * Fixed documentation of the Slurm resource `cluster` in `?submitJobs`, which was listed as `clusters` (#297).
 * `submitJobs()` now warns if the registry is in `tempdir()` and the cluster functions are LSF, OpenLava, SGE, Slurm or TORQUE, as the compute nodes usually cannot access it (#237).
 * The "Work dir does not exist" error now includes the missing directory and the node name (#260).
+* `getLog()` gains argument `missing.as.empty` to return an empty character vector instead of an error if the log file is missing (#239).
 
 # batchtools 0.9.18
 
