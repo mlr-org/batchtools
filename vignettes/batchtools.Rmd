@@ -598,3 +598,28 @@ This approach is totally viable as long as some general rules are followed:
    This includes accessing the registry via a mount!
    Simultaneous access may lead to inconsistencies and missing results.
 
+
+# Frequently Asked Questions
+
+## How do I pass my own values to a template?
+
+Add them to `resources` in `submitJobs()` or to `default.resources` in the configuration file, and read them in the template as `resources$<name>`.
+See [How templates are processed](#how-templates-are-processed).
+The same applies to activating a conda environment or loading environment modules, see [Software environments](#software-environments-conda-and-environment-modules).
+
+## Can I submit jobs from inside a container?
+
+batchtools runs the scheduler's command line tools (for Slurm: `sbatch`, `squeue` and `scancel`) from the R session that calls `submitJobs()`, and later to list and kill jobs.
+If this R session runs inside a Singularity/Apptainer or Docker container, for example a `targets` pipeline started in a container, these commands must work inside the container.
+Otherwise you get errors such as "Listing of jobs failed (exit code 127) ... command not found".
+There are two options:
+
+1. Make the scheduler client available in the container.
+   For Slurm this means bind-mounting the binaries, their libraries, the Slurm configuration and the munge socket, and making your user known inside the container (e.g. `/etc/passwd`).
+   The paths depend on the site, so ask your administrators.
+2. Run the commands on a host outside the container.
+   `makeClusterFunctionsSlurm()` and `makeClusterFunctionsSGE()` accept a `nodename`, and all scheduler commands are then sent via `ssh` to that host.
+   This needs an `ssh` client in the container, passwordless authentication and a `file.dir` that is reachable under the same path on both sides.
+
+The job itself runs whatever the template says on the compute node, outside of your container.
+If R and your packages only exist in the image, start R through the container in the template, e.g. `apptainer exec image.sif Rscript -e 'batchtools::doJobCollection("<%= uri %>")'`.
