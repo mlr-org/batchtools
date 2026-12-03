@@ -22,7 +22,8 @@ schedulers/slurm/run.sh --slurm-version 24.11.7  # same against another Slurm re
 schedulers/slurm/run.sh --shell                  # interactive shell as user 'tester'
 ```
 
-Checked versions: 25.11.9 (default), 24.11.7, 23.11.11.
+Checked versions: 25.11.9 (default), 24.11.7, 24.05.8.
+Slurm 23.11 and older do not work: they cannot run without cgroups, which are not available in an unprivileged container.
 The first build of a version compiles Slurm and takes a few minutes, later runs reuse the cached image.
 
 Not covered yet: accounting (`sacct`, which needs `slurmdbd` and a database), multiple nodes.
