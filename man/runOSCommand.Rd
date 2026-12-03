@@ -8,6 +8,8 @@ runOSCommand(
   sys.cmd,
   sys.args = character(0L),
   stdin = "",
+  stdout = TRUE,
+  stderr = TRUE,
   nodename = "localhost"
 )
 }
@@ -21,12 +23,23 @@ Arguments for \code{sys.cmd}.}
 \item{stdin}{[\code{character(1)}]\cr
 Argument passed to \code{\link[base]{system2}}.}
 
+\item{stdout}{[\code{logical(1)} | \code{character(1)}]\cr
+Argument passed to \code{\link[base]{system2}}.
+The default \code{TRUE} captures standard output in \dQuote{output}.}
+
+\item{stderr}{[\code{logical(1)} | \code{character(1)}]\cr
+Argument passed to \code{\link[base]{system2}}.
+The default \code{TRUE} merges standard error into \dQuote{output}.
+Set to \code{NA} to capture standard error separately in \dQuote{stderr}, so that
+informational messages of the scheduler do not end up in the output to parse.}
+
 \item{nodename}{[\code{character(1)}]\cr
 Name of the SSH node to run the command on. If set to \dQuote{localhost} (default), the command
 is not piped through SSH.}
 }
 \value{
-[\code{named list}] with \dQuote{sys.cmd}, \dQuote{sys.args}, \dQuote{exit.code} (integer), \dQuote{output} (character).
+[\code{named list}] with \dQuote{sys.cmd}, \dQuote{sys.args}, \dQuote{exit.code} (integer), \dQuote{output} (character)
+  and \dQuote{stderr} (character, \code{NULL} unless \code{stderr = NA}).
 }
 \description{
 This is a helper function to run arbitrary OS commands on local or remote machines.
