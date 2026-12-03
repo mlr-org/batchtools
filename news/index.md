@@ -19,6 +19,12 @@
   [`makeClusterFunctions()`](https://batchtools.mlr-org.com/reference/makeClusterFunctions.md)
   ([\#333](https://github.com/mlr-org/batchtools/issues/333),
   [@n3orma](https://github.com/n3orma))
+- Fixed
+  [`reduceResults()`](https://batchtools.mlr-org.com/reference/reduceResults.md)
+  passing the wrong `job` to `fun` when `init` is omitted: result
+  `i + 1` was paired with job `i`
+  ([\#336](https://github.com/mlr-org/batchtools/issues/336),
+  [@chenyangsu](https://github.com/chenyangsu)).
 
 ## batchtools 0.9.18
 
