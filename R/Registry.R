@@ -43,6 +43,11 @@
 #'   By default, the temporary directory \code{\link[base]{tempdir}()} will be used.
 #'   If you want to use another directory, e.g. a directory which is shared between nodes,
 #'   you can set it in your configuration file by setting the variable \code{temp.dir}.
+#'
+#'   When jobs run on other machines (e.g., with Slurm, SGE, LSF or TORQUE), the \code{file.dir} must be
+#'   on a file system shared with the compute nodes, e.g. in your home directory.
+#'   The default \code{\link[base]{tempdir}()} is usually local to the submitting machine,
+#'   so the jobs cannot access the registry and are reported as expired.
 #' @param work.dir [\code{character(1)}]\cr
 #'   Working directory for R process for running jobs.
 #'   Defaults to the working directory currently set during Registry construction (see \code{\link[base]{getwd}}).
