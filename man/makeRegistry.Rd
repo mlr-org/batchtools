@@ -31,7 +31,7 @@ makeRegistry(
   you can set it in your configuration file by setting the variable \code{temp.dir}.
 
   When jobs run on other machines (e.g., with Slurm, SGE, LSF or TORQUE), the \code{file.dir} must be
-  on a file system shared with the compute nodes, e.g. in your home directory.
+  on a file system shared with the compute nodes, e.g. in your home directory on most clusters.
   The default \code{\link[base]{tempdir}()} is usually local to the submitting machine,
   so the jobs cannot access the registry and are reported as expired.}
 

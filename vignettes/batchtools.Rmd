@@ -100,11 +100,12 @@ See the documentation on `?Registry` for a more complete list of supported confi
 
 The examples below use `file.dir = NA` so that they run on any machine without leaving files behind.
 Only use a temporary registry for local backends, i.e. the interactive, multicore or socket cluster functions.
-With a scheduler like Slurm, SGE, LSF or TORQUE, the jobs run on compute nodes which read their input from the registry and write their results back to it.
+With a scheduler like Slurm, SGE, LSF or TORQUE, or with SSH workers on other machines, the jobs run on compute nodes which read their input from the registry and write their results back to it.
 The temporary directory of your R session is usually local to the machine you are logged in to, so the nodes cannot access it.
 The jobs then fail without writing a log file, and `getStatus()` reports them as expired.
 
-On a cluster, put the registry on a file system that is shared with the compute nodes, e.g. somewhere in your home directory:
+On a cluster, put the registry on a file system that is shared with the compute nodes.
+On most clusters, this includes your home directory, but check the documentation of your system:
 ```{r, eval = FALSE}
 reg = makeRegistry(file.dir = "~/batchtools/pi", seed = 1)
 ```
