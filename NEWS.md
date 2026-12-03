@@ -4,6 +4,7 @@
 * Fixed a bug in `Worker` initialization where the script path was not assigned for remote SSH hosts, causing `runOSCommand()` to fail with NULL argument.
 * Fixed a faulty length check on the output of `docker` in the `submitJob()` of `ClusterFunctionsDocker` (#328, @sims1253).
 * Fixed documentation regarding `store.job.collection` behavior in `makeClusterFunctions()` (#333, @n3orma)
+* Fixed `reduceResults()` passing the wrong `job` to `fun` when `init` is omitted: result `i + 1` was paired with job `i` (#336, @chenyangsu).
 
 # batchtools 0.9.18
 
