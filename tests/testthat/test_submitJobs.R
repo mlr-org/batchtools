@@ -43,3 +43,22 @@ test_that("per job resources", {
   ids$chunk = 1L
   expect_error(submitJobs(ids, reg = reg), "per-job")
 })
+
+test_that("isTempRegistryOnScheduler", {
+  in.tmp = fs::dir_create(fs::file_temp())
+  fake = function(name, file.dir) list(cluster.functions = list(name = name), file.dir = file.dir)
+
+  expect_true(isTempRegistryOnScheduler(fake("Slurm", in.tmp)))
+  expect_true(isTempRegistryOnScheduler(fake("SGE", tempdir())))
+  expect_false(isTempRegistryOnScheduler(fake("Slurm", R.home())))
+  for (name in c("Interactive", "Multicore", "Socket", "SSH", "Docker", "HyperQueue"))
+    expect_false(isTempRegistryOnScheduler(fake(name, in.tmp)))
+})
+
+test_that("submitJobs warns about temporary registry on a scheduler", {
+  reg = makeTestRegistry(file.dir = fs::file_temp())
+  batchMap(identity, 1, reg = reg)
+  submitJob = function(reg, jc) makeSubmitJobResult(status = 0L, batch.id = "1")
+  reg$cluster.functions = makeClusterFunctions(name = "Slurm", submitJob = submitJob)
+  expect_warning(silent(submitJobs(reg = reg)), "tempdir")
+})
