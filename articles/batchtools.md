@@ -54,7 +54,11 @@ reg = makeRegistry(NA)
 reg$cluster.functions = makeClusterFunctionsSocket(2)
 ```
 
-To make this selection permanent for this registry, save the
+Here, `makeRegistry(NA)` creates a disposable registry in the temporary
+directory of the current R session. This works for the local socket
+backend, but not for a real scheduler (see [Registry
+Location](#registry-location) below). To make this selection permanent
+for this registry, save the
 [`?Registry`](https://batchtools.mlr-org.com/reference/makeRegistry.md)
 with
 [`saveRegistry()`](https://batchtools.mlr-org.com/reference/saveRegistry.md).
@@ -129,6 +133,33 @@ packages = union(packages, "checkmate")
 See the documentation on
 [`?Registry`](https://batchtools.mlr-org.com/reference/makeRegistry.md)
 for a more complete list of supported configuration options.
+
+### Registry Location
+
+The examples below use `file.dir = NA` so that they run on any machine
+without leaving files behind. Only use a temporary registry for local
+backends, i.e. the interactive, multicore or socket cluster functions.
+With a scheduler like Slurm, SGE, LSF or TORQUE, or with SSH workers on
+other machines, the jobs run on compute nodes which read their input
+from the registry and write their results back to it. The temporary
+directory of your R session is usually local to the machine you are
+logged in to, so the nodes cannot access it. The jobs then fail without
+writing a log file, and
+[`getStatus()`](https://batchtools.mlr-org.com/reference/getStatus.md)
+reports them as expired.
+
+On a cluster, put the registry on a file system that is shared with the
+compute nodes. On most clusters, this includes your home directory, but
+check the documentation of your system:
+
+``` r
+
+reg = makeRegistry(file.dir = "~/batchtools/pi", seed = 1)
+```
+
+Alternatively, set `temp.dir` in your configuration file to a shared
+directory. Registries created with `file.dir = NA` are then placed
+there.
 
 ## Migration from `BatchJobs`/`Batchexperiments`
 
@@ -278,7 +309,9 @@ which provides an alternative way to define computational jobs and
 thereby is tailored for a broad range of large scale computer
 experiments. Here, we use a temporary registry which is stored in the
 temp directory of the system and gets automatically deleted if you close
-the R session.
+the R session. This is convenient for this example, but on a cluster the
+registry must be on a shared file system (see [Registry
+Location](#registry-location)).
 
 ``` r
 
@@ -370,7 +403,7 @@ submitted jobs can be checked with
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-03 13:45:01:
+    ## Status for 10 jobs at 2026-12-05 23:14:52:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -912,7 +945,7 @@ to display a summary of the current state of the system.
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-03 13:45:06:
+    ## Status for 10 jobs at 2026-12-05 23:14:57:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
