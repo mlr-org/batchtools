@@ -99,6 +99,8 @@ It can therefore help to validate resources at the top of the template:
 ```
 <% stopifnot(is.numeric(resources$walltime), resources$walltime > 0) -%>
 ```
+The shipped `slurm-bips.tmpl` is a larger example from a production cluster.
+It checks resources with clear error messages, derives the QoS from the walltime, accepts the walltime in several units and supports throttling array jobs.
 Because of a [bug in brew](https://github.com/gregfrog/brew/issues/4), an object in your global environment that is named like a base function, such as `eval`, breaks brewing and leaves the job file empty.
 batchtools then stops with an error, and renaming or removing the object fixes it (#275).
 
