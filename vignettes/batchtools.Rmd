@@ -99,6 +99,8 @@ It can therefore help to validate resources at the top of the template:
 ```
 <% stopifnot(is.numeric(resources$walltime), resources$walltime > 0) -%>
 ```
+Because of a [bug in brew](https://github.com/gregfrog/brew/issues/4), an object in your global environment that is named like a base function, such as `eval`, breaks brewing and leaves the job file empty.
+batchtools then stops with an error, and renaming or removing the object fixes it (#275).
 
 ### Software environments: conda and environment modules
 
