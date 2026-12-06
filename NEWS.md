@@ -8,6 +8,9 @@
 * Fixed documentation regarding `store.job.collection` behavior in `makeClusterFunctions()` (#333, @n3orma)
 * Fixed `reduceResults()` passing the wrong `job` to `fun` when `init` is omitted: result `i + 1` was paired with job `i` (#336, @chenyangsu).
 * Fixed `Worker` (used by `makeClusterFunctionsSSH()`) failing on registry paths containing spaces.
+* `runOSCommand()` gains arguments `stdout` and `stderr`, passed to `system2()`. With `stderr = NA`, standard error is returned separately as element `stderr` instead of being merged into `output`. The defaults keep the previous behavior (#331, @HenrikBengtsson).
+* `makeClusterFunctionsSlurm()` now submits with `sbatch --parsable` and parses only stdout, so informational messages printed by `sbatch` no longer corrupt the batch id (#243, #314, @bwcompton).
+* `makeClusterFunctionsLSF()` now extracts the batch id from the `Job <id>` part of the `bsub` output, ignoring messages on stderr (#244, @michaelmayer2).
 * Documented how templates are processed and how to pass arbitrary values, conda environments or environment modules via `resources` (#30, #181, #291).
 * The vignette now shows parameter grids with comparable seeds via `batchMap()` and `makeExperimentRegistry()` (#132), and explains submitting jobs from inside a container (#294).
 * The vignette and `?makeRegistry` now explain that temporary registries (`file.dir = NA`) are only suitable for local backends: on a cluster, the registry must be on a file system shared with the compute nodes (#237).
@@ -19,6 +22,8 @@
 * Fixed `getLog()` and `showLog()` failing with "cannot open the connection" instead of reporting a missing log file if `fs.latency` is 0.
 * `testJob()` no longer replaces an error handler set via `options(error = )` in interactive sessions, so e.g. `options(error = recover)` drops into the debugger (#289, #302).
   Job logs on compute nodes still contain a traceback as before.
+* RDS files in the registry are now written to a temporary file and renamed, so the R session that submits the jobs never reads a partially written file on network file systems.
+  `sweepRegistry()` removes temporary files left by interrupted writes (#317, #316, @HenrikBengtsson).
 
 # batchtools 0.9.18
 
