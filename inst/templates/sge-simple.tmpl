@@ -1,5 +1,11 @@
 #!/bin/bash
 
+<%
+# an unset resource would render an empty directive that SGE rejects
+for (r in c("queue"))
+  if (is.null(resources[[r]])) stop(sprintf("Resource '%s' is not set. Set it via submitJobs(resources = ) or default.resources in your configuration file.", r), call. = FALSE)
+-%>
+
 ## The name of the job, can be anything, simply used when displaying the list of running jobs
 #$ -N <%= job.name %>
 
@@ -22,9 +28,9 @@
 ## Export value of DEBUGME environemnt var to slave
 export DEBUGME=<%= Sys.getenv("DEBUGME") %>
 
-<%= sprintf("export OMP_NUM_THREADS=%i", resources$omp.threads) -%>
-<%= sprintf("export OPENBLAS_NUM_THREADS=%i", resources$blas.threads) -%>
-<%= sprintf("export MKL_NUM_THREADS=%i", resources$blas.threads) -%>
+<%= sprintf("export OMP_NUM_THREADS=%i", resources$omp.threads) %>
+<%= sprintf("export OPENBLAS_NUM_THREADS=%i", resources$blas.threads) %>
+<%= sprintf("export MKL_NUM_THREADS=%i", resources$blas.threads) %>
 
 Rscript -e 'batchtools::doJobCollection("<%= uri %>")'
 exit 0

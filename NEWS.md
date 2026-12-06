@@ -25,6 +25,8 @@
   Job logs on compute nodes still contain a traceback as before.
 * RDS files in the registry are now written to a temporary file and renamed, so the R session that submits the jobs never reads a partially written file on network file systems.
   `sweepRegistry()` removes temporary files left by interrupted writes (#317, #316, @HenrikBengtsson).
+* The example templates for Slurm, SGE, LSF and OpenLava now stop with a clear error if a required resource like `walltime` is not set, instead of writing an empty directive that the scheduler rejects (#228).
+* Fixed the example templates for Slurm, SGE, LSF and OpenLava writing the `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` exports and the `Rscript` call onto one line if `omp.threads` or `blas.threads` was set, so R never started and the job expired.
 * `cfBrewTemplate()` now stops with an error if the brewed job file is empty, which happens if an object in the global environment such as `eval` shadows a base function that brew uses (#275).
 
 # batchtools 0.9.18

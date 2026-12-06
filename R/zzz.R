@@ -28,7 +28,7 @@
 #' @importFrom rappdirs user_config_dir site_config_dir
 #' @importFrom stats runif predict pexp
 #' @importFrom base64url base32_encode base32_decode
-#' @importFrom withr with_dir with_seed local_options local_dir
+#' @importFrom withr with_dir with_seed with_options local_options local_dir
 "_PACKAGE"
 
 batchtools = new.env(parent = emptyenv())

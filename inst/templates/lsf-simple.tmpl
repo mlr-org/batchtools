@@ -1,6 +1,12 @@
 ## Default resources can be set in your .batchtools.conf.R by defining the variable
 ## 'default.resources' as a named list.
 
+<%
+# an unset resource would render an empty directive that LSF rejects
+for (r in c("queue", "walltime", "memory"))
+  if (is.null(resources[[r]])) stop(sprintf("Resource '%s' is not set. Set it via submitJobs(resources = ) or default.resources in your configuration file.", r), call. = FALSE)
+-%>
+
 #BSUB -J <%= job.name %>                             # Name of the job
 #BSUB -o <%= log.file %>                             # Output is sent to logfile, stdout + stderr by default
 #BSUB -q <%= resources$queue %>                      # Job queue
@@ -10,8 +16,8 @@
 ## Export value of DEBUGME environemnt var to slave
 export DEBUGME=<%= Sys.getenv("DEBUGME") %>
 
-<%= sprintf("export OMP_NUM_THREADS=%i", resources$omp.threads) -%>
-<%= sprintf("export OPENBLAS_NUM_THREADS=%i", resources$blas.threads) -%>
-<%= sprintf("export MKL_NUM_THREADS=%i", resources$blas.threads) -%>
+<%= sprintf("export OMP_NUM_THREADS=%i", resources$omp.threads) %>
+<%= sprintf("export OPENBLAS_NUM_THREADS=%i", resources$blas.threads) %>
+<%= sprintf("export MKL_NUM_THREADS=%i", resources$blas.threads) %>
 
 Rscript -e 'batchtools::doJobCollection("<%= uri %>")'
