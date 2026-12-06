@@ -185,9 +185,13 @@ cfBrewTemplate = function(reg, text, jc) {
   on.exit(parent.env(jc) <- emptyenv())
   "!DEBUG [cfBrewTemplate]: Brewing template to file '`outfile`'"
 
-  z = try(brew(text = text, output = outfile, envir = jc), silent = TRUE)
-  if (is.error(z))
-    stopf("Error brewing template: %s", as.character(z))
+  # brew's internal try() would print the error a second time
+  z = with_options(list(show.error.messages = FALSE),
+    try(brew(text = text, output = outfile, envir = jc), silent = TRUE))
+  if (is.error(z)) {
+    cond = attr(z, "condition")
+    stopf("Error brewing template: %s", if (inherits(cond, "condition")) conditionMessage(cond) else as.character(z))
+  }
   waitForFile(outfile, reg$cluster.functions$fs.latency)
   # brew evaluates in a child of globalenv(), so a user object like `eval` silently empties the output (#275)
   if (fs::file_size(outfile) == 0)
