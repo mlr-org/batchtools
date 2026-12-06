@@ -14,10 +14,17 @@
 ##                            Must be at least 100 (when I tried lower values my
 ##                            jobs did not start at all).
 ##
+## ncpus, walltime and memory are required.
+## partition, omp.threads and blas.threads are optional.
+##
 ## Default resources can be set in your .batchtools.conf.R by defining the variable
 ## 'default.resources' as a named list.
 
 <%
+# an unset resource would render an empty directive that Slurm rejects
+for (r in c("ncpus", "walltime", "memory"))
+  if (is.null(resources[[r]])) stop(sprintf("Resource '%s' is not set. Set it via submitJobs(resources = ) or default.resources in your configuration file.", r), call. = FALSE)
+
 # relative paths are not handled well by Slurm
 log.file = fs::path_expand(log.file)
 -%>

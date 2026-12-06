@@ -24,6 +24,7 @@
   Job logs on compute nodes still contain a traceback as before.
 * RDS files in the registry are now written to a temporary file and renamed, so the R session that submits the jobs never reads a partially written file on network file systems.
   `sweepRegistry()` removes temporary files left by interrupted writes (#317, #316, @HenrikBengtsson).
+* The example templates for Slurm, SGE, LSF and OpenLava now stop with a clear error if a required resource like `walltime` is not set, instead of writing an empty directive that the scheduler rejects (#228).
 
 # batchtools 0.9.18
 

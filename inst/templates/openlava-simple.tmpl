@@ -1,6 +1,12 @@
 ## Default resources can be set in your .batchtools.conf.R by defining the variable
 ## 'default.resources' as a named list.
 
+<%
+# an unset resource would render an empty directive that OpenLava rejects
+for (r in c("queue", "walltime", "memory"))
+  if (is.null(resources[[r]])) stop(sprintf("Resource '%s' is not set. Set it via submitJobs(resources = ) or default.resources in your configuration file.", r), call. = FALSE)
+-%>
+
 ## Remove [*] if arrayjobs are not supported
 #BSUB-J <%= job.name %>[1-<%= nrow(jobs) %>]        # name of the job / number of jobs in chunk
 #BSUB-o <%= log.file %>                             # output is sent to logfile, stdout + stderr by default
