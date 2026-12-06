@@ -2,42 +2,45 @@
 
 ## batchtools 0.10.0
 
-- Behavior change: job collection files (`jobs/*.rds`) and job scripts
-  (`jobs/*.job`) are no longer deleted when a job starts, so jobs
-  requeued by the scheduler (e.g. Slurm after a node failure) can start
-  again ([\#280](https://github.com/mlr-org/batchtools/issues/280)).
-  They take disk space until you run
+### Changes in behavior
+
+- batchtools now requires R \>= 4.1.0 instead of R \>= 3.0.0. This only
+  spells out what the dependencies already required
+  ([\#332](https://github.com/mlr-org/batchtools/issues/332)).
+- Job collection files (`jobs/*.rds`) and job scripts (`jobs/*.job`) are
+  no longer deleted when a job starts, so jobs requeued by the scheduler
+  (e.g. Slurm after a node failure) can start again
+  ([\#280](https://github.com/mlr-org/batchtools/issues/280)). They take
+  disk space until you run
   [`sweepRegistry()`](https://batchtools.mlr-org.com/reference/sweepRegistry.md).
-- `batchtools` now explicitly requires `R >= 4.1.0` instead of
-  `R >= 3.0.0`, which spells out what was implicitly the case anyway due
-  to imports with a higher dependency floor (see
-  [\#332](https://github.com/mlr-org/batchtools/issues/332)).
+- The example templates for Slurm, SGE, LSF and OpenLava
+  (`slurm-simple.tmpl` etc.) now stop with a clear error if a required
+  resource like `walltime` is not set, instead of writing an empty
+  directive that the scheduler rejects
+  ([\#228](https://github.com/mlr-org/batchtools/issues/228)). Templates
+  you copied and adapted are not affected.
+- [`testJob()`](https://batchtools.mlr-org.com/reference/testJob.md) no
+  longer replaces an error handler set via `options(error = )` in
+  interactive sessions, so e.g. `options(error = recover)` drops into
+  the debugger
+  ([\#289](https://github.com/mlr-org/batchtools/issues/289),
+  [\#302](https://github.com/mlr-org/batchtools/issues/302)). Job logs
+  on compute nodes still contain a traceback as before.
+
+### New features
+
 - New
   [`makeClusterFunctionsHyperQueue()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsHyperQueue.md)
   to submit jobs via the HyperQueue meta-scheduler
   ([\#322](https://github.com/mlr-org/batchtools/issues/322),
   [@be-marc](https://github.com/be-marc)).
-- Fixed a bug in `Worker` initialization where the script path was not
-  assigned for remote SSH hosts, causing
-  [`runOSCommand()`](https://batchtools.mlr-org.com/reference/runOSCommand.md)
-  to fail with NULL argument.
-- Fixed a faulty length check on the output of `docker` in the
-  `submitJob()` of `ClusterFunctionsDocker`
-  ([\#328](https://github.com/mlr-org/batchtools/issues/328),
-  [@sims1253](https://github.com/sims1253)).
-- Fixed documentation regarding `store.job.collection` behavior in
-  [`makeClusterFunctions()`](https://batchtools.mlr-org.com/reference/makeClusterFunctions.md)
-  ([\#333](https://github.com/mlr-org/batchtools/issues/333),
-  [@n3orma](https://github.com/n3orma))
-- Fixed
-  [`reduceResults()`](https://batchtools.mlr-org.com/reference/reduceResults.md)
-  passing the wrong `job` to `fun` when `init` is omitted: result
-  `i + 1` was paired with job `i`
-  ([\#336](https://github.com/mlr-org/batchtools/issues/336),
-  [@chenyangsu](https://github.com/chenyangsu)).
-- Fixed `Worker` (used by
-  [`makeClusterFunctionsSSH()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSSH.md))
-  failing on registry paths containing spaces.
+- New example template `slurm-bips.tmpl`, a larger Slurm template that
+  validates resources, derives the QoS from the walltime and supports
+  throttling array jobs via the resource `array.throttle`.
+- [`getLog()`](https://batchtools.mlr-org.com/reference/showLog.md)
+  gains argument `missing.as.empty` to return an empty character vector
+  instead of an error if the log file is missing
+  ([\#239](https://github.com/mlr-org/batchtools/issues/239)).
 - [`runOSCommand()`](https://batchtools.mlr-org.com/reference/runOSCommand.md)
   gains arguments `stdout` and `stderr`, passed to
   [`system2()`](https://rdrr.io/r/base/system2.html). With
@@ -45,6 +48,17 @@
   `stderr` instead of being merged into `output`. The defaults keep the
   previous behavior
   ([\#331](https://github.com/mlr-org/batchtools/issues/331),
+  [@HenrikBengtsson](https://github.com/HenrikBengtsson)).
+
+### More robust on clusters and network file systems
+
+- RDS files in the registry are now written to a temporary file and
+  renamed, so the R session that submits the jobs never reads a
+  partially written file on network file systems.
+  [`sweepRegistry()`](https://batchtools.mlr-org.com/reference/sweepRegistry.md)
+  removes temporary files left by interrupted writes
+  ([\#317](https://github.com/mlr-org/batchtools/issues/317),
+  [\#316](https://github.com/mlr-org/batchtools/issues/316),
   [@HenrikBengtsson](https://github.com/HenrikBengtsson)).
 - [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSlurm.md)
   now submits with `sbatch --parsable` and parses only stdout, so
@@ -57,11 +71,70 @@
   output, ignoring messages on stderr
   ([\#244](https://github.com/mlr-org/batchtools/issues/244),
   [@michaelmayer2](https://github.com/michaelmayer2)).
+- [`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
+  now warns if the registry is in
+  [`tempdir()`](https://rdrr.io/r/base/tempfile.html) and the cluster
+  functions are LSF, OpenLava, SGE, Slurm or TORQUE, as the compute
+  nodes usually cannot access it
+  ([\#237](https://github.com/mlr-org/batchtools/issues/237)).
+
+### Bug fixes
+
+- Fixed
+  [`reduceResults()`](https://batchtools.mlr-org.com/reference/reduceResults.md)
+  passing the wrong `job` to `fun` when `init` is omitted: result
+  `i + 1` was paired with job `i`
+  ([\#336](https://github.com/mlr-org/batchtools/issues/336),
+  [@chenyangsu](https://github.com/chenyangsu)).
+- Fixed the example templates for Slurm, SGE, LSF and OpenLava writing
+  the `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS`
+  exports and the `Rscript` call onto one line if `omp.threads` or
+  `blas.threads` was set, so R never started and the job expired.
+- Fixed `testJob(external = TRUE)` failing if the global environment
+  contains an object named like a base function brew relies on,
+  e.g. `eval`
+  ([\#275](https://github.com/mlr-org/batchtools/issues/275)). For
+  templates,
+  [`cfBrewTemplate()`](https://batchtools.mlr-org.com/reference/cfBrewTemplate.md)
+  now stops with an error if the brewed job file is empty, which is what
+  such an object causes there.
+- Fixed `Worker` (used by
+  [`makeClusterFunctionsSSH()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSSH.md))
+  failing on registry paths containing spaces, and failing with a NULL
+  argument in
+  [`runOSCommand()`](https://batchtools.mlr-org.com/reference/runOSCommand.md)
+  for remote SSH hosts.
+- Fixed a faulty length check on the output of `docker` in the
+  `submitJob()` of `ClusterFunctionsDocker`
+  ([\#328](https://github.com/mlr-org/batchtools/issues/328),
+  [@sims1253](https://github.com/sims1253)).
+- Fixed
+  [`getLog()`](https://batchtools.mlr-org.com/reference/showLog.md) and
+  [`showLog()`](https://batchtools.mlr-org.com/reference/showLog.md)
+  failing with “cannot open the connection” instead of reporting a
+  missing log file if `fs.latency` is 0.
+
+### Clearer messages
+
+- The “Work dir does not exist” error now includes the missing directory
+  and the node name
+  ([\#260](https://github.com/mlr-org/batchtools/issues/260)).
+- Errors raised inside a template are now reported once and without a
+  duplicated “Error :” prefix.
+
+### Documentation
+
 - Documented how templates are processed and how to pass arbitrary
   values, conda environments or environment modules via `resources`
   ([\#30](https://github.com/mlr-org/batchtools/issues/30),
   [\#181](https://github.com/mlr-org/batchtools/issues/181),
   [\#291](https://github.com/mlr-org/batchtools/issues/291)).
+- The vignette and
+  [`?makeRegistry`](https://batchtools.mlr-org.com/reference/makeRegistry.md)
+  now explain that temporary registries (`file.dir = NA`) are only
+  suitable for local backends: on a cluster, the registry must be on a
+  file system shared with the compute nodes
+  ([\#237](https://github.com/mlr-org/batchtools/issues/237)).
 - The vignette now shows parameter grids with comparable seeds via
   [`batchMap()`](https://batchtools.mlr-org.com/reference/batchMap.md)
   and
@@ -69,79 +142,24 @@
   ([\#132](https://github.com/mlr-org/batchtools/issues/132)), and
   explains submitting jobs from inside a container
   ([\#294](https://github.com/mlr-org/batchtools/issues/294)).
-- The vignette and
-  [`?makeRegistry`](https://batchtools.mlr-org.com/reference/makeRegistry.md)
-  now explain that temporary registries (`file.dir = NA`) are only
-  suitable for local backends: on a cluster, the registry must be on a
-  file system shared with the compute nodes
-  ([\#237](https://github.com/mlr-org/batchtools/issues/237)).
-- Fixed documentation of the Slurm resource `cluster` in
-  [`?submitJobs`](https://batchtools.mlr-org.com/reference/submitJobs.md),
-  which was listed as `clusters`
-  ([\#297](https://github.com/mlr-org/batchtools/issues/297)).
 - The vignette FAQ now explains why `batchMap(pkg::fun)` needs `pkg` in
   the R session that submits the jobs, and how to throttle tasks within
   a Slurm array job, which `max.concurrent.jobs` does not limit
   ([\#298](https://github.com/mlr-org/batchtools/issues/298),
   [\#198](https://github.com/mlr-org/batchtools/issues/198)).
-- [`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-  now warns if the registry is in
-  [`tempdir()`](https://rdrr.io/r/base/tempfile.html) and the cluster
-  functions are LSF, OpenLava, SGE, Slurm or TORQUE, as the compute
-  nodes usually cannot access it
-  ([\#237](https://github.com/mlr-org/batchtools/issues/237)).
-- Fixed `testJob(external = TRUE)` failing if the global environment
-  contains an object named like a base function brew relies on,
-  e.g. `eval`
-  ([\#275](https://github.com/mlr-org/batchtools/issues/275)).
-- The “Work dir does not exist” error now includes the missing directory
-  and the node name
-  ([\#260](https://github.com/mlr-org/batchtools/issues/260)).
-- [`getLog()`](https://batchtools.mlr-org.com/reference/showLog.md)
-  gains argument `missing.as.empty` to return an empty character vector
-  instead of an error if the log file is missing
-  ([\#239](https://github.com/mlr-org/batchtools/issues/239)).
-- Fixed
-  [`getLog()`](https://batchtools.mlr-org.com/reference/showLog.md) and
-  [`showLog()`](https://batchtools.mlr-org.com/reference/showLog.md)
-  failing with “cannot open the connection” instead of reporting a
-  missing log file if `fs.latency` is 0.
-- [`testJob()`](https://batchtools.mlr-org.com/reference/testJob.md) no
-  longer replaces an error handler set via `options(error = )` in
-  interactive sessions, so e.g. `options(error = recover)` drops into
-  the debugger
-  ([\#289](https://github.com/mlr-org/batchtools/issues/289),
-  [\#302](https://github.com/mlr-org/batchtools/issues/302)). Job logs
-  on compute nodes still contain a traceback as before.
-- RDS files in the registry are now written to a temporary file and
-  renamed, so the R session that submits the jobs never reads a
-  partially written file on network file systems.
-  [`sweepRegistry()`](https://batchtools.mlr-org.com/reference/sweepRegistry.md)
-  removes temporary files left by interrupted writes
-  ([\#317](https://github.com/mlr-org/batchtools/issues/317),
-  [\#316](https://github.com/mlr-org/batchtools/issues/316),
-  [@HenrikBengtsson](https://github.com/HenrikBengtsson)).
-- The example templates for Slurm, SGE, LSF and OpenLava now stop with a
-  clear error if a required resource like `walltime` is not set, instead
-  of writing an empty directive that the scheduler rejects
-  ([\#228](https://github.com/mlr-org/batchtools/issues/228)).
-- Fixed the example templates for Slurm, SGE, LSF and OpenLava writing
-  the `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS`
-  exports and the `Rscript` call onto one line if `omp.threads` or
-  `blas.threads` was set, so R never started and the job expired.
-- [`cfBrewTemplate()`](https://batchtools.mlr-org.com/reference/cfBrewTemplate.md)
-  now stops with an error if the brewed job file is empty, which happens
-  if an object in the global environment such as `eval` shadows a base
-  function that brew uses
-  ([\#275](https://github.com/mlr-org/batchtools/issues/275)).
-- New example template `slurm-bips.tmpl`, a larger Slurm template that
-  validates resources, derives the QoS from the walltime and supports
-  throttling array jobs via the resource `array.throttle`.
 - Documented that jobs in a chunk run in ascending order of their job id
   ([\#272](https://github.com/mlr-org/batchtools/issues/272)), and the
   columns `prob.pars` and `algo.pars` of
   [`getJobPars()`](https://batchtools.mlr-org.com/reference/getJobTable.md)
   ([\#133](https://github.com/mlr-org/batchtools/issues/133)).
+- Fixed documentation of the Slurm resource `cluster` in
+  [`?submitJobs`](https://batchtools.mlr-org.com/reference/submitJobs.md),
+  which was listed as `clusters`
+  ([\#297](https://github.com/mlr-org/batchtools/issues/297)), and of
+  `store.job.collection` in
+  [`makeClusterFunctions()`](https://batchtools.mlr-org.com/reference/makeClusterFunctions.md)
+  ([\#333](https://github.com/mlr-org/batchtools/issues/333),
+  [@n3orma](https://github.com/n3orma)).
 
 ## batchtools 0.9.18
 
