@@ -1,5 +1,7 @@
 # batchtools 0.9.19
 
+* Behavior change: job collection files (`jobs/*.rds`) and job scripts (`jobs/*.job`) are no longer deleted when a job starts, so jobs requeued by the scheduler (e.g. Slurm after a node failure) can start again (#280).
+  They take disk space until you run `sweepRegistry()`.
 * New `makeClusterFunctionsHyperQueue()` to submit jobs via the HyperQueue meta-scheduler (#322, @be-marc).
 * Fixed a bug in `Worker` initialization where the script path was not assigned for remote SSH hosts, causing `runOSCommand()` to fail with NULL argument.
 * Fixed a faulty length check on the output of `docker` in the `submitJob()` of `ClusterFunctionsDocker` (#328, @sims1253).
@@ -9,6 +11,17 @@
 * `runOSCommand()` gains arguments `stdout` and `stderr`, passed to `system2()`. With `stderr = NA`, standard error is returned separately as element `stderr` instead of being merged into `output`. The defaults keep the previous behavior (#331, @HenrikBengtsson).
 * `makeClusterFunctionsSlurm()` now submits with `sbatch --parsable` and parses only stdout, so informational messages printed by `sbatch` no longer corrupt the batch id (#243, #314, @bwcompton).
 * `makeClusterFunctionsLSF()` now extracts the batch id from the `Job <id>` part of the `bsub` output, ignoring messages on stderr (#244, @michaelmayer2).
+* Documented how templates are processed and how to pass arbitrary values, conda environments or environment modules via `resources` (#30, #181, #291).
+* The vignette now shows parameter grids with comparable seeds via `batchMap()` and `makeExperimentRegistry()` (#132), and explains submitting jobs from inside a container (#294).
+* The vignette and `?makeRegistry` now explain that temporary registries (`file.dir = NA`) are only suitable for local backends: on a cluster, the registry must be on a file system shared with the compute nodes (#237).
+* Fixed documentation of the Slurm resource `cluster` in `?submitJobs`, which was listed as `clusters` (#297).
+* `submitJobs()` now warns if the registry is in `tempdir()` and the cluster functions are LSF, OpenLava, SGE, Slurm or TORQUE, as the compute nodes usually cannot access it (#237).
+* Fixed `testJob(external = TRUE)` failing if the global environment contains an object named like a base function brew relies on, e.g. `eval` (#275).
+* The "Work dir does not exist" error now includes the missing directory and the node name (#260).
+* `getLog()` gains argument `missing.as.empty` to return an empty character vector instead of an error if the log file is missing (#239).
+* Fixed `getLog()` and `showLog()` failing with "cannot open the connection" instead of reporting a missing log file if `fs.latency` is 0.
+* RDS files in the registry are now written to a temporary file and renamed, so the R session that submits the jobs never reads a partially written file on network file systems.
+  `sweepRegistry()` removes temporary files left by interrupted writes (#317, #316, @HenrikBengtsson).
 
 # batchtools 0.9.18
 

@@ -2,6 +2,7 @@
 #'
 #' @description
 #' Canceled jobs and jobs submitted multiple times may leave stray files behind.
+#' Job collection files and job scripts in the \dQuote{jobs} directory are kept after the jobs ran, so that requeued jobs can read them again.
 #' This function checks the registry for consistency and removes obsolete files
 #' and redundant data base entries.
 #'
@@ -14,7 +15,7 @@ sweepRegistry = function(reg = getDefaultRegistry()) {
 
   submitted = reg$status[.findSubmitted(reg = reg), c("job.id", "job.hash")]
   obsolete = chsetdiff(
-    list.files(dir(reg, "results"), full.names = TRUE),
+    list.files(dir(reg, "results"), pattern = "\\.rds$", full.names = TRUE),
     getResultFiles(reg, submitted)
   )
   if (length(obsolete)) {
@@ -31,7 +32,7 @@ sweepRegistry = function(reg = getDefaultRegistry()) {
     fs::file_delete(obsolete)
   }
 
-  obsolete = list.files(dir(reg, "jobs"), pattern = "\\.rds", full.names = TRUE)
+  obsolete = list.files(dir(reg, "jobs"), pattern = "\\.rds$", full.names = TRUE)
   if (length(obsolete)) {
     info("Removing %i obsolete job collection files ...", length(obsolete))
     fs::file_delete(obsolete)
@@ -40,6 +41,12 @@ sweepRegistry = function(reg = getDefaultRegistry()) {
   obsolete = list.files(dir(reg, "jobs"), pattern = "\\.job$", full.names = TRUE)
   if (length(obsolete)) {
     info("Removing %i job description files ...", length(obsolete))
+    fs::file_delete(obsolete)
+  }
+
+  obsolete = list.files(dir(reg, c("jobs", "results", "updates", "exports")), pattern = "\\.rds\\.tmp$", full.names = TRUE)
+  if (length(obsolete)) {
+    info("Removing %i temporary files of interrupted writes ...", length(obsolete))
     fs::file_delete(obsolete)
   }
 

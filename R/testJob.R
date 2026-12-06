@@ -40,8 +40,18 @@ testJob = function(id, external = FALSE, reg = getDefaultRegistry()) {
     fn.res  = fs::path(td, "batchtools-testJob.rds")
 
     writeRDS(makeJobCollection(id, reg = reg), file = fn.jc, compress = reg$compress)
-    brew(file = system.file(fs::path("templates", "testJob.tmpl"), package = "batchtools", mustWork = TRUE),
-      output = fn.r, envir = list2env(list(jc = fn.jc, result = fn.res)))
+    # not brewed: brew evaluates in a child of globalenv(), so user objects like `eval` break it (#275)
+    writeLines(c(
+      "options(warn = 1L)",
+      sprintf("Sys.setenv(DEBUGME = %s)", deparse(Sys.getenv("DEBUGME"))),
+      "requireNamespace(\"batchtools\", quietly = TRUE)",
+      sprintf("jc = force(readRDS(%s))", deparse(as.character(fn.jc))),
+      "setwd(jc$work.dir)",
+      "batchtools:::loadRegistryDependencies(jc, must.work = TRUE)",
+      "res = batchtools::execJob(jc)",
+      sprintf("saveRDS(res, file = %s, version = 2L)", deparse(as.character(fn.res))),
+      "quit(save = \"no\", status = 0L)"
+    ), fn.r)
     file_remove(fn.res)
 
     res = runOSCommand(Rscript(), fn.r)

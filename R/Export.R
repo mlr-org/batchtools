@@ -59,6 +59,6 @@ batchExport = function(export = list(), unexport = character(0L), reg = getDefau
     file_remove(fn[found])
   }
 
-  fns = list.files(path, pattern = "\\.rds")
+  fns = list.files(path, pattern = "\\.rds$")
   invisible(data.table(name = unmangle(fns), uri = fs::path(path, fns)))
 }
