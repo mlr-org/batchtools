@@ -1,6 +1,6 @@
 # Changelog
 
-## batchtools 0.9.19
+## batchtools 0.10.0
 
 - Behavior change: job collection files (`jobs/*.rds`) and job scripts
   (`jobs/*.job`) are no longer deleted when a job starts, so jobs
