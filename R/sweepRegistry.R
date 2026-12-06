@@ -43,6 +43,12 @@ sweepRegistry = function(reg = getDefaultRegistry()) {
     fs::file_delete(obsolete)
   }
 
+  obsolete = list.files(dir(reg, c("jobs", "results", "updates", "exports")), pattern = "\\.rds\\.tmp$", full.names = TRUE)
+  if (length(obsolete)) {
+    info("Removing %i temporary files of interrupted writes ...", length(obsolete))
+    fs::file_delete(obsolete)
+  }
+
   obsolete = chsetdiff(
     list.files(dir(reg, "external"), pattern = "^[0-9]+$", full.names = TRUE),
     getExternalDirs(reg, submitted)

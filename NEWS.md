@@ -11,6 +11,7 @@
 * The vignette and `?makeRegistry` now explain that temporary registries (`file.dir = NA`) are only suitable for local backends: on a cluster, the registry must be on a file system shared with the compute nodes (#237).
 * Fixed documentation of the Slurm resource `cluster` in `?submitJobs`, which was listed as `clusters` (#297).
 * `submitJobs()` now warns if the registry is in `tempdir()` and the cluster functions are LSF, OpenLava, SGE, Slurm or TORQUE, as the compute nodes usually cannot access it (#237).
+* RDS files in the registry are now written to a temporary file and renamed, so the master never reads a partially written file on network file systems. `sweepRegistry()` removes temporary files left by interrupted writes (#317, #316, @HenrikBengtsson).
 
 # batchtools 0.9.18
 
