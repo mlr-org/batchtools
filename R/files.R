@@ -43,27 +43,13 @@ file_mtime = function(x) {
 }
 
 writeRDS = function(object, file, compress = "gzip", wait = 300) {
-  # (a) Write to *.rds.tmp
-  tmp_file <- sprintf("%s.tmp", file)
-  saveRDS(object, file = tmp_file, version = 2L, compress = compress)
-
-  # (b) Wait for it to be found
-  if (wait > 0) waitForFile(tmp_file, timeout = wait)
-
-  # (c) Assert file exists
-  if (!file_test("-f", tmp_file)) {
-    stop(sprintf("Failed to save to temporary RDS file: %s", sQuote(tmp_file)))
-  }
-
-  # (d) Remove old file, if it exists
-  if (file_test("-f", file)) file_remove(file)
-
-  # (e) Rename *.rds.tmp to *.rds
-  file.rename(tmp_file, file)
-  if (!file_test("-f", file)) {
-    stop(sprintf("Failed to rename temporarily saved RDS file: %s -> %s",
-      sQuote(tmp_file), sQuote(file)))
-  }
-  
+  # write to a temporary file and rename, so readers never see a partially written file (#317)
+  tmp = paste0(file, ".tmp")
+  saveRDS(object, file = tmp, version = 2L, compress = compress)
+  if (wait > 0)
+    waitForFile(tmp, timeout = wait)
+  # file.rename() replaces an existing file in one step, removing it first would open a window without file
+  if (!file.rename(tmp, file))
+    stopf("Failed to rename '%s' to '%s'", tmp, file)
   invisible(TRUE)
 }
