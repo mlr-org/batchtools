@@ -53,6 +53,8 @@
 #' This can be controlled by setting \dQuote{max.concurrent.jobs} in the configuration file (see \code{\link{Registry}})
 #' or by setting the resource \dQuote{max.concurrent.jobs} to the maximum number of jobs to run simultaneously.
 #' If both are set, the setting via the resource takes precedence over the setting in the configuration.
+#' A chunk submitted as an array job (resource \code{chunks.as.arrayjobs}) is submitted as a whole, so this does not limit how many tasks of a single array job run at once.
+#' See the FAQ in \code{vignette("batchtools")} for how to throttle a Slurm array job.
 #'
 #' @section Measuring Memory:
 #' Setting the resource \code{measure.memory} to \code{TRUE} turns on memory measurement:
