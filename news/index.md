@@ -34,6 +34,25 @@
 - Fixed `Worker` (used by
   [`makeClusterFunctionsSSH()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSSH.md))
   failing on registry paths containing spaces.
+- [`runOSCommand()`](https://batchtools.mlr-org.com/reference/runOSCommand.md)
+  gains arguments `stdout` and `stderr`, passed to
+  [`system2()`](https://rdrr.io/r/base/system2.html). With
+  `stderr = NA`, standard error is returned separately as element
+  `stderr` instead of being merged into `output`. The defaults keep the
+  previous behavior
+  ([\#331](https://github.com/mlr-org/batchtools/issues/331),
+  [@HenrikBengtsson](https://github.com/HenrikBengtsson)).
+- [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSlurm.md)
+  now submits with `sbatch --parsable` and parses only stdout, so
+  informational messages printed by `sbatch` no longer corrupt the batch
+  id ([\#243](https://github.com/mlr-org/batchtools/issues/243),
+  [\#314](https://github.com/mlr-org/batchtools/issues/314),
+  [@bwcompton](https://github.com/bwcompton)).
+- [`makeClusterFunctionsLSF()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsLSF.md)
+  now extracts the batch id from the `Job <id>` part of the `bsub`
+  output, ignoring messages on stderr
+  ([\#244](https://github.com/mlr-org/batchtools/issues/244),
+  [@michaelmayer2](https://github.com/michaelmayer2)).
 - Documented how templates are processed and how to pass arbitrary
   values, conda environments or environment modules via `resources`
   ([\#30](https://github.com/mlr-org/batchtools/issues/30),

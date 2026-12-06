@@ -65,6 +65,8 @@ The interface is similar to <code><a href="https://rdrr.io/r/base/system2.html" 
 <span>  <span class="va">sys.cmd</span>,</span>
 <span>  sys.args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">0L</span><span class="op">)</span>,</span>
 <span>  stdin <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  stdout <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  stderr <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  nodename <span class="op">=</span> <span class="st">"localhost"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -88,6 +90,20 @@ Arguments for <code>sys.cmd</code>.</p></dd>
 Argument passed to <code><a href="https://rdrr.io/r/base/system2.html" class="external-link">system2</a></code>.</p></dd>
 
 
+<dt id="arg-stdout">stdout<a class="anchor" aria-label="anchor" href="#arg-stdout"></a></dt>
+<dd><p>[<code>logical(1)</code> | <code>character(1)</code>]<br>
+Argument passed to <code><a href="https://rdrr.io/r/base/system2.html" class="external-link">system2</a></code>.
+The default <code>TRUE</code> captures standard output in “output”.</p></dd>
+
+
+<dt id="arg-stderr">stderr<a class="anchor" aria-label="anchor" href="#arg-stderr"></a></dt>
+<dd><p>[<code>logical(1)</code> | <code>character(1)</code>]<br>
+Argument passed to <code><a href="https://rdrr.io/r/base/system2.html" class="external-link">system2</a></code>.
+The default <code>TRUE</code> merges standard error into “output”.
+Set to <code>NA</code> to capture standard error separately in “stderr”, so that
+informational messages of the scheduler do not end up in the output to parse.</p></dd>
+
+
 <dt id="arg-nodename">nodename<a class="anchor" aria-label="anchor" href="#arg-nodename"></a></dt>
 <dd><p>[<code>character(1)</code>]<br>
 Name of the SSH node to run the command on. If set to “localhost” (default), the command
@@ -96,7 +112,8 @@ is not piped through SSH.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code>named list</code>] with “sys.cmd”, “sys.args”, “exit.code” (integer), “output” (character).</p>
+    <p>[<code>named list</code>] with “sys.cmd”, “sys.args”, “exit.code” (integer), “output” (character)
+  and “stderr” (character, <code>NULL</code> unless <code>stderr = NA</code>).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
