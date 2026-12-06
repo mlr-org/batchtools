@@ -1,0 +1,203 @@
+#!/bin/bash
+## Template of the Slurm cluster at BIPS (Leibniz Institute for Prevention Research and Epidemiology).
+## It is a larger example than slurm-simple.tmpl: it validates resources with clear errors,
+## derives the QoS from the walltime, accepts the walltime in several units and supports array throttling.
+## QoS names and limits, the GPU limit and the task prolog are specific to that cluster, adapt them to your site.
+## See https://slurm.schedmd.com/sbatch.html for possible arguments when extending this template.
+##
+## Template syntax (R package brew, https://cran.r-project.org/package=brew)
+## ========================================================================
+## Lines starting with ## are removed by batchtools before brewing, so they never reach the job script.
+##
+##   <% code %>      Run R code, output nothing
+##   <%= expr %>     Insert the value of an R expression
+##   <%# comment %>  Template comment, discarded
+##
+## A minus before the closing tag, as in <%= expr -%>, removes the newline after the tag.
+## Use it only where no line break is wanted, otherwise consecutive lines run together.
+##
+## `resources` is the list passed to submitJobs(), merged with default.resources from the configuration.
+## The R block below checks it and derives the values used in the #SBATCH lines.
+## A resource set in default.resources can be removed for a single submission by passing it as NULL,
+## e.g. submitJobs(resources = list(memory = NULL, mem_per_cpu = 2048)).
+##
+## Job Resource Interface Definition
+##
+## ntasks [integer(1)]:       Number of MPI tasks (default: 1). You probably don't
+##                            need this, use ncpus for multicore parallelism instead.
+##                            Only set > 1 if using Rmpi/pbdMPI for distributed computing.
+## ncpus [integer(1)]:        Number of required cpus per task (default: 1).
+##                            Set larger than 1 if you want to further parallelize
+##                            with multicore/parallel within each task.
+## memory [integer(1)]:       Total memory for the job in MB (default: 1024), via --mem.
+##                            Must be at least 100.
+## mem_per_cpu [integer(1)]:  Memory per CPU in MB, via --mem-per-cpu.
+##                            Mutually exclusive with memory.
+##
+## Time specification (priority: days > hours > minutes > walltime):
+## walltime [integer(1)]:     Walltime for this job, in seconds (rounded up to minutes).
+## days [numeric(1)]:         Walltime in days.
+## hours [numeric(1)]:        Walltime in hours.
+## minutes [numeric(1)]:      Walltime in minutes.
+##
+## If multiple time units are present (e.g. from merging default.resources with
+## per-job resources), the largest unit wins: days > hours > minutes > walltime.
+## Tip: use walltime (seconds) in default.resources so that any coarser per-job
+## unit (minutes/hours/days) cleanly overrides it.
+##
+## QoS and walltime interaction:
+##   - If both qos and walltime are set: validates walltime fits within QoS limit.
+##   - If only walltime is set: auto-selects the smallest QoS that accommodates it.
+##   - If only qos is set (or neither): walltime is set to the QoS limit.
+##   - Default QoS is "medium" (1 day) if nothing is specified.
+## A walltime from default.resources counts as set, pass walltime = NULL to use the limit of an explicit qos.
+##
+## gpus [integer(1)]:         Number of GPUs requested (1-2).
+## qos [character(1)]:        Quality of Service level: "short" (1h), "medium" (1d),
+##                            "long" (7d), or "extended" (20d). Note: "interactive"
+##                            is not allowed for batch jobs.
+## deadline [character(1)]:   Remove job if no ending possible before deadline.
+##                            Supports Slurm time formats: "YYYY-MM-DD[THH:MM]",
+##                            "tomorrow", "tomorrow07:30", "now+6hours",
+##                            "midnight", "noon", "teatime" (4PM), etc.
+## partition [character(1)]:  Partition to submit to (default: compute).
+## nodelist [character(1)]:   Specific node(s) to run on, e.g. "node01" or "node[11-12]".
+##                            Useful for testing specific node configurations.
+## exclude [character(1)]:    Node(s) to exclude, e.g. "node01" or "node[01-10]".
+## comment [character(1)]:    Comment to annotate job (e.g. project shorthand).
+## exclusive [logical(1)]:    Request exclusive use of allocated node(s) (default: FALSE).
+##                            Useful for benchmarking or runtime-sensitive jobs.
+## nice [integer(1)]:         Priority adjustment (-10000 to 10000). Higher = lower priority.
+##                            Negative values require elevated privileges.
+## array.throttle [integer(1)]: Maximum number of tasks of an array job running at
+##                            the same time (only with chunks.as.arrayjobs = TRUE).
+##
+## Default resources can be set in your batchtools configuration file by defining
+## the variable 'default.resources' as a named list.
+
+<%
+# relative paths are not handled well by Slurm
+log.file = fs::path_expand(log.file)
+
+ntasks = if (is.null(resources$ntasks)) 1L else resources$ntasks
+ncpus = if (is.null(resources$ncpus)) 1L else resources$ncpus
+checkmate::assert_int(ntasks, lower = 1L, .var.name = "resources$ntasks")
+checkmate::assert_int(ncpus, lower = 1L, .var.name = "resources$ncpus")
+if (ntasks > 1L) {
+  warning("ntasks > 1 is for MPI parallelism (Rmpi/pbdMPI). ",
+          "For multicore parallelism (parallel/future), use ncpus instead. ",
+          "Continuing anyway, but MPI support is not configured in this template.")
+}
+
+# memory (--mem, total) and mem_per_cpu (--mem-per-cpu) are mutually exclusive
+memory = resources$memory
+mem_per_cpu = resources$mem_per_cpu
+if (!is.null(memory) && !is.null(mem_per_cpu)) {
+  stop("'memory' (--mem) and 'mem_per_cpu' (--mem-per-cpu) are mutually exclusive. ",
+       "If 'memory' comes from default.resources, pass memory = NULL along with mem_per_cpu.")
+}
+if (is.null(memory) && is.null(mem_per_cpu)) {
+  memory = 1024L
+}
+if (!is.null(memory)) {
+  checkmate::assert_int(memory, lower = 100L, .var.name = "resources$memory")
+}
+if (!is.null(mem_per_cpu)) {
+  checkmate::assert_int(mem_per_cpu, lower = 100L, .var.name = "resources$mem_per_cpu")
+}
+
+if (!is.null(resources$gpus)) {
+  checkmate::assert_int(resources$gpus, lower = 1L, upper = 2L, .var.name = "resources$gpus")
+}
+
+# passed on as is, Slurm accepts many formats, see https://slurm.schedmd.com/sbatch.html#OPT_deadline
+if (!is.null(resources$deadline)) {
+  checkmate::assert_string(resources$deadline, min.chars = 1L, .var.name = "resources$deadline")
+}
+
+# QoS limits of this cluster in minutes (interactive is not allowed for batch jobs)
+qos_limits = c(short = 60L, medium = 1440L, long = 10080L, extended = 28800L)
+
+qos = resources$qos
+if (!is.null(qos)) {
+  checkmate::assert_string(qos, .var.name = "resources$qos")
+  if (qos == "interactive") {
+    stop("QoS 'interactive' is not allowed for batch jobs. Use 'short', 'medium', 'long', or 'extended'.")
+  }
+  if (!qos %in% names(qos_limits)) {
+    stop("Invalid QoS '", qos, "'. Use: ", paste(names(qos_limits), collapse = ", "))
+  }
+}
+
+# Time: the largest unit wins (days > hours > minutes > walltime), so a per-job
+# days = 4 overrides a walltime from default.resources without clearing it.
+minutes = NULL
+for (unit in c("days", "hours", "minutes", "walltime")) {
+  value = resources[[unit]]
+  if (!is.null(value)) {
+    checkmate::assert_number(value, lower = 0, finite = TRUE, .var.name = paste0("resources$", unit))
+    factor = c(days = 1440, hours = 60, minutes = 1, walltime = 1 / 60)[[unit]]
+    minutes = as.integer(ceiling(value * factor))
+    break
+  }
+}
+
+if (!is.null(minutes) && !is.null(qos)) {
+  if (minutes > qos_limits[[qos]]) {
+    stop("Requested walltime (", minutes, " min) exceeds QoS '", qos, "' limit (", qos_limits[[qos]], " min). ",
+         "Choose a higher QoS or reduce the walltime. ",
+         "If the walltime comes from default.resources, pass walltime = NULL to use the QoS limit.")
+  }
+} else if (!is.null(minutes)) {
+  # auto-select the smallest QoS that fits
+  fitting = names(qos_limits)[minutes <= qos_limits]
+  if (length(fitting) == 0L) {
+    stop("Requested walltime (", minutes, " min) exceeds the maximum QoS limit (", max(qos_limits), " min).")
+  }
+  qos = fitting[1L]
+} else {
+  # no walltime: use the QoS limit, medium if no QoS either
+  if (is.null(qos)) qos = "medium"
+  minutes = qos_limits[[qos]]
+}
+checkmate::assert_int(minutes, lower = 1L, .var.name = "walltime in minutes")
+
+if (!is.null(resources$nice)) {
+  checkmate::assert_int(resources$nice, lower = -10000L, upper = 10000L, .var.name = "resources$nice")
+  if (resources$nice < 0L) {
+    warning("Negative nice values require elevated privileges and may be rejected.")
+  }
+}
+
+if (!is.null(resources$array.throttle)) {
+  checkmate::assert_int(resources$array.throttle, lower = 1L, .var.name = "resources$array.throttle")
+}
+-%>
+
+#SBATCH --job-name=<%= job.name %>
+#SBATCH --output=<%= log.file %>
+#SBATCH --error=<%= log.file %>
+#SBATCH --qos='<%= qos %>'
+#SBATCH --time=<%= minutes %>
+#SBATCH --ntasks=<%= ntasks %>
+#SBATCH --cpus-per-task=<%= ncpus %>
+<%= if (!is.null(memory)) sprintf("#SBATCH --mem=%i", as.integer(memory)) %>
+<%= if (!is.null(mem_per_cpu)) sprintf("#SBATCH --mem-per-cpu=%i", as.integer(mem_per_cpu)) %>
+<%= if (!is.null(resources$nodelist)) sprintf("#SBATCH --nodelist='%s'", resources$nodelist) %>
+<%= if (!is.null(resources$exclude)) sprintf("#SBATCH --exclude='%s'", resources$exclude) %>
+<%= if (!is.null(resources$gpus)) sprintf("#SBATCH --gpus=%i", as.integer(resources$gpus)) %>
+<%= if (!is.null(resources$deadline)) sprintf("#SBATCH --deadline='%s'", resources$deadline) %>
+<%= if (!is.null(resources$comment)) sprintf("#SBATCH --comment='%s'", resources$comment) %>
+<%= if (!is.null(resources$partition)) sprintf("#SBATCH --partition='%s'", resources$partition) %>
+<%= if (!is.null(resources$nice)) sprintf("#SBATCH --nice=%i", as.integer(resources$nice)) %>
+<%= if (isTRUE(resources$exclusive)) "#SBATCH --exclusive" %>
+<%= if (array.jobs) sprintf("#SBATCH --array=1-%i%s", nrow(jobs), if (is.null(resources$array.throttle)) "" else sprintf("%%%i", as.integer(resources$array.throttle))) %>
+
+# Export value of DEBUGME environment var to node
+export DEBUGME=<%= Sys.getenv("DEBUGME") %>
+
+## Run R with the full path of the Rscript of the session that submits the jobs
+## (e.g. /opt/R/4.5.2/bin/Rscript from an environment module), so the compute node
+## uses the same R version. This needs the same path to exist on the nodes.
+## The task prolog sets OMP_NUM_THREADS.
+<%= shQuote(file.path(R.home("bin"), "Rscript")) %> -e 'batchtools::doJobCollection("<%= uri %>")'

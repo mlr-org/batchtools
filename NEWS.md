@@ -26,6 +26,7 @@
 * RDS files in the registry are now written to a temporary file and renamed, so the R session that submits the jobs never reads a partially written file on network file systems.
   `sweepRegistry()` removes temporary files left by interrupted writes (#317, #316, @HenrikBengtsson).
 * `cfBrewTemplate()` now stops with an error if the brewed job file is empty, which happens if an object in the global environment such as `eval` shadows a base function that brew uses (#275).
+* New example template `slurm-bips.tmpl`, a larger Slurm template that validates resources, derives the QoS from the walltime and supports throttling array jobs via the resource `array.throttle`.
 
 # batchtools 0.9.18
 
