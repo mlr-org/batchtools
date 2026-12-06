@@ -62,6 +62,10 @@
   functions are LSF, OpenLava, SGE, Slurm or TORQUE, as the compute
   nodes usually cannot access it
   ([\#237](https://github.com/mlr-org/batchtools/issues/237)).
+- Fixed `testJob(external = TRUE)` failing if the global environment
+  contains an object named like a base function brew relies on,
+  e.g. `eval`
+  ([\#275](https://github.com/mlr-org/batchtools/issues/275)).
 - The “Work dir does not exist” error now includes the missing directory
   and the node name
   ([\#260](https://github.com/mlr-org/batchtools/issues/260)).

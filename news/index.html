@@ -63,6 +63,7 @@
 <li>Fixed documentation of the Slurm resource <code>cluster</code> in <code><a href="../reference/submitJobs.html">?submitJobs</a></code>, which was listed as <code>clusters</code> (<a href="https://github.com/mlr-org/batchtools/issues/297" class="external-link">#297</a>).</li>
 <li>
 <code><a href="../reference/submitJobs.html">submitJobs()</a></code> now warns if the registry is in <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code> and the cluster functions are LSF, OpenLava, SGE, Slurm or TORQUE, as the compute nodes usually cannot access it (<a href="https://github.com/mlr-org/batchtools/issues/237" class="external-link">#237</a>).</li>
+<li>Fixed <code>testJob(external = TRUE)</code> failing if the global environment contains an object named like a base function brew relies on, e.g. <code>eval</code> (<a href="https://github.com/mlr-org/batchtools/issues/275" class="external-link">#275</a>).</li>
 <li>The “Work dir does not exist” error now includes the missing directory and the node name (<a href="https://github.com/mlr-org/batchtools/issues/260" class="external-link">#260</a>).</li>
 <li>
 <code><a href="../reference/showLog.html">getLog()</a></code> gains argument <code>missing.as.empty</code> to return an empty character vector instead of an error if the log file is missing (<a href="https://github.com/mlr-org/batchtools/issues/239" class="external-link">#239</a>).</li>
