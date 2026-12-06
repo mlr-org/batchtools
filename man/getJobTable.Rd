@@ -48,6 +48,9 @@ Registry. If not explicitly passed, uses the default registry (see \code{\link{s
     \item{tags}{Tags as joined string, delimited by \dQuote{,}.}
     \item{problem}{Only for \code{\link{ExperimentRegistry}}: the problem identifier.}
     \item{algorithm}{Only for \code{\link{ExperimentRegistry}}: the algorithm identifier.}
+    \item{prob.pars}{Only for \code{\link{ExperimentRegistry}}: list of problem parameters.
+      Get their names with \code{unique(unlist(lapply(getJobPars(reg = reg)$prob.pars, names)))}.}
+    \item{algo.pars}{Only for \code{\link{ExperimentRegistry}}: list of algorithm parameters, analogous to \code{prob.pars}.}
   }
 }
 \description{

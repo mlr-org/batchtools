@@ -34,16 +34,16 @@ Furthermore, you may provide functions to list queued/running jobs and to kill j
 Usually you do not have to start from scratch but can just use one of the cluster functions which ship with the package:
 
 
-* Interactive Cluster Functions (default): `makeClusterFunctionsInteractive()`, [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsInteractive.R)
-* Multicore Cluster Functions: `makeClusterFunctionsMulticore()`, [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsMulticore.R)
-* Socket Cluster Functions: `makeClusterFunctionsSocket()`, [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSocket.R)
-* Makeshift SSH cluster: `makeClusterFunctionsSSH()`, [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSSH.R)
-* Docker Swarm: `makeClusterFunctionsDocker()`, [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsDocker.R)
-* IBM Spectrum Load Sharing Facility (LSF): `makeClusterFunctionsLSF()`, [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsLSF.R)
-* OpenLava: `makeClusterFunctionsOpenLava()`, [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsOpenLava.R)
-* Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine (SGE): `makeClusterFunctionsSGE()`, [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSGE.R)
-* Slurm: `makeClusterFunctionsSlurm()`, [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSlurm.R)
-* TORQUE/OpenPBS: `makeClusterFunctionsTORQUE()`, [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsTORQUE.R)
+* Interactive Cluster Functions (default): `makeClusterFunctionsInteractive()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsInteractive.R)
+* Multicore Cluster Functions: `makeClusterFunctionsMulticore()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsMulticore.R)
+* Socket Cluster Functions: `makeClusterFunctionsSocket()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSocket.R)
+* Makeshift SSH cluster: `makeClusterFunctionsSSH()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSSH.R)
+* Docker Swarm: `makeClusterFunctionsDocker()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsDocker.R)
+* IBM Spectrum Load Sharing Facility (LSF): `makeClusterFunctionsLSF()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsLSF.R)
+* OpenLava: `makeClusterFunctionsOpenLava()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsOpenLava.R)
+* Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine (SGE): `makeClusterFunctionsSGE()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSGE.R)
+* Slurm: `makeClusterFunctionsSlurm()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSlurm.R)
+* TORQUE/OpenPBS: `makeClusterFunctionsTORQUE()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsTORQUE.R)
 
 
 To use the package with the socket cluster functions, you would call the respective constructor `makeClusterFunctionsSocket()`:
@@ -69,7 +69,7 @@ library(batchtools)
 Many cluster functions require a template file as argument.
 These templates are used to communicate with the scheduler and contain placeholders to evaluate arbitrary R expressions.
 Internally, the [brew package](https://cran.r-project.org/package=brew) is used for this purpose.
-Some exemplary template files can be found [here](https://github.com/mlr-org/batchtools/tree/master/inst/templates).
+Some exemplary template files can be found [here](https://github.com/mlr-org/batchtools/tree/main/inst/templates).
 It would be great if you would help expand this collection to cover more exotic configurations.
 To do so, open a new pull request.
 

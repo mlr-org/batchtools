@@ -30,6 +30,7 @@
 * Fixed the example templates for Slurm, SGE, LSF and OpenLava writing the `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` exports and the `Rscript` call onto one line if `omp.threads` or `blas.threads` was set, so R never started and the job expired.
 * `cfBrewTemplate()` now stops with an error if the brewed job file is empty, which happens if an object in the global environment such as `eval` shadows a base function that brew uses (#275).
 * New example template `slurm-bips.tmpl`, a larger Slurm template that validates resources, derives the QoS from the walltime and supports throttling array jobs via the resource `array.throttle`.
+* Documented that jobs in a chunk run in ascending order of their job id (#272), and the columns `prob.pars` and `algo.pars` of `getJobPars()` (#133).
 
 # batchtools 0.9.18
 
