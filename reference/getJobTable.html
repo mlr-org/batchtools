@@ -146,6 +146,13 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
     <dt>algorithm</dt>
 <dd><p>Only for <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>: the algorithm identifier.</p></dd>
 
+    <dt>prob.pars</dt>
+<dd><p>Only for <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>: list of problem parameters.
+      Get their names with <code>unique(unlist(lapply(getJobPars(reg = reg)$prob.pars, names)))</code>.</p></dd>
+
+    <dt>algo.pars</dt>
+<dd><p>Only for <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>: list of algorithm parameters, analogous to <code>prob.pars</code>.</p></dd>
+
 
 </dl></div>
 
@@ -170,9 +177,9 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;job.id&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    job.id           submitted             started                done</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;int&gt;              &lt;POSc&gt;              &lt;POSc&gt;              &lt;POSc&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      1 2026-12-06 18:20:36 2026-12-06 18:20:36 2026-12-06 18:20:36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:      2 2026-12-06 18:20:36 2026-12-06 18:20:36 2026-12-06 18:20:36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:      3 2026-12-06 18:20:36 2026-12-06 18:20:36 2026-12-06 18:20:36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      1 2026-12-06 18:30:09 2026-12-06 18:30:09 2026-12-06 18:30:09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:      2 2026-12-06 18:30:09 2026-12-06 18:30:09 2026-12-06 18:30:09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:      3 2026-12-06 18:30:09 2026-12-06 18:30:09 2026-12-06 18:30:09</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                      error mem.used      batch.id log.file</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                     &lt;char&gt;    &lt;num&gt;        &lt;char&gt;   &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1: Error in (function (x)  : x must be &gt; 0       NA cfInteractive     &lt;NA&gt;</span>
@@ -180,9 +187,9 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3:                                    &lt;NA&gt;       NA cfInteractive     &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                               job.hash job.name      time.queued   time.running</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                 &lt;char&gt;   &lt;char&gt;       &lt;difftime&gt;     &lt;difftime&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: jobcd6adc6496cdb9188c8bc626164fecd0     &lt;NA&gt; 0.003999949 secs 0.2336001 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: job8314af34bee894b988995928b01742cc     &lt;NA&gt; 0.003899813 secs 0.2093000 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: job316b0049e22c10c49e1d104951014cc3     &lt;NA&gt; 0.003999949 secs 0.2208998 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: job6267e7ee2dbc5eb19105bfc595ec9add     &lt;NA&gt; 0.003899813 secs 0.1793001 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: jobcf2ef82a25f5034bda462396279d2c1f     &lt;NA&gt; 0.004000187 secs 0.1753998 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3: job6cf4631cd34c3aa3799cc4884ba303a6     &lt;NA&gt; 0.004100084 secs 0.1856999 secs</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     job.pars resources      tags</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;list&gt;    &lt;list&gt;    &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1: &lt;list[1]&gt; &lt;list[0]&gt;      tag1</span>

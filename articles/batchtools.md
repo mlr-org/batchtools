@@ -15,34 +15,34 @@ the cluster functions which ship with the package:
 
 - Interactive Cluster Functions (default):
   [`makeClusterFunctionsInteractive()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsInteractive.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsInteractive.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsInteractive.R)
 - Multicore Cluster Functions:
   [`makeClusterFunctionsMulticore()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsMulticore.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsMulticore.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsMulticore.R)
 - Socket Cluster Functions:
   [`makeClusterFunctionsSocket()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSocket.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSocket.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSocket.R)
 - Makeshift SSH cluster:
   [`makeClusterFunctionsSSH()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSSH.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSSH.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSSH.R)
 - Docker Swarm:
   [`makeClusterFunctionsDocker()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsDocker.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsDocker.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsDocker.R)
 - IBM Spectrum Load Sharing Facility (LSF):
   [`makeClusterFunctionsLSF()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsLSF.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsLSF.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsLSF.R)
 - OpenLava:
   [`makeClusterFunctionsOpenLava()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsOpenLava.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsOpenLava.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsOpenLava.R)
 - Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine (SGE):
   [`makeClusterFunctionsSGE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSGE.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSGE.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSGE.R)
 - Slurm:
   [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSlurm.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSlurm.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSlurm.R)
 - TORQUE/OpenPBS:
   [`makeClusterFunctionsTORQUE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsTORQUE.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsTORQUE.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsTORQUE.R)
 
 To use the package with the socket cluster functions, you would call the
 respective constructor
@@ -85,7 +85,7 @@ templates are used to communicate with the scheduler and contain
 placeholders to evaluate arbitrary R expressions. Internally, the [brew
 package](https://cran.r-project.org/package=brew) is used for this
 purpose. Some exemplary template files can be found
-[here](https://github.com/mlr-org/batchtools/tree/master/inst/templates).
+[here](https://github.com/mlr-org/batchtools/tree/main/inst/templates).
 It would be great if you would help expand this collection to cover more
 exotic configurations. To do so, open a new pull request.
 
@@ -474,7 +474,7 @@ submitted jobs can be checked with
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-06 18:21:32:
+    ## Status for 10 jobs at 2026-12-06 18:30:59:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -1066,7 +1066,7 @@ to display a summary of the current state of the system.
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-06 18:21:37:
+    ## Status for 10 jobs at 2026-12-06 18:31:03:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)

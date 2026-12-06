@@ -137,6 +137,11 @@
 - New example template `slurm-bips.tmpl`, a larger Slurm template that
   validates resources, derives the QoS from the walltime and supports
   throttling array jobs via the resource `array.throttle`.
+- Documented that jobs in a chunk run in ascending order of their job id
+  ([\#272](https://github.com/mlr-org/batchtools/issues/272)), and the
+  columns `prob.pars` and `algo.pars` of
+  [`getJobPars()`](https://batchtools.mlr-org.com/reference/getJobTable.md)
+  ([\#133](https://github.com/mlr-org/batchtools/issues/133)).
 
 ## batchtools 0.9.18
 

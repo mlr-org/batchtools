@@ -94,29 +94,29 @@ queued/running jobs and to kill jobs.</p>
 the cluster functions which ship with the package:</p>
 <ul>
 <li>Interactive Cluster Functions (default):
-<code><a href="../reference/makeClusterFunctionsInteractive.html">makeClusterFunctionsInteractive()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsInteractive.R" class="external-link">implementation</a>
+<code><a href="../reference/makeClusterFunctionsInteractive.html">makeClusterFunctionsInteractive()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsInteractive.R" class="external-link">implementation</a>
 </li>
 <li>Multicore Cluster Functions:
-<code><a href="../reference/makeClusterFunctionsMulticore.html">makeClusterFunctionsMulticore()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsMulticore.R" class="external-link">implementation</a>
+<code><a href="../reference/makeClusterFunctionsMulticore.html">makeClusterFunctionsMulticore()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsMulticore.R" class="external-link">implementation</a>
 </li>
 <li>Socket Cluster Functions: <code><a href="../reference/makeClusterFunctionsSocket.html">makeClusterFunctionsSocket()</a></code>,
-<a href="https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSocket.R" class="external-link">implementation</a>
+<a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSocket.R" class="external-link">implementation</a>
 </li>
-<li>Makeshift SSH cluster: <code><a href="../reference/makeClusterFunctionsSSH.html">makeClusterFunctionsSSH()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSSH.R" class="external-link">implementation</a>
+<li>Makeshift SSH cluster: <code><a href="../reference/makeClusterFunctionsSSH.html">makeClusterFunctionsSSH()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSSH.R" class="external-link">implementation</a>
 </li>
-<li>Docker Swarm: <code><a href="../reference/makeClusterFunctionsDocker.html">makeClusterFunctionsDocker()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsDocker.R" class="external-link">implementation</a>
+<li>Docker Swarm: <code><a href="../reference/makeClusterFunctionsDocker.html">makeClusterFunctionsDocker()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsDocker.R" class="external-link">implementation</a>
 </li>
 <li>IBM Spectrum Load Sharing Facility (LSF):
-<code><a href="../reference/makeClusterFunctionsLSF.html">makeClusterFunctionsLSF()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsLSF.R" class="external-link">implementation</a>
+<code><a href="../reference/makeClusterFunctionsLSF.html">makeClusterFunctionsLSF()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsLSF.R" class="external-link">implementation</a>
 </li>
-<li>OpenLava: <code><a href="../reference/makeClusterFunctionsOpenLava.html">makeClusterFunctionsOpenLava()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsOpenLava.R" class="external-link">implementation</a>
+<li>OpenLava: <code><a href="../reference/makeClusterFunctionsOpenLava.html">makeClusterFunctionsOpenLava()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsOpenLava.R" class="external-link">implementation</a>
 </li>
 <li>Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine
-(SGE): <code><a href="../reference/makeClusterFunctionsSGE.html">makeClusterFunctionsSGE()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSGE.R" class="external-link">implementation</a>
+(SGE): <code><a href="../reference/makeClusterFunctionsSGE.html">makeClusterFunctionsSGE()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSGE.R" class="external-link">implementation</a>
 </li>
-<li>Slurm: <code><a href="../reference/makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSlurm.R" class="external-link">implementation</a>
+<li>Slurm: <code><a href="../reference/makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSlurm.R" class="external-link">implementation</a>
 </li>
-<li>TORQUE/OpenPBS: <code><a href="../reference/makeClusterFunctionsTORQUE.html">makeClusterFunctionsTORQUE()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsTORQUE.R" class="external-link">implementation</a>
+<li>TORQUE/OpenPBS: <code><a href="../reference/makeClusterFunctionsTORQUE.html">makeClusterFunctionsTORQUE()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsTORQUE.R" class="external-link">implementation</a>
 </li>
 </ul>
 <p>To use the package with the socket cluster functions, you would call
@@ -147,7 +147,7 @@ package:</p>
 <p>Many cluster functions require a template file as argument. These
 templates are used to communicate with the scheduler and contain
 placeholders to evaluate arbitrary R expressions. Internally, the <a href="https://cran.r-project.org/package=brew" class="external-link">brew package</a> is used
-for this purpose. Some exemplary template files can be found <a href="https://github.com/mlr-org/batchtools/tree/master/inst/templates" class="external-link">here</a>.
+for this purpose. Some exemplary template files can be found <a href="https://github.com/mlr-org/batchtools/tree/main/inst/templates" class="external-link">here</a>.
 It would be great if you would help expand this collection to cover more
 exotic configurations. To do so, open a new pull request.</p>
 <div class="section level4">
@@ -554,7 +554,7 @@ and for the maximum memory requirements are set. The progress of the
 submitted jobs can be checked with <code><a href="../reference/getStatus.html">getStatus()</a></code>.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 18:21:32:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 18:30:59:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>
@@ -972,7 +972,7 @@ wrong, the first thing to do is to run <code><a href="../reference/getStatus.htm
 display a summary of the current state of the system.</p>
 <div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 18:21:37:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 18:31:03:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>
