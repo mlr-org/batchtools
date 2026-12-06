@@ -40,3 +40,17 @@ test_that("empty log files", {
 
   expect_equal(getLog(1, reg = reg), character(0L))
 })
+
+test_that("getLog with missing log files", {
+  reg = makeTestRegistry()
+  batchMap(identity, 1, reg = reg)
+  expect_error(getLog(1, reg = reg), "not available")
+  expect_identical(getLog(1, missing.as.empty = TRUE, reg = reg), character(0L))
+
+  submitAndWait(reg)
+  fs::file_delete(getLogFiles(reg, 1))
+  expect_error(getLog(1, reg = reg), "not available")
+  expect_identical(getLog(1, missing.as.empty = TRUE, reg = reg), character(0L))
+
+  expect_error(getLog(1, missing.as.empty = NA, reg = reg), "missing.as.empty")
+})

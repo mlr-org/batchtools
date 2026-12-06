@@ -51,3 +51,30 @@ test_that("doJobCollection signals slave errors", {
   expect_string(getErrorMessages(reg = reg)$message, fixed = "y_on_master")
   fs::file_delete(fn)
 })
+
+test_that("doJobCollection reports missing work dir with path and node", {
+  reg = makeTestRegistry()
+  batchMap(identity, 1, reg = reg)
+  jc = makeJobCollection(1, reg = reg)
+  jc$work.dir = fs::path(fs::file_temp(), "nonexistent")
+  fn = fs::file_temp()
+  doJobCollection(jc, output = fn)
+  syncRegistry(reg = reg)
+  msg = getErrorMessages(reg = reg)$message
+  expect_string(msg, pattern = "^Work dir does not exist")
+  expect_string(msg, fixed = jc$work.dir)
+  expect_string(msg, fixed = Sys.info()[["nodename"]])
+  fs::file_delete(fn)
+})
+
+test_that("doJobCollection keeps the job collection file for requeued jobs (#280)", {
+  reg = makeTestRegistry()
+  batchMap(identity, 1, reg = reg)
+  jc = makeJobCollection(1, reg = reg)
+  fn = fs::path(reg$file.dir, "jobs", sprintf("%s.rds", jc$job.hash))
+  writeRDS(jc, fn)
+  suppressAll(doJobCollection(fn))
+  expect_file_exists(fn)
+  suppressAll(doJobCollection(fn))
+  expect_equal(loadResult(1, reg = reg), 1)
+})

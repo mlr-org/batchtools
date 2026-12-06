@@ -37,3 +37,11 @@ test_that("traceback works in external session", {
   batchMap(f, 1, reg = reg)
   expect_output(expect_error(testJob(1, external = TRUE, reg = reg), "external=FALSE"), "findme")
 })
+
+test_that("testJob(external = TRUE) ignores shadowed base functions in globalenv (#275)", {
+  reg = makeTestRegistry()
+  batchMap(function(x) x + 1, 1, reg = reg)
+  assign("eval", function(...) list(...), envir = globalenv())
+  on.exit(rm("eval", envir = globalenv()))
+  expect_equal(suppressAll(testJob(1, external = TRUE, reg = reg)), 2)
+})

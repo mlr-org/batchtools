@@ -12,6 +12,7 @@ Registry. If not explicitly passed, uses the default registry (see \code{\link{s
 }
 \description{
 Canceled jobs and jobs submitted multiple times may leave stray files behind.
+Job collection files and job scripts in the \dQuote{jobs} directory are kept after the jobs ran, so that requeued jobs can read them again.
 This function checks the registry for consistency and removes obsolete files
 and redundant data base entries.
 }

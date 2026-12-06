@@ -42,9 +42,14 @@ file_mtime = function(x) {
   fs::file_info(x)$modification_time
 }
 
-writeRDS = function(object, file, compress = "gzip") {
-  file_remove(file)
-  saveRDS(object, file = file, version = 2L, compress = compress)
-  waitForFile(file, 300)
+writeRDS = function(object, file, compress = "gzip", wait = 300) {
+  # write to a temporary file and rename, so readers never see a partially written file (#317)
+  tmp = paste0(file, ".tmp")
+  saveRDS(object, file = tmp, version = 2L, compress = compress)
+  if (wait > 0)
+    waitForFile(tmp, timeout = wait)
+  # file.rename() replaces an existing file in one step, removing it first would open a window without file
+  if (!file.rename(tmp, file))
+    stopf("Failed to rename '%s' to '%s'", tmp, file)
   invisible(TRUE)
 }

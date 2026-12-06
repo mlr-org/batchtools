@@ -9,7 +9,7 @@ test_that("sweepRegistry", {
 
   expect_data_table(reg$resources, nrow = 2)
   expect_character(list.files(dir(reg, "logs")), len = 2L)
-  expect_character(list.files(fs::path(reg$file.dir, "jobs"), pattern = "\\.rds$"), len = 1L + (array.jobs && reg$cluster.functions$store.job.collection) * 2L)
+  expect_character(list.files(fs::path(reg$file.dir, "jobs"), pattern = "\\.rds$"), len = 1L + reg$cluster.functions$store.job.collection * 2L)
   expect_character(list.files(fs::path(reg$file.dir, "jobs"), pattern = "\\.job$"), len = (batchtools$debug && array.jobs) * 2L)
 
   expect_true(sweepRegistry(reg))

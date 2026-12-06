@@ -7,7 +7,7 @@
 \usage{
 showLog(id, reg = getDefaultRegistry())
 
-getLog(id, reg = getDefaultRegistry())
+getLog(id, reg = getDefaultRegistry(), missing.as.empty = FALSE)
 }
 \arguments{
 \item{id}{[\code{integer(1)} or \code{data.table}]\cr
@@ -16,9 +16,14 @@ and exactly one row.}
 
 \item{reg}{[\code{\link{Registry}}]\cr
 Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+
+\item{missing.as.empty}{[\code{logical(1)}]\cr
+Only used by \code{getLog}.
+If \code{TRUE}, return an empty character vector if the log file does not exist (yet).
+Default is \code{FALSE}, which throws an error.}
 }
 \value{
-Nothing.
+\code{showLog} returns nothing, \code{getLog} a character vector of log lines.
 }
 \description{
 \code{showLog} opens the log in the pager. For customization, see \code{\link[base]{file.show}}.
