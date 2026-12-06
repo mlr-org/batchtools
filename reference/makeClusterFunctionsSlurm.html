@@ -111,7 +111,11 @@ Either a path to a <span class="pkg">brew</span> template file (with extension �
 <li><p>“[template].tmpl” in the user config directory (see <code><a href="https://rappdirs.r-lib.org/reference/user_data_dir.html" class="external-link">user_config_dir</a></code>); on linux this is usually “~/.config/batchtools/[template].tmpl”.</p></li>
 <li><p>“.batchtools.[template].tmpl” in the home directory.</p></li>
 <li><p>“[template].tmpl” in the package installation directory in the subfolder “templates”.</p></li>
-</ol></dd>
+</ol><p>The template is plain text (usually a shell script) which is processed with <code><a href="https://rdrr.io/pkg/brew/man/brew.html" class="external-link">brew</a></code> for each job and then passed to the scheduler.
+batchtools does not interpret scheduler directives such as “#SBATCH” itself.
+All fields of the <code><a href="JobCollection.html">JobCollection</a></code> are available as variables, including the named list <code>resources</code> passed to <code><a href="submitJobs.html">submitJobs</a></code>.
+Use <code>resources</code> to pass arbitrary values into the template, e.g. the name of a conda environment.
+See the section on template files in <code><a href="../articles/batchtools.html">vignette("batchtools")</a></code>.</p></dd>
 
 
 <dt id="arg-array-jobs">array.jobs<a class="anchor" aria-label="anchor" href="#arg-array-jobs"></a></dt>

@@ -89,11 +89,73 @@ purpose. Some exemplary template files can be found
 It would be great if you would help expand this collection to cover more
 exotic configurations. To do so, open a new pull request.
 
-Note that all variables defined in a
+#### How templates are processed
+
+A template is a plain text file, usually a shell script. For each
+submitted job (or chunk of jobs), batchtools reads the file, evaluates
+the R code in `<% ... %>` and `<%= ... %>` tags with brew, writes the
+result to a job file and passes that file to the scheduler
+(e.g. `sbatch` or `qsub`). batchtools does not interpret the remaining
+lines. Scheduler directives such as `#SBATCH`, `#$` or `#PBS` are read
+by the scheduler when it receives the job file, and to the shell they
+are ordinary comments. Leading and trailing whitespace and empty lines
+are removed before brewing. The Slurm and TORQUE cluster functions also
+drop lines starting with `##`, so you can use those for comments that
+should not end up in the job file.
+
+The template is evaluated in the
 [`?JobCollection`](https://batchtools.mlr-org.com/reference/JobCollection.md)
-can be used inside the template. If you need to pass extra variables,
-you can set them via the argument `resources` of
-[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md).
+of the job, so all its fields are available as variables,
+e.g. `job.name`, `log.file`, `uri`, `jobs` and `array.jobs`. The
+`resources` passed to
+[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
+(merged with `default.resources` from the configuration file) are
+available as the named list `resources`. batchtools only checks a few
+standard resources such as `ncpus` or `walltime`, so `resources` is the
+general way to pass arbitrary values into a template:
+
+``` r
+
+submitJobs(resources = list(walltime = 3600, memory = 1024, partition = "short", conda.env = "my-env"))
+```
+
+Use these values in the template via `resources$partition` or
+`resources$conda.env`. A resource that is not set is `NULL`, so guard
+optional ones like the shipped `slurm-simple.tmpl` does for the
+partition:
+
+    <%= if (!is.null(resources$partition)) paste0("#SBATCH --partition=", resources$partition) %>
+
+An R error raised while brewing stops the submission with a message on
+your machine. Problems in the shell part only show up on the node, where
+they often prevent R from starting, so the job is listed as expired
+without an error message. It can therefore help to validate resources at
+the top of the template:
+
+    <% stopifnot(is.numeric(resources$walltime), resources$walltime > 0) -%>
+
+#### Software environments: conda and environment modules
+
+Commands that prepare the software environment on the node belong in the
+template, before the line that starts R. To activate a conda environment
+chosen per submission:
+
+    eval "$(conda shell.bash hook)"
+    conda activate <%= resources$conda.env %>
+
+Older conda installations use
+`source activate <%= resources$conda.env %>` instead. Environment
+modules work the same way, e.g. `module load R/4.4.1` or
+`<%= paste("module load", resources$modules) %>`. Set a default in your
+configuration file,
+e.g. `default.resources = list(conda.env = "my-env")`, and override it
+in
+[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
+when needed. Write `resources$conda.env`, not `conda.env`: resources are
+not available as top-level variables. If activation fails, the job is
+reported as expired and the shell error is only in the job’s log file.
+
+#### Custom cluster functions
 
 If the flexibility which comes with templating is not sufficient, you
 can still construct a custom cluster function implementation yourself
@@ -403,7 +465,7 @@ submitted jobs can be checked with
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-05 23:14:52:
+    ## Status for 10 jobs at 2026-12-06 00:11:55:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -465,6 +527,56 @@ mean(unlist(res))
 ```
 
     ## [1] 3.14124
+
+### Parameter Grids and Replications
+
+Suppose you want 10 replications of `piApprox()` for each of five values
+of `n`, and replication \\i\\ should use the same seed for every `n` so
+that the results are comparable. By default, each job uses the registry
+seed plus its job ID, so the seeds differ between values of `n`. One way
+is to make the seed a parameter and set it in a wrapper.
+[`data.table::CJ()`](https://rdrr.io/pkg/data.table/man/J.html) builds
+the full grid, which
+[`batchMap()`](https://batchtools.mlr-org.com/reference/batchMap.md)
+takes via its `args` argument:
+
+``` r
+
+reg = makeRegistry(file.dir = NA)
+piSeeded = function(n, seed) {
+  set.seed(seed)
+  piApprox(n)
+}
+batchMap(piSeeded, args = CJ(n = 1:5 * 1000, seed = 1:10))
+```
+
+The same design fits an
+[`?ExperimentRegistry`](https://batchtools.mlr-org.com/reference/makeExperimentRegistry.md)
+(introduced in the next example) without a wrapper. The problem does not
+need a `data` argument: its function receives `data` and `job` and can
+generate the instance itself. If the problem has a `seed`, replication
+\\r\\ instantiates the problem with seed `seed + r - 1`, independent of
+the other parameters. The algorithm here just returns the instance:
+
+``` r
+
+reg = makeExperimentRegistry(file.dir = NA)
+addProblem("pi", fun = function(data, job, n) piApprox(n), seed = 1)
+addAlgorithm("identity", fun = function(data, job, instance) instance)
+addExperiments(prob.designs = list(pi = CJ(n = 1:5 * 1000)), repls = 10)
+summarizeExperiments(by = c("problem", "n"))
+```
+
+    ##    problem     n .count
+    ##     <char> <num>  <int>
+    ## 1:      pi  1000     10
+    ## 2:      pi  2000     10
+    ## 3:      pi  3000     10
+    ## 4:      pi  4000     10
+    ## 5:      pi  5000     10
+
+Replication \\r\\ in this registry gives the same result as `seed = r`
+in the previous one.
 
 ## Example 2: Machine Learning
 
@@ -945,7 +1057,7 @@ to display a summary of the current state of the system.
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-05 23:14:57:
+    ## Status for 10 jobs at 2026-12-06 00:11:58:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -1132,3 +1244,45 @@ followed:
 6.  Avoid accessing the `file.dir` with multiple sessions
     simultaneously. This includes accessing the registry via a mount!
     Simultaneous access may lead to inconsistencies and missing results.
+
+## Frequently Asked Questions
+
+### How do I pass my own values to a template?
+
+Add them to `resources` in
+[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
+or to `default.resources` in the configuration file, and read them in
+the template as `resources$<name>`. See [How templates are
+processed](#how-templates-are-processed). The same applies to activating
+a conda environment or loading environment modules, see [Software
+environments](#software-environments-conda-and-environment-modules).
+
+### Can I submit jobs from inside a container?
+
+batchtools runs the scheduler’s command line tools (for Slurm: `sbatch`,
+`squeue` and `scancel`) from the R session that calls
+[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md),
+and later to list and kill jobs. If this R session runs inside a
+Singularity/Apptainer or Docker container, for example a `targets`
+pipeline started in a container, these commands must work inside the
+container. Otherwise you get errors such as “Listing of jobs failed
+(exit code 127) … command not found”. There are two options:
+
+1.  Make the scheduler client available in the container. For Slurm this
+    means bind-mounting the binaries, their libraries, the Slurm
+    configuration and the munge socket, and making your user known
+    inside the container (e.g. `/etc/passwd`). The paths depend on the
+    site, so ask your administrators.
+2.  Run the commands on a host outside the container.
+    [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSlurm.md)
+    and
+    [`makeClusterFunctionsSGE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSGE.md)
+    accept a `nodename`, and all scheduler commands are then sent via
+    `ssh` to that host. This needs an `ssh` client in the container,
+    passwordless authentication and a `file.dir` that is reachable under
+    the same path on both sides.
+
+The job itself runs whatever the template says on the compute node,
+outside of your container. If R and your packages only exist in the
+image, start R through the container in the template,
+e.g. `apptainer exec image.sif Rscript -e 'batchtools::doJobCollection("<%= uri %>")'`.

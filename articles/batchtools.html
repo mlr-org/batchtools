@@ -150,13 +150,74 @@ placeholders to evaluate arbitrary R expressions. Internally, the <a href="https
 for this purpose. Some exemplary template files can be found <a href="https://github.com/mlr-org/batchtools/tree/master/inst/templates" class="external-link">here</a>.
 It would be great if you would help expand this collection to cover more
 exotic configurations. To do so, open a new pull request.</p>
-<p>Note that all variables defined in a <code><a href="../reference/JobCollection.html">?JobCollection</a></code> can
-be used inside the template. If you need to pass extra variables, you
-can set them via the argument <code>resources</code> of
-<code><a href="../reference/submitJobs.html">submitJobs()</a></code>.</p>
+<div class="section level4">
+<h4 id="how-templates-are-processed">How templates are processed<a class="anchor" aria-label="anchor" href="#how-templates-are-processed"></a>
+</h4>
+<p>A template is a plain text file, usually a shell script. For each
+submitted job (or chunk of jobs), batchtools reads the file, evaluates
+the R code in <code>&lt;% ... %&gt;</code> and
+<code>&lt;%= ... %&gt;</code> tags with brew, writes the result to a job
+file and passes that file to the scheduler (e.g. <code>sbatch</code> or
+<code>qsub</code>). batchtools does not interpret the remaining lines.
+Scheduler directives such as <code>#SBATCH</code>, <code>#$</code> or
+<code>#PBS</code> are read by the scheduler when it receives the job
+file, and to the shell they are ordinary comments. Leading and trailing
+whitespace and empty lines are removed before brewing. The Slurm and
+TORQUE cluster functions also drop lines starting with <code>##</code>,
+so you can use those for comments that should not end up in the job
+file.</p>
+<p>The template is evaluated in the <code><a href="../reference/JobCollection.html">?JobCollection</a></code> of the
+job, so all its fields are available as variables,
+e.g. <code>job.name</code>, <code>log.file</code>, <code>uri</code>,
+<code>jobs</code> and <code>array.jobs</code>. The
+<code>resources</code> passed to <code><a href="../reference/submitJobs.html">submitJobs()</a></code> (merged with
+<code>default.resources</code> from the configuration file) are
+available as the named list <code>resources</code>. batchtools only
+checks a few standard resources such as <code>ncpus</code> or
+<code>walltime</code>, so <code>resources</code> is the general way to
+pass arbitrary values into a template:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/submitJobs.html">submitJobs</a></span><span class="op">(</span>resources <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>walltime <span class="op">=</span> <span class="fl">3600</span>, memory <span class="op">=</span> <span class="fl">1024</span>, partition <span class="op">=</span> <span class="st">"short"</span>, conda.env <span class="op">=</span> <span class="st">"my-env"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Use these values in the template via <code>resources$partition</code>
+or <code>resources$conda.env</code>. A resource that is not set is
+<code>NULL</code>, so guard optional ones like the shipped
+<code>slurm-simple.tmpl</code> does for the partition:</p>
+<pre><code>&lt;%= if (!is.null(resources$partition)) paste0("#SBATCH --partition=", resources$partition) %&gt;</code></pre>
+<p>An R error raised while brewing stops the submission with a message
+on your machine. Problems in the shell part only show up on the node,
+where they often prevent R from starting, so the job is listed as
+expired without an error message. It can therefore help to validate
+resources at the top of the template:</p>
+<pre><code>&lt;% stopifnot(is.numeric(resources$walltime), resources$walltime &gt; 0) -%&gt;</code></pre>
+</div>
+<div class="section level4">
+<h4 id="software-environments-conda-and-environment-modules">Software environments: conda and environment modules<a class="anchor" aria-label="anchor" href="#software-environments-conda-and-environment-modules"></a>
+</h4>
+<p>Commands that prepare the software environment on the node belong in
+the template, before the line that starts R. To activate a conda
+environment chosen per submission:</p>
+<pre><code>eval "$(conda shell.bash hook)"
+conda activate &lt;%= resources$conda.env %&gt;</code></pre>
+<p>Older conda installations use
+<code>source activate &lt;%= resources$conda.env %&gt;</code> instead.
+Environment modules work the same way,
+e.g. <code>module load R/4.4.1</code> or
+<code>&lt;%= paste("module load", resources$modules) %&gt;</code>. Set a
+default in your configuration file,
+e.g. <code>default.resources = list(conda.env = "my-env")</code>, and
+override it in <code><a href="../reference/submitJobs.html">submitJobs()</a></code> when needed. Write
+<code>resources$conda.env</code>, not <code>conda.env</code>: resources
+are not available as top-level variables. If activation fails, the job
+is reported as expired and the shell error is only in the job’s log
+file.</p>
+</div>
+<div class="section level4">
+<h4 id="custom-cluster-functions">Custom cluster functions<a class="anchor" aria-label="anchor" href="#custom-cluster-functions"></a>
+</h4>
 <p>If the flexibility which comes with templating is not sufficient, you
 can still construct a custom cluster function implementation yourself
 using the provided <code><a href="../reference/makeClusterFunctions.html">makeClusterFunctions()</a></code>.</p>
+</div>
 </div>
 <div class="section level3">
 <h3 id="configuration-file">Configuration File<a class="anchor" aria-label="anchor" href="#configuration-file"></a>
@@ -168,7 +229,7 @@ one in the current working directory (as reported by
 <code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd()</a></code>). In order to set the cluster function
 implementation, you would generate a file with the following
 content:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cluster.functions</span> <span class="op">=</span> <span class="fu"><a href="../reference/makeClusterFunctionsInteractive.html">makeClusterFunctionsInteractive</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>The configuration file is parsed whenever you create or load a
 <code><a href="../reference/makeRegistry.html">?Registry</a></code>. It is sourced inside of your registry which has
@@ -177,7 +238,7 @@ passed to makeRegistry() and (b) you can also directly change them. Lets
 say you always want your working directory in your home directory and
 you always want to load the <code>checkmate</code> package on the nodes,
 you can just append these lines:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">work.dir</span> <span class="op">=</span> <span class="st">"~"</span></span>
 <span><span class="va">packages</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">union</a></span><span class="op">(</span><span class="va">packages</span>, <span class="st">"checkmate"</span><span class="op">)</span></span></code></pre></div>
 <p>See the documentation on <code><a href="../reference/makeRegistry.html">?Registry</a></code> for a more complete
@@ -199,7 +260,7 @@ expired.</p>
 <p>On a cluster, put the registry on a file system that is shared with
 the compute nodes. On most clusters, this includes your home directory,
 but check the documentation of your system:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reg</span> <span class="op">=</span> <span class="fu"><a href="../reference/makeRegistry.html">makeRegistry</a></span><span class="op">(</span>file.dir <span class="op">=</span> <span class="st">"~/batchtools/pi"</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p>Alternatively, set <code>temp.dir</code> in your configuration file
 to a shared directory. Registries created with
@@ -429,7 +490,7 @@ system and gets automatically deleted if you close the R session. This
 is convenient for this example, but on a cluster the registry must be on
 a shared file system (see <a href="#registry-location">Registry
 Location</a>).</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reg</span> <span class="op">=</span> <span class="fu"><a href="../reference/makeRegistry.html">makeRegistry</a></span><span class="op">(</span>file.dir <span class="op">=</span> <span class="cn">NA</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p>For a permanent registry, set the <code>file.dir</code> to a valid
 path. It can then be reused later, e.g., when you login to the system
@@ -443,7 +504,7 @@ registry, use <code><a href="../reference/getDefaultRegistry.html">setDefaultReg
 <p>First, we create a function which samples <span class="math inline">\(n\)</span> points <span class="math inline">\((x_i, y_i)\)</span> whereas <span class="math inline">\(x_i\)</span> and <span class="math inline">\(y_i\)</span> are distributed uniformly, i.e. <span class="math inline">\(x_i, y_i \sim \mathcal{U}(0,1)\)</span>. Next, the
 distance to the origin <span class="math inline">\((0, 0)\)</span> is
 calculated and the fraction of points in the unit circle (<span class="math inline">\(d \leq 1\)</span>) is returned.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">piApprox</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">nums</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">n</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span>  <span class="va">d</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">nums</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="va">nums</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
@@ -457,7 +518,7 @@ calculated and the fraction of points in the unit circle (<span class="math inli
 with <span class="math inline">\(10^5\)</span> jobs. We use
 <code><a href="../reference/batchMap.html">batchMap()</a></code> to define the jobs (note that this does not yet
 start the calculation):</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/batchMap.html">batchMap</a></span><span class="op">(</span>fun <span class="op">=</span> <span class="va">piApprox</span>, n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1e5</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Adding 10 jobs ...</span></span></code></pre>
 <p>The length of the vector or list defines how many different jobs are
@@ -466,7 +527,7 @@ function. The function <code>batchMap(fun, ...)</code> works analogously
 to <code>Map(f, ...)</code> of the base package. An overview over the
 jobs and their IDs can be retrieved with <code><a href="../reference/getJobTable.html">getJobTable()</a></code>
 which returns a data.frame with all relevant information:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu"><a href="../reference/getJobTable.html">getJobTable</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##  [1] "job.id"       "submitted"    "started"      "done"         "error"       </span></span>
 <span><span class="co">##  [6] "mem.used"     "batch.id"     "log.file"     "job.hash"     "job.name"    </span></span>
@@ -477,15 +538,15 @@ calculation, call <code><a href="../reference/submitJobs.html">submitJobs()</a><
 selected job IDs can be taken as arguments as well as an arbitrary list
 of resource requirements, which are to be handled by the cluster back
 end.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/submitJobs.html">submitJobs</a></span><span class="op">(</span>resources <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>walltime <span class="op">=</span> <span class="fl">3600</span>, memory <span class="op">=</span> <span class="fl">1024</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Submitting 10 jobs in 10 chunks using cluster functions 'Interactive' ...</span></span></code></pre>
 <p>In this example, a cap for the execution time (so-called walltime)
 and for the maximum memory requirements are set. The progress of the
 submitted jobs can be checked with <code><a href="../reference/getStatus.html">getStatus()</a></code>.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-05 23:14:52:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 00:11:55:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>
@@ -502,13 +563,13 @@ by using either <code><a href="../reference/loadResult.html">loadResult()</a></c
 exactly in the form it was calculated during mapping, or by using
 <code><a href="../reference/reduceResults.html">reduceResults()</a></code>, which is a version of
 <code><a href="https://rdrr.io/r/base/funprog.html" class="external-link">Reduce()</a></code> from the base package for registry objects.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/waitForJobs.html">waitForJobs</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] TRUE</span></span></code></pre>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, <span class="va">loadResult</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] 3.140652</span></span></code></pre>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/reduceResults.html">reduceResults</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span> <span class="va">x</span> <span class="op">+</span> <span class="va">y</span><span class="op">)</span> <span class="op">/</span> <span class="fl">10</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] 3.140652</span></span></code></pre>
 <p>If you are absolutely sure that your function works, you can take a
@@ -518,10 +579,51 @@ registry (but you may also pass one yourself), calls
 <code><a href="../reference/batchMap.html">batchMap()</a></code>, wait for the jobs to terminate with
 <code><a href="../reference/waitForJobs.html">waitForJobs()</a></code> and then uses
 <code><a href="../reference/reduceResultsList.html">reduceResultsList()</a></code> to return the results.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">=</span> <span class="fu"><a href="../reference/btlapply.html">btlapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1e5</span>, <span class="fl">10</span><span class="op">)</span>, <span class="va">piApprox</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] 3.14124</span></span></code></pre>
+<div class="section level3">
+<h3 id="parameter-grids-and-replications">Parameter Grids and Replications<a class="anchor" aria-label="anchor" href="#parameter-grids-and-replications"></a>
+</h3>
+<p>Suppose you want 10 replications of <code>piApprox()</code> for each
+of five values of <code>n</code>, and replication <span class="math inline">\(i\)</span> should use the same seed for every
+<code>n</code> so that the results are comparable. By default, each job
+uses the registry seed plus its job ID, so the seeds differ between
+values of <code>n</code>. One way is to make the seed a parameter and
+set it in a wrapper. <code><a href="https://rdrr.io/pkg/data.table/man/J.html" class="external-link">data.table::CJ()</a></code> builds the full grid,
+which <code><a href="../reference/batchMap.html">batchMap()</a></code> takes via its <code>args</code>
+argument:</p>
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">reg</span> <span class="op">=</span> <span class="fu"><a href="../reference/makeRegistry.html">makeRegistry</a></span><span class="op">(</span>file.dir <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
+<span><span class="va">piSeeded</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span>, <span class="va">seed</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="va">seed</span><span class="op">)</span></span>
+<span>  <span class="fu">piApprox</span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="../reference/batchMap.html">batchMap</a></span><span class="op">(</span><span class="va">piSeeded</span>, args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/J.html" class="external-link">CJ</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span> <span class="op">*</span> <span class="fl">1000</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>The same design fits an <code><a href="../reference/makeExperimentRegistry.html">?ExperimentRegistry</a></code> (introduced
+in the next example) without a wrapper. The problem does not need a
+<code>data</code> argument: its function receives <code>data</code> and
+<code>job</code> and can generate the instance itself. If the problem
+has a <code>seed</code>, replication <span class="math inline">\(r\)</span> instantiates the problem with seed
+<code>seed + r - 1</code>, independent of the other parameters. The
+algorithm here just returns the instance:</p>
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">reg</span> <span class="op">=</span> <span class="fu"><a href="../reference/makeExperimentRegistry.html">makeExperimentRegistry</a></span><span class="op">(</span>file.dir <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/addProblem.html">addProblem</a></span><span class="op">(</span><span class="st">"pi"</span>, fun <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">job</span>, <span class="va">n</span><span class="op">)</span> <span class="fu">piApprox</span><span class="op">(</span><span class="va">n</span><span class="op">)</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/addAlgorithm.html">addAlgorithm</a></span><span class="op">(</span><span class="st">"identity"</span>, fun <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">job</span>, <span class="va">instance</span><span class="op">)</span> <span class="va">instance</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/addExperiments.html">addExperiments</a></span><span class="op">(</span>prob.designs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>pi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/J.html" class="external-link">CJ</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span> <span class="op">*</span> <span class="fl">1000</span><span class="op">)</span><span class="op">)</span>, repls <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/summarizeExperiments.html">summarizeExperiments</a></span><span class="op">(</span>by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"problem"</span>, <span class="st">"n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##    problem     n .count</span></span>
+<span><span class="co">##     &lt;char&gt; &lt;num&gt;  &lt;int&gt;</span></span>
+<span><span class="co">## 1:      pi  1000     10</span></span>
+<span><span class="co">## 2:      pi  2000     10</span></span>
+<span><span class="co">## 3:      pi  3000     10</span></span>
+<span><span class="co">## 4:      pi  4000     10</span></span>
+<span><span class="co">## 5:      pi  5000     10</span></span></code></pre>
+<p>Replication <span class="math inline">\(r\)</span> in this registry
+gives the same result as <code>seed = r</code> in the previous one.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="example-2-machine-learning">Example 2: Machine Learning<a class="anchor" aria-label="anchor" href="#example-2-machine-learning"></a>
@@ -536,7 +638,7 @@ records technical details and the setup of the experiments. We use an
 creating problems and algorithms. See the paper on <a href="https://www.jstatsoft.org/article/view/v064i11" class="external-link">BatchJobs and
 BatchExperiments</a> for a detailed explanation. Again, we use a
 temporary registry and make it the default registry.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/mlr-org/batchtools" class="external-link">batchtools</a></span><span class="op">)</span></span>
 <span><span class="va">reg</span> <span class="op">=</span> <span class="fu"><a href="../reference/makeExperimentRegistry.html">makeExperimentRegistry</a></span><span class="op">(</span>file.dir <span class="op">=</span> <span class="cn">NA</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
@@ -562,7 +664,7 @@ fraction of the observations as training set. We define a problem
 function which returns the indices of the respective training and test
 set for a split with <code>100 * ratio</code>% of the observations being
 in the test set:</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">subsample</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">job</span>, <span class="va">ratio</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">n</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
 <span>  <span class="va">train</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">n</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">floor</a></span><span class="op">(</span><span class="va">n</span> <span class="op">*</span> <span class="va">ratio</span><span class="op">)</span><span class="op">)</span></span>
@@ -571,7 +673,7 @@ in the test set:</p>
 <span><span class="op">}</span></span></code></pre></div>
 <p><code><a href="../reference/addProblem.html">addProblem()</a></code> files the problem to the file system and
 the problem gets recorded in the registry.</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"iris"</span>, package <span class="op">=</span> <span class="st">"datasets"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/addProblem.html">addProblem</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"iris"</span>, data <span class="op">=</span> <span class="va">iris</span>, fun <span class="op">=</span> <span class="va">subsample</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Adding problem 'iris'</span></span></code></pre>
@@ -593,7 +695,7 @@ problem function is passed. The algorithm can return any R object which
 will automatically be stored on the file system for later retrieval.
 Firstly, we create an algorithm which applies a support vector
 machine:</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">svm.wrapper</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">job</span>, <span class="va">instance</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st">"e1071"</span><span class="op">)</span></span>
 <span>  <span class="va">mod</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/e1071/man/svm.html" class="external-link">svm</a></span><span class="op">(</span><span class="va">Species</span> <span class="op">~</span> <span class="va">.</span>, data <span class="op">=</span> <span class="va">data</span><span class="op">[</span><span class="va">instance</span><span class="op">$</span><span class="va">train</span>, <span class="op">]</span>, <span class="va">...</span><span class="op">)</span></span>
@@ -603,7 +705,7 @@ machine:</p>
 <span><span class="fu"><a href="../reference/addAlgorithm.html">addAlgorithm</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"svm"</span>, fun <span class="op">=</span> <span class="va">svm.wrapper</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Adding algorithm 'svm'</span></span></code></pre>
 <p>Secondly, a random forest of classification trees:</p>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">forest.wrapper</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">job</span>, <span class="va">instance</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://imbs-hl.github.io/ranger/" class="external-link">"ranger"</a></span><span class="op">)</span></span>
 <span>  <span class="va">mod</span> <span class="op">=</span> <span class="fu"><a href="http://imbs-hl.github.io/ranger/reference/ranger.html" class="external-link">ranger</a></span><span class="op">(</span><span class="va">Species</span> <span class="op">~</span> <span class="va">.</span>, data <span class="op">=</span> <span class="va">data</span><span class="op">[</span><span class="va">instance</span><span class="op">$</span><span class="va">train</span>, <span class="op">]</span>, write.forest <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -622,10 +724,10 @@ algorithm parameters in the experiment. The algorithms get recorded in
 the registry and the corresponding functions are stored on the file
 system.</p>
 <p>Defined problems and algorithms can be queried with:</p>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reg</span><span class="op">$</span><span class="va">problems</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "iris"</span></span></code></pre>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reg</span><span class="op">$</span><span class="va">algorithms</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "svm"    "forest"</span></span></code></pre>
 <p>The flow to define experiments is summarized in the following
@@ -647,7 +749,7 @@ problem design and the algorithm design are combined in
 the two designs defines a distinct job. How often each of these jobs
 should be computed can be determined with the argument
 <code>repls</code>.</p>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># problem design: try two values for the ratio parameter</span></span>
 <span><span class="va">pdes</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>iris <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span>ratio <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.67</span>, <span class="fl">0.9</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -664,13 +766,13 @@ should be computed can be determined with the argument
 <p>The jobs are now available in the registry with an individual job ID
 for each. The function <code><a href="../reference/summarizeExperiments.html">summarizeExperiments()</a></code> returns a
 table which gives a quick overview over all defined experiments.</p>
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/summarizeExperiments.html">summarizeExperiments</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    problem algorithm .count</span></span>
 <span><span class="co">##     &lt;char&gt;    &lt;char&gt;  &lt;int&gt;</span></span>
 <span><span class="co">## 1:    iris       svm     60</span></span>
 <span><span class="co">## 2:    iris    forest     30</span></span></code></pre>
-<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/summarizeExperiments.html">summarizeExperiments</a></span><span class="op">(</span>by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"problem"</span>, <span class="st">"algorithm"</span>, <span class="st">"ratio"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    problem algorithm ratio .count</span></span>
 <span><span class="co">##     &lt;char&gt;    &lt;char&gt; &lt;num&gt;  &lt;int&gt;</span></span>
@@ -700,21 +802,21 @@ experiments to specific replication numbers.</p>
 experiments, one with a support vector machine and the other with a
 random forest and the parameter <code>ntree = 1000</code>. The selected
 experiment IDs are then passed to testJob.</p>
-<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">id1</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/findJobs.html">findExperiments</a></span><span class="op">(</span>algo.name <span class="op">=</span> <span class="st">"svm"</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">id1</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Key: &lt;job.id&gt;</span></span>
 <span><span class="co">##    job.id</span></span>
 <span><span class="co">##     &lt;int&gt;</span></span>
 <span><span class="co">## 1:      1</span></span></code></pre>
-<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">id2</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/findJobs.html">findExperiments</a></span><span class="op">(</span>algo.name <span class="op">=</span> <span class="st">"forest"</span>, algo.pars <span class="op">=</span> <span class="op">(</span><span class="va">ntree</span> <span class="op">==</span> <span class="fl">1000</span><span class="op">)</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">id2</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Key: &lt;job.id&gt;</span></span>
 <span><span class="co">##    job.id</span></span>
 <span><span class="co">##     &lt;int&gt;</span></span>
 <span><span class="co">## 1:     71</span></span></code></pre>
-<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/testJob.html">testJob</a></span><span class="op">(</span>id <span class="op">=</span> <span class="va">id1</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## ### [bt]: Generating problem instance for problem 'iris' ...</span></span>
 <span><span class="co">## ### [bt]: Applying algorithm 'svm' on problem 'iris' for job 1 (seed = 2) ...</span></span></code></pre>
@@ -723,7 +825,7 @@ experiment IDs are then passed to testJob.</p>
 <span><span class="co">##   setosa         13          0         0</span></span>
 <span><span class="co">##   versicolor      0         17         0</span></span>
 <span><span class="co">##   virginica       0          1        19</span></span></code></pre>
-<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/testJob.html">testJob</a></span><span class="op">(</span>id <span class="op">=</span> <span class="va">id2</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## ### [bt]: Generating problem instance for problem 'iris' ...</span></span>
 <span><span class="co">## ### [bt]: Applying algorithm 'forest' on problem 'iris' for job 71 (seed = 72) ...</span></span></code></pre>
@@ -741,16 +843,16 @@ If everything turns out fine, we can proceed with the calculation.</p>
 </h3>
 <p>To submit the jobs, we call <code><a href="../reference/submitJobs.html">submitJobs()</a></code> and wait for
 all jobs to terminate using <code><a href="../reference/waitForJobs.html">waitForJobs()</a></code>.</p>
-<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/submitJobs.html">submitJobs</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Submitting 90 jobs in 90 chunks using cluster functions 'Interactive' ...</span></span></code></pre>
-<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/waitForJobs.html">waitForJobs</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] TRUE</span></span></code></pre>
 <p>After jobs are finished, the results can be collected with
 <code><a href="../reference/reduceResultsList.html">reduceResultsDataTable()</a></code> where we directly extract the mean
 misclassification error:</p>
-<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reduce</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">res</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>mce <span class="op">=</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">results</span> <span class="op">=</span> <span class="fu"><a href="../reference/unwrap.html">unwrap</a></span><span class="op">(</span><span class="fu"><a href="../reference/reduceResultsList.html">reduceResultsDataTable</a></span><span class="op">(</span>fun <span class="op">=</span> <span class="va">reduce</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span></code></pre></div>
@@ -766,7 +868,7 @@ misclassification error:</p>
 <p>Next, we merge the results table with the table of job parameters
 using one of the join helpers (see <code><a href="../reference/JoinTables.html">?JoinTables</a></code>) provided by
 <code>batchtools</code> (here, we use an inner join):</p>
-<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pars</span> <span class="op">=</span> <span class="fu"><a href="../reference/unwrap.html">unwrap</a></span><span class="op">(</span><span class="fu"><a href="../reference/getJobTable.html">getJobPars</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">tab</span> <span class="op">=</span> <span class="fu"><a href="../reference/JoinTables.html">ijoin</a></span><span class="op">(</span><span class="va">pars</span>, <span class="va">results</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">tab</span><span class="op">)</span></span></code></pre></div>
@@ -784,7 +886,7 @@ using one of the join helpers (see <code><a href="../reference/JoinTables.html">
 package for this purpose. Here, we use <a href="https://cran.r-project.org/package=data.table" class="external-link"><code>data.table</code></a>
 to subset the table to jobs where the ratio is <code>0.67</code> and
 group by algorithm the algorithm hyperparameters:</p>
-<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tab</span><span class="op">[</span><span class="va">ratio</span> <span class="op">==</span> <span class="fl">0.67</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>mmce <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">mce</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"algorithm"</span>, <span class="st">"kernel"</span>, <span class="st">"epsilon"</span>, <span class="st">"ntree"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
 <pre><code><span><span class="co">##    algorithm     kernel epsilon ntree  mmce</span></span>
@@ -821,12 +923,12 @@ that you might be unable to catch missing variable declarations or
 missing package dependencies.</p>
 <p>By way of illustration here is a small example. First, we create a
 temporary registry.</p>
-<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/mlr-org/batchtools" class="external-link">batchtools</a></span><span class="op">)</span></span>
 <span><span class="va">reg</span> <span class="op">=</span> <span class="fu"><a href="../reference/makeRegistry.html">makeRegistry</a></span><span class="op">(</span>file.dir <span class="op">=</span> <span class="cn">NA</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p>Ten jobs are created, one will trow a warning and two of them will
 raise an exception.</p>
-<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">flakeyFunction</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">value</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="va">value</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="kw"><a href="https://rdrr.io/r/base/warning.html" class="external-link">warning</a></span><span class="op">(</span><span class="st">"Just a simple warning"</span><span class="op">)</span></span>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="va">value</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">9</span><span class="op">)</span><span class="op">)</span> <span class="kw"><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop</a></span><span class="op">(</span><span class="st">"Ooops."</span><span class="op">)</span></span>
@@ -835,34 +937,34 @@ raise an exception.</p>
 <span><span class="fu"><a href="../reference/batchMap.html">batchMap</a></span><span class="op">(</span><span class="va">flakeyFunction</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Adding 10 jobs ...</span></span></code></pre>
 <p>Now that the jobs are defined, we can test jobs independently:</p>
-<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb75"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/testJob.html">testJob</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## ### [bt]: Setting seed to 2 ...</span></span></code></pre>
 <pre><code><span><span class="co">## [1] 1</span></span></code></pre>
 <p>In this case, testing the job with ID = 1 provides the appropriate
 result but testing the job with ID = 2 leads to an error:</p>
-<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb78"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu"><a href="../reference/testJob.html">testJob</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## ### [bt]: Setting seed to 3 ...</span></span>
 <span><span class="co">## Error in (function (value)  : Ooops.</span></span></code></pre>
 <pre><code><span><span class="co">## [1] "Error in (function (value)  : Ooops.\n"</span></span></code></pre>
 <p>We ignore the error here, and just assume everything looks fine and
 submit all jobs.</p>
-<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb81"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/submitJobs.html">submitJobs</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Submitting 10 jobs in 10 chunks using cluster functions 'Interactive' ...</span></span></code></pre>
 <pre><code><span><span class="co">## Error in (function (value)  : Ooops.</span></span></code></pre>
 <pre><code><span><span class="co">## Warning in (function (value) : Just a simple warning</span></span></code></pre>
 <pre><code><span><span class="co">## Error in (function (value)  : Ooops.</span></span></code></pre>
-<div class="sourceCode" id="cb79"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb86"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/waitForJobs.html">waitForJobs</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] FALSE</span></span></code></pre>
 <p>After you have submitted jobs and suspect that something is going
 wrong, the first thing to do is to run <code><a href="../reference/getStatus.html">getStatus()</a></code> to
 display a summary of the current state of the system.</p>
-<div class="sourceCode" id="cb81"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-05 23:14:57:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 00:11:58:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>
@@ -874,14 +976,14 @@ display a summary of the current state of the system.</p>
 successfully. To get the IDs of all jobs that failed due to an error we
 can use <code><a href="../reference/findJobs.html">findErrors()</a></code> and to retrieve the actual error
 message, we can use <code><a href="../reference/getErrorMessages.html">getErrorMessages()</a></code>.</p>
-<div class="sourceCode" id="cb83"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb90"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/findJobs.html">findErrors</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Key: &lt;job.id&gt;</span></span>
 <span><span class="co">##    job.id</span></span>
 <span><span class="co">##     &lt;int&gt;</span></span>
 <span><span class="co">## 1:      2</span></span>
 <span><span class="co">## 2:      9</span></span></code></pre>
-<div class="sourceCode" id="cb85"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb92"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getErrorMessages.html">getErrorMessages</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Key: &lt;job.id&gt;</span></span>
 <span><span class="co">##    job.id terminated  error                              message</span></span>
@@ -891,7 +993,7 @@ message, we can use <code><a href="../reference/getErrorMessages.html">getErrorM
 <p>If we want to peek into the R log file of a job to see more context
 for the error we can use <code><a href="../reference/showLog.html">showLog()</a></code> which opens a pager or
 use <code><a href="../reference/showLog.html">getLog()</a></code> to get the log as character vector:</p>
-<div class="sourceCode" id="cb87"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb94"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fu"><a href="../reference/showLog.html">getLog</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fl">9</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "### [bt]: Memory measurement disabled"                           </span></span>
 <span><span class="co">## [2] "### [bt]: Starting job [batchtools job.id=9]"                    </span></span>
@@ -901,7 +1003,7 @@ use <code><a href="../reference/showLog.html">getLog()</a></code> to get the log
 <span><span class="co">## [6] "### [bt]: Calculation finished!"</span></span></code></pre>
 <p>You can also grep for messages (output suppressed in this vignette
 for technical reasons):</p>
-<div class="sourceCode" id="cb89"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb96"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/grepLogs.html">grepLogs</a></span><span class="op">(</span>pattern <span class="op">=</span> <span class="st">"simple"</span>, ignore.case <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -995,6 +1097,50 @@ simultaneously. This includes accessing the registry via a mount!
 Simultaneous access may lead to inconsistencies and missing
 results.</li>
 </ol>
+</div>
+</div>
+<div class="section level2">
+<h2 id="frequently-asked-questions">Frequently Asked Questions<a class="anchor" aria-label="anchor" href="#frequently-asked-questions"></a>
+</h2>
+<div class="section level3">
+<h3 id="how-do-i-pass-my-own-values-to-a-template">How do I pass my own values to a template?<a class="anchor" aria-label="anchor" href="#how-do-i-pass-my-own-values-to-a-template"></a>
+</h3>
+<p>Add them to <code>resources</code> in <code><a href="../reference/submitJobs.html">submitJobs()</a></code> or to
+<code>default.resources</code> in the configuration file, and read them
+in the template as <code>resources$&lt;name&gt;</code>. See <a href="#how-templates-are-processed">How templates are processed</a>. The
+same applies to activating a conda environment or loading environment
+modules, see <a href="#software-environments-conda-and-environment-modules">Software
+environments</a>.</p>
+</div>
+<div class="section level3">
+<h3 id="can-i-submit-jobs-from-inside-a-container">Can I submit jobs from inside a container?<a class="anchor" aria-label="anchor" href="#can-i-submit-jobs-from-inside-a-container"></a>
+</h3>
+<p>batchtools runs the scheduler’s command line tools (for Slurm:
+<code>sbatch</code>, <code>squeue</code> and <code>scancel</code>) from
+the R session that calls <code><a href="../reference/submitJobs.html">submitJobs()</a></code>, and later to list
+and kill jobs. If this R session runs inside a Singularity/Apptainer or
+Docker container, for example a <code>targets</code> pipeline started in
+a container, these commands must work inside the container. Otherwise
+you get errors such as “Listing of jobs failed (exit code 127) … command
+not found”. There are two options:</p>
+<ol style="list-style-type: decimal">
+<li>Make the scheduler client available in the container. For Slurm this
+means bind-mounting the binaries, their libraries, the Slurm
+configuration and the munge socket, and making your user known inside
+the container (e.g. <code>/etc/passwd</code>). The paths depend on the
+site, so ask your administrators.</li>
+<li>Run the commands on a host outside the container.
+<code><a href="../reference/makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm()</a></code> and
+<code><a href="../reference/makeClusterFunctionsSGE.html">makeClusterFunctionsSGE()</a></code> accept a <code>nodename</code>,
+and all scheduler commands are then sent via <code>ssh</code> to that
+host. This needs an <code>ssh</code> client in the container,
+passwordless authentication and a <code>file.dir</code> that is
+reachable under the same path on both sides.</li>
+</ol>
+<p>The job itself runs whatever the template says on the compute node,
+outside of your container. If R and your packages only exist in the
+image, start R through the container in the template,
+e.g. <code>apptainer exec image.sif Rscript -e 'batchtools::doJobCollection("&lt;%= uri %&gt;")'</code>.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

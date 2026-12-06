@@ -28,6 +28,18 @@
 - Fixed `Worker` (used by
   [`makeClusterFunctionsSSH()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSSH.md))
   failing on registry paths containing spaces.
+- Documented how templates are processed and how to pass arbitrary
+  values, conda environments or environment modules via `resources`
+  ([\#30](https://github.com/mlr-org/batchtools/issues/30),
+  [\#181](https://github.com/mlr-org/batchtools/issues/181),
+  [\#291](https://github.com/mlr-org/batchtools/issues/291)).
+- The vignette now shows parameter grids with comparable seeds via
+  [`batchMap()`](https://batchtools.mlr-org.com/reference/batchMap.md)
+  and
+  [`makeExperimentRegistry()`](https://batchtools.mlr-org.com/reference/makeExperimentRegistry.md)
+  ([\#132](https://github.com/mlr-org/batchtools/issues/132)), and
+  explains submitting jobs from inside a container
+  ([\#294](https://github.com/mlr-org/batchtools/issues/294)).
 - The vignette and
   [`?makeRegistry`](https://batchtools.mlr-org.com/reference/makeRegistry.md)
   now explain that temporary registries (`file.dir = NA`) are only
