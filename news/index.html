@@ -74,6 +74,8 @@
 <li>
 <code><a href="../reference/showLog.html">getLog()</a></code> gains argument <code>missing.as.empty</code> to return an empty character vector instead of an error if the log file is missing (<a href="https://github.com/mlr-org/batchtools/issues/239" class="external-link">#239</a>).</li>
 <li>Fixed <code><a href="../reference/showLog.html">getLog()</a></code> and <code><a href="../reference/showLog.html">showLog()</a></code> failing with “cannot open the connection” instead of reporting a missing log file if <code>fs.latency</code> is 0.</li>
+<li>
+<code><a href="../reference/testJob.html">testJob()</a></code> no longer replaces an error handler set via <code>options(error = )</code> in interactive sessions, so e.g. <code>options(error = recover)</code> drops into the debugger (<a href="https://github.com/mlr-org/batchtools/issues/289" class="external-link">#289</a>, <a href="https://github.com/mlr-org/batchtools/issues/302" class="external-link">#302</a>). Job logs on compute nodes still contain a traceback as before.</li>
 <li>RDS files in the registry are now written to a temporary file and renamed, so the R session that submits the jobs never reads a partially written file on network file systems. <code><a href="../reference/sweepRegistry.html">sweepRegistry()</a></code> removes temporary files left by interrupted writes (<a href="https://github.com/mlr-org/batchtools/issues/317" class="external-link">#317</a>, <a href="https://github.com/mlr-org/batchtools/issues/316" class="external-link">#316</a>, <a href="https://github.com/HenrikBengtsson" class="external-link">@HenrikBengtsson</a>).</li>
 </ul></div>
     <div class="section level2">

@@ -97,6 +97,13 @@
   [`showLog()`](https://batchtools.mlr-org.com/reference/showLog.md)
   failing with “cannot open the connection” instead of reporting a
   missing log file if `fs.latency` is 0.
+- [`testJob()`](https://batchtools.mlr-org.com/reference/testJob.md) no
+  longer replaces an error handler set via `options(error = )` in
+  interactive sessions, so e.g. `options(error = recover)` drops into
+  the debugger
+  ([\#289](https://github.com/mlr-org/batchtools/issues/289),
+  [\#302](https://github.com/mlr-org/batchtools/issues/302)). Job logs
+  on compute nodes still contain a traceback as before.
 - RDS files in the registry are now written to a temporary file and
   renamed, so the R session that submits the jobs never reads a
   partially written file on network file systems.
