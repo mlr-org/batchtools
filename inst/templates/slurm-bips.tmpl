@@ -52,7 +52,8 @@
 ##   - Default QoS is "medium" (1 day) if nothing is specified.
 ## A walltime from default.resources counts as set, pass walltime = NULL to use the limit of an explicit qos.
 ##
-## gpus [integer(1)]:         Number of GPUs requested (1-2).
+## gpus [integer(1)]:         Number of GPUs requested (1-2). Selects partition "gpu"
+##                            unless another partition than "compute" is requested.
 ## qos [character(1)]:        Quality of Service level: "short" (1h), "medium" (1d),
 ##                            "long" (7d), or "extended" (20d). Note: "interactive"
 ##                            is not allowed for batch jobs.
@@ -60,7 +61,8 @@
 ##                            Supports Slurm time formats: "YYYY-MM-DD[THH:MM]",
 ##                            "tomorrow", "tomorrow07:30", "now+6hours",
 ##                            "midnight", "noon", "teatime" (4PM), etc.
-## partition [character(1)]:  Partition to submit to (default: compute).
+## partition [character(1)]:  Partition to submit to (default: compute). Request "gpu"
+##                            without gpus to use the large memory of the GPU node.
 ## nodelist [character(1)]:   Specific node(s) to run on, e.g. "node01" or "node[11-12]".
 ##                            Useful for testing specific node configurations.
 ## exclude [character(1)]:    Node(s) to exclude, e.g. "node01" or "node[01-10]".
@@ -106,8 +108,14 @@ if (!is.null(mem_per_cpu)) {
   checkmate::assert_int(mem_per_cpu, lower = 100L, .var.name = "resources$mem_per_cpu")
 }
 
+partition = resources$partition
+if (!is.null(partition)) {
+  checkmate::assert_string(partition, .var.name = "resources$partition")
+}
 if (!is.null(resources$gpus)) {
   checkmate::assert_int(resources$gpus, lower = 1L, upper = 2L, .var.name = "resources$gpus")
+  # GPUs only exist in partition gpu, and "compute" usually comes from default.resources
+  if (is.null(partition) || partition == "compute") partition = "gpu"
 }
 
 # passed on as is, Slurm accepts many formats, see https://slurm.schedmd.com/sbatch.html#OPT_deadline
@@ -188,7 +196,7 @@ if (!is.null(resources$array.throttle)) {
 <%= if (!is.null(resources$gpus)) sprintf("#SBATCH --gpus=%i", as.integer(resources$gpus)) %>
 <%= if (!is.null(resources$deadline)) sprintf("#SBATCH --deadline='%s'", resources$deadline) %>
 <%= if (!is.null(resources$comment)) sprintf("#SBATCH --comment='%s'", resources$comment) %>
-<%= if (!is.null(resources$partition)) sprintf("#SBATCH --partition='%s'", resources$partition) %>
+<%= if (!is.null(partition)) sprintf("#SBATCH --partition='%s'", partition) %>
 <%= if (!is.null(resources$nice)) sprintf("#SBATCH --nice=%i", as.integer(resources$nice)) %>
 <%= if (isTRUE(resources$exclusive)) "#SBATCH --exclusive" %>
 <%= if (array.jobs) sprintf("#SBATCH --array=1-%i%s", nrow(jobs), if (is.null(resources$array.throttle)) "" else sprintf("%%%i", as.integer(resources$array.throttle))) %>

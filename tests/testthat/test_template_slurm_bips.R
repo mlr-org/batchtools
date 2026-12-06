@@ -35,3 +35,11 @@ test_that("slurm-bips template throttles array jobs", {
   expect_true("#SBATCH --array=1-3%2" %in% brewBips(list(array.throttle = 2L), ids = 1:3, array.jobs = TRUE))
   expect_false(any(grepl("--array", brewBips(list(array.throttle = 2L)), fixed = TRUE)))
 })
+
+test_that("slurm-bips template selects the GPU partition", {
+  expect_true("#SBATCH --partition='gpu'" %in% brewBips(list(gpus = 1L, partition = "compute")))
+  expect_true("#SBATCH --partition='gpu'" %in% brewBips(list(gpus = 1L)))
+  lines = brewBips(list(partition = "gpu"))
+  expect_true("#SBATCH --partition='gpu'" %in% lines)
+  expect_false(any(grepl("--gpus", lines, fixed = TRUE)))
+})
