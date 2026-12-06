@@ -28,14 +28,9 @@ doJobCollection = function(jc, output = NULL) {
 
 #' @export
 doJobCollection.character = function(jc, output = NULL) {
+  # the files are kept, so requeued jobs can read them again (#280), sweepRegistry() removes them
   obj = readRDS(jc)
   force(obj)
-  if (!batchtools$debug && !obj$array.jobs) {
-    fs::file_delete(jc)
-    job = fs::path_ext_set(jc, "job")
-    if (fs::file_exists(job))
-      fs::file_delete(job)
-  }
   doJobCollection.JobCollection(obj, output = output)
 }
 
