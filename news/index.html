@@ -82,6 +82,7 @@
 <li>Fixed the example templates for Slurm, SGE, LSF and OpenLava writing the <code>OMP_NUM_THREADS</code>, <code>OPENBLAS_NUM_THREADS</code> and <code>MKL_NUM_THREADS</code> exports and the <code>Rscript</code> call onto one line if <code>omp.threads</code> or <code>blas.threads</code> was set, so R never started and the job expired.</li>
 <li>
 <code><a href="../reference/cfBrewTemplate.html">cfBrewTemplate()</a></code> now stops with an error if the brewed job file is empty, which happens if an object in the global environment such as <code>eval</code> shadows a base function that brew uses (<a href="https://github.com/mlr-org/batchtools/issues/275" class="external-link">#275</a>).</li>
+<li>New example template <code>slurm-bips.tmpl</code>, a larger Slurm template that validates resources, derives the QoS from the walltime and supports throttling array jobs via the resource <code>array.throttle</code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.18" id="batchtools-0918">batchtools 0.9.18<a class="anchor" aria-label="anchor" href="#batchtools-0918"></a></h2><p class="text-muted">CRAN release: 2025-08-20</p>

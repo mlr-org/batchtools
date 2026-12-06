@@ -134,11 +134,14 @@ the top of the template:
 
     <% stopifnot(is.numeric(resources$walltime), resources$walltime > 0) -%>
 
-Because of a [bug in brew](https://github.com/gregfrog/brew/issues/4),
-an object in your global environment that is named like a base function,
-such as `eval`, breaks brewing and leaves the job file empty. batchtools
-then stops with an error, and renaming or removing the object fixes it
-(#275).
+The shipped `slurm-bips.tmpl` is a larger example from a production
+cluster. It checks resources with clear error messages, derives the QoS
+from the walltime, accepts the walltime in several units and supports
+throttling array jobs. Because of a [bug in
+brew](https://github.com/gregfrog/brew/issues/4), an object in your
+global environment that is named like a base function, such as `eval`,
+breaks brewing and leaves the job file empty. batchtools then stops with
+an error, and renaming or removing the object fixes it (#275).
 
 #### Software environments: conda and environment modules
 
@@ -471,7 +474,7 @@ submitted jobs can be checked with
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-06 17:40:55:
+    ## Status for 10 jobs at 2026-12-06 17:48:27:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -1063,7 +1066,7 @@ to display a summary of the current state of the system.
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-06 17:40:58:
+    ## Status for 10 jobs at 2026-12-06 17:48:30:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)

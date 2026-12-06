@@ -130,6 +130,9 @@
   if an object in the global environment such as `eval` shadows a base
   function that brew uses
   ([\#275](https://github.com/mlr-org/batchtools/issues/275)).
+- New example template `slurm-bips.tmpl`, a larger Slurm template that
+  validates resources, derives the QoS from the walltime and supports
+  throttling array jobs via the resource `array.throttle`.
 
 ## batchtools 0.9.18
 
