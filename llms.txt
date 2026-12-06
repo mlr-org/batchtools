@@ -44,7 +44,8 @@ pak::pak("mlr-org/batchtools")
 ```
 
 Next, you need to setup `batchtools` for your HPC (it will run
-sequentially otherwise). See the
+sequentially otherwise).  
+See the
 [vignette](https://batchtools.mlr-org.com/articles/batchtools.html) for
 instructions.
 
@@ -91,20 +92,18 @@ contains a section comparing the packages.
 Please cite the [JOSS paper](https://doi.org/10.21105/joss.00135) using
 the following BibTeX entry:
 
-``` R
-@article{,
-  doi = {10.21105/joss.00135},
-  url = {https://doi.org/10.21105/joss.00135},
-  year  = {2017},
-  month = {feb},
-  publisher = {The Open Journal},
-  volume = {2},
-  number = {10},
-  author = {Michel Lang and Bernd Bischl and Dirk Surmann},
-  title = {batchtools: Tools for R to work on batch systems},
-  journal = {The Journal of Open Source Software}
-}
-```
+    @article{,
+      doi = {10.21105/joss.00135},
+      url = {https://doi.org/10.21105/joss.00135},
+      year  = {2017},
+      month = {feb},
+      publisher = {The Open Journal},
+      volume = {2},
+      number = {10},
+      author = {Michel Lang and Bernd Bischl and Dirk Surmann},
+      title = {batchtools: Tools for R to work on batch systems},
+      journal = {The Journal of Open Source Software}
+    }
 
 ## Related Software
 
