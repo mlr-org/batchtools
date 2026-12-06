@@ -51,7 +51,8 @@ loadRegistry = function(file.dir, work.dir = NULL, conf.file = findConfFile(), m
     info(stri_paste(
         "Reading registry in read-only mode.",
         "You can inspect results and errors, but cannot add, remove, submit or alter jobs in any way.",
-        "If you need write-access, re-load the registry with `loadRegistry([...], writeable = TRUE)`."
+        "If you need write-access, re-load the registry with `loadRegistry([...], writeable = TRUE)`.",
+        sep = " "
     ))
   file.dir = fs::path_abs(file.dir)
   reg = readRegistry(file.dir)
