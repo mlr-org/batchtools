@@ -546,7 +546,7 @@ and for the maximum memory requirements are set. The progress of the
 submitted jobs can be checked with <code><a href="../reference/getStatus.html">getStatus()</a></code>.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 16:33:03:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 17:05:49:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>
@@ -964,7 +964,7 @@ wrong, the first thing to do is to run <code><a href="../reference/getStatus.htm
 display a summary of the current state of the system.</p>
 <div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 16:33:07:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 17:05:53:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>
@@ -1141,6 +1141,45 @@ reachable under the same path on both sides.</li>
 outside of your container. If R and your packages only exist in the
 image, start R through the container in the template,
 e.g. <code>apptainer exec image.sif Rscript -e 'batchtools::doJobCollection("&lt;%= uri %&gt;")'</code>.</p>
+</div>
+<div class="section level3">
+<h3 id="why-does-batchmappkgfun-----fail-with-there-is-no-package-called-pkg">Why does <code>batchMap(pkg::fun, ...)</code> fail with “there is no
+package called ‘pkg’”?<a class="anchor" aria-label="anchor" href="#why-does-batchmappkgfun-----fail-with-there-is-no-package-called-pkg"></a>
+</h3>
+<p><code>pkg::fun</code> is an ordinary R expression, and R evaluates it
+in the R session that submits the jobs as soon as
+<code><a href="../reference/batchMap.html">batchMap()</a></code> uses its argument. This loads the namespace of
+<code>pkg</code>, so the call fails if <code>pkg</code> is only
+installed on the compute nodes, e.g. inside a container (see <a href="#can-i-submit-jobs-from-inside-a-container">Can I submit jobs from
+inside a container?</a>). Wrap the call in a function, so that
+<code>pkg::fun</code> is only looked up when the job runs on the
+node:</p>
+<div class="sourceCode" id="cb97"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">f</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">...</span><span class="op">)</span> <span class="fu">pkg</span><span class="fu">::</span><span class="fu">fun</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/batchMap.html">batchMap</a></span><span class="op">(</span><span class="va">f</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span></span></code></pre></div>
+<p>Results are loaded into the submitting session, e.g. by
+<code><a href="../reference/loadResult.html">loadResult()</a></code> or <code><a href="../reference/reduceResultsList.html">reduceResultsList()</a></code>. If they
+contain objects from <code>pkg</code>, such as fitted models, reading or
+using them may need <code>pkg</code> there as well. Return plain values
+such as numbers or data frames from the job to avoid this.</p>
+</div>
+<div class="section level3">
+<h3 id="how-do-i-limit-how-many-tasks-of-a-slurm-array-job-run-at-once">How do I limit how many tasks of a Slurm array job run at once?<a class="anchor" aria-label="anchor" href="#how-do-i-limit-how-many-tasks-of-a-slurm-array-job-run-at-once"></a>
+</h3>
+<p>With <code>max.concurrent.jobs</code> (set in the configuration file
+or as a resource), <code><a href="../reference/submitJobs.html">submitJobs()</a></code> waits before submitting the
+next chunk until fewer than that many jobs of the registry are queued or
+running. If chunks are submitted as array jobs
+(<code>chunks.as.arrayjobs = TRUE</code>), each chunk is a single
+submission, so a chunk of 1000 jobs is submitted at once and all its
+tasks may run at the same time. To throttle the tasks within an array,
+use Slurm’s <code>--array=1-N%K</code> syntax. Copy your template
+(e.g. <code>slurm-simple.tmpl</code>) and replace its
+<code>--array</code> line with one that reads a custom resource:</p>
+<pre><code>&lt;%= if (array.jobs) sprintf("#SBATCH --array=1-%i%s", nrow(jobs), if (is.null(resources$array.throttle)) "" else paste0("%", resources$array.throttle)) else "" %&gt;</code></pre>
+<p>Then
+<code>submitJobs(resources = list(chunks.as.arrayjobs = TRUE, array.throttle = 50))</code>
+runs at most 50 tasks of each array at the same time.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

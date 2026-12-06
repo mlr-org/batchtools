@@ -75,6 +75,11 @@
   [`?submitJobs`](https://batchtools.mlr-org.com/reference/submitJobs.md),
   which was listed as `clusters`
   ([\#297](https://github.com/mlr-org/batchtools/issues/297)).
+- The vignette FAQ now explains why `batchMap(pkg::fun)` needs `pkg` in
+  the R session that submits the jobs, and how to throttle tasks within
+  a Slurm array job, which `max.concurrent.jobs` does not limit
+  ([\#298](https://github.com/mlr-org/batchtools/issues/298),
+  [\#198](https://github.com/mlr-org/batchtools/issues/198)).
 - [`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
   now warns if the registry is in
   [`tempdir()`](https://rdrr.io/r/base/tempfile.html) and the cluster

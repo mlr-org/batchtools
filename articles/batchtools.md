@@ -465,7 +465,7 @@ submitted jobs can be checked with
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-06 16:33:03:
+    ## Status for 10 jobs at 2026-12-06 17:05:49:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -1057,7 +1057,7 @@ to display a summary of the current state of the system.
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-06 16:33:07:
+    ## Status for 10 jobs at 2026-12-06 17:05:53:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -1286,3 +1286,48 @@ The job itself runs whatever the template says on the compute node,
 outside of your container. If R and your packages only exist in the
 image, start R through the container in the template,
 e.g. `apptainer exec image.sif Rscript -e 'batchtools::doJobCollection("<%= uri %>")'`.
+
+### Why does `batchMap(pkg::fun, ...)` fail with “there is no package called ‘pkg’”?
+
+`pkg::fun` is an ordinary R expression, and R evaluates it in the R
+session that submits the jobs as soon as
+[`batchMap()`](https://batchtools.mlr-org.com/reference/batchMap.md)
+uses its argument. This loads the namespace of `pkg`, so the call fails
+if `pkg` is only installed on the compute nodes, e.g. inside a container
+(see [Can I submit jobs from inside a
+container?](#can-i-submit-jobs-from-inside-a-container)). Wrap the call
+in a function, so that `pkg::fun` is only looked up when the job runs on
+the node:
+
+``` r
+
+f = function(...) pkg::fun(...)
+batchMap(f, 1:10)
+```
+
+Results are loaded into the submitting session, e.g. by
+[`loadResult()`](https://batchtools.mlr-org.com/reference/loadResult.md)
+or
+[`reduceResultsList()`](https://batchtools.mlr-org.com/reference/reduceResultsList.md).
+If they contain objects from `pkg`, such as fitted models, reading or
+using them may need `pkg` there as well. Return plain values such as
+numbers or data frames from the job to avoid this.
+
+### How do I limit how many tasks of a Slurm array job run at once?
+
+With `max.concurrent.jobs` (set in the configuration file or as a
+resource),
+[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
+waits before submitting the next chunk until fewer than that many jobs
+of the registry are queued or running. If chunks are submitted as array
+jobs (`chunks.as.arrayjobs = TRUE`), each chunk is a single submission,
+so a chunk of 1000 jobs is submitted at once and all its tasks may run
+at the same time. To throttle the tasks within an array, use Slurm’s
+`--array=1-N%K` syntax. Copy your template (e.g. `slurm-simple.tmpl`)
+and replace its `--array` line with one that reads a custom resource:
+
+    <%= if (array.jobs) sprintf("#SBATCH --array=1-%i%s", nrow(jobs), if (is.null(resources$array.throttle)) "" else paste0("%", resources$array.throttle)) else "" %>
+
+Then
+`submitJobs(resources = list(chunks.as.arrayjobs = TRUE, array.throttle = 50))`
+runs at most 50 tasks of each array at the same time.
