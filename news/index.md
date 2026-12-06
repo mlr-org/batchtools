@@ -8,6 +8,10 @@
   again ([\#280](https://github.com/mlr-org/batchtools/issues/280)).
   They take disk space until you run
   [`sweepRegistry()`](https://batchtools.mlr-org.com/reference/sweepRegistry.md).
+- `batchtools` now explicitly requires `R >= 4.1.0` instead of
+  `R >= 3.0.0`, which spells out what was implicitly the case anyway due
+  to imports with a higher dependency floor (see
+  [\#332](https://github.com/mlr-org/batchtools/issues/332)).
 - New
   [`makeClusterFunctionsHyperQueue()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsHyperQueue.md)
   to submit jobs via the HyperQueue meta-scheduler
