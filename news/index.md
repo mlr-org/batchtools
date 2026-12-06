@@ -117,6 +117,14 @@
   ([\#317](https://github.com/mlr-org/batchtools/issues/317),
   [\#316](https://github.com/mlr-org/batchtools/issues/316),
   [@HenrikBengtsson](https://github.com/HenrikBengtsson)).
+- The example templates for Slurm, SGE, LSF and OpenLava now stop with a
+  clear error if a required resource like `walltime` is not set, instead
+  of writing an empty directive that the scheduler rejects
+  ([\#228](https://github.com/mlr-org/batchtools/issues/228)).
+- Fixed the example templates for Slurm, SGE, LSF and OpenLava writing
+  the `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS`
+  exports and the `Rscript` call onto one line if `omp.threads` or
+  `blas.threads` was set, so R never started and the job expired.
 - [`cfBrewTemplate()`](https://batchtools.mlr-org.com/reference/cfBrewTemplate.md)
   now stops with an error if the brewed job file is empty, which happens
   if an object in the global environment such as `eval` shadows a base
