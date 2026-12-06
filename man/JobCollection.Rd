@@ -58,7 +58,7 @@ ls(jc)
 jc$resources
 }
 \seealso{
-Other JobCollection: 
-\code{\link{doJobCollection}()}
+Other JobCollection:
+\code{\link[=doJobCollection]{doJobCollection()}}
 }
 \concept{JobCollection}

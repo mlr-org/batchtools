@@ -41,12 +41,12 @@ Use this function in your implementation of \code{\link{makeClusterFunctions}} t
 value for the \code{submitJob} function.
 }
 \seealso{
-Other ClusterFunctionsHelper: 
-\code{\link{cfBrewTemplate}()},
-\code{\link{cfHandleUnknownSubmitError}()},
-\code{\link{cfKillJob}()},
-\code{\link{cfReadBrewTemplate}()},
-\code{\link{makeClusterFunctions}()},
-\code{\link{runOSCommand}()}
+Other ClusterFunctionsHelper:
+\code{\link[=cfBrewTemplate]{cfBrewTemplate()}},
+\code{\link[=cfHandleUnknownSubmitError]{cfHandleUnknownSubmitError()}},
+\code{\link[=cfKillJob]{cfKillJob()}},
+\code{\link[=cfReadBrewTemplate]{cfReadBrewTemplate()}},
+\code{\link[=makeClusterFunctions]{makeClusterFunctions()}},
+\code{\link[=runOSCommand]{runOSCommand()}}
 }
 \concept{ClusterFunctionsHelper}

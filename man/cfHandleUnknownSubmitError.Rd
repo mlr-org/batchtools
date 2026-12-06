@@ -27,12 +27,12 @@ Simply constructs a \code{\link{SubmitJobResult}} object with status code 101, N
 an informative error message containing the output of the OS command in \code{output}.
 }
 \seealso{
-Other ClusterFunctionsHelper: 
-\code{\link{cfBrewTemplate}()},
-\code{\link{cfKillJob}()},
-\code{\link{cfReadBrewTemplate}()},
-\code{\link{makeClusterFunctions}()},
-\code{\link{makeSubmitJobResult}()},
-\code{\link{runOSCommand}()}
+Other ClusterFunctionsHelper:
+\code{\link[=cfBrewTemplate]{cfBrewTemplate()}},
+\code{\link[=cfKillJob]{cfKillJob()}},
+\code{\link[=cfReadBrewTemplate]{cfReadBrewTemplate()}},
+\code{\link[=makeClusterFunctions]{makeClusterFunctions()}},
+\code{\link[=makeSubmitJobResult]{makeSubmitJobResult()}},
+\code{\link[=runOSCommand]{runOSCommand()}}
 }
 \concept{ClusterFunctionsHelper}

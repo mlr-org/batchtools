@@ -28,12 +28,12 @@ The file is stored at the same place as the corresponding job file in the \dQuot
 of your files directory.
 }
 \seealso{
-Other ClusterFunctionsHelper: 
-\code{\link{cfHandleUnknownSubmitError}()},
-\code{\link{cfKillJob}()},
-\code{\link{cfReadBrewTemplate}()},
-\code{\link{makeClusterFunctions}()},
-\code{\link{makeSubmitJobResult}()},
-\code{\link{runOSCommand}()}
+Other ClusterFunctionsHelper:
+\code{\link[=cfHandleUnknownSubmitError]{cfHandleUnknownSubmitError()}},
+\code{\link[=cfKillJob]{cfKillJob()}},
+\code{\link[=cfReadBrewTemplate]{cfReadBrewTemplate()}},
+\code{\link[=makeClusterFunctions]{makeClusterFunctions()}},
+\code{\link[=makeSubmitJobResult]{makeSubmitJobResult()}},
+\code{\link[=runOSCommand]{runOSCommand()}}
 }
 \concept{ClusterFunctionsHelper}

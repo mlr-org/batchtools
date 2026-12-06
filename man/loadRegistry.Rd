@@ -23,7 +23,12 @@ loadRegistry(
   This way, you can create disposable registries for \code{\link{btlapply}} or examples.
   By default, the temporary directory \code{\link[base]{tempdir}()} will be used.
   If you want to use another directory, e.g. a directory which is shared between nodes,
-  you can set it in your configuration file by setting the variable \code{temp.dir}.}
+  you can set it in your configuration file by setting the variable \code{temp.dir}.
+
+  When jobs run on other machines (e.g., with Slurm, SGE, LSF or TORQUE), the \code{file.dir} must be
+  on a file system shared with the compute nodes, e.g. in your home directory on most clusters.
+  The default \code{\link[base]{tempdir}()} is usually local to the submitting machine,
+  so the jobs cannot access the registry and are reported as expired.}
 
 \item{work.dir}{[\code{character(1)}]\cr
   Working directory for R process for running jobs.
@@ -67,6 +72,19 @@ Loads the registry in read-write mode. Default is \code{FALSE}.}
 \description{
 Loads a registry from its \code{file.dir}.
 
+Objects previously exported with \code{\link{batchExport}} are automatically
+loaded into the global environment when the registry is loaded. Existing
+objects with the same names may be overwritten.
+
+The configuration file specified by \code{conf.file} is sourced each time
+the registry is loaded. This also reloads the cluster functions configured
+there, so changes to the configuration or to a referenced scheduler template
+can be applied by calling \code{loadRegistry()} again instead of recreating
+the registry.
+
+Only jobs submitted with \code{\link{submitJobs}} after reloading the registry
+use the updated configuration. Jobs that have already been submitted or
+queued are not affected.
 Multiple R sessions accessing the same registry simultaneously can lead to database inconsistencies.
 This is especially dangerous if the same \code{file.dir} is accessed from multiple machines, e.g. via a mount.
 
@@ -82,13 +100,13 @@ Thus, set to \code{writeable} to \code{TRUE} if and only if you are absolutely s
 If you need write access, load the registry with \code{writeable} set to \code{TRUE}.
 }
 \seealso{
-Other Registry: 
-\code{\link{clearRegistry}()},
-\code{\link{getDefaultRegistry}()},
-\code{\link{makeRegistry}()},
-\code{\link{removeRegistry}()},
-\code{\link{saveRegistry}()},
-\code{\link{sweepRegistry}()},
-\code{\link{syncRegistry}()}
+Other Registry:
+\code{\link[=clearRegistry]{clearRegistry()}},
+\code{\link[=getDefaultRegistry]{getDefaultRegistry()}},
+\code{\link[=makeRegistry]{makeRegistry()}},
+\code{\link[=removeRegistry]{removeRegistry()}},
+\code{\link[=saveRegistry]{saveRegistry()}},
+\code{\link[=sweepRegistry]{sweepRegistry()}},
+\code{\link[=syncRegistry]{syncRegistry()}}
 }
 \concept{Registry}

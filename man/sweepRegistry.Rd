@@ -17,13 +17,13 @@ This function checks the registry for consistency and removes obsolete files
 and redundant data base entries.
 }
 \seealso{
-Other Registry: 
-\code{\link{clearRegistry}()},
-\code{\link{getDefaultRegistry}()},
-\code{\link{loadRegistry}()},
-\code{\link{makeRegistry}()},
-\code{\link{removeRegistry}()},
-\code{\link{saveRegistry}()},
-\code{\link{syncRegistry}()}
+Other Registry:
+\code{\link[=clearRegistry]{clearRegistry()}},
+\code{\link[=getDefaultRegistry]{getDefaultRegistry()}},
+\code{\link[=loadRegistry]{loadRegistry()}},
+\code{\link[=makeRegistry]{makeRegistry()}},
+\code{\link[=removeRegistry]{removeRegistry()}},
+\code{\link[=saveRegistry]{saveRegistry()}},
+\code{\link[=syncRegistry]{syncRegistry()}}
 }
 \concept{Registry}
