@@ -117,6 +117,11 @@
   ([\#317](https://github.com/mlr-org/batchtools/issues/317),
   [\#316](https://github.com/mlr-org/batchtools/issues/316),
   [@HenrikBengtsson](https://github.com/HenrikBengtsson)).
+- [`cfBrewTemplate()`](https://batchtools.mlr-org.com/reference/cfBrewTemplate.md)
+  now stops with an error if the brewed job file is empty, which happens
+  if an object in the global environment such as `eval` shadows a base
+  function that brew uses
+  ([\#275](https://github.com/mlr-org/batchtools/issues/275)).
 
 ## batchtools 0.9.18
 

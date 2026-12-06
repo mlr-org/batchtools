@@ -189,6 +189,11 @@ where they often prevent R from starting, so the job is listed as
 expired without an error message. It can therefore help to validate
 resources at the top of the template:</p>
 <pre><code>&lt;% stopifnot(is.numeric(resources$walltime), resources$walltime &gt; 0) -%&gt;</code></pre>
+<p>Because of a <a href="https://github.com/gregfrog/brew/issues/4" class="external-link">bug
+in brew</a>, an object in your global environment that is named like a
+base function, such as <code>eval</code>, breaks brewing and leaves the
+job file empty. batchtools then stops with an error, and renaming or
+removing the object fixes it (#275).</p>
 </div>
 <div class="section level4">
 <h4 id="software-environments-conda-and-environment-modules">Software environments: conda and environment modules<a class="anchor" aria-label="anchor" href="#software-environments-conda-and-environment-modules"></a>
@@ -546,7 +551,7 @@ and for the maximum memory requirements are set. The progress of the
 submitted jobs can be checked with <code><a href="../reference/getStatus.html">getStatus()</a></code>.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 17:05:49:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 17:09:08:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>
@@ -964,7 +969,7 @@ wrong, the first thing to do is to run <code><a href="../reference/getStatus.htm
 display a summary of the current state of the system.</p>
 <div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 17:05:53:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 17:09:11:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>
