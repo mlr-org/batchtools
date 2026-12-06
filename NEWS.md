@@ -2,6 +2,7 @@
 
 * Behavior change: job collection files (`jobs/*.rds`) and job scripts (`jobs/*.job`) are no longer deleted when a job starts, so jobs requeued by the scheduler (e.g. Slurm after a node failure) can start again (#280).
   They take disk space until you run `sweepRegistry()`.
+* `batchtools` now explicitly requires `R >= 4.1.0` instead of `R >= 3.0.0`, which spells out what was implicitly the case anyway due to imports with a higher dependency floor (see #332). 
 * New `makeClusterFunctionsHyperQueue()` to submit jobs via the HyperQueue meta-scheduler (#322, @be-marc).
 * Fixed a bug in `Worker` initialization where the script path was not assigned for remote SSH hosts, causing `runOSCommand()` to fail with NULL argument.
 * Fixed a faulty length check on the output of `docker` in the `submitJob()` of `ClusterFunctionsDocker` (#328, @sims1253).
