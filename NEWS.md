@@ -15,6 +15,7 @@
 * The vignette now shows parameter grids with comparable seeds via `batchMap()` and `makeExperimentRegistry()` (#132), and explains submitting jobs from inside a container (#294).
 * The vignette and `?makeRegistry` now explain that temporary registries (`file.dir = NA`) are only suitable for local backends: on a cluster, the registry must be on a file system shared with the compute nodes (#237).
 * Fixed documentation of the Slurm resource `cluster` in `?submitJobs`, which was listed as `clusters` (#297).
+* The vignette FAQ now explains why `batchMap(pkg::fun)` needs `pkg` in the R session that submits the jobs, and how to throttle tasks within a Slurm array job, which `max.concurrent.jobs` does not limit (#298, #198).
 * `submitJobs()` now warns if the registry is in `tempdir()` and the cluster functions are LSF, OpenLava, SGE, Slurm or TORQUE, as the compute nodes usually cannot access it (#237).
 * Fixed `testJob(external = TRUE)` failing if the global environment contains an object named like a base function brew relies on, e.g. `eval` (#275).
 * The "Work dir does not exist" error now includes the missing directory and the node name (#260).
@@ -26,6 +27,7 @@
   `sweepRegistry()` removes temporary files left by interrupted writes (#317, #316, @HenrikBengtsson).
 * The example templates for Slurm, SGE, LSF and OpenLava now stop with a clear error if a required resource like `walltime` is not set, instead of writing an empty directive that the scheduler rejects (#228).
 * Fixed the example templates for Slurm, SGE, LSF and OpenLava writing the `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` exports and the `Rscript` call onto one line if `omp.threads` or `blas.threads` was set, so R never started and the job expired.
+* `cfBrewTemplate()` now stops with an error if the brewed job file is empty, which happens if an object in the global environment such as `eval` shadows a base function that brew uses (#275).
 
 # batchtools 0.9.18
 

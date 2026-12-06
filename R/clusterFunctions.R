@@ -193,6 +193,9 @@ cfBrewTemplate = function(reg, text, jc) {
     stopf("Error brewing template: %s", if (inherits(cond, "condition")) conditionMessage(cond) else as.character(z))
   }
   waitForFile(outfile, reg$cluster.functions$fs.latency)
+  # brew evaluates in a child of globalenv(), so a user object like `eval` silently empties the output (#275)
+  if (fs::file_size(outfile) == 0)
+    stopf("Brewing the template produced an empty job file. An object in the global environment named like a base function, e.g. 'eval', can cause this (see https://github.com/mlr-org/batchtools/issues/275). Rename or remove it.")
   return(outfile)
 }
 
