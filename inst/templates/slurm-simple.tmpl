@@ -47,9 +47,9 @@ log.file = fs::path_expand(log.file)
 ## Export value of DEBUGME environemnt var to slave
 export DEBUGME=<%= Sys.getenv("DEBUGME") %>
 
-<%= sprintf("export OMP_NUM_THREADS=%i", resources$omp.threads) -%>
-<%= sprintf("export OPENBLAS_NUM_THREADS=%i", resources$blas.threads) -%>
-<%= sprintf("export MKL_NUM_THREADS=%i", resources$blas.threads) -%>
+<%= sprintf("export OMP_NUM_THREADS=%i", resources$omp.threads) %>
+<%= sprintf("export OPENBLAS_NUM_THREADS=%i", resources$blas.threads) %>
+<%= sprintf("export MKL_NUM_THREADS=%i", resources$blas.threads) %>
 
 ## Run R:
 ## we merge R output with stdout from SLURM, which gets then logged via --output option

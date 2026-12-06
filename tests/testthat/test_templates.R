@@ -33,3 +33,14 @@ test_that("example templates stop if a required resource is missing", {
     }
   }
 })
+
+test_that("example templates keep thread exports and Rscript on separate lines", {
+  reg = makeTestRegistry()
+  batchMap(identity, 1, reg = reg)
+
+  for (template in names(required)) {
+    lines = readLines(brewTemplate(template, c(resources, list(omp.threads = 2L, blas.threads = 3L)), reg))
+    expect_true(all(c("export OMP_NUM_THREADS=2", "export OPENBLAS_NUM_THREADS=3", "export MKL_NUM_THREADS=3") %in% lines), info = template)
+    expect_true(any(startsWith(lines, "Rscript")), info = template)
+  }
+})
