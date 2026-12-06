@@ -66,3 +66,15 @@ test_that("doJobCollection reports missing work dir with path and node", {
   expect_string(msg, fixed = Sys.info()[["nodename"]])
   fs::file_delete(fn)
 })
+
+test_that("doJobCollection keeps the job collection file for requeued jobs (#280)", {
+  reg = makeTestRegistry()
+  batchMap(identity, 1, reg = reg)
+  jc = makeJobCollection(1, reg = reg)
+  fn = fs::path(reg$file.dir, "jobs", sprintf("%s.rds", jc$job.hash))
+  writeRDS(jc, fn)
+  suppressAll(doJobCollection(fn))
+  expect_file_exists(fn)
+  suppressAll(doJobCollection(fn))
+  expect_equal(loadResult(1, reg = reg), 1)
+})
