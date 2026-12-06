@@ -32,9 +32,7 @@ execJob.JobCollection = function(job) {
 
 #' @export
 execJob.Job = function(job) {
-  opts = options("error")
-  options(error = function(e) traceback(2L))
-  on.exit(options(opts))
+  localTracebackOnError()
   # this needs to be cat, message outputs to stderr which R cannot capture properly
   catf("### [bt%s]: Setting seed to %i ...", now(), job$seed)
   if (".job" %chin% names(formals(job$fun))) {
@@ -46,9 +44,7 @@ execJob.Job = function(job) {
 
 #' @export
 execJob.Experiment = function(job) {
-  opts = options("error")
-  options(error = function(e) traceback(2L))
-  on.exit(options(opts))
+  localTracebackOnError()
   # this needs to be cat, message outputs to stderr which R cannot capture properly
   catf("### [bt%s]: Generating problem instance for problem '%s' ...", now(), job$prob.name)
   instance = job$instance
@@ -59,4 +55,17 @@ execJob.Experiment = function(job) {
   # this needs to be cat, message outputs to stderr which R cannot capture properly
   catf("### [bt%s]: Applying algorithm '%s' on problem '%s' for job %i (seed = %i) ...", now(), job$algo.name, job$prob.name, job$id, job$seed)
   with_seed(job$seed, do.call(wrapper, job$algo.pars, envir = .GlobalEnv))
+}
+
+# Print a traceback on errors in job logs. In interactive sessions (testJob()), keep a handler the user has set,
+# e.g. options(error = recover) (#289).
+localTracebackOnError = function(envir = parent.frame()) {
+  if (isInteractive() && !is.null(getOption("error")))
+    return(invisible(NULL))
+  local_options(list(error = function(e) traceback(2L)), .local_envir = envir)
+}
+
+# wrapper so tests can mock it
+isInteractive = function() {
+  interactive()
 }
