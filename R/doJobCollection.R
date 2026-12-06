@@ -83,7 +83,7 @@ doJobCollection.JobCollection = function(jc, output = NULL) {
 
   # set work dir
   if (!fs::dir_exists(jc$work.dir))
-    return(error("Work dir does not exist"))
+    return(error("Work dir does not exist: '%s' (node: '%s')", jc$work.dir, Sys.info()[["nodename"]]))
   local_dir(jc$work.dir)
 
   # load registry dependencies: packages, source files, ...

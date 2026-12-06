@@ -1,7 +1,9 @@
 #' @useDynLib batchtools fill_gaps
 readLog = function(id, missing.as.empty = FALSE, reg = getDefaultRegistry()) {
   log.file = getLogFiles(reg, id)
-  if (is.na(log.file) || !waitForFile(log.file, timeout = reg$cluster.functions$fs.latency, must.work = FALSE)) {
+  # waitForFile() returns TRUE without checking if fs.latency is 0
+  fs.latency = reg$cluster.functions$fs.latency
+  if (is.na(log.file) || !(fs::file_exists(log.file) || (fs.latency > 0 && waitForFile(log.file, timeout = fs.latency, must.work = FALSE)))) {
     if (missing.as.empty)
       return(data.table(job.id = integer(0L), lines = character(0L)))
     stopf("Log file '%s' for job with id %i not available", log.file, id$job.id)
@@ -82,9 +84,13 @@ grepLogs = function(ids = NULL, pattern, ignore.case = FALSE, fixed = FALSE, reg
 #' \code{getLog} returns the log as character vector.
 #' @template id
 #' @template reg
+#' @param missing.as.empty [\code{logical(1)}]\cr
+#'   Only used by \code{getLog}.
+#'   If \code{TRUE}, return an empty character vector if the log file does not exist (yet).
+#'   Default is \code{FALSE}, which throws an error.
 #' @export
 #' @family debug
-#' @return Nothing.
+#' @return \code{showLog} returns nothing, \code{getLog} a character vector of log lines.
 #' @examples
 #' \dontshow{ batchtools:::example_push_temp(1) }
 #' tmp = makeRegistry(file.dir = NA, make.default = FALSE)
@@ -116,8 +122,9 @@ showLog = function(id, reg = getDefaultRegistry()) {
 
 #' @export
 #' @rdname showLog
-getLog = function(id, reg = getDefaultRegistry()) {
+getLog = function(id, reg = getDefaultRegistry(), missing.as.empty = FALSE) {
   assertRegistry(reg, sync = TRUE)
+  assertFlag(missing.as.empty)
   id = convertId(reg, id)
-  extractLog(readLog(id, reg = reg), id)
+  extractLog(readLog(id, missing.as.empty = missing.as.empty, reg = reg), id)
 }
