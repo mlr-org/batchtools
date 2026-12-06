@@ -45,3 +45,17 @@ test_that("testJob(external = TRUE) ignores shadowed base functions in globalenv
   on.exit(rm("eval", envir = globalenv()))
   expect_equal(suppressAll(testJob(1, external = TRUE, reg = reg)), 2)
 })
+
+test_that("testJob keeps a user error handler in interactive sessions (#289)", {
+  reg = makeTestRegistry()
+  batchMap(function(x) getOption("error"), 1, reg = reg)
+  withr::local_options(error = function() invisible(NULL))
+  handler = getOption("error")
+
+  local_mocked_bindings(isInteractive = function() TRUE)
+  expect_identical(suppressAll(testJob(1, reg = reg)), handler)
+
+  local_mocked_bindings(isInteractive = function() FALSE)
+  expect_false(identical(suppressAll(testJob(1, reg = reg)), handler))
+  expect_identical(getOption("error"), handler)
+})

@@ -17,6 +17,8 @@
 * The "Work dir does not exist" error now includes the missing directory and the node name (#260).
 * `getLog()` gains argument `missing.as.empty` to return an empty character vector instead of an error if the log file is missing (#239).
 * Fixed `getLog()` and `showLog()` failing with "cannot open the connection" instead of reporting a missing log file if `fs.latency` is 0.
+* `testJob()` no longer replaces an error handler set via `options(error = )` in interactive sessions, so e.g. `options(error = recover)` drops into the debugger (#289, #302).
+  Job logs on compute nodes still contain a traceback as before.
 
 # batchtools 0.9.18
 
