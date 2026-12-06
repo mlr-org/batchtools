@@ -31,20 +31,31 @@ The communication with the batch system is managed via so-called cluster functio
 They are created with the constructor `makeClusterFunctions()` which defines how jobs are submitted on your system.
 Furthermore, you may provide functions to list queued/running jobs and to kill jobs.
 
-Usually you do not have to start from scratch but can just use one of the cluster functions which ship with the package:
+Usually you do not have to start from scratch but can just use one of the cluster functions which ship with the package.
+They fall into three groups, which differ in what happens when you close the R session that submitted the jobs.
 
+Jobs run in the R session or in its child processes, so keep the session open until all jobs have finished:
 
 * Interactive Cluster Functions (default): `makeClusterFunctionsInteractive()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsInteractive.R)
 * Multicore Cluster Functions: `makeClusterFunctionsMulticore()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsMulticore.R)
 * Socket Cluster Functions: `makeClusterFunctionsSocket()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSocket.R)
-* Makeshift SSH cluster: `makeClusterFunctionsSSH()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSSH.R)
+
+Jobs run as background processes without a queue.
+`submitJobs()` returns after the last job has started, then you can close the session and the jobs keep running:
+
+* Makeshift SSH cluster, also useful on a single workstation with `"localhost"`: `makeClusterFunctionsSSH()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSSH.R)
 * Docker Swarm: `makeClusterFunctionsDocker()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsDocker.R)
+
+Jobs go to the queue of a scheduler, and you can close the session as soon as `submitJobs()` has returned:
+
+* Slurm: `makeClusterFunctionsSlurm()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSlurm.R)
+* Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine (SGE): `makeClusterFunctionsSGE()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSGE.R)
 * IBM Spectrum Load Sharing Facility (LSF): `makeClusterFunctionsLSF()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsLSF.R)
 * OpenLava: `makeClusterFunctionsOpenLava()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsOpenLava.R)
-* Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine (SGE): `makeClusterFunctionsSGE()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSGE.R)
-* Slurm: `makeClusterFunctionsSlurm()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSlurm.R)
 * TORQUE/OpenPBS: `makeClusterFunctionsTORQUE()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsTORQUE.R)
+* HyperQueue, a lightweight scheduler whose server and workers you start yourself: `makeClusterFunctionsHyperQueue()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsHyperQueue.R)
 
+In all groups, a new R session can check on the jobs with `loadRegistry()`.
 
 To use the package with the socket cluster functions, you would call the respective constructor `makeClusterFunctionsSocket()`:
 ```{r, message=FALSE}

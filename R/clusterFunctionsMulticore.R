@@ -76,6 +76,7 @@ Multicore = R6Class("Multicore",
 #' @inheritParams makeClusterFunctions
 #' @return [\code{\link{ClusterFunctions}}].
 #' @family ClusterFunctions
+#' @template cf-session
 #' @export
 makeClusterFunctionsMulticore = function(ncpus = NA_integer_, fs.latency = 0) {
   if (testOS("windows"))

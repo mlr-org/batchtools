@@ -17,6 +17,7 @@
 #'
 #' @return [\code{\link{ClusterFunctions}}].
 #' @family ClusterFunctions
+#' @template cf-background
 #' @export
 #' @examples
 #' \dontrun{

@@ -25,6 +25,13 @@ Usually safe to set to \code{0} to disable the heuristic, e.g. if you are workin
 Jobs are spawned asynchronously using the functions \code{mcparallel} and \code{mccollect} (both in \pkg{parallel}).
 Does not work on Windows, use \code{\link{makeClusterFunctionsSocket}} instead.
 }
+\section{Lifetime of jobs}{
+
+This backend runs jobs inside the R session that calls \code{\link{submitJobs}}, or in its child processes.
+Keep the session open until all jobs have finished, closing it can stop jobs that are still running or waiting.
+Other backends that do not depend on the R session are listed in the vignette (\code{vignette("batchtools")}).
+}
+
 \seealso{
 Other ClusterFunctions: 
 \code{\link{makeClusterFunctions}()},
