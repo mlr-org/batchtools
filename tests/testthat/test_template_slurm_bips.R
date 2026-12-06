@@ -10,7 +10,8 @@ test_that("slurm-bips template renders defaults", {
   lines = brewBips()
   expect_true(all(c("#SBATCH --qos='medium'", "#SBATCH --time=1440", "#SBATCH --ntasks=1", "#SBATCH --cpus-per-task=1", "#SBATCH --mem=1024") %in% lines))
   expect_false(any(startsWith(lines, "##")))
-  expect_true(any(grepl("bin/Rscript' -e 'batchtools::doJobCollection", lines, fixed = TRUE)))
+  # shQuote() quotes differently on Windows
+  expect_true(any(grepl("Rscript[\"']? -e 'batchtools::doJobCollection", lines)))
 })
 
 test_that("slurm-bips template derives time and QoS", {
