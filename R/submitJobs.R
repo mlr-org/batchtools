@@ -46,6 +46,7 @@
 #' Jobs are submitted in the order of chunks, i.e. jobs which have chunk number
 #' \code{sort(unique(ids$chunk))[1]} first, then jobs with chunk number \code{sort(unique(ids$chunk))[2]}
 #' and so on. If no chunks are provided, jobs are submitted in the order of \code{ids$job.id}.
+#' Within a chunk, jobs are executed in ascending order of their job id, regardless of the order in \code{ids}.
 #'
 #' @section Limiting the Number of Jobs:
 #' If requested, \code{submitJobs} tries to limit the number of concurrent jobs of the user by waiting until jobs terminate
