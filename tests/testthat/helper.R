@@ -148,3 +148,8 @@ expect_copied = function(x, y) {
 expect_key_set_equal = function(x, y, by = NULL) {
   expect_true(nrow(ajoin(x, y, by = by)) == 0 && nrow(ajoin(y, x, by = by)) == 0)
 }
+
+# Real-scheduler tests run only inside the containers in schedulers/
+skip_if_not_scheduler = function(which) {
+  testthat::skip_if_not(identical(Sys.getenv("BATCHTOOLS_TEST_SCHEDULER"), which), sprintf("set BATCHTOOLS_TEST_SCHEDULER=%s to run", which))
+}
