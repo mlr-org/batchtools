@@ -78,6 +78,14 @@
   [`showLog()`](https://batchtools.mlr-org.com/reference/showLog.md)
   failing with “cannot open the connection” instead of reporting a
   missing log file if `fs.latency` is 0.
+- RDS files in the registry are now written to a temporary file and
+  renamed, so the R session that submits the jobs never reads a
+  partially written file on network file systems.
+  [`sweepRegistry()`](https://batchtools.mlr-org.com/reference/sweepRegistry.md)
+  removes temporary files left by interrupted writes
+  ([\#317](https://github.com/mlr-org/batchtools/issues/317),
+  [\#316](https://github.com/mlr-org/batchtools/issues/316),
+  [@HenrikBengtsson](https://github.com/HenrikBengtsson)).
 
 ## batchtools 0.9.18
 
