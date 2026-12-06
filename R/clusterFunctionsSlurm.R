@@ -51,8 +51,8 @@ makeClusterFunctionsSlurm = function(template = "slurm", array.jobs = TRUE, node
       jc$log.file = stri_join(jc$log.file, "_%a")
     }
     outfile = cfBrewTemplate(reg, template, jc)
-    res = runOSCommand("sbatch", shQuote(outfile), nodename = nodename)
-    output = stri_flatten(stri_trim_both(res$output), "\n")
+    res = runOSCommand("sbatch", c("--parsable", shQuote(outfile)), stderr = NA, nodename = nodename)
+    output = stri_flatten(stri_trim_both(c(res$output, res$stderr)), "\n")
 
     if (res$exit.code > 0L) {
       temp.errors = c(
@@ -63,10 +63,12 @@ makeClusterFunctionsSlurm = function(template = "slurm", array.jobs = TRUE, node
       i = wf(stri_detect_fixed(output, temp.errors))
       if (length(i) == 1L)
         return(makeSubmitJobResult(status = i, batch.id = NA_character_, msg = temp.errors[i]))
-      return(cfHandleUnknownSubmitError("sbatch", res$exit.code, res$output))
+      return(cfHandleUnknownSubmitError("sbatch", res$exit.code, c(res$output, res$stderr)))
     }
 
-    id = stri_split_fixed(output[1L], " ")[[1L]][4L]
+    id = parseSlurmBatchId(res$output)
+    if (is.na(id))
+      return(cfHandleUnknownSubmitError("sbatch", res$exit.code, c(res$output, res$stderr)))
     if (jc$array.jobs) {
       if (!array.jobs)
         stop("Array jobs not supported by cluster function")
@@ -120,3 +122,9 @@ makeClusterFunctionsSlurm = function(template = "slurm", array.jobs = TRUE, node
     listJobsQueued = listJobsQueued, array.var = "SLURM_ARRAY_TASK_ID", store.job.collection = TRUE,
     store.job.files = !isLocalHost(nodename), scheduler.latency = scheduler.latency, fs.latency = fs.latency)
 } # nocov end
+
+# `sbatch --parsable` prints "<jobid>" or "<jobid>;<cluster>" on stdout
+parseSlurmBatchId = function(output) {
+  output = stri_trim_both(output)
+  stri_extract_first_regex(output[stri_detect_regex(output, "^[0-9]+(;.*)?$")][1L], "^[0-9]+")
+}
