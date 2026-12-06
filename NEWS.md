@@ -24,6 +24,7 @@
   Job logs on compute nodes still contain a traceback as before.
 * RDS files in the registry are now written to a temporary file and renamed, so the R session that submits the jobs never reads a partially written file on network file systems.
   `sweepRegistry()` removes temporary files left by interrupted writes (#317, #316, @HenrikBengtsson).
+* `cfBrewTemplate()` now stops with an error if the brewed job file is empty, which happens if an object in the global environment such as `eval` shadows a base function that brew uses (#275).
 
 # batchtools 0.9.18
 

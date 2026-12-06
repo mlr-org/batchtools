@@ -108,3 +108,15 @@ test_that("findTemplateFile", {
   )
   fs::file_delete(fn)
 })
+
+test_that("cfBrewTemplate stops on an empty job file (#275)", {
+  reg = makeTestRegistry()
+  batchMap(identity, 1, reg = reg)
+  jc = makeJobCollection(1L, reg = reg)
+  text = "#!/bin/bash\nRscript -e 'batchtools::doJobCollection(\"<%= uri %>\")'"
+  expect_file_exists(cfBrewTemplate(reg, text, jc))
+
+  assign("eval", function(...) NULL, envir = globalenv())
+  on.exit(rm("eval", envir = globalenv()))
+  expect_error(cfBrewTemplate(reg, text, jc), "empty job file")
+})
