@@ -3,6 +3,14 @@
 * New `makeClusterFunctionsHyperQueue()` to submit jobs via the HyperQueue meta-scheduler (#322, @be-marc).
 * Fixed a bug in `Worker` initialization where the script path was not assigned for remote SSH hosts, causing `runOSCommand()` to fail with NULL argument.
 * Fixed a faulty length check on the output of `docker` in the `submitJob()` of `ClusterFunctionsDocker` (#328, @sims1253).
+* Fixed documentation regarding `store.job.collection` behavior in `makeClusterFunctions()` (#333, @n3orma)
+* Fixed `reduceResults()` passing the wrong `job` to `fun` when `init` is omitted: result `i + 1` was paired with job `i` (#336, @chenyangsu).
+* Fixed `Worker` (used by `makeClusterFunctionsSSH()`) failing on registry paths containing spaces.
+* Documented how templates are processed and how to pass arbitrary values, conda environments or environment modules via `resources` (#30, #181, #291).
+* The vignette now shows parameter grids with comparable seeds via `batchMap()` and `makeExperimentRegistry()` (#132), and explains submitting jobs from inside a container (#294).
+* The vignette and `?makeRegistry` now explain that temporary registries (`file.dir = NA`) are only suitable for local backends: on a cluster, the registry must be on a file system shared with the compute nodes (#237).
+* Fixed documentation of the Slurm resource `cluster` in `?submitJobs`, which was listed as `clusters` (#297).
+* `submitJobs()` now warns if the registry is in `tempdir()` and the cluster functions are LSF, OpenLava, SGE, Slurm or TORQUE, as the compute nodes usually cannot access it (#237).
 
 # batchtools 0.9.18
 

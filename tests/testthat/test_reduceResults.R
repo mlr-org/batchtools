@@ -30,6 +30,28 @@ test_that("reduceResults", {
     expect_equal(reduceResults(fun = function(job, aggr, res) c(aggr, job$id), init = integer(0), ids = 2:3, reg = reg), 2:3)
     expect_list(reduceResults(fun = function(job, aggr, res) c(aggr, list(job)), init = list(), ids = 2:3, reg = reg), types = "Job", len = 2)
 
+    seen_ids = integer(0)
+    expect_equal(
+      reduceResults(fun = function(aggr, res, job) {
+        seen_ids <<- c(seen_ids, job$id)
+        expect_equal(res$a, job$pars$a)
+        list(a = aggr$a + res$a)
+      }, ids = 1:3, reg = reg),
+      list(a = 6L)
+    )
+    expect_equal(seen_ids, 2:3)
+
+    seen_ids_rev = integer(0)
+    expect_equal(
+      reduceResults(fun = function(aggr, res, job) {
+        seen_ids_rev <<- c(seen_ids_rev, job$id)
+        expect_equal(res$a, job$pars$a)
+        list(a = aggr$a + res$a)
+      }, ids = 3:1, reg = reg),
+      list(a = 6L)
+    )
+    expect_equal(seen_ids_rev, 2:1)
+
     expect_equal(
       reduceResults(fun = function(aggr, res, ...) c(aggr, res$a), ids = 3:1, init = integer(0), reg = reg),
       rev(reduceResults(fun = function(aggr, res, ...) c(aggr, res$a), ids = 1:3, init = integer(0), reg = reg))

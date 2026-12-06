@@ -102,7 +102,15 @@ Worker = R6Class("Worker",
     },
 
     run = function(args) {
-      private$filter_output(runOSCommand(self$script, args, nodename = self$nodename))
+      private$filter_output(runOSCommand(self$script, shQuoteTilde(args), nodename = self$nodename))
     }
   )
 )
+
+# Quote for the shell, but leave a leading ~/ unquoted so the (possibly remote) shell still expands it
+shQuoteTilde = function(x) {
+  tilde = stri_startswith_fixed(x, "~/")
+  x[tilde] = stri_join("~/", shQuote(stri_sub(x[tilde], 3L), type = "sh"))
+  x[!tilde] = shQuote(x[!tilde], type = "sh")
+  x
+}
