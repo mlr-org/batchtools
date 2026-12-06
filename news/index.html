@@ -62,6 +62,10 @@
 <li>Fixed documentation of the Slurm resource <code>cluster</code> in <code><a href="../reference/submitJobs.html">?submitJobs</a></code>, which was listed as <code>clusters</code> (<a href="https://github.com/mlr-org/batchtools/issues/297" class="external-link">#297</a>).</li>
 <li>
 <code><a href="../reference/submitJobs.html">submitJobs()</a></code> now warns if the registry is in <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code> and the cluster functions are LSF, OpenLava, SGE, Slurm or TORQUE, as the compute nodes usually cannot access it (<a href="https://github.com/mlr-org/batchtools/issues/237" class="external-link">#237</a>).</li>
+<li>The “Work dir does not exist” error now includes the missing directory and the node name (<a href="https://github.com/mlr-org/batchtools/issues/260" class="external-link">#260</a>).</li>
+<li>
+<code><a href="../reference/showLog.html">getLog()</a></code> gains argument <code>missing.as.empty</code> to return an empty character vector instead of an error if the log file is missing (<a href="https://github.com/mlr-org/batchtools/issues/239" class="external-link">#239</a>).</li>
+<li>Fixed <code><a href="../reference/showLog.html">getLog()</a></code> and <code><a href="../reference/showLog.html">showLog()</a></code> failing with “cannot open the connection” instead of reporting a missing log file if <code>fs.latency</code> is 0.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.18" id="batchtools-0918">batchtools 0.9.18<a class="anchor" aria-label="anchor" href="#batchtools-0918"></a></h2><p class="text-muted">CRAN release: 2025-08-20</p>

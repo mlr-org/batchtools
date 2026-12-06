@@ -9,7 +9,7 @@ the log as character vector.
 ``` r
 showLog(id, reg = getDefaultRegistry())
 
-getLog(id, reg = getDefaultRegistry())
+getLog(id, reg = getDefaultRegistry(), missing.as.empty = FALSE)
 ```
 
 ## Arguments
@@ -26,9 +26,16 @@ getLog(id, reg = getDefaultRegistry())
   Registry. If not explicitly passed, uses the default registry (see
   [`setDefaultRegistry`](https://batchtools.mlr-org.com/reference/getDefaultRegistry.md)).
 
+- missing.as.empty:
+
+  \[`logical(1)`\]  
+  Only used by `getLog`. If `TRUE`, return an empty character vector if
+  the log file does not exist (yet). Default is `FALSE`, which throws an
+  error.
+
 ## Value
 
-Nothing.
+`showLog` returns nothing, `getLog` a character vector of log lines.
 
 ## See also
 
@@ -62,7 +69,7 @@ submitJobs(reg = tmp)
 waitForJobs(reg = tmp)
 #> [1] FALSE
 getStatus(reg = tmp)
-#> Status for 5 jobs at 2026-12-06 00:11:46:
+#> Status for 5 jobs at 2026-12-06 00:55:55:
 #>   Submitted    : 5 (100.0%)
 #>   -- Queued    : 0 (  0.0%)
 #>   -- Started   : 5 (100.0%)

@@ -142,9 +142,9 @@ getJobTable(reg = tmp)
 #> Key: <job.id>
 #>    job.id           submitted             started                done
 #>     <int>              <POSc>              <POSc>              <POSc>
-#> 1:      1 2026-12-06 00:11:07 2026-12-06 00:11:07 2026-12-06 00:11:07
-#> 2:      2 2026-12-06 00:11:07 2026-12-06 00:11:07 2026-12-06 00:11:07
-#> 3:      3 2026-12-06 00:11:07 2026-12-06 00:11:07 2026-12-06 00:11:08
+#> 1:      1 2026-12-06 00:55:06 2026-12-06 00:55:06 2026-12-06 00:55:07
+#> 2:      2 2026-12-06 00:55:07 2026-12-06 00:55:07 2026-12-06 00:55:07
+#> 3:      3 2026-12-06 00:55:07 2026-12-06 00:55:07 2026-12-06 00:55:07
 #>                                      error mem.used      batch.id log.file
 #>                                     <char>    <num>        <char>   <char>
 #> 1: Error in (function (x)  : x must be > 0       NA cfInteractive     <NA>
@@ -152,9 +152,9 @@ getJobTable(reg = tmp)
 #> 3:                                    <NA>       NA cfInteractive     <NA>
 #>                               job.hash job.name      time.queued   time.running
 #>                                 <char>   <char>       <difftime>     <difftime>
-#> 1: jobb33e69b79b34a90c085c5231372e9434     <NA> 0.003299952 secs 0.1697001 secs
-#> 2: jobc193aead155d404a4f438a29d0ffaa52     <NA> 0.003499985 secs 0.1696000 secs
-#> 3: job9abd4aafd7275d8ef4eb3d2fdb74394c     <NA> 0.003499985 secs 0.1672001 secs
+#> 1: job9bac562d15baa7e184f1e0d5c09dbea6     <NA> 0.004099846 secs 0.2085001 secs
+#> 2: job349cbb614f14b82970f5a7ac060a282e     <NA> 0.004100084 secs 0.2176998 secs
+#> 3: jobc086413172614cc65d1749903ab72050     <NA> 0.004199982 secs 0.2085998 secs
 #>     job.pars resources      tags
 #>       <list>    <list>    <char>
 #> 1: <list[1]> <list[0]>      tag1
