@@ -215,10 +215,12 @@ cluster.functions = makeClusterFunctionsInteractive()
 The configuration file is parsed whenever you create or load a
 [`?Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md).
 It is sourced inside of your registry which has the advantage that you
-can (a) access all of the parameters which are passed to makeRegistry()
-and (b) you can also directly change them. Lets say you always want your
-working directory in your home directory and you always want to load the
-`checkmate` package on the nodes, you can just append these lines:
+can (a) access all of the parameters which are passed to
+[`makeRegistry()`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
+and (b) you can also directly change them. Let’s say you always want
+your working directory in your home directory and you always want to
+load the `checkmate` package on the nodes, you can just append these
+lines:
 
 ``` r
 
@@ -257,7 +259,7 @@ Alternatively, set `temp.dir` in your configuration file to a shared
 directory. Registries created with `file.dir = NA` are then placed
 there.
 
-## Migration from `BatchJobs`/`Batchexperiments`
+## Migration from `BatchJobs`/`BatchExperiments`
 
 The development of [BatchJobs](https://github.com/tudo-r/BatchJobs/) and
 [BatchExperiments](https://github.com/tudo-r/Batchexperiments) is
@@ -272,13 +274,13 @@ discontinued because of the following reasons:
   calling internal functions of BatchJobs.
 - Data base issues: Although we invested weeks to mitigate issues with
   locks of the SQLite data base or file system (staged queries, file
-  system timeouts, …), BatchJobs kept working unreliable on some systems
+  system timeouts, …), BatchJobs kept working unreliably on some systems
   with high latency or specific file systems. This made BatchJobs
   unusable for many users.
 
 [BatchJobs](https://github.com/tudo-r/BatchJobs/) and
 [BatchExperiments](https://github.com/tudo-r/Batchexperiments) will
-remain on CRAN or Github, but new features are unlikely to be ported
+remain on CRAN or GitHub, but new features are unlikely to be ported
 back.
 
 ### Internal Changes
@@ -291,7 +293,7 @@ back.
 - Nodes do not have to access the registry.
   [`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)
   stores a temporary object of type
-  [`doJobCollection()`](https://batchtools.mlr-org.com/dev/reference/doJobCollection.md)
+  [`?JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
   on the node. This avoids file system locks because each job accesses
   only one file exclusively.
 - `ClusterFunctionsMulticore` now uses the parallel package for
@@ -310,12 +312,12 @@ back.
 - Most functions now return a
   [data.table](https://cran.r-project.org/package=data.table) which is
   keyed with the `job.id`. This way, return values can be joined
-  together easily and efficient (see
-  [`?JoinTables`](https://batchtools.mlr-org.com/dev/reference/JoinTables.md))
+  together easily and efficiently (see
+  [`?JoinTables`](https://batchtools.mlr-org.com/dev/reference/JoinTables.md)
   for some examples).
-- The building blocks of a problem has been renamed from `static` and
+- The building blocks of a problem have been renamed from `static` and
   `dynamic` to the more intuitive `data` and `fun`. Thus, algorithm
-  function should have the formal arguments `job`, `data` and
+  functions should have the formal arguments `job`, `data` and
   `instance`.
 - The function `makeDesign` has been removed. Parameters can be defined
   by just passing a `data.frame` or `data.table` to
@@ -335,7 +337,7 @@ There is no intermediate R source file like there was in `BatchJobs`. \*
 All information stored in the object
 [`?JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
 can be accessed while brewing the template. \* Extra variables may be
-passed via the argument `resoures` of
+passed via the argument `resources` of
 [`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
 
 ### New features
@@ -354,7 +356,7 @@ passed via the argument `resoures` of
   which will be called at certain events. `?ClusterFunctionsDocker` is
   an example use case which implements a housekeeping routine. This
   routine is called every time before a job is about to get submitted to
-  the scheduler (in the case: the Docker Swarm) via the hook
+  the scheduler (in this case: the Docker Swarm) via the hook
   `pre.submit` and every time directly after the registry synchronized
   jobs stored on the file system via the hook `post.sync`.
 
@@ -367,7 +369,7 @@ internally in BatchJobs and (b) functions which have not been renamed.
 
 | BatchJobs | batchtools |
 |----|:--:|
-| `addRegistryPackages` | Set `reg$packages` or `reg$namespaces`, call saveRegistry()\] |
+| `addRegistryPackages` | Set `reg$packages` or `reg$namespaces`, call saveRegistry() |
 | `addRegistrySourceDirs` | \- |
 | `addRegistrySourceFiles` | Set `reg$source`, call saveRegistry() |
 | `batchExpandGrid` | `batchMap(..., args = CJ(x = 1:3, y = 1:10))` |
@@ -384,7 +386,7 @@ internally in BatchJobs and (b) functions which have not been renamed.
 | `reduceResultsMatrix` | [`reduceResultsList()`](https://batchtools.mlr-org.com/dev/reference/reduceResultsList.md) + `do.call(rbind, res)` |
 | `reduceResultsVector` | [`reduceResultsDataTable()`](https://batchtools.mlr-org.com/dev/reference/reduceResultsList.md) |
 | `setJobFunction` | \- |
-| `setJobNames` | \- |
+| `setJobNames` | [`setJobNames()`](https://batchtools.mlr-org.com/dev/reference/JobNames.md) |
 | `showStatus` | [`getStatus()`](https://batchtools.mlr-org.com/dev/reference/getStatus.md) |
 
 ## Example 1: Approximation of \\\pi\\
@@ -415,12 +417,12 @@ reg = makeRegistry(file.dir = NA, seed = 1)
 ```
 
 For a permanent registry, set the `file.dir` to a valid path. It can
-then be reused later, e.g., when you login to the system again, by
+then be reused later, e.g., when you log in to the system again, by
 calling the function `loadRegistry(file.dir)`.
 
 When a registry object is created or loaded, it is stored for the active
 R session as the default. Therefore the argument `reg` will be ignored
-in functions calls of this example, assuming the correct registry is set
+in function calls of this example, assuming the correct registry is set
 as default. To get the current default registry,
 [`getDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)
 can be used. To switch to another registry, use
@@ -446,7 +448,7 @@ piApprox(1000)
     ## [1] 3.156
 
 We now parallelize `piApprox()` with `batchtools`: We create 10 jobs,
-each doing a MC simulation with \\10^5\\ jobs. We use
+each doing a MC simulation with \\10^5\\ points. We use
 [`batchMap()`](https://batchtools.mlr-org.com/dev/reference/batchMap.md)
 to define the jobs (note that this does not yet start the calculation):
 
@@ -458,12 +460,12 @@ batchMap(fun = piApprox, n = rep(1e5, 10))
     ## Adding 10 jobs ...
 
 The length of the vector or list defines how many different jobs are
-created, while the elements itself are used as arguments for the
+created, while the elements themselves are used as arguments for the
 function. The function `batchMap(fun, ...)` works analogously to
-`Map(f, ...)` of the base package. An overview over the jobs and their
-IDs can be retrieved with
+`Map(f, ...)` of the base package. An overview of the jobs and their IDs
+can be retrieved with
 [`getJobTable()`](https://batchtools.mlr-org.com/dev/reference/getJobTable.md)
-which returns a data.frame with all relevant information:
+which returns a `data.table` with all relevant information:
 
 ``` r
 
@@ -499,7 +501,7 @@ submitted jobs can be checked with
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-07 00:42:12:
+    ## Status for 10 jobs at 2026-12-07 00:55:19:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -548,7 +550,7 @@ shortcut and use *batchtools* in an `lapply` fashion using
 This function creates a temporary registry (but you may also pass one
 yourself), calls
 [`batchMap()`](https://batchtools.mlr-org.com/dev/reference/batchMap.md),
-wait for the jobs to terminate with
+waits for the jobs to terminate with
 [`waitForJobs()`](https://batchtools.mlr-org.com/dev/reference/waitForJobs.md)
 and then uses
 [`reduceResultsList()`](https://batchtools.mlr-org.com/dev/reference/reduceResultsList.md)
@@ -615,9 +617,9 @@ in the previous one.
 ## Example 2: Machine Learning
 
 We stick to a rather simple, but not unrealistic example to explain some
-further functionalities: Applying two classification learners to the
-famous iris data set (Anderson 1935), vary a few hyperparameters and
-evaluate the effect on the classification performance.
+further functionalities: applying two classification learners to the
+famous iris data set (Anderson 1935), varying a few hyperparameters and
+evaluating the effect on the classification performance.
 
 First, we create a registry, the central meta-data object which records
 technical details and the setup of the experiments. We use an
@@ -640,7 +642,7 @@ By adding a problem to the registry, we can define the data on which
 certain computational jobs shall work. This can be a matrix, data frame
 or array that always stays the same for all subsequent experiments. But
 it can also be of a more dynamic nature, e.g., subsamples of a dataset
-or random numbers drawn from a probability distribution . Therefore the
+or random numbers drawn from a probability distribution. Therefore the
 function
 [`addProblem()`](https://batchtools.mlr-org.com/dev/reference/addProblem.md)
 accepts static parts in its `data` argument, which is passed to the
@@ -653,10 +655,10 @@ parameters). The argument `job` is an object of type
 which holds additional information about the job.
 
 We want to split the iris data set into a training set and test set. In
-this example we use use subsampling which just randomly takes a fraction
-of the observations as training set. We define a problem function which
+this example we use subsampling which just randomly takes a fraction of
+the observations as training set. We define a problem function which
 returns the indices of the respective training and test set for a split
-with `100 * ratio`% of the observations being in the test set:
+with `100 * ratio`% of the observations being in the training set:
 
 ``` r
 
@@ -669,7 +671,7 @@ subsample = function(data, job, ratio, ...) {
 ```
 
 [`addProblem()`](https://batchtools.mlr-org.com/dev/reference/addProblem.md)
-files the problem to the file system and the problem gets recorded in
+writes the problem to the file system and the problem gets recorded in
 the registry.
 
 ``` r
@@ -689,16 +691,16 @@ algorithm comparison in each distinct replication.
 The algorithms for the jobs are added to the registry in a similar
 manner. When using
 [`addAlgorithm()`](https://batchtools.mlr-org.com/dev/reference/addAlgorithm.md),
-an identifier as well as the algorithm to apply to are required
-arguments. The algorithm must be given as a function with arguments
-`job`, `data` and `instance`. Further arbitrary arguments (e.g.,
-hyperparameters or strategy parameters) may be defined analogously as
-for the function in `addProblem`. The objects passed to the function via
-`job` and `data` are here the same as above, while via `instance` the
-return value of the evaluated problem function is passed. The algorithm
-can return any R object which will automatically be stored on the file
-system for later retrieval. Firstly, we create an algorithm which
-applies a support vector machine:
+an identifier as well as the algorithm to apply are required arguments.
+The algorithm must be given as a function with arguments `job`, `data`
+and `instance`. Further arbitrary arguments (e.g., hyperparameters or
+strategy parameters) may be defined analogously as for the function in
+`addProblem`. The objects passed to the function via `job` and `data`
+are here the same as above, while via `instance` the return value of the
+evaluated problem function is passed. The algorithm can return any R
+object which will automatically be stored on the file system for later
+retrieval. Firstly, we create an algorithm which applies a support
+vector machine:
 
 ``` r
 
@@ -781,7 +783,7 @@ determined with the argument `repls`.
 pdes = list(iris = data.table(ratio = c(0.67, 0.9)))
 
 # algorithm design: try combinations of kernel and epsilon exhaustively,
-# try different number of trees for the forest
+# try different numbers of trees for the forest
 ades = list(
   svm = CJ(kernel = c("linear", "polynomial", "radial"), epsilon = c(0.01, 0.1)),
   forest = data.table(ntree = c(100, 500, 1000))
@@ -797,8 +799,7 @@ addExperiments(pdes, ades, repls = 5)
 The jobs are now available in the registry with an individual job ID for
 each. The function
 [`summarizeExperiments()`](https://batchtools.mlr-org.com/dev/reference/summarizeExperiments.md)
-returns a table which gives a quick overview over all defined
-experiments.
+returns a table which gives a quick overview of all defined experiments.
 
 ``` r
 
@@ -827,7 +828,7 @@ summarizeExperiments(by = c("problem", "algorithm", "ratio"))
 Before submitting all jobs to the batch system, we encourage you to test
 each algorithm individually. Or sometimes you want to submit only a
 subset of experiments because the jobs vastly differ in runtime. Another
-reoccurring task is the collection of results for only a subset of
+recurring task is the collection of results for only a subset of
 experiments. For all these use cases,
 [`findExperiments()`](https://batchtools.mlr-org.com/dev/reference/findJobs.md)
 can be employed to conveniently select a particular subset of jobs. It
@@ -843,7 +844,8 @@ To illustrate
 [`findExperiments()`](https://batchtools.mlr-org.com/dev/reference/findJobs.md),
 we will select two experiments, one with a support vector machine and
 the other with a random forest and the parameter `ntree = 1000`. The
-selected experiment IDs are then passed to testJob.
+selected experiment IDs are then passed to
+[`testJob()`](https://batchtools.mlr-org.com/dev/reference/testJob.md).
 
 ``` r
 
@@ -896,8 +898,9 @@ testJob(id = id2)
     ##   virginica       0          1        19
 
 If something goes wrong, `batchtools` comes with a bunch of useful
-debugging utilities (see separate vignette on error handling). If
-everything turns out fine, we can proceed with the calculation.
+debugging utilities (see [Example: Error
+Handling](#example-error-handling) below). If everything turns out fine,
+we can proceed with the calculation.
 
 ### Submitting and Collecting Results
 
@@ -969,8 +972,8 @@ We now aggregate the results group-wise. You can use
 [`dplyr`](https://cran.r-project.org/package=dplyr) package for this
 purpose. Here, we use
 [`data.table`](https://cran.r-project.org/package=data.table) to subset
-the table to jobs where the ratio is `0.67` and group by algorithm the
-algorithm hyperparameters:
+the table to jobs where the ratio is `0.67` and group by the algorithm
+and its hyperparameters:
 
 ``` r
 
@@ -1006,8 +1009,8 @@ all jobs. If `external` is set, this function runs the job without side
 effects in an independent R process on your local machine via `Rscript`
 similar as on the slave, redirects the output of the process to your R
 console, loads the job result and returns it. If you do not set
-`external`, the job is executed is in the currently running R session,
-with the drawback that you might be unable to catch missing variable
+`external`, the job is executed in the currently running R session, with
+the drawback that you might be unable to catch missing variable
 declarations or missing package dependencies.
 
 By way of illustration here is a small example. First, we create a
@@ -1019,8 +1022,8 @@ library(batchtools)
 reg = makeRegistry(file.dir = NA, seed = 1)
 ```
 
-Ten jobs are created, one will trow a warning and two of them will raise
-an exception.
+Ten jobs are created, one will throw a warning and two of them will
+raise an exception.
 
 ``` r
 
@@ -1091,7 +1094,7 @@ to display a summary of the current state of the system.
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-07 00:42:16:
+    ## Status for 10 jobs at 2026-12-07 00:55:23:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -1164,7 +1167,7 @@ grepLogs(pattern = "simple", ignore.case = TRUE)
     [`makeRegistry()`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
     /
     [`makeExperimentRegistry()`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md)
-    or load an existing from the file system with
+    or load an existing one from the file system with
     [`loadRegistry()`](https://batchtools.mlr-org.com/dev/reference/loadRegistry.md).
 2.  Define computational jobs with
     [`batchMap()`](https://batchtools.mlr-org.com/dev/reference/batchMap.md)
@@ -1213,7 +1216,7 @@ grepLogs(pattern = "simple", ignore.case = TRUE)
     [`showLog()`](https://batchtools.mlr-org.com/dev/reference/showLog.md)
     and
     [`grepLogs()`](https://batchtools.mlr-org.com/dev/reference/grepLogs.md)
-    to investigate log file. Run jobs in the currently running session
+    to investigate log files. Run jobs in the currently running session
     with
     [`testJob()`](https://batchtools.mlr-org.com/dev/reference/testJob.md)
     to get a [`traceback()`](https://rdrr.io/r/base/traceback.html).
@@ -1236,17 +1239,17 @@ Most users develop and prototype their experiments on a desktop box in
 their preferred IDE and later deploy to a large computing cluster. This
 can be done by prototyping locally
 ([`testJob()`](https://batchtools.mlr-org.com/dev/reference/testJob.md))
-or submit subsets via
+or submitting subsets via
 [`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
 To deploy to the cluster, just copy the file directory (as reported by
 `reg$file.dir`) to the remote system. Next, log in on the cluster
 (typically via `ssh`), `cd` to the copied directory and call
-`loadRegistry("<file.dir.on.remote">, "<work.dir.on.remote>", writeable = TRUE)`.
+`loadRegistry("<file.dir.on.remote>", "<work.dir.on.remote>", writeable = TRUE)`.
 This function will (a) source the local configuration file so that you
 can talk to the cluster (verify by checking the output of
-`reg$cluster.functions`) and (b) adjust the paths to the new system if
-argument `update.paths` is set. After loading the Registry, it is
-advised to test some jobs again with
+`reg$cluster.functions`) and (b) use the file and work directory paths
+of the new system. After loading the Registry, it is advised to test
+some jobs again with
 [`testJob()`](https://batchtools.mlr-org.com/dev/reference/testJob.md)
 before submitting all of them with `submitJobs(resources = list())`
 (remember you now need to set resources!). After some jobs are finished,
@@ -1259,10 +1262,9 @@ followed:
 
 1.  Make sure you have all packages installed. Package versions can be
     synchronized across machines with, e.g.,
-    [`checkpoint`](https://cran.r-project.org/package=checkpoint) or
-    [`packrat`](https://cran.r-project.org/package=packrat).
-2.  Test jobs on the remote system prior to submit to ensure that paths
-    are resolved correctly.
+    [`renv`](https://cran.r-project.org/package=renv).
+2.  Test jobs on the remote system before submitting to ensure that
+    paths are resolved correctly.
 3.  Make sure you have set the cluster functions in a configuration
     file, and stick to one backend as long as jobs are running.
 4.  The status can only be monitored on the remote system (for obvious

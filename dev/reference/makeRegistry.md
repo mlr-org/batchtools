@@ -4,10 +4,10 @@
 functions in `batchtools`. All communication transactions are processed
 via the file system: All information required to run a job is stored as
 [`JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
-in a file in the a subdirectory of the `file.dir` directory. Each jobs
-stores its results as well as computational status information (start
-time, end time, error message, ...) also on the file system which is
-regular merged parsed by the master using
+in a file in a subdirectory of the `file.dir` directory. Each job stores
+its results as well as computational status information (start time, end
+time, error message, ...) also on the file system, which is regularly
+parsed and merged by the main R session using
 [`syncRegistry`](https://batchtools.mlr-org.com/dev/reference/syncRegistry.md).
 After integrating the new information into the Registry, the Registry is
 serialized to the file system via

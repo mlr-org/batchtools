@@ -1,6 +1,6 @@
 # Trigger Evaluation of Custom Function
 
-Hooks allow to trigger functions calls on specific events. They can be
+Hooks allow triggering function calls on specific events. They can be
 specified via the
 [`ClusterFunctions`](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)
 and are triggered on the following events:
@@ -8,7 +8,8 @@ and are triggered on the following events:
 - `pre.sync`:
 
   `function(reg, fns, ...)`: Run before synchronizing the registry on
-  the master. `fn` is the character vector of paths to the update files.
+  the master. `fns` is the character vector of paths to the update
+  files.
 
 - `post.sync`:
 
@@ -32,7 +33,7 @@ and are triggered on the following events:
 
 - `post.submit`:
 
-  `function(reg, ...)`: Run after a jobs are submitted to the schedule.
+  `function(reg, ...)`: Run after jobs are submitted to the scheduler.
 
 - `pre.do.collection`:
 

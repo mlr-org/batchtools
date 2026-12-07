@@ -262,10 +262,10 @@ content:</p>
 <p>The configuration file is parsed whenever you create or load a
 <code><a href="../reference/makeRegistry.html">?Registry</a></code>. It is sourced inside of your registry which has
 the advantage that you can (a) access all of the parameters which are
-passed to makeRegistry() and (b) you can also directly change them. Lets
-say you always want your working directory in your home directory and
-you always want to load the <code>checkmate</code> package on the nodes,
-you can just append these lines:</p>
+passed to <code><a href="../reference/makeRegistry.html">makeRegistry()</a></code> and (b) you can also directly
+change them. Let’s say you always want your working directory in your
+home directory and you always want to load the <code>checkmate</code>
+package on the nodes, you can just append these lines:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">work.dir</span> <span class="op">=</span> <span class="st">"~"</span></span>
 <span><span class="va">packages</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">union</a></span><span class="op">(</span><span class="va">packages</span>, <span class="st">"checkmate"</span><span class="op">)</span></span></code></pre></div>
@@ -297,7 +297,7 @@ to a shared directory. Registries created with
 </div>
 <div class="section level2">
 <h2 id="migration-from-batchjobsbatchexperiments">Migration from
-<code>BatchJobs</code>/<code>Batchexperiments</code><a class="anchor" aria-label="anchor" href="#migration-from-batchjobsbatchexperiments"></a>
+<code>BatchJobs</code>/<code>BatchExperiments</code><a class="anchor" aria-label="anchor" href="#migration-from-batchjobsbatchexperiments"></a>
 </h2>
 <p>The development of <a href="https://github.com/tudo-r/BatchJobs/" class="external-link">BatchJobs</a> and <a href="https://github.com/tudo-r/Batchexperiments" class="external-link">BatchExperiments</a>
 is discontinued because of the following reasons:</p>
@@ -309,12 +309,12 @@ compatibility. Furthermore, BatchExperiments violates CRAN policies by
 calling internal functions of BatchJobs.</li>
 <li>Data base issues: Although we invested weeks to mitigate issues with
 locks of the SQLite data base or file system (staged queries, file
-system timeouts, …), BatchJobs kept working unreliable on some systems
+system timeouts, …), BatchJobs kept working unreliably on some systems
 with high latency or specific file systems. This made BatchJobs unusable
 for many users.</li>
 </ul>
 <p><a href="https://github.com/tudo-r/BatchJobs/" class="external-link">BatchJobs</a> and <a href="https://github.com/tudo-r/Batchexperiments" class="external-link">BatchExperiments</a>
-will remain on CRAN or Github, but new features are unlikely to be
+will remain on CRAN or GitHub, but new features are unlikely to be
 ported back.</p>
 <div class="section level3">
 <h3 id="internal-changes">Internal Changes<a class="anchor" aria-label="anchor" href="#internal-changes"></a>
@@ -325,7 +325,7 @@ is stored directly in the registry using <a href="https://cran.r-project.org/pac
 acting as an in-memory database. As a side effect, many operations are
 much faster.</li>
 <li>Nodes do not have to access the registry. <code><a href="../reference/submitJobs.html">submitJobs()</a></code>
-stores a temporary object of type <code><a href="../reference/doJobCollection.html">doJobCollection()</a></code> on the
+stores a temporary object of type <code><a href="../reference/JobCollection.html">?JobCollection</a></code> on the
 node. This avoids file system locks because each job accesses only one
 file exclusively.</li>
 <li>
@@ -349,11 +349,11 @@ simultaneously on the other hand, you can still do so by explicitly
 passing registries to the functions.</li>
 <li>Most functions now return a <a href="https://cran.r-project.org/package=data.table" class="external-link">data.table</a>
 which is keyed with the <code>job.id</code>. This way, return values can
-be joined together easily and efficient (see <code><a href="../reference/JoinTables.html">?JoinTables</a></code>)
+be joined together easily and efficiently (see <code><a href="../reference/JoinTables.html">?JoinTables</a></code>
 for some examples).</li>
-<li>The building blocks of a problem has been renamed from
+<li>The building blocks of a problem have been renamed from
 <code>static</code> and <code>dynamic</code> to the more intuitive
-<code>data</code> and <code>fun</code>. Thus, algorithm function should
+<code>data</code> and <code>fun</code>. Thus, algorithm functions should
 have the formal arguments <code>job</code>, <code>data</code> and
 <code>instance</code>.</li>
 <li>The function <code>makeDesign</code> has been removed. Parameters
@@ -372,7 +372,7 @@ designs, use <code><a href="https://rdrr.io/pkg/data.table/man/J.html" class="ex
 <p>There is no intermediate R source file like there was in
 <code>BatchJobs</code>. * All information stored in the object
 <code><a href="../reference/JobCollection.html">?JobCollection</a></code> can be accessed while brewing the template.
-* Extra variables may be passed via the argument <code>resoures</code>
+* Extra variables may be passed via the argument <code>resources</code>
 of <code><a href="../reference/submitJobs.html">submitJobs()</a></code>.</p>
 </div>
 <div class="section level3">
@@ -393,7 +393,7 @@ on the slave by just setting a resource on the master. See
 they can define hook functions which will be called at certain events.
 <code>?ClusterFunctionsDocker</code> is an example use case which
 implements a housekeeping routine. This routine is called every time
-before a job is about to get submitted to the scheduler (in the case:
+before a job is about to get submitted to the scheduler (in this case:
 the Docker Swarm) via the hook <code>pre.submit</code> and every time
 directly after the registry synchronized jobs stored on the file system
 via the hook <code>post.sync</code>.</li>
@@ -420,7 +420,7 @@ renamed.</p>
 <tr class="odd">
 <td><code>addRegistryPackages</code></td>
 <td align="center">Set <code>reg$packages</code> or
-<code>reg$namespaces</code>, call saveRegistry()]</td>
+<code>reg$namespaces</code>, call saveRegistry()</td>
 </tr>
 <tr class="even">
 <td><code>addRegistrySourceDirs</code></td>
@@ -491,7 +491,7 @@ renamed.</p>
 </tr>
 <tr class="even">
 <td><code>setJobNames</code></td>
-<td align="center">-</td>
+<td align="center"><code><a href="../reference/JobNames.html">setJobNames()</a></code></td>
 </tr>
 <tr class="odd">
 <td><code>showStatus</code></td>
@@ -521,11 +521,11 @@ Location</a>).</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reg</span> <span class="op">=</span> <span class="fu"><a href="../reference/makeRegistry.html">makeRegistry</a></span><span class="op">(</span>file.dir <span class="op">=</span> <span class="cn">NA</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p>For a permanent registry, set the <code>file.dir</code> to a valid
-path. It can then be reused later, e.g., when you login to the system
+path. It can then be reused later, e.g., when you log in to the system
 again, by calling the function <code>loadRegistry(file.dir)</code>.</p>
 <p>When a registry object is created or loaded, it is stored for the
 active R session as the default. Therefore the argument <code>reg</code>
-will be ignored in functions calls of this example, assuming the correct
+will be ignored in function calls of this example, assuming the correct
 registry is set as default. To get the current default registry,
 <code><a href="../reference/getDefaultRegistry.html">getDefaultRegistry()</a></code> can be used. To switch to another
 registry, use <code><a href="../reference/getDefaultRegistry.html">setDefaultRegistry()</a></code>.</p>
@@ -543,18 +543,18 @@ calculated and the fraction of points in the unit circle (<span class="math inli
 <pre><code><span><span class="co">## [1] 3.156</span></span></code></pre>
 <p>We now parallelize <code>piApprox()</code> with
 <code>batchtools</code>: We create 10 jobs, each doing a MC simulation
-with <span class="math inline">\(10^5\)</span> jobs. We use
+with <span class="math inline">\(10^5\)</span> points. We use
 <code><a href="../reference/batchMap.html">batchMap()</a></code> to define the jobs (note that this does not yet
 start the calculation):</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/batchMap.html">batchMap</a></span><span class="op">(</span>fun <span class="op">=</span> <span class="va">piApprox</span>, n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1e5</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Adding 10 jobs ...</span></span></code></pre>
 <p>The length of the vector or list defines how many different jobs are
-created, while the elements itself are used as arguments for the
+created, while the elements themselves are used as arguments for the
 function. The function <code>batchMap(fun, ...)</code> works analogously
-to <code>Map(f, ...)</code> of the base package. An overview over the
-jobs and their IDs can be retrieved with <code><a href="../reference/getJobTable.html">getJobTable()</a></code>
-which returns a data.frame with all relevant information:</p>
+to <code>Map(f, ...)</code> of the base package. An overview of the jobs
+and their IDs can be retrieved with <code><a href="../reference/getJobTable.html">getJobTable()</a></code> which
+returns a <code>data.table</code> with all relevant information:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu"><a href="../reference/getJobTable.html">getJobTable</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##  [1] "job.id"       "submitted"    "started"      "done"         "error"       </span></span>
@@ -574,7 +574,7 @@ and for the maximum memory requirements are set. The progress of the
 submitted jobs can be checked with <code><a href="../reference/getStatus.html">getStatus()</a></code>.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-07 00:42:12:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-07 00:55:19:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>
@@ -604,7 +604,7 @@ exactly in the form it was calculated during mapping, or by using
 shortcut and use <em>batchtools</em> in an <code>lapply</code> fashion
 using <code><a href="../reference/btlapply.html">btlapply()</a></code>. This function creates a temporary
 registry (but you may also pass one yourself), calls
-<code><a href="../reference/batchMap.html">batchMap()</a></code>, wait for the jobs to terminate with
+<code><a href="../reference/batchMap.html">batchMap()</a></code>, waits for the jobs to terminate with
 <code><a href="../reference/waitForJobs.html">waitForJobs()</a></code> and then uses
 <code><a href="../reference/reduceResultsList.html">reduceResultsList()</a></code> to return the results.</p>
 <div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
@@ -657,9 +657,9 @@ gives the same result as <code>seed = r</code> in the previous one.</p>
 <h2 id="example-2-machine-learning">Example 2: Machine Learning<a class="anchor" aria-label="anchor" href="#example-2-machine-learning"></a>
 </h2>
 <p>We stick to a rather simple, but not unrealistic example to explain
-some further functionalities: Applying two classification learners to
-the famous iris data set (Anderson 1935), vary a few hyperparameters and
-evaluate the effect on the classification performance.</p>
+some further functionalities: applying two classification learners to
+the famous iris data set (Anderson 1935), varying a few hyperparameters
+and evaluating the effect on the classification performance.</p>
 <p>First, we create a registry, the central meta-data object which
 records technical details and the setup of the experiments. We use an
 <code><a href="../reference/makeExperimentRegistry.html">?ExperimentRegistry</a></code> where the job definition is split into
@@ -676,7 +676,7 @@ temporary registry and make it the default registry.</p>
 certain computational jobs shall work. This can be a matrix, data frame
 or array that always stays the same for all subsequent experiments. But
 it can also be of a more dynamic nature, e.g., subsamples of a dataset
-or random numbers drawn from a probability distribution . Therefore the
+or random numbers drawn from a probability distribution. Therefore the
 function <code><a href="../reference/addProblem.html">addProblem()</a></code> accepts static parts in its
 <code>data</code> argument, which is passed to the argument
 <code>fun</code> which generates a (possibly stochastic) problem
@@ -687,11 +687,11 @@ The argument <code>fun</code> has to be a function with the arguments
 parameters). The argument <code>job</code> is an object of type
 <code><a href="../reference/JobExperiment.html">?Job</a></code> which holds additional information about the job.</p>
 <p>We want to split the iris data set into a training set and test set.
-In this example we use use subsampling which just randomly takes a
-fraction of the observations as training set. We define a problem
-function which returns the indices of the respective training and test
-set for a split with <code>100 * ratio</code>% of the observations being
-in the test set:</p>
+In this example we use subsampling which just randomly takes a fraction
+of the observations as training set. We define a problem function which
+returns the indices of the respective training and test set for a split
+with <code>100 * ratio</code>% of the observations being in the training
+set:</p>
 <div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">subsample</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">job</span>, <span class="va">ratio</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">n</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
@@ -699,7 +699,7 @@ in the test set:</p>
 <span>  <span class="va">test</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">setdiff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>, <span class="va">train</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>test <span class="op">=</span> <span class="va">test</span>, train <span class="op">=</span> <span class="va">train</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p><code><a href="../reference/addProblem.html">addProblem()</a></code> files the problem to the file system and
+<p><code><a href="../reference/addProblem.html">addProblem()</a></code> writes the problem to the file system and
 the problem gets recorded in the registry.</p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"iris"</span>, package <span class="op">=</span> <span class="st">"datasets"</span><span class="op">)</span></span>
@@ -712,7 +712,7 @@ experiments in the sense that the same resampled training and test sets
 are used for the algorithm comparison in each distinct replication.</p>
 <p>The algorithms for the jobs are added to the registry in a similar
 manner. When using <code><a href="../reference/addAlgorithm.html">addAlgorithm()</a></code>, an identifier as well as
-the algorithm to apply to are required arguments. The algorithm must be
+the algorithm to apply are required arguments. The algorithm must be
 given as a function with arguments <code>job</code>, <code>data</code>
 and <code>instance</code>. Further arbitrary arguments (e.g.,
 hyperparameters or strategy parameters) may be defined analogously as
@@ -782,7 +782,7 @@ should be computed can be determined with the argument
 <span><span class="va">pdes</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>iris <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span>ratio <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.67</span>, <span class="fl">0.9</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># algorithm design: try combinations of kernel and epsilon exhaustively,</span></span>
-<span><span class="co"># try different number of trees for the forest</span></span>
+<span><span class="co"># try different numbers of trees for the forest</span></span>
 <span><span class="va">ades</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  svm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/J.html" class="external-link">CJ</a></span><span class="op">(</span>kernel <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"linear"</span>, <span class="st">"polynomial"</span>, <span class="st">"radial"</span><span class="op">)</span>, epsilon <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  forest <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span>ntree <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">500</span>, <span class="fl">1000</span><span class="op">)</span><span class="op">)</span></span>
@@ -793,7 +793,7 @@ should be computed can be determined with the argument
 <pre><code><span><span class="co">## Adding 30 experiments ('iris'[2] x 'forest'[3] x repls[5]) ...</span></span></code></pre>
 <p>The jobs are now available in the registry with an individual job ID
 for each. The function <code><a href="../reference/summarizeExperiments.html">summarizeExperiments()</a></code> returns a
-table which gives a quick overview over all defined experiments.</p>
+table which gives a quick overview of all defined experiments.</p>
 <div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/summarizeExperiments.html">summarizeExperiments</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    problem algorithm .count</span></span>
@@ -815,7 +815,7 @@ table which gives a quick overview over all defined experiments.</p>
 <p>Before submitting all jobs to the batch system, we encourage you to
 test each algorithm individually. Or sometimes you want to submit only a
 subset of experiments because the jobs vastly differ in runtime. Another
-reoccurring task is the collection of results for only a subset of
+recurring task is the collection of results for only a subset of
 experiments. For all these use cases, <code><a href="../reference/findJobs.html">findExperiments()</a></code> can
 be employed to conveniently select a particular subset of jobs. It
 returns the IDs of all experiments that match the given criteria. Your
@@ -829,7 +829,7 @@ experiments to specific replication numbers.</p>
 <p>To illustrate <code><a href="../reference/findJobs.html">findExperiments()</a></code>, we will select two
 experiments, one with a support vector machine and the other with a
 random forest and the parameter <code>ntree = 1000</code>. The selected
-experiment IDs are then passed to testJob.</p>
+experiment IDs are then passed to <code><a href="../reference/testJob.html">testJob()</a></code>.</p>
 <div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">id1</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/findJobs.html">findExperiments</a></span><span class="op">(</span>algo.name <span class="op">=</span> <span class="st">"svm"</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">id1</span><span class="op">)</span></span></code></pre></div>
@@ -863,8 +863,8 @@ experiment IDs are then passed to testJob.</p>
 <span><span class="co">##   versicolor      0         16         1</span></span>
 <span><span class="co">##   virginica       0          1        19</span></span></code></pre>
 <p>If something goes wrong, <code>batchtools</code> comes with a bunch
-of useful debugging utilities (see separate vignette on error handling).
-If everything turns out fine, we can proceed with the calculation.</p>
+of useful debugging utilities (see <a href="#example-error-handling">Example: Error Handling</a> below). If
+everything turns out fine, we can proceed with the calculation.</p>
 </div>
 <div class="section level3">
 <h3 id="submitting-and-collecting-results">Submitting and Collecting Results<a class="anchor" aria-label="anchor" href="#submitting-and-collecting-results"></a>
@@ -913,7 +913,7 @@ using one of the join helpers (see <code><a href="../reference/JoinTables.html">
 <code>base::aggregate()</code>, or the <a href="https://cran.r-project.org/package=dplyr" class="external-link"><code>dplyr</code></a>
 package for this purpose. Here, we use <a href="https://cran.r-project.org/package=data.table" class="external-link"><code>data.table</code></a>
 to subset the table to jobs where the ratio is <code>0.67</code> and
-group by algorithm the algorithm hyperparameters:</p>
+group by the algorithm and its hyperparameters:</p>
 <div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tab</span><span class="op">[</span><span class="va">ratio</span> <span class="op">==</span> <span class="fl">0.67</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>mmce <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">mce</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"algorithm"</span>, <span class="st">"kernel"</span>, <span class="st">"epsilon"</span>, <span class="st">"ntree"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
@@ -946,7 +946,7 @@ this function runs the job without side effects in an independent R
 process on your local machine via <code>Rscript</code> similar as on the
 slave, redirects the output of the process to your R console, loads the
 job result and returns it. If you do not set <code>external</code>, the
-job is executed is in the currently running R session, with the drawback
+job is executed in the currently running R session, with the drawback
 that you might be unable to catch missing variable declarations or
 missing package dependencies.</p>
 <p>By way of illustration here is a small example. First, we create a
@@ -954,7 +954,7 @@ temporary registry.</p>
 <div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/mlr-org/batchtools" class="external-link">batchtools</a></span><span class="op">)</span></span>
 <span><span class="va">reg</span> <span class="op">=</span> <span class="fu"><a href="../reference/makeRegistry.html">makeRegistry</a></span><span class="op">(</span>file.dir <span class="op">=</span> <span class="cn">NA</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p>Ten jobs are created, one will trow a warning and two of them will
+<p>Ten jobs are created, one will throw a warning and two of them will
 raise an exception.</p>
 <div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">flakeyFunction</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">value</span><span class="op">)</span> <span class="op">{</span></span>
@@ -992,7 +992,7 @@ wrong, the first thing to do is to run <code><a href="../reference/getStatus.htm
 display a summary of the current state of the system.</p>
 <div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-07 00:42:16:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-07 00:55:23:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>
@@ -1042,8 +1042,8 @@ for technical reasons):</p>
 </h3>
 <ol style="list-style-type: decimal">
 <li>Create a Registry with <code><a href="../reference/makeRegistry.html">makeRegistry()</a></code> /
-<code><a href="../reference/makeExperimentRegistry.html">makeExperimentRegistry()</a></code> or load an existing from the file
-system with <code><a href="../reference/loadRegistry.html">loadRegistry()</a></code>.</li>
+<code><a href="../reference/makeExperimentRegistry.html">makeExperimentRegistry()</a></code> or load an existing one from the
+file system with <code><a href="../reference/loadRegistry.html">loadRegistry()</a></code>.</li>
 <li>Define computational jobs with <code><a href="../reference/batchMap.html">batchMap()</a></code> /
 <code><a href="../reference/batchReduce.html">batchReduce()</a></code> if you used <code><a href="../reference/makeRegistry.html">makeRegistry()</a></code> or
 define an experiment with <code><a href="../reference/addAlgorithm.html">addAlgorithm()</a></code>,
@@ -1067,7 +1067,7 @@ jobs into heterogeneous groups with <code><a href="../reference/chunk.html">lpt(
 <code><a href="../reference/chunk.html">binpack()</a></code>.</li>
 <li>Monitor jobs. <code><a href="../reference/getStatus.html">getStatus()</a></code> gives a summarizing overview.
 Use <code><a href="../reference/showLog.html">showLog()</a></code> and <code><a href="../reference/grepLogs.html">grepLogs()</a></code> to investigate
-log file. Run jobs in the currently running session with
+log files. Run jobs in the currently running session with
 <code><a href="../reference/testJob.html">testJob()</a></code> to get a <code><a href="https://rdrr.io/r/base/traceback.html" class="external-link">traceback()</a></code>.</li>
 <li>Collect (partial) results. <code><a href="../reference/loadResult.html">loadResult()</a></code> retrieves a
 single result from the file system. <code><a href="../reference/reduceResults.html">reduceResults()</a></code> mimics
@@ -1084,29 +1084,29 @@ iterative fashion. <code><a href="../reference/reduceResultsList.html">reduceRes
 <p>Most users develop and prototype their experiments on a desktop box
 in their preferred IDE and later deploy to a large computing cluster.
 This can be done by prototyping locally (<code><a href="../reference/testJob.html">testJob()</a></code>) or
-submit subsets via <code><a href="../reference/submitJobs.html">submitJobs()</a></code>. To deploy to the cluster,
-just copy the file directory (as reported by <code>reg$file.dir</code>)
-to the remote system. Next, log in on the cluster (typically via
-<code>ssh</code>), <code>cd</code> to the copied directory and call
-<code>loadRegistry("&lt;file.dir.on.remote"&gt;, "&lt;work.dir.on.remote&gt;", writeable = TRUE)</code>.
+submitting subsets via <code><a href="../reference/submitJobs.html">submitJobs()</a></code>. To deploy to the
+cluster, just copy the file directory (as reported by
+<code>reg$file.dir</code>) to the remote system. Next, log in on the
+cluster (typically via <code>ssh</code>), <code>cd</code> to the copied
+directory and call
+<code>loadRegistry("&lt;file.dir.on.remote&gt;", "&lt;work.dir.on.remote&gt;", writeable = TRUE)</code>.
 This function will (a) source the local configuration file so that you
 can talk to the cluster (verify by checking the output of
-<code>reg$cluster.functions</code>) and (b) adjust the paths to the new
-system if argument <code>update.paths</code> is set. After loading the
-Registry, it is advised to test some jobs again with
-<code><a href="../reference/testJob.html">testJob()</a></code> before submitting all of them with
-<code>submitJobs(resources = list())</code> (remember you now need to
-set resources!). After some jobs are finished, the <code>file.dir</code>
-can be copied back (do not merge with the previous directory!) and
-loaded again with <code><a href="../reference/loadRegistry.html">loadRegistry()</a></code>.</p>
+<code>reg$cluster.functions</code>) and (b) use the file and work
+directory paths of the new system. After loading the Registry, it is
+advised to test some jobs again with <code><a href="../reference/testJob.html">testJob()</a></code> before
+submitting all of them with <code>submitJobs(resources = list())</code>
+(remember you now need to set resources!). After some jobs are finished,
+the <code>file.dir</code> can be copied back (do not merge with the
+previous directory!) and loaded again with
+<code><a href="../reference/loadRegistry.html">loadRegistry()</a></code>.</p>
 <p>This approach is totally viable as long as some general rules are
 followed:</p>
 <ol style="list-style-type: decimal">
 <li>Make sure you have all packages installed. Package versions can be
-synchronized across machines with, e.g., <a href="https://cran.r-project.org/package=checkpoint" class="external-link"><code>checkpoint</code></a>
-or <a href="https://cran.r-project.org/package=packrat" class="external-link"><code>packrat</code></a>.</li>
-<li>Test jobs on the remote system prior to submit to ensure that paths
-are resolved correctly.</li>
+synchronized across machines with, e.g., <a href="https://cran.r-project.org/package=renv" class="external-link"><code>renv</code></a>.</li>
+<li>Test jobs on the remote system before submitting to ensure that
+paths are resolved correctly.</li>
 <li>Make sure you have set the cluster functions in a configuration
 file, and stick to one backend as long as jobs are running.</li>
 <li>The status can only be monitored on the remote system (for obvious

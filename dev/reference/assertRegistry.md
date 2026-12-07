@@ -2,7 +2,7 @@
 
 Assert that a given object is a `batchtools` registry. Additionally can
 sync the registry, check if it is writeable, or check if jobs are
-running. If any check fails, throws an error indicting the reason for
+running. If any check fails, throws an error indicating the reason for
 the failure.
 
 ## Usage

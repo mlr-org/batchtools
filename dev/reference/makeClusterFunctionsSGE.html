@@ -106,6 +106,7 @@ Either a path to a <span class="pkg">brew</span> template file (with extension �
 <li><p>“batchtools.[template].tmpl” in the current working directory.</p></li>
 <li><p>“[template].tmpl” in the user config directory (see <code><a href="https://rappdirs.r-lib.org/reference/user_data_dir.html" class="external-link">user_config_dir</a></code>); on linux this is usually “~/.config/batchtools/[template].tmpl”.</p></li>
 <li><p>“.batchtools.[template].tmpl” in the home directory.</p></li>
+<li><p>“[template].tmpl” in the site config directory (see <code><a href="https://rappdirs.r-lib.org/reference/site_data_dir.html" class="external-link">site_config_dir</a></code>).</p></li>
 <li><p>“[template].tmpl” in the package installation directory in the subfolder “templates”.</p></li>
 </ol><p>The template is plain text (usually a shell script) which is processed with <code><a href="https://rdrr.io/pkg/brew/man/brew.html" class="external-link">brew</a></code> for each job and then passed to the scheduler.
 batchtools does not interpret scheduler directives such as “#SBATCH” itself.
@@ -116,7 +117,7 @@ See the section on template files in <code><a href="../articles/batchtools.html"
 
 <dt id="arg-nodename">nodename<a class="anchor" aria-label="anchor" href="#arg-nodename"></a></dt>
 <dd><p>[<code>character(1)</code>]<br>
-Nodename of the master host. All commands are send via SSH to this host. Only works iff</p><ol><li><p>Passwordless authentication (e.g., via SSH public key authentication) is set up.</p></li>
+Nodename of the master host. All commands are sent via SSH to this host. Only works iff</p><ol><li><p>Passwordless authentication (e.g., via SSH public key authentication) is set up.</p></li>
 <li><p>The file directory is shared across machines, e.g. mounted via SSHFS.</p></li>
 <li><p>Either the absolute path to the <code>file.dir</code> is identical on the machines, or paths are provided relative to the home directory. Symbolic links should work.</p></li>
 </ol></dd>

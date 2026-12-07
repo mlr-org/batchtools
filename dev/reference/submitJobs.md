@@ -72,7 +72,7 @@ with columns “job.id” and “chunk”.
 
 ## Note
 
-If you a large number of jobs, disabling the progress bar
+If you have a large number of jobs, disabling the progress bar
 (`options(batchtools.progress = FALSE)`) can significantly increase the
 performance of `submitJobs`.
 
@@ -143,7 +143,7 @@ nomenclature to avoid confusion:
 
 Multiple jobs can be grouped (chunked) together to be executed
 sequentially on the batch system as a single batch job. This is
-especially useful to avoid overburding the scheduler by submitting
+especially useful to avoid overburdening the scheduler by submitting
 thousands of jobs simultaneously. To chunk jobs together, job ids must
 be provided as `data.frame` with columns “job.id” and “chunk” (integer).
 All jobs with the same chunk number will be executed sequentially inside
@@ -219,9 +219,9 @@ to start parallelization using the preconfigured backend.
 
 To control the number of CPUs, you have to set the resource `ncpus`.
 Otherwise `ncpus` defaults to the number of available CPUs (as reported
-by (see [`detectCores`](https://rdrr.io/r/parallel/detectCores.html)))
-on the executing machine for multicore and socket mode and defaults to
-the return value of
+by [`detectCores`](https://rdrr.io/r/parallel/detectCores.html)) on the
+executing machine for multicore and socket mode and defaults to the
+return value of
 [`mpi.universe.size`](https://rdrr.io/pkg/Rmpi/man/mpi.universe.size.html)`-1`
 for MPI. Your template must be set up to handle the parallelization,
 e.g. request the right number of CPUs or start R with `mpirun`. You may
@@ -235,7 +235,7 @@ resource “foreach.backend” to “seq” (sequential mode), “parallel”
 automatically registered on the slave. Again, the resource `ncpus` is
 used to determine the number of CPUs.
 
-Neither the namespace of parallelMap nor the namespace foreach are
+Neither the namespace of parallelMap nor the namespace of foreach is
 attached. You have to do this manually via
 [`library`](https://rdrr.io/r/base/library.html) or let the registry
 load the packages for you.
@@ -248,7 +248,7 @@ tmp = makeRegistry(file.dir = NA, make.default = FALSE)
 #> No readable configuration file found
 #> Created registry in '/tmp/batchtools-example/reg1' using cluster functions 'Interactive'
 
-# toy function which fails if x is even and an input file does not exists
+# toy function which fails if x is even and an input file does not exist
 fun = function(x, fn) if (x %% 2 == 0 && !file.exists(fn)) stop("file not found") else x
 
 # define jobs via batchMap
@@ -268,7 +268,7 @@ submitJobs(ids, reg = tmp)
 waitForJobs(ids, reg = tmp)
 #> [1] FALSE
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-07 00:42:03:
+#> Status for 20 jobs at 2026-12-07 00:55:12:
 #>   Submitted    : 10 ( 50.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 10 ( 50.0%)
@@ -283,7 +283,7 @@ file.create(fn)
 submitJobs(findErrors(ids, reg = tmp), reg = tmp)
 #> Submitting 5 jobs in 5 chunks using cluster functions 'Interactive' ...
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-07 00:42:04:
+#> Status for 20 jobs at 2026-12-07 00:55:12:
 #>   Submitted    : 10 ( 50.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 10 ( 50.0%)
@@ -297,7 +297,7 @@ ids = findNotSubmitted(reg = tmp)
 submitJobs(ids, reg = tmp)
 #> Submitting 10 jobs in 10 chunks using cluster functions 'Interactive' ...
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-07 00:42:04:
+#> Status for 20 jobs at 2026-12-07 00:55:13:
 #>   Submitted    : 20 (100.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 20 (100.0%)
@@ -399,26 +399,26 @@ res = list(measure.memory = TRUE)
 submitJobs(ids, resources = res, reg = tmp)
 #> Submitting 4 jobs in 4 chunks using cluster functions 'Interactive' ...
 
-# Retrive information about memory, combine with parameters
+# Retrieve information about memory, combine with parameters
 info = ijoin(getJobStatus(reg = tmp)[, .(job.id, mem.used)], getJobPars(reg = tmp))
 print(unwrap(info))
 #> Key: <job.id>
 #>    job.id mem.used     n     p
 #>     <int>    <num> <num> <num>
-#> 1:      1 164.9391 1e+04    10
-#> 2:      2 164.9399 1e+04    50
-#> 3:      3 164.9397 1e+05    10
-#> 4:      4 164.9401 1e+05    50
+#> 1:      1 164.9580 1e+04    10
+#> 2:      2 164.9588 1e+04    50
+#> 3:      3 164.9586 1e+05    10
+#> 4:      4 164.9590 1e+05    50
 
 # Combine job info with results -> each job is aggregated using mean()
 unwrap(ijoin(info, reduceResultsDataTable(fun = function(res) list(res = mean(res)), reg = tmp)))
 #> Key: <job.id>
 #>    job.id mem.used     n     p       res
 #>     <int>    <num> <num> <num>     <num>
-#> 1:      1 164.9391 1e+04    10 0.5005778
-#> 2:      2 164.9399 1e+04    50 0.4992527
-#> 3:      3 164.9397 1e+05    10 0.5000026
-#> 4:      4 164.9401 1e+05    50 0.4999301
+#> 1:      1 164.9580 1e+04    10 0.5005778
+#> 2:      2 164.9588 1e+04    50 0.4992527
+#> 3:      3 164.9586 1e+05    10 0.5000026
+#> 4:      4 164.9590 1e+05    50 0.4999301
 
 ### Example 3: Multicore execution on the slave
 tmp = makeRegistry(file.dir = NA, make.default = FALSE)
@@ -437,15 +437,15 @@ ids = batchMap(f, i = 4, reg = tmp)
 # Set resources: Use parallelMap in multicore mode with 4 CPUs
 # batchtools internally loads the namespace of parallelMap and then
 # calls parallelStart() before the job and parallelStop() right
-# after the job last job in the chunk terminated.
+# after the last job in the chunk terminated.
 res = list(pm.backend = "multicore", ncpus = 4)
 
 if (FALSE) { # \dontrun{
-# Submit both jobs and wait for them
+# Submit the job and wait for it
 submitJobs(resources = res, reg = tmp)
 waitForJobs(reg = tmp)
 
-# If successfull, the running time should be ~10s
+# If successful, the running time should be ~10s
 getJobTable(reg = tmp)[, .(job.id, time.running)]
 
 # There should also be a note in the log:

@@ -23,9 +23,9 @@ If you just need to check on the status or peek into some preliminary results wh
 for pending results, you can load the registry in a read-only mode.
 All operations that need to change the registry will raise an exception in this mode.
 Files communicated back by the computational nodes are parsed to update the registry in memory while the registry on the file system remains unchanged.
-A heuristic tries to detect if the registry has been altered in the background by an other process and in this case automatically restricts the current registry to read-only mode.
-However, you should rely on this heuristic to work flawlessly.
-Thus, set to writeable to TRUE if and only if you are absolutely sure that other state-changing processes are terminated.
+A heuristic tries to detect if the registry has been altered in the background by another process and in this case automatically restricts the current registry to read-only mode.
+However, you should not rely on this heuristic to work flawlessly.
+Thus, set writeable to TRUE if and only if you are absolutely sure that other state-changing processes are terminated.
 If you need write access, load the registry with writeable set to TRUE."><meta property="og:description" content="Loads a registry from its file.dir.
 Objects previously exported with batchExport are automatically
 loaded into the global environment when the registry is loaded. Existing
@@ -44,9 +44,9 @@ If you just need to check on the status or peek into some preliminary results wh
 for pending results, you can load the registry in a read-only mode.
 All operations that need to change the registry will raise an exception in this mode.
 Files communicated back by the computational nodes are parsed to update the registry in memory while the registry on the file system remains unchanged.
-A heuristic tries to detect if the registry has been altered in the background by an other process and in this case automatically restricts the current registry to read-only mode.
-However, you should rely on this heuristic to work flawlessly.
-Thus, set to writeable to TRUE if and only if you are absolutely sure that other state-changing processes are terminated.
+A heuristic tries to detect if the registry has been altered in the background by another process and in this case automatically restricts the current registry to read-only mode.
+However, you should not rely on this heuristic to work flawlessly.
+Thus, set writeable to TRUE if and only if you are absolutely sure that other state-changing processes are terminated.
 If you need write access, load the registry with writeable set to TRUE."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -110,9 +110,9 @@ This is especially dangerous if the same <code>file.dir</code> is accessed from 
 for pending results, you can load the registry in a read-only mode.
 All operations that need to change the registry will raise an exception in this mode.
 Files communicated back by the computational nodes are parsed to update the registry in memory while the registry on the file system remains unchanged.</p>
-<p>A heuristic tries to detect if the registry has been altered in the background by an other process and in this case automatically restricts the current registry to read-only mode.
-However, you should rely on this heuristic to work flawlessly.
-Thus, set to <code>writeable</code> to <code>TRUE</code> if and only if you are absolutely sure that other state-changing processes are terminated.</p>
+<p>A heuristic tries to detect if the registry has been altered in the background by another process and in this case automatically restricts the current registry to read-only mode.
+However, you should not rely on this heuristic to work flawlessly.
+Thus, set <code>writeable</code> to <code>TRUE</code> if and only if you are absolutely sure that other state-changing processes are terminated.</p>
 <p>If you need write access, load the registry with <code>writeable</code> set to <code>TRUE</code>.</p>
     </div>
 

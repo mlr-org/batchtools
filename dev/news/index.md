@@ -161,6 +161,11 @@
   [`makeClusterFunctions()`](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)
   ([\#333](https://github.com/mlr-org/batchtools/issues/333),
   [@n3orma](https://github.com/n3orma)).
+- Fixed typos and wording throughout the documentation, and corrected
+  statements that no longer matched the code, e.g. the `writeable`
+  advice in
+  [`?loadRegistry`](https://batchtools.mlr-org.com/dev/reference/loadRegistry.md),
+  the porting table in the vignette and the template search order.
 - Cluster functions are grouped by what happens to running jobs when the
   R session that submitted them is closed, in the reference index, the
   vignette and a new section “Lifetime of jobs” on each help page.

@@ -3,12 +3,13 @@
 Applies a function on the results of your finished jobs and thereby
 collects them in a [`list`](https://rdrr.io/r/base/list.html) or
 [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html). The
-later requires the provided function to return a list (or `data.frame`)
+latter requires the provided function to return a list (or `data.frame`)
 of scalar values. See
 [`rbindlist`](https://rdrr.io/pkg/data.table/man/rbindlist.html) for
 features and limitations of the aggregation.
 
-If not all jobs are terminated, the respective result will be `NULL`.
+If not all jobs are terminated, an error is raised unless `missing.val`
+is provided.
 
 ## Usage
 
@@ -56,7 +57,7 @@ reduceResultsDataTable(
 - ...:
 
   \[`ANY`\]  
-  Additional arguments passed to to function `fun`.
+  Additional arguments passed to function `fun`.
 
 - missing.val:
 
@@ -181,7 +182,7 @@ addExperiments(prob.designs, algo.designs, reg = tmp)
 submitJobs(reg = tmp)
 #> Submitting 60 jobs in 60 chunks using cluster functions 'Interactive' ...
 
-# collect results and join them with problem and algorithm paramters
+# collect results and join them with problem and algorithm parameters
 res = ijoin(
   getJobPars(reg = tmp),
   reduceResultsDataTable(reg = tmp, fun = function(x) list(res = x))

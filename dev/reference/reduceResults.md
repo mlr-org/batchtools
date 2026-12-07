@@ -17,7 +17,7 @@ reduceResults(fun, ids = NULL, init, ..., reg = getDefaultRegistry())
 
   \[`function`\]  
   A function to reduce the results. The result of previous iterations
-  (or the `init`) will be passed as first argument, the result of of the
+  (or the `init`) will be passed as first argument, the result of the
   i-th iteration as second. See
   [`Reduce`](https://rdrr.io/r/base/funprog.html) for some examples. If
   the function has the formal argument “job”, the

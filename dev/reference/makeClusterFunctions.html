@@ -88,7 +88,7 @@ Name of cluster functions.</p></dd>
 <dt id="arg-submitjob">submitJob<a class="anchor" aria-label="anchor" href="#arg-submitjob"></a></dt>
 <dd><p>[<code>function(reg, jc, ...)</code>]<br>
 Function to submit new jobs. Must return a <code><a href="makeSubmitJobResult.html">SubmitJobResult</a></code> object.
-The arguments are <code>reg</code> (<code><a href="makeRegistry.html">Registry</a></code>) and <code>jobs</code> (<code><a href="JobCollection.html">JobCollection</a></code>).</p></dd>
+The arguments are <code>reg</code> (<code><a href="makeRegistry.html">Registry</a></code>) and <code>jc</code> (<code><a href="JobCollection.html">JobCollection</a></code>).</p></dd>
 
 
 <dt id="arg-killjob">killJob<a class="anchor" aria-label="anchor" href="#arg-killjob"></a></dt>
@@ -103,7 +103,7 @@ Set <code>killJob</code> to <code>NULL</code> if killing jobs cannot be supporte
 <dt id="arg-listjobsqueued">listJobsQueued<a class="anchor" aria-label="anchor" href="#arg-listjobsqueued"></a></dt>
 <dd><p>[<code>function(reg)</code>]<br>
 List all queued jobs on the batch system for the current user.
-Must return an character vector of batch ids, same format as they
+Must return a character vector of batch ids, same format as they
 are returned by <code>submitJob</code>.
 Set <code>listJobsQueued</code> to <code>NULL</code> if listing of queued jobs is not supported.</p></dd>
 
@@ -111,10 +111,10 @@ Set <code>listJobsQueued</code> to <code>NULL</code> if listing of queued jobs i
 <dt id="arg-listjobsrunning">listJobsRunning<a class="anchor" aria-label="anchor" href="#arg-listjobsrunning"></a></dt>
 <dd><p>[<code>function(reg)</code>]<br>
 List all running jobs on the batch system for the current user.
-Must return an character vector of batch ids, same format as they
+Must return a character vector of batch ids, same format as they
 are returned by <code>submitJob</code>. It does not matter if you return a few job ids too many (e.g.
 all for the current user instead of all for the current registry), but you have to include all
-relevant ones. Must have the argument are <code>reg</code> (<code><a href="makeRegistry.html">Registry</a></code>).
+relevant ones. Must have the argument <code>reg</code> (<code><a href="makeRegistry.html">Registry</a></code>).
 Set <code>listJobsRunning</code> to <code>NULL</code> if listing of running jobs is not supported.</p></dd>
 
 
@@ -153,7 +153,7 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
 
 <dt id="arg-hooks">hooks<a class="anchor" aria-label="anchor" href="#arg-hooks"></a></dt>
 <dd><p>[<code>list</code>]<br>
-Named list of functions which will we called on certain events like “pre.submit” or “post.sync”.
+Named list of functions which will be called on certain events like “pre.submit” or “post.sync”.
 See <a href="runHook.html">Hooks</a>.</p></dd>
 
 </dl></div>

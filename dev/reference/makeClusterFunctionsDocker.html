@@ -16,12 +16,12 @@ and &amp;#8220;OPENBLAS_NUM_THREADS&amp;#8221;.
 To reliably identify jobs in the swarm, jobs are labeled with &amp;#8220;batchtools=[job.hash]&amp;#8221; and named
 using the current login name (label &amp;#8220;user&amp;#8221;) and the job hash (label &amp;#8220;batchtools&amp;#8221;).
 listJobsRunning uses docker [docker.args] ps --format={{.ID}} to filter for running jobs.
-killJobs uses docker [docker.args] kill [batch.id] to filter for running jobs.
+killJob uses docker [docker.args] kill [batch.id] to kill jobs.
 These cluster functions use a Hook to remove finished jobs before a new submit and every time the Registry
 is synchronized (using syncRegistry).
 This is currently required because docker does not remove terminated containers automatically.
 Use docker ps -a --filter 'label=batchtools' --filter 'status=exited' to identify and remove terminated
-containers manually (or usa a cron job)."><meta property="og:description" content="Cluster functions for Docker/Docker Swarm (https://docs.docker.com/engine/swarm/).
+containers manually (or use a cron job)."><meta property="og:description" content="Cluster functions for Docker/Docker Swarm (https://docs.docker.com/engine/swarm/).
 The submitJob function executes
 docker [docker.args] run --detach=true [image.args] [resources] [image] [cmd].
 Arguments docker.args, image.args and image can be set on construction.
@@ -32,12 +32,12 @@ and &amp;#8220;OPENBLAS_NUM_THREADS&amp;#8221;.
 To reliably identify jobs in the swarm, jobs are labeled with &amp;#8220;batchtools=[job.hash]&amp;#8221; and named
 using the current login name (label &amp;#8220;user&amp;#8221;) and the job hash (label &amp;#8220;batchtools&amp;#8221;).
 listJobsRunning uses docker [docker.args] ps --format={{.ID}} to filter for running jobs.
-killJobs uses docker [docker.args] kill [batch.id] to filter for running jobs.
+killJob uses docker [docker.args] kill [batch.id] to kill jobs.
 These cluster functions use a Hook to remove finished jobs before a new submit and every time the Registry
 is synchronized (using syncRegistry).
 This is currently required because docker does not remove terminated containers automatically.
 Use docker ps -a --filter 'label=batchtools' --filter 'status=exited' to identify and remove terminated
-containers manually (or usa a cron job)."><meta name="robots" content="noindex"></head><body>
+containers manually (or use a cron job)."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -93,12 +93,12 @@ and “OPENBLAS_NUM_THREADS”.
 To reliably identify jobs in the swarm, jobs are labeled with “batchtools=[job.hash]” and named
 using the current login name (label “user”) and the job hash (label “batchtools”).</p>
 <p><code>listJobsRunning</code> uses <code>docker [docker.args] ps --format={{.ID}}</code> to filter for running jobs.</p>
-<p><code>killJobs</code> uses <code>docker [docker.args] kill [batch.id]</code> to filter for running jobs.</p>
+<p><code>killJob</code> uses <code>docker [docker.args] kill [batch.id]</code> to kill jobs.</p>
 <p>These cluster functions use a <a href="runHook.html">Hook</a> to remove finished jobs before a new submit and every time the <a href="makeRegistry.html">Registry</a>
 is synchronized (using <code><a href="syncRegistry.html">syncRegistry</a></code>).
 This is currently required because docker does not remove terminated containers automatically.
 Use <code>docker ps -a --filter 'label=batchtools' --filter 'status=exited'</code> to identify and remove terminated
-containers manually (or usa a cron job).</p>
+containers manually (or use a cron job).</p>
     </div>
 
     <div class="section level2">

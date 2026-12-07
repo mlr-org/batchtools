@@ -13,10 +13,10 @@ maximum elements.
 
 The function `lpt` also groups `x` into a fixed number of chunks, but
 uses the actual values of `x` in a greedy “Longest Processing Time”
-algorithm. As a result, the maximum sum of elements in minimized.
+algorithm. As a result, the maximum sum of elements is minimized.
 
 `binpack` splits `x` into a variable number of groups whose sum of
-elements do not exceed the upper limit provided by `chunk.size`.
+elements does not exceed the upper limit provided by `chunk.size`.
 
 See examples of
 [`estimateRuntimes`](https://batchtools.mlr-org.com/dev/reference/estimateRuntimes.md)
@@ -47,7 +47,7 @@ binpack(x, chunk.size = max(x))
   number of elements in `x` evenly while `lpt` tries to even out the sum
   of elements in each chunk. If more chunks than necessary are
   requested, empty chunks are ignored. Mutually exclusive with
-  `chunks.size`.
+  `chunk.size`.
 
 - chunk.size:
 
@@ -197,7 +197,7 @@ prob = addProblem(reg = tmp, "prob1", data = iris, fun = function(job, data) nro
 #> Adding problem 'prob1'
 prob = addProblem(reg = tmp, "prob2", data = Titanic, fun = function(job, data) nrow(data))
 #> Adding problem 'prob2'
-algo = addAlgorithm(reg = tmp, "algo", fun = function(job, data, instance, i, ...) problem)
+algo = addAlgorithm(reg = tmp, "algo", fun = function(job, data, instance, i, ...) instance)
 #> Adding algorithm 'algo'
 prob.designs = list(prob1 = data.table(), prob2 = data.table(x = 1:2))
 algo.designs = list(algo = data.table(i = 1:3))

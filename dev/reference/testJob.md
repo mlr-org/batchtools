@@ -20,7 +20,7 @@ testJob(id, external = FALSE, reg = getDefaultRegistry())
 
   \[`logical(1)`\]  
   Run the job in an external R session? If `TRUE`, starts a fresh R
-  session on the local machine to execute the with
+  session on the local machine to execute the job with
   [`execJob`](https://batchtools.mlr-org.com/dev/reference/execJob.md).
   You will not be able to use debug tools like
   [`traceback`](https://rdrr.io/r/base/traceback.html) or

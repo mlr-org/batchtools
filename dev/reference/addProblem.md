@@ -4,16 +4,16 @@ Problems may consist of up to two parts: A static, immutable part
 (`data` in `addProblem`) and a dynamic, stochastic part (`fun` in
 `addProblem`). For example, for statistical learning problems a data
 frame would be the static problem part while a resampling function would
-be the stochastic part which creates problem instance. This instance is
-then typically passed to a learning algorithm like a wrapper around a
+be the stochastic part which creates a problem instance. This instance
+is then typically passed to a learning algorithm like a wrapper around a
 statistical model (`fun` in
 [`addAlgorithm`](https://batchtools.mlr-org.com/dev/reference/addAlgorithm.md)).
 
-This function serialize all components to the file system and registers
+This function serializes all components to the file system and registers
 the problem in the
 [`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md).
 
-`removeProblem` removes all jobs from the registry which depend on the
+`removeProblems` removes all jobs from the registry which depend on the
 specific problem. `reg$problems` holds the IDs of already defined
 problems.
 
@@ -82,7 +82,8 @@ removeProblems(name, reg = getDefaultRegistry())
 - reg:
 
   \[[`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md)\]  
-  Registry. If not explicitly passed, uses the last created registry.
+  Registry. If not explicitly passed, uses the default registry (see
+  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 

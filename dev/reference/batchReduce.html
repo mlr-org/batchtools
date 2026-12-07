@@ -132,7 +132,7 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-in"><span><span class="va">xs</span> <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">100</span></span></span>
 <span class="r-in"><span><span class="va">f</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">aggr</span>, <span class="va">x</span><span class="op">)</span> <span class="va">aggr</span> <span class="op">+</span> <span class="va">x</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># sum 20 numbers on each slave process, i.e. 5 jobs</span></span></span>
+<span class="r-in"><span><span class="co"># sum 5 numbers in each job, i.e. 20 jobs</span></span></span>
 <span class="r-in"><span><span class="va">chunks</span> <span class="op">=</span> <span class="fu"><a href="chunk.html">chunk</a></span><span class="op">(</span><span class="va">xs</span>, chunk.size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">batchReduce</span><span class="op">(</span>fun <span class="op">=</span> <span class="va">f</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">100</span>, init <span class="op">=</span> <span class="fl">0</span>, chunks <span class="op">=</span> <span class="va">chunks</span>, reg <span class="op">=</span> <span class="va">tmp</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding 20 jobs ...</span>

@@ -28,7 +28,7 @@ getUsedJobTags(ids = NULL, reg = getDefaultRegistry())
 
   \[`character`\]  
   Tags to add or remove as strings. Each tag may consist of letters,
-  numbers, underscore and dots (pattern “^\[\[:alnum:\]\_.\]+”).
+  numbers, underscore and dots (pattern “^\[\[:alnum:\]\_.\]+\$”).
 
 - reg:
 

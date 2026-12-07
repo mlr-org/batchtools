@@ -48,7 +48,10 @@ makeClusterFunctionsSGE(
 
   4.  “.batchtools.\[template\].tmpl” in the home directory.
 
-  5.  “\[template\].tmpl” in the package installation directory in the
+  5.  “\[template\].tmpl” in the site config directory (see
+      [`site_config_dir`](https://rappdirs.r-lib.org/reference/site_data_dir.html)).
+
+  6.  “\[template\].tmpl” in the package installation directory in the
       subfolder “templates”.
 
   The template is plain text (usually a shell script) which is processed
@@ -66,7 +69,7 @@ makeClusterFunctionsSGE(
 - nodename:
 
   \[`character(1)`\]  
-  Nodename of the master host. All commands are send via SSH to this
+  Nodename of the master host. All commands are sent via SSH to this
   host. Only works iff
 
   1.  Passwordless authentication (e.g., via SSH public key

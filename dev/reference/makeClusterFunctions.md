@@ -36,7 +36,7 @@ makeClusterFunctions(
   [`SubmitJobResult`](https://batchtools.mlr-org.com/dev/reference/makeSubmitJobResult.md)
   object. The arguments are `reg`
   ([`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))
-  and `jobs`
+  and `jc`
   ([`JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)).
 
 - killJob:
@@ -56,7 +56,7 @@ makeClusterFunctions(
 
   \[`function(reg)`\]  
   List all queued jobs on the batch system for the current user. Must
-  return an character vector of batch ids, same format as they are
+  return a character vector of batch ids, same format as they are
   returned by `submitJob`. Set `listJobsQueued` to `NULL` if listing of
   queued jobs is not supported.
 
@@ -64,11 +64,11 @@ makeClusterFunctions(
 
   \[`function(reg)`\]  
   List all running jobs on the batch system for the current user. Must
-  return an character vector of batch ids, same format as they are
+  return a character vector of batch ids, same format as they are
   returned by `submitJob`. It does not matter if you return a few job
   ids too many (e.g. all for the current user instead of all for the
   current registry), but you have to include all relevant ones. Must
-  have the argument are `reg`
+  have the argument `reg`
   ([`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)).
   Set `listJobsRunning` to `NULL` if listing of running jobs is not
   supported.
@@ -116,7 +116,7 @@ makeClusterFunctions(
 - hooks:
 
   \[`list`\]  
-  Named list of functions which will we called on certain events like
+  Named list of functions which will be called on certain events like
   “pre.submit” or “post.sync”. See
   [Hooks](https://batchtools.mlr-org.com/dev/reference/runHook.md).
 

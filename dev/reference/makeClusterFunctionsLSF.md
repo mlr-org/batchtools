@@ -3,11 +3,11 @@
 Cluster functions for LSF
 (<https://www.ibm.com/products/hpc-workload-management>).
 
-Job files are created based on the brew template `template.file`. This
-file is processed with brew and then submitted to the queue using the
-`bsub` command. Jobs are killed using the `bkill` command and the list
-of running jobs is retrieved using `bjobs -u $USER -w`. The user must
-have the appropriate privileges to submit, delete and list jobs on the
+Job files are created based on the brew template `template`. This file
+is processed with brew and then submitted to the queue using the `bsub`
+command. Jobs are killed using the `bkill` command and the list of
+running jobs is retrieved using `bjobs -u $USER -w`. The user must have
+the appropriate privileges to submit, delete and list jobs on the
 cluster (this is usually the case).
 
 The template file can access all resources passed to
@@ -47,7 +47,10 @@ makeClusterFunctionsLSF(
 
   4.  “.batchtools.\[template\].tmpl” in the home directory.
 
-  5.  “\[template\].tmpl” in the package installation directory in the
+  5.  “\[template\].tmpl” in the site config directory (see
+      [`site_config_dir`](https://rappdirs.r-lib.org/reference/site_data_dir.html)).
+
+  6.  “\[template\].tmpl” in the package installation directory in the
       subfolder “templates”.
 
   The template is plain text (usually a shell script) which is processed

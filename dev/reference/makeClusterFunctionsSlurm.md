@@ -2,8 +2,8 @@
 
 Cluster functions for Slurm (<https://slurm.schedmd.com/>).
 
-Job files are created based on the brew template `template.file`. This
-file is processed with brew and then submitted to the queue using the
+Job files are created based on the brew template `template`. This file
+is processed with brew and then submitted to the queue using the
 `sbatch` command. Jobs are killed using the `scancel` command and the
 list of running jobs is retrieved using `squeue`. The user must have the
 appropriate privileges to submit, delete and list jobs on the cluster
@@ -52,7 +52,10 @@ makeClusterFunctionsSlurm(
 
   4.  “.batchtools.\[template\].tmpl” in the home directory.
 
-  5.  “\[template\].tmpl” in the package installation directory in the
+  5.  “\[template\].tmpl” in the site config directory (see
+      [`site_config_dir`](https://rappdirs.r-lib.org/reference/site_data_dir.html)).
+
+  6.  “\[template\].tmpl” in the package installation directory in the
       subfolder “templates”.
 
   The template is plain text (usually a shell script) which is processed
@@ -75,7 +78,7 @@ makeClusterFunctionsSlurm(
 - nodename:
 
   \[`character(1)`\]  
-  Nodename of the master host. All commands are send via SSH to this
+  Nodename of the master host. All commands are sent via SSH to this
   host. Only works iff
 
   1.  Passwordless authentication (e.g., via SSH public key

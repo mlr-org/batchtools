@@ -17,7 +17,7 @@
 - [`loadRegistry()`](https://batchtools.mlr-org.com/dev/reference/loadRegistry.md)
   : Load a Registry from the File System
 - [`saveRegistry()`](https://batchtools.mlr-org.com/dev/reference/saveRegistry.md)
-  : Store the Registy to the File System
+  : Store the Registry to the File System
 - [`syncRegistry()`](https://batchtools.mlr-org.com/dev/reference/syncRegistry.md)
   : Synchronize the Registry
 - [`sweepRegistry()`](https://batchtools.mlr-org.com/dev/reference/sweepRegistry.md)
@@ -214,7 +214,7 @@ has returned.
   [`ujoin()`](https://batchtools.mlr-org.com/dev/reference/JoinTables.md)
   : Inner, Left, Right, Outer, Semi and Anti Join for Data Tables
 - [`execJob()`](https://batchtools.mlr-org.com/dev/reference/execJob.md)
-  : Execute a Single Jobs
+  : Execute a Single Job
 - [`doJobCollection()`](https://batchtools.mlr-org.com/dev/reference/doJobCollection.md)
   : Execute Jobs of a JobCollection
 - [`estimateRuntimes()`](https://batchtools.mlr-org.com/dev/reference/estimateRuntimes.md)

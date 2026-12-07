@@ -30,11 +30,11 @@ the registry in memory while the registry on the file system remains
 unchanged.
 
 A heuristic tries to detect if the registry has been altered in the
-background by an other process and in this case automatically restricts
-the current registry to read-only mode. However, you should rely on this
-heuristic to work flawlessly. Thus, set to `writeable` to `TRUE` if and
-only if you are absolutely sure that other state-changing processes are
-terminated.
+background by another process and in this case automatically restricts
+the current registry to read-only mode. However, you should not rely on
+this heuristic to work flawlessly. Thus, set `writeable` to `TRUE` if
+and only if you are absolutely sure that other state-changing processes
+are terminated.
 
 If you need write access, load the registry with `writeable` set to
 `TRUE`.

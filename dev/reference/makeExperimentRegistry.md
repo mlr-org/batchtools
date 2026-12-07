@@ -5,7 +5,7 @@
 which is suitable for the definition of large scale computer
 experiments.
 
-Each experiments consists of a
+Each experiment consists of a
 [`Problem`](https://batchtools.mlr-org.com/dev/reference/addProblem.md)
 and an
 [`Algorithm`](https://batchtools.mlr-org.com/dev/reference/addAlgorithm.md).
@@ -164,7 +164,7 @@ tmp = makeExperimentRegistry(file.dir = NA, make.default = FALSE)
 #> No readable configuration file found
 #> Created registry in '/tmp/batchtools-example/reg' using cluster functions 'Interactive'
 
-# Definde one problem, two algorithms and add them with some parameters:
+# Define one problem, two algorithms and add them with some parameters:
 addProblem(reg = tmp, "p1",
   fun = function(job, data, n, mean, sd, ...) rnorm(n, mean = mean, sd = sd))
 #> Adding problem 'p1'

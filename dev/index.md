@@ -8,8 +8,8 @@ As a successor of the packages
 [BatchExperiments](https://github.com/tudo-r/Batchexperiments),
 batchtools provides a parallel implementation of Map for high
 performance computing systems managed by schedulers like Slurm, Sun Grid
-Engine, OpenLava, TORQUE/OpenPBS, Load Sharing Facility (LSF) or Docker
-Swarm (see the setup section in the
+Engine, OpenLava, TORQUE/OpenPBS, Load Sharing Facility (LSF),
+HyperQueue or Docker Swarm (see the setup section in the
 [vignette](https://batchtools.mlr-org.com/articles/batchtools.html)).
 
 Main features:
@@ -43,7 +43,7 @@ For the development version, use [pak](https://pak.r-lib.org/):
 pak::pak("mlr-org/batchtools")
 ```
 
-Next, you need to setup `batchtools` for your HPC (it will run
+Next, you need to set up `batchtools` for your HPC (it will run
 sequentially otherwise).  
 See the
 [vignette](https://batchtools.mlr-org.com/articles/batchtools.html) for
@@ -64,7 +64,7 @@ discontinued for the following reasons:
   calling internal functions of BatchJobs.
 - Data base issues: Although we invested weeks to mitigate issues with
   locks of the SQLite data base or file system (staged queries, file
-  system timeouts, …), `BatchJobs` kept working unreliable on some
+  system timeouts, …), `BatchJobs` kept working unreliably on some
   systems with high latency under certain conditions. This made
   `BatchJobs` unusable for many users.
 
@@ -81,9 +81,9 @@ contains a section comparing the packages.
 - [JOSS Paper](https://doi.org/10.21105/joss.00135): Short paper on
   batchtools. Please cite this if you use batchtools.
 - [Paper on
-  BatchJobs/BatchExperiments](https://www.jstatsoft.org/v64/i11): The
-  described concept still holds for batchtools and most examples work
-  analogously (see the
+  BatchJobs/BatchExperiments](https://doi.org/10.18637/jss.v064.i11):
+  The described concept still holds for batchtools and most examples
+  work analogously (see the
   [vignette](https://batchtools.mlr-org.com/articles/batchtools.html)
   for differences between the packages).
 
@@ -116,12 +116,9 @@ the following BibTeX entry:
   fast jobs.
 - [batch](https://cran.r-project.org/package=batch) assists in splitting
   and submitting jobs to LSF and MOSIX clusters.
-- [flowr](https://cran.r-project.org/package=flowr) supports LSF, Slurm,
-  TORQUE and Moab and provides a scatter-gather approach to define
-  computational jobs.
 - [future.batchtools](https://cran.r-project.org/package=future.batchtools)
   implements `batchtools` as backend for
-  [future](https://cran.r-project.org/package=future.batchtools).
+  [future](https://cran.r-project.org/package=future).
 - [doFuture](https://cran.r-project.org/package=doFuture) together with
   [future.batchtools](https://cran.r-project.org/package=future.batchtools)
   connects `batchtools` to

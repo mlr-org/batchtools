@@ -3,9 +3,7 @@
 This function is only intended for use in your own cluster functions
 implementation.
 
-This function is only intended for use in your own cluster functions
-implementation. Simply reads your template file and returns it as a
-character vector.
+Simply reads your template file and returns it as a single string.
 
 ## Usage
 
@@ -28,7 +26,7 @@ cfReadBrewTemplate(template, comment.string = NA_character_)
 
 ## Value
 
-\[`character`\].
+\[`character(1)`\].
 
 ## See also
 

@@ -98,7 +98,7 @@ findTagged(tags = character(0L), ids = NULL, reg = getDefaultRegistry())
 - algo.name:
 
   \[`character`\]  
-  Exact name of the problem (no substring matching). If not provided,
+  Exact name of the algorithm (no substring matching). If not provided,
   all algorithms are matched.
 
 - algo.pattern:

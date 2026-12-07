@@ -42,7 +42,7 @@ cfKillJob(
 - max.tries:
 
   \[`integer(1)`\]  
-  Number of total times to try execute the OS command in cases of
+  Number of total times to try to execute the OS command in cases of
   failures. Default is `3`.
 
 - nodename:

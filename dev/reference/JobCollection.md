@@ -11,7 +11,7 @@ It is implemented as an environment with the following variables:
   `file.dir` of the
   [Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md).
 
-- work.dir::
+- work.dir:
 
   `work.dir` of the
   [Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md).
@@ -29,14 +29,14 @@ It is implemented as an environment with the following variables:
 
   Location of the designated log file for this job.
 
-- resources::
+- resources:
 
-  Named list of of specified computational resources.
+  Named list of specified computational resources.
 
 - uri:
 
-  Location of the job description file (saved with `link[base]{saveRDS}`
-  on the file system.
+  Location of the job description file (saved with
+  [`saveRDS`](https://rdrr.io/r/base/readRDS.html) on the file system).
 
 - seed:
 

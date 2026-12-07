@@ -7,13 +7,13 @@
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Apply Functions on Results — reduceResultsList"><meta name="description" content="Applies a function on the results of your finished jobs and thereby collects
 them in a list or data.table.
-The later requires the provided function to return a list (or data.frame) of scalar values.
+The latter requires the provided function to return a list (or data.frame) of scalar values.
 See rbindlist for features and limitations of the aggregation.
-If not all jobs are terminated, the respective result will be NULL."><meta property="og:description" content="Applies a function on the results of your finished jobs and thereby collects
+If not all jobs are terminated, an error is raised unless missing.val is provided."><meta property="og:description" content="Applies a function on the results of your finished jobs and thereby collects
 them in a list or data.table.
-The later requires the provided function to return a list (or data.frame) of scalar values.
+The latter requires the provided function to return a list (or data.frame) of scalar values.
 See rbindlist for features and limitations of the aggregation.
-If not all jobs are terminated, the respective result will be NULL."><meta name="robots" content="noindex"></head><body>
+If not all jobs are terminated, an error is raised unless missing.val is provided."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -60,9 +60,9 @@ If not all jobs are terminated, the respective result will be NULL."><meta name=
     <div class="ref-description section level2">
     <p>Applies a function on the results of your finished jobs and thereby collects
 them in a <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></code> or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>.
-The later requires the provided function to return a list (or <code>data.frame</code>) of scalar values.
+The latter requires the provided function to return a list (or <code>data.frame</code>) of scalar values.
 See <code><a href="https://rdrr.io/pkg/data.table/man/rbindlist.html" class="external-link">rbindlist</a></code> for features and limitations of the aggregation.</p>
-<p>If not all jobs are terminated, the respective result will be <code>NULL</code>.</p>
+<p>If not all jobs are terminated, an error is raised unless <code>missing.val</code> is provided.</p>
     </div>
 
     <div class="section level2">
@@ -105,7 +105,7 @@ If the function has the formal argument “job”, the <code><a href="JobExperim
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>[<code>ANY</code>]<br>
-Additional arguments passed to to function <code>fun</code>.</p></dd>
+Additional arguments passed to function <code>fun</code>.</p></dd>
 
 
 <dt id="arg-missing-val">missing.val<a class="anchor" aria-label="anchor" href="#arg-missing-val"></a></dt>
@@ -225,7 +225,7 @@ can significantly increase the performance.</p>
 <span class="r-in"><span><span class="fu"><a href="submitJobs.html">submitJobs</a></span><span class="op">(</span>reg <span class="op">=</span> <span class="va">tmp</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Submitting 60 jobs in 60 chunks using cluster functions 'Interactive' ...</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># collect results and join them with problem and algorithm paramters</span></span></span>
+<span class="r-in"><span><span class="co"># collect results and join them with problem and algorithm parameters</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">=</span> <span class="fu"><a href="JoinTables.html">ijoin</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="getJobTable.html">getJobPars</a></span><span class="op">(</span>reg <span class="op">=</span> <span class="va">tmp</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  <span class="fu">reduceResultsDataTable</span><span class="op">(</span>reg <span class="op">=</span> <span class="va">tmp</span>, fun <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>res <span class="op">=</span> <span class="va">x</span><span class="op">)</span><span class="op">)</span></span></span>

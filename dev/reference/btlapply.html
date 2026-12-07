@@ -12,7 +12,7 @@ If no registry is provided, a temporary registry (see argument file.dir of makeR
 will be used.
 After all jobs are terminated (see waitForJobs), the results are collected and returned as a list.
 Note that these functions are only suitable for short and fail-safe operations
-on batch system. If some jobs fail, you have to retrieve partial results from the
+on batch systems. If some jobs fail, you have to retrieve partial results from the
 registry directory yourself."><meta property="og:description" content="This is a set of functions acting as counterparts to the sequential popular apply functions in base R:
 btlapply for lapply and btmapply for mapply.
 Internally, jobs are created using batchMap on the provided registry.
@@ -20,7 +20,7 @@ If no registry is provided, a temporary registry (see argument file.dir of makeR
 will be used.
 After all jobs are terminated (see waitForJobs), the results are collected and returned as a list.
 Note that these functions are only suitable for short and fail-safe operations
-on batch system. If some jobs fail, you have to retrieve partial results from the
+on batch systems. If some jobs fail, you have to retrieve partial results from the
 registry directory yourself."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -73,7 +73,7 @@ If no registry is provided, a temporary registry (see argument <code>file.dir</c
 will be used.
 After all jobs are terminated (see <code><a href="waitForJobs.html">waitForJobs</a></code>), the results are collected and returned as a list.</p>
 <p>Note that these functions are only suitable for short and fail-safe operations
-on batch system. If some jobs fail, you have to retrieve partial results from the
+on batch systems. If some jobs fail, you have to retrieve partial results from the
 registry directory yourself.</p>
     </div>
 
@@ -184,7 +184,7 @@ Use names of the input to name the output?</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="fu">btmapply</span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">z</span><span class="op">)</span> <span class="va">x</span> <span class="op">+</span> <span class="va">y</span> <span class="op">+</span> <span class="va">z</span>, x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, y <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, more.args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>z <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, simplify <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> No readable configuration file found</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Created registry in '/tmp/RtmpLG4yvm/registry1f911a385f1a' using cluster functions 'Interactive'</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Created registry in '/tmp/RtmpDai3SH/registry1e6a6f2da0b' using cluster functions 'Interactive'</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding 3 jobs ...</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Submitting 3 jobs in 3 chunks using cluster functions 'Interactive' ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3 5 7</span>

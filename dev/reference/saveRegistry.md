@@ -1,4 +1,4 @@
-# Store the Registy to the File System
+# Store the Registry to the File System
 
 Stores the registry on the file system in its “file.dir” (specified for
 construction in

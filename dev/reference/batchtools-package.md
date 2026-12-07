@@ -15,7 +15,7 @@ For bug reports and feature requests please use the tracker:
 
 - `batchtools.timestamps`:
 
-  Add time stamps to log output. Set to `FALSE` to disable them.
+  Add time stamps to log output. Set to `TRUE` to enable them.
 
 Furthermore, you may enable a debug mode using the debugme package by
 setting the environment variable “DEBUGME” to “batchtools” before

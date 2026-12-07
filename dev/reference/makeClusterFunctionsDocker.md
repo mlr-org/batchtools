@@ -19,8 +19,7 @@ identify jobs in the swarm, jobs are labeled with
 `listJobsRunning` uses `docker [docker.args] ps --format={{.ID}}` to
 filter for running jobs.
 
-`killJobs` uses `docker [docker.args] kill [batch.id]` to filter for
-running jobs.
+`killJob` uses `docker [docker.args] kill [batch.id]` to kill jobs.
 
 These cluster functions use a
 [Hook](https://batchtools.mlr-org.com/dev/reference/runHook.md) to
@@ -31,7 +30,7 @@ is synchronized (using
 This is currently required because docker does not remove terminated
 containers automatically. Use
 `docker ps -a --filter 'label=batchtools' --filter 'status=exited'` to
-identify and remove terminated containers manually (or usa a cron job).
+identify and remove terminated containers manually (or use a cron job).
 
 ## Usage
 

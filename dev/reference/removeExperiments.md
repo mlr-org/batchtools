@@ -2,10 +2,10 @@
 
 Remove Experiments from an
 [`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md).
-This function automatically checks if any of the jobs to reset is either
-pending or running. However, if the implemented heuristic fails, this
-can lead to inconsistencies in the data base. Use with care while jobs
-are running.
+This function automatically checks if any of the jobs to remove is
+either pending or running. However, if the implemented heuristic fails,
+this can lead to inconsistencies in the data base. Use with care while
+jobs are running.
 
 ## Usage
 
@@ -28,7 +28,8 @@ removeExperiments(ids = NULL, reg = getDefaultRegistry())
 - reg:
 
   \[[`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md)\]  
-  Registry. If not explicitly passed, uses the last created registry.
+  Registry. If not explicitly passed, uses the default registry (see
+  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 

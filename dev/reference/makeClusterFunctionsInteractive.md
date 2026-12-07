@@ -24,9 +24,9 @@ makeClusterFunctionsInteractive(
 - external:
 
   \[`logical(1)`\]  
-  If set to `TRUE`, jobs are started in a fresh R session instead of
-  currently active but still waits for its termination. Default is
-  `FALSE`.
+  If set to `TRUE`, jobs are started in a fresh R session instead of the
+  currently active one, but the session still waits for their
+  termination. Default is `FALSE`.
 
 - write.logs:
 

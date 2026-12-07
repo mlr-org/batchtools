@@ -7,10 +7,10 @@
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Inner, Left, Right, Outer, Semi and Anti Join for Data Tables — JoinTables"><meta name="description" content="These helper functions perform join operations on data tables.
 Most of them are basically one-liners.
-See https://rpubs.com/ronasta/join_data_tables for a overview of join operations in
+See https://rpubs.com/ronasta/join_data_tables for an overview of join operations in
 data table or alternatively dplyr's vignette on two table verbs."><meta property="og:description" content="These helper functions perform join operations on data tables.
 Most of them are basically one-liners.
-See https://rpubs.com/ronasta/join_data_tables for a overview of join operations in
+See https://rpubs.com/ronasta/join_data_tables for an overview of join operations in
 data table or alternatively dplyr's vignette on two table verbs."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -58,7 +58,7 @@ data table or alternatively dplyr's vignette on two table verbs."><meta name="ro
     <div class="ref-description section level2">
     <p>These helper functions perform join operations on data tables.
 Most of them are basically one-liners.
-See <a href="https://rpubs.com/ronasta/join_data_tables" class="external-link">https://rpubs.com/ronasta/join_data_tables</a> for a overview of join operations in
+See <a href="https://rpubs.com/ronasta/join_data_tables" class="external-link">https://rpubs.com/ronasta/join_data_tables</a> for an overview of join operations in
 data table or alternatively <span class="pkg">dplyr</span>'s vignette on two table verbs.</p>
     </div>
 
@@ -97,10 +97,10 @@ Second data.frame to join.</p></dd>
 <dd><p>[<code>character</code>]<br>
 Column name(s) of variables used to match rows in <code>x</code> and <code>y</code>.
 If not provided, a heuristic similar to the one described in the <span class="pkg">dplyr</span> vignette is used:</p><ol><li><p>If <code>x</code> is keyed, the existing key will be used if <code>y</code> has the same column(s).</p></li>
-<li><p>If <code>x</code> is not keyed, the intersect of common columns names is used if not empty.</p></li>
+<li><p>If <code>x</code> is not keyed, the intersect of common column names is used if not empty.</p></li>
 <li><p>Raise an exception.</p></li>
 </ol><p>You may pass a named character vector to merge on columns with different names in <code>x</code> and
-<code>y</code>: <code>by = c("x.id" = "y.id")</code> will match <code>x</code>'s “x.id” column with <code>y</code>\'s
+<code>y</code>: <code>by = c("x.id" = "y.id")</code> will match <code>x</code>'s “x.id” column with <code>y</code>'s
 “y.id” column.</p></dd>
 
 

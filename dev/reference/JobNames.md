@@ -38,7 +38,7 @@ getJobNames(ids = NULL, reg = getDefaultRegistry())
 
 ## Value
 
-`setJobNames` returns `NULL` invisibly, `getJobTable` returns a
+`setJobNames` returns `NULL` invisibly, `getJobNames` returns a
 `data.table` with columns `job.id` and `job.name`.
 
 ## Examples

@@ -14,8 +14,8 @@ The function chunk simply splits x into either a fixed number of groups, or
 into a variable number of groups with a fixed number of maximum elements.
 The function lpt also groups x into a fixed number of chunks,
 but uses the actual values of x in a greedy &amp;#8220;Longest Processing Time&amp;#8221; algorithm.
-As a result, the maximum sum of elements in minimized.
-binpack splits x into a variable number of groups whose sum of elements do
+As a result, the maximum sum of elements is minimized.
+binpack splits x into a variable number of groups whose sum of elements does
 not exceed the upper limit provided by chunk.size.
 See examples of estimateRuntimes for an application of binpack and lpt."><meta property="og:description" content="Jobs can be partitioned into &amp;#8220;chunks&amp;#8221; to be executed sequentially on the computational nodes.
 Chunks are defined by providing a data frame with columns &amp;#8220;job.id&amp;#8221; and &amp;#8220;chunk&amp;#8221; (integer)
@@ -26,8 +26,8 @@ The function chunk simply splits x into either a fixed number of groups, or
 into a variable number of groups with a fixed number of maximum elements.
 The function lpt also groups x into a fixed number of chunks,
 but uses the actual values of x in a greedy &amp;#8220;Longest Processing Time&amp;#8221; algorithm.
-As a result, the maximum sum of elements in minimized.
-binpack splits x into a variable number of groups whose sum of elements do
+As a result, the maximum sum of elements is minimized.
+binpack splits x into a variable number of groups whose sum of elements does
 not exceed the upper limit provided by chunk.size.
 See examples of estimateRuntimes for an application of binpack and lpt."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -83,8 +83,8 @@ computational job.</p>
 into a variable number of groups with a fixed number of maximum elements.</p>
 <p>The function <code>lpt</code> also groups <code>x</code> into a fixed number of chunks,
 but uses the actual values of <code>x</code> in a greedy “Longest Processing Time” algorithm.
-As a result, the maximum sum of elements in minimized.</p>
-<p><code>binpack</code> splits <code>x</code> into a variable number of groups whose sum of elements do
+As a result, the maximum sum of elements is minimized.</p>
+<p><code>binpack</code> splits <code>x</code> into a variable number of groups whose sum of elements does
 not exceed the upper limit provided by <code>chunk.size</code>.</p>
 <p>See examples of <code><a href="estimateRuntimes.html">estimateRuntimes</a></code> for an application of <code>binpack</code> and <code>lpt</code>.</p>
     </div>
@@ -114,7 +114,7 @@ Requested number of chunks.
 The function <code>chunk</code> distributes the number of elements in <code>x</code> evenly while
 <code>lpt</code> tries to even out the sum of elements in each chunk.
 If more chunks than necessary are requested, empty chunks are ignored.
-Mutually exclusive with <code>chunks.size</code>.</p></dd>
+Mutually exclusive with <code>chunk.size</code>.</p></dd>
 
 
 <dt id="arg-chunk-size">chunk.size<a class="anchor" aria-label="anchor" href="#arg-chunk-size"></a></dt>
@@ -266,7 +266,7 @@ Shuffles the groups. Default is <code>TRUE</code>.</p></dd>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding problem 'prob1'</span>
 <span class="r-in"><span><span class="va">prob</span> <span class="op">=</span> <span class="fu"><a href="addProblem.html">addProblem</a></span><span class="op">(</span>reg <span class="op">=</span> <span class="va">tmp</span>, <span class="st">"prob2"</span>, data <span class="op">=</span> <span class="va">Titanic</span>, fun <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">job</span>, <span class="va">data</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding problem 'prob2'</span>
-<span class="r-in"><span><span class="va">algo</span> <span class="op">=</span> <span class="fu"><a href="addAlgorithm.html">addAlgorithm</a></span><span class="op">(</span>reg <span class="op">=</span> <span class="va">tmp</span>, <span class="st">"algo"</span>, fun <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">job</span>, <span class="va">data</span>, <span class="va">instance</span>, <span class="va">i</span>, <span class="va">...</span><span class="op">)</span> <span class="va">problem</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">algo</span> <span class="op">=</span> <span class="fu"><a href="addAlgorithm.html">addAlgorithm</a></span><span class="op">(</span>reg <span class="op">=</span> <span class="va">tmp</span>, <span class="st">"algo"</span>, fun <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">job</span>, <span class="va">data</span>, <span class="va">instance</span>, <span class="va">i</span>, <span class="va">...</span><span class="op">)</span> <span class="va">instance</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding algorithm 'algo'</span>
 <span class="r-in"><span><span class="va">prob.designs</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>prob1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span><span class="op">)</span>, prob2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">algo.designs</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>algo <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span>i <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
