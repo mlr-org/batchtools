@@ -13,7 +13,7 @@
 #' @template ids
 #' @param fun [\code{function}]\cr
 #'   A function to reduce the results. The result of previous iterations (or
-#'   the \code{init}) will be passed as first argument, the result of of the
+#'   the \code{init}) will be passed as first argument, the result of the
 #'   i-th iteration as second. See \code{\link[base]{Reduce}} for some
 #'   examples.
 #'   If the function has the formal argument \dQuote{job}, the \code{\link{Job}}/\code{\link{Experiment}}
@@ -109,10 +109,10 @@ reduceResults = function(fun, ids = NULL, init, ..., reg = getDefaultRegistry())
 #' @description
 #' Applies a function on the results of your finished jobs and thereby collects
 #' them in a \code{\link[base]{list}} or \code{\link[data.table]{data.table}}.
-#' The later requires the provided function to return a list (or \code{data.frame}) of scalar values.
+#' The latter requires the provided function to return a list (or \code{data.frame}) of scalar values.
 #' See \code{\link[data.table]{rbindlist}} for features and limitations of the aggregation.
 #'
-#' If not all jobs are terminated, the respective result will be \code{NULL}.
+#' If not all jobs are terminated, an error is raised unless \code{missing.val} is provided.
 #'
 #' @note
 #' If you have thousands of jobs, disabling the progress bar (\code{options(batchtools.progress = FALSE)})
@@ -124,7 +124,7 @@ reduceResults = function(fun, ids = NULL, init, ..., reg = getDefaultRegistry())
 #'   Function to apply to each result. The result is passed unnamed as first argument. If \code{NULL}, the identity is used.
 #'   If the function has the formal argument \dQuote{job}, the \code{\link{Job}}/\code{\link{Experiment}} is also passed to the function.
 #' @param ... [\code{ANY}]\cr
-#'   Additional arguments passed to to function \code{fun}.
+#'   Additional arguments passed to function \code{fun}.
 #' @template missing.val
 #' @template reg
 #' @return \code{reduceResultsList} returns a list of the results in the same order as the provided ids.
@@ -173,7 +173,7 @@ reduceResults = function(fun, ids = NULL, init, ..., reg = getDefaultRegistry())
 #' addExperiments(prob.designs, algo.designs, reg = tmp)
 #' submitJobs(reg = tmp)
 #'
-#' # collect results and join them with problem and algorithm paramters
+#' # collect results and join them with problem and algorithm parameters
 #' res = ijoin(
 #'   getJobPars(reg = tmp),
 #'   reduceResultsDataTable(reg = tmp, fun = function(x) list(res = x))

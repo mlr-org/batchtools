@@ -1,4 +1,4 @@
-#' @title Store the Registy to the File System
+#' @title Store the Registry to the File System
 #'
 #' @description
 #' Stores the registry on the file system in its \dQuote{file.dir} (specified

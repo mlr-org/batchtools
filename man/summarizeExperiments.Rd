@@ -22,7 +22,7 @@ Invalid ids are ignored.}
 Split the resulting table by columns of \code{\link{getJobPars}}.}
 
 \item{reg}{[\code{\link{ExperimentRegistry}}]\cr
-Registry. If not explicitly passed, uses the last created registry.}
+Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
 }
 \value{
 [\code{\link[data.table]{data.table}}] of frequencies.

@@ -12,8 +12,8 @@ makeClusterFunctionsInteractive(
 }
 \arguments{
 \item{external}{[\code{logical(1)}]\cr
-If set to \code{TRUE}, jobs are started in a fresh R session instead of currently active but still
-waits for its termination.
+If set to \code{TRUE}, jobs are started in a fresh R session instead of the currently active one,
+but the session still waits for their termination.
 Default is \code{FALSE}.}
 
 \item{write.logs}{[\code{logical(1)}]\cr

@@ -19,7 +19,7 @@ For bug reports and feature requests please use the tracker:
     Progress bars. Set to \code{FALSE} to disable them.
   }
   \item{\code{batchtools.timestamps}}{
-    Add time stamps to log output. Set to \code{FALSE} to disable them.
+    Add time stamps to log output. Set to \code{TRUE} to enable them.
   }
 }
 Furthermore, you may enable a debug mode using the \pkg{debugme} package by

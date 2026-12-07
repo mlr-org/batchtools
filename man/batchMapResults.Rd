@@ -41,7 +41,7 @@ Registry. If not explicitly passed, uses the default registry (see \code{\link{s
 [\code{\link[data.table]{data.table}}] with ids of jobs added to \code{target}.
 }
 \description{
-This function allows you to create new computational jobs (just like \code{\link{batchMap}} based on the results of
+This function allows you to create new computational jobs (just like \code{\link{batchMap}}) based on the results of
 a \code{\link{Registry}}.
 }
 \note{
@@ -67,7 +67,7 @@ waitForJobs(reg = target)
 results = unwrap(rjoin(getJobPars(reg = target), reduceResultsDataTable(reg = target)))
 print(results)
 
-# Parameter '.id' points to job.id in 'source'. Use a inner join to combine:
+# Parameter '.id' points to job.id in 'source'. Use an inner join to combine:
 ijoin(results, unwrap(reduceResultsDataTable(reg = tmp)), by = c(".id" = "job.id"))
 }
 \seealso{

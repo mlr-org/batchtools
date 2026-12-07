@@ -143,8 +143,8 @@ In order to set the cluster function implementation, you would generate a file w
 cluster.functions = makeClusterFunctionsInteractive()
 ```
 The configuration file is parsed whenever you create or load a `?Registry`.
-It is sourced inside of your registry which has the advantage that you can (a) access all of the parameters which are passed to makeRegistry() and (b) you can also directly change them.
-Lets say you always want your working directory in your home directory and you always want to load the `checkmate` package on the nodes, you can just append these lines:
+It is sourced inside of your registry which has the advantage that you can (a) access all of the parameters which are passed to `makeRegistry()` and (b) you can also directly change them.
+Let's say you always want your working directory in your home directory and you always want to load the `checkmate` package on the nodes, you can just append these lines:
 ```{r, eval = FALSE}
 work.dir = "~"
 packages = union(packages, "checkmate")
@@ -168,21 +168,21 @@ Alternatively, set `temp.dir` in your configuration file to a shared directory.
 Registries created with `file.dir = NA` are then placed there.
 
 
-# Migration from `BatchJobs`/`Batchexperiments`
+# Migration from `BatchJobs`/`BatchExperiments`
 
 The development of [BatchJobs](https://github.com/tudo-r/BatchJobs/) and [BatchExperiments](https://github.com/tudo-r/Batchexperiments) is discontinued because of the following reasons:
 
 * Maintainability: The packages [BatchJobs](https://github.com/tudo-r/BatchJobs/) and [BatchExperiments](https://github.com/tudo-r/Batchexperiments) are tightly connected which makes maintaining difficult. Changes have to be synchronized and tested against the current CRAN versions for compatibility. Furthermore, BatchExperiments violates CRAN policies by calling internal functions of BatchJobs.
-* Data base issues: Although we invested weeks to mitigate issues with locks of the SQLite data base or file system (staged queries, file system timeouts, ...), BatchJobs kept working unreliable on some systems with high latency or specific file systems. This made BatchJobs unusable for many users.
+* Data base issues: Although we invested weeks to mitigate issues with locks of the SQLite data base or file system (staged queries, file system timeouts, ...), BatchJobs kept working unreliably on some systems with high latency or specific file systems. This made BatchJobs unusable for many users.
 
-[BatchJobs](https://github.com/tudo-r/BatchJobs/) and [BatchExperiments](https://github.com/tudo-r/Batchexperiments) will remain on CRAN or Github, but new features are unlikely to be ported back.
+[BatchJobs](https://github.com/tudo-r/BatchJobs/) and [BatchExperiments](https://github.com/tudo-r/Batchexperiments) will remain on CRAN or GitHub, but new features are unlikely to be ported back.
 
 
 ## Internal Changes
 * batchtools does not use SQLite anymore.
   Instead, all the information is stored directly in the registry using [data.tables](https://cran.r-project.org/package=data.table) acting as an in-memory database. As a side effect, many operations are much faster.
 * Nodes do not have to access the registry.
-  `submitJobs()` stores a temporary object of type `doJobCollection()` on the node.
+  `submitJobs()` stores a temporary object of type `?JobCollection` on the node.
   This avoids file system locks because each job accesses only one file exclusively.
 * `ClusterFunctionsMulticore` now uses the parallel package for multicore execution.
 * `ClusterFunctionsSSH` can still be used to emulate a scheduler-like system which respects the work load on the local machine.
@@ -193,9 +193,9 @@ The development of [BatchJobs](https://github.com/tudo-r/BatchJobs/) and [BatchE
   This way, you do not need to pass the registry around anymore.
   If you need to work with multiple registries simultaneously on the other hand, you can still do so by explicitly passing registries to the functions.
 * Most functions now return a [data.table](https://cran.r-project.org/package=data.table) which is keyed with the `job.id`.
-  This way, return values can be joined together easily and efficient (see `?JoinTables`) for some examples).
-* The building blocks of a problem has been renamed from `static` and `dynamic` to the more intuitive `data` and `fun`.
-  Thus, algorithm function should have the formal arguments `job`, `data` and `instance`.
+  This way, return values can be joined together easily and efficiently (see `?JoinTables` for some examples).
+* The building blocks of a problem have been renamed from `static` and `dynamic` to the more intuitive `data` and `fun`.
+  Thus, algorithm functions should have the formal arguments `job`, `data` and `instance`.
 * The function `makeDesign` has been removed.
   Parameters can be defined by just passing a `data.frame` or `data.table` to `addExperiments()`.
   For exhaustive designs, use `data.table::CJ()`.
@@ -209,7 +209,7 @@ Rscript -e 'batchtools::doJobCollection(<filename>)'
 
   There is no intermediate R source file like there was in `BatchJobs`.
 * All information stored in the object `?JobCollection` can be accessed while brewing the template.
-* Extra variables may be passed via the argument `resoures` of `submitJobs()`.
+* Extra variables may be passed via the argument `resources` of `submitJobs()`.
 
 ## New features
 * Support for Docker Swarm via `?ClusterFunctionsDocker`.
@@ -219,7 +219,7 @@ Rscript -e 'batchtools::doJobCollection(<filename>)'
   See `submitJobs()` for an example.
 * `?ClusterFunctions` are now more flexible in general as they can define hook functions which will be called at certain events.
   `?ClusterFunctionsDocker` is an example use case which implements a housekeeping routine.
-  This routine is called every time before a job is about to get submitted to the scheduler (in the case: the Docker Swarm) via the hook `pre.submit` and every time directly after the registry synchronized jobs stored on the file system via the hook `post.sync`.
+  This routine is called every time before a job is about to get submitted to the scheduler (in this case: the Docker Swarm) via the hook `pre.submit` and every time directly after the registry synchronized jobs stored on the file system via the hook `post.sync`.
 
 
 ## Porting to `batchtools`
@@ -229,7 +229,7 @@ The table does not cover functions which are (a) used only internally in BatchJo
 
 | BatchJobs                | batchtools                                                   |
 | -------------            | :-------------:                                              |
-| `addRegistryPackages`    | Set `reg$packages` or `reg$namespaces`, call saveRegistry()] |
+| `addRegistryPackages`    | Set `reg$packages` or `reg$namespaces`, call saveRegistry()  |
 | `addRegistrySourceDirs`  | -                                                            |
 | `addRegistrySourceFiles` | Set `reg$source`, call saveRegistry()                        |
 | `batchExpandGrid`        | `batchMap(..., args = CJ(x = 1:3, y = 1:10))`                |
@@ -246,7 +246,7 @@ The table does not cover functions which are (a) used only internally in BatchJo
 | `reduceResultsMatrix`    | `reduceResultsList()` + `do.call(rbind, res)`                |
 | `reduceResultsVector`    | `reduceResultsDataTable()`                                   |
 | `setJobFunction`         | -                                                            |
-| `setJobNames`            | -                                                            |
+| `setJobNames`            | `setJobNames()`                                              |
 | `showStatus`             | `getStatus()`                                                |
 
 
@@ -265,10 +265,10 @@ reg = makeRegistry(file.dir = NA, seed = 1)
 ```
 
 For a permanent registry, set the `file.dir` to a valid path.
-It can then be reused later, e.g., when you login to the system again, by calling the function `loadRegistry(file.dir)`.
+It can then be reused later, e.g., when you log in to the system again, by calling the function `loadRegistry(file.dir)`.
 
 When a registry object is created or loaded, it is stored for the active R session as the default.
-Therefore the argument `reg` will be ignored in functions calls of this example, assuming the correct registry is set as default.
+Therefore the argument `reg` will be ignored in function calls of this example, assuming the correct registry is set as default.
 To get the current default registry, `getDefaultRegistry()` can be used.
 To switch to another registry, use `setDefaultRegistry()`.
 
@@ -283,14 +283,14 @@ piApprox = function(n) {
 set.seed(42)
 piApprox(1000)
 ```
-We now parallelize `piApprox()` with `batchtools`: We create 10 jobs, each doing a MC simulation with $10^5$ jobs.
+We now parallelize `piApprox()` with `batchtools`: We create 10 jobs, each doing a MC simulation with $10^5$ points.
 We use `batchMap()` to define the jobs (note that this does not yet start the calculation):
 ```{r}
 batchMap(fun = piApprox, n = rep(1e5, 10))
 ```
-The length of the vector or list defines how many different jobs are created, while the elements itself are used as arguments for the function.
+The length of the vector or list defines how many different jobs are created, while the elements themselves are used as arguments for the function.
 The function `batchMap(fun, ...)` works analogously to `Map(f, ...)` of the base package.
-An overview over the jobs and their IDs can be retrieved with `getJobTable()` which returns a data.frame with all relevant information:
+An overview of the jobs and their IDs can be retrieved with `getJobTable()` which returns a `data.table` with all relevant information:
 ```{r}
 names(getJobTable())
 ```
@@ -316,7 +316,7 @@ reduceResults(function(x, y) x + y) / 10
 ```
 
 If you are absolutely sure that your function works, you can take a shortcut and use *batchtools* in an `lapply` fashion using `btlapply()`.
-This function creates a temporary registry (but you may also pass one yourself), calls `batchMap()`, wait for the jobs to terminate with `waitForJobs()` and then uses `reduceResultsList()` to return the results.
+This function creates a temporary registry (but you may also pass one yourself), calls `batchMap()`, waits for the jobs to terminate with `waitForJobs()` and then uses `reduceResultsList()` to return the results.
 
 ```{r, R.options=list(batchtools.verbose=FALSE)}
 res = btlapply(rep(1e5, 10), piApprox)
@@ -353,7 +353,7 @@ Replication $r$ in this registry gives the same result as `seed = r` in the prev
 
 # Example 2: Machine Learning
 
-We stick to a rather simple, but not unrealistic example to explain some further functionalities: Applying two classification learners to the famous iris data set (Anderson 1935), vary a few hyperparameters and evaluate the effect on the classification performance.
+We stick to a rather simple, but not unrealistic example to explain some further functionalities: applying two classification learners to the famous iris data set (Anderson 1935), varying a few hyperparameters and evaluating the effect on the classification performance.
 
 First, we create a registry, the central meta-data object which records technical details and the setup of the experiments.
 We use an `?ExperimentRegistry` where the job definition is split into creating problems and algorithms.
@@ -368,7 +368,7 @@ reg = makeExperimentRegistry(file.dir = NA, seed = 1)
 
 By adding a problem to the registry, we can define the data on which certain computational jobs shall work.
 This can be a matrix, data frame or array that always stays the same for all subsequent experiments.
-But it can also be of a more dynamic nature, e.g., subsamples of a dataset or random numbers drawn from a probability distribution .
+But it can also be of a more dynamic nature, e.g., subsamples of a dataset or random numbers drawn from a probability distribution.
 Therefore the function `addProblem()` accepts static parts in its `data` argument, which is passed to the argument `fun` which generates a (possibly stochastic) problem instance.
 For `data`, any R object can be used.
 If only `data` is given, the generated instance is `data`.
@@ -376,8 +376,8 @@ The argument `fun` has to be a function with the arguments `data` and `job` (and
 The argument `job` is an object of type `?Job` which holds additional information about the job.
 
 We want to split the iris data set into a training set and test set.
-In this example we use use subsampling which just randomly takes a fraction of the observations as training set.
-We define a problem function which returns the indices of the respective training and test set for a split with `100 * ratio`% of the observations being in the test set:
+In this example we use subsampling which just randomly takes a fraction of the observations as training set.
+We define a problem function which returns the indices of the respective training and test set for a split with `100 * ratio`% of the observations being in the training set:
 ```{r}
 subsample = function(data, job, ratio, ...) {
   n = nrow(data)
@@ -386,7 +386,7 @@ subsample = function(data, job, ratio, ...) {
   list(test = test, train = train)
 }
 ```
-`addProblem()` files the problem to the file system and the problem gets recorded in the registry.
+`addProblem()` writes the problem to the file system and the problem gets recorded in the registry.
 ```{r}
 data("iris", package = "datasets")
 addProblem(name = "iris", data = iris, fun = subsample, seed = 42)
@@ -396,7 +396,7 @@ In this process, the `data` part will be loaded and passed to the function.
 Note that we set a problem seed to synchronize the experiments in the sense that the same resampled training and test sets are used for the algorithm comparison in each distinct replication.
 
 The algorithms for the jobs are added to the registry in a similar manner.
-When using `addAlgorithm()`, an identifier as well as the algorithm to apply to are required arguments.
+When using `addAlgorithm()`, an identifier as well as the algorithm to apply are required arguments.
 The algorithm must be given as a function with arguments `job`, `data` and `instance`.
 Further arbitrary arguments (e.g., hyperparameters or strategy parameters) may be defined analogously as for the function in `addProblem`.
 The objects passed to the function via `job` and `data` are here the same as above, while via `instance` the return value of the evaluated problem function is passed.
@@ -452,7 +452,7 @@ How often each of these jobs should be computed can be determined with the argum
 pdes = list(iris = data.table(ratio = c(0.67, 0.9)))
 
 # algorithm design: try combinations of kernel and epsilon exhaustively,
-# try different number of trees for the forest
+# try different numbers of trees for the forest
 ades = list(
   svm = CJ(kernel = c("linear", "polynomial", "radial"), epsilon = c(0.01, 0.1)),
   forest = data.table(ntree = c(100, 500, 1000))
@@ -461,7 +461,7 @@ ades = list(
 addExperiments(pdes, ades, repls = 5)
 ```
 The jobs are now available in the registry with an individual job ID for each.
-The function `summarizeExperiments()` returns a table which gives a quick overview over all defined experiments.
+The function `summarizeExperiments()` returns a table which gives a quick overview of all defined experiments.
 
 ```{r}
 summarizeExperiments()
@@ -471,7 +471,7 @@ summarizeExperiments(by = c("problem", "algorithm", "ratio"))
 ## Before Submitting
 Before submitting all jobs to the batch system, we encourage you to test each algorithm individually.
 Or sometimes you want to submit only a subset of experiments because the jobs vastly differ in runtime.
-Another reoccurring task is the collection of results for only a subset of experiments.
+Another recurring task is the collection of results for only a subset of experiments.
 For all these use cases, `findExperiments()` can be employed to conveniently select a particular subset of jobs.
 It returns the IDs of all experiments that match the given criteria.
 Your selection can depend on substring matches of problem or algorithm IDs using `prob.name` or `algo.name`, respectively.
@@ -480,7 +480,7 @@ The expression is then expected to evaluate to a Boolean value.
 Furthermore, you can restrict the experiments to specific replication numbers.
 
 To illustrate `findExperiments()`, we will select two experiments, one with a support vector machine and the other with a random forest and the parameter `ntree = 1000`.
-The selected experiment IDs are then passed to testJob.
+The selected experiment IDs are then passed to `testJob()`.
 ```{r}
 id1 = head(findExperiments(algo.name = "svm"), 1)
 print(id1)
@@ -490,7 +490,7 @@ testJob(id = id1)
 testJob(id = id2)
 ```
 
-If something goes wrong, `batchtools` comes with a bunch of useful debugging utilities (see separate vignette on error handling).
+If something goes wrong, `batchtools` comes with a bunch of useful debugging utilities (see [Example: Error Handling](#example-error-handling) below).
 If everything turns out fine, we can proceed with the calculation.
 
 ## Submitting and Collecting Results
@@ -516,7 +516,7 @@ head(tab)
 
 We now aggregate the results group-wise.
 You can use [`data.table`](https://cran.r-project.org/package=data.table), `base::aggregate()`, or the [`dplyr`](https://cran.r-project.org/package=dplyr) package for this purpose.
-Here, we use [`data.table`](https://cran.r-project.org/package=data.table) to subset the table to jobs where the ratio is `0.67` and group by algorithm the algorithm hyperparameters:
+Here, we use [`data.table`](https://cran.r-project.org/package=data.table) to subset the table to jobs where the ratio is `0.67` and group by the algorithm and its hyperparameters:
 ```{r}
 tab[ratio == 0.67, list(mmce = mean(mce)),
   by = c("algorithm", "kernel", "epsilon", "ntree")]
@@ -530,7 +530,7 @@ In these situations it is important to quickly determine what went wrong and to 
 
 Therefore, before you submit anything you should use `testJob()` to catch errors that are easy to spot because they are raised in many or all jobs.
 If `external` is set, this function runs the job without side effects in an independent R process on your local machine via `Rscript` similar as on the slave, redirects the output of the process to your R console, loads the job result and returns it.
-If you do not set `external`, the job is executed is in the currently running R session, with the drawback that you might be unable to catch missing variable declarations or missing package dependencies.
+If you do not set `external`, the job is executed in the currently running R session, with the drawback that you might be unable to catch missing variable declarations or missing package dependencies.
 
 By way of illustration here is a small example.
 First, we create a temporary registry.
@@ -538,7 +538,7 @@ First, we create a temporary registry.
 library(batchtools)
 reg = makeRegistry(file.dir = NA, seed = 1)
 ```
-Ten jobs are created, one will trow a warning and two of them will raise an exception.
+Ten jobs are created, one will throw a warning and two of them will raise an exception.
 ```{r}
 flakeyFunction <- function(value) {
   if (value == 5) warning("Just a simple warning")
@@ -586,7 +586,7 @@ grepLogs(pattern = "simple", ignore.case = TRUE)
 
 ## On the Local System
 
-1. Create a Registry with `makeRegistry()` / `makeExperimentRegistry()` or load an existing from the file system with `loadRegistry()`.
+1. Create a Registry with `makeRegistry()` / `makeExperimentRegistry()` or load an existing one from the file system with `loadRegistry()`.
 2. Define computational jobs with `batchMap()` / `batchReduce()` if you used `makeRegistry()` or define an experiment with `addAlgorithm()`, `addProblem()` and `addExperiments()` if you started with `makeExperimentRegistry()`.
    It is advised to test some jobs with `testJob()` in the interactive session and with `testJob(external = TRUE)` in a separate R process.
    Note that you can add additional jobs if you are using an `?ExperimentRegistry`.
@@ -596,7 +596,7 @@ grepLogs(pattern = "simple", ignore.case = TRUE)
    If you have thousands of fast terminating jobs, you want to `chunk()` them first.
    If some jobs already terminated, you can estimate the runtimes with `estimateRuntimes()` and chunk jobs into heterogeneous groups with `lpt()` and `binpack()`.
 5. Monitor jobs. `getStatus()` gives a summarizing overview.
-   Use `showLog()` and `grepLogs()` to investigate log file.
+   Use `showLog()` and `grepLogs()` to investigate log files.
    Run jobs in the currently running session with `testJob()` to get a `traceback()`.
 6. Collect (partial) results. `loadResult()` retrieves a single result from the file system.
    `reduceResults()` mimics `Reduce()` and allows to apply a function to many files in an iterative fashion.
@@ -609,17 +609,17 @@ knitr::include_graphics("function_overview.png", auto_pdf = TRUE)
 ## On Multiple Systems
 
 Most users develop and prototype their experiments on a desktop box in their preferred IDE and later deploy to a large computing cluster.
-This can be done by prototyping locally (`testJob()`) or submit subsets via `submitJobs()`.
+This can be done by prototyping locally (`testJob()`) or submitting subsets via `submitJobs()`.
 To deploy to the cluster, just copy the file directory (as reported by `reg$file.dir`) to the remote system.
-Next, log in on the cluster (typically via `ssh`), `cd` to the copied directory and call `loadRegistry("<file.dir.on.remote">, "<work.dir.on.remote>", writeable = TRUE)`.
-This function will (a) source the local configuration file so that you can talk to the cluster (verify by checking the output of `reg$cluster.functions`) and (b) adjust the paths to the new system if argument `update.paths` is set.
+Next, log in on the cluster (typically via `ssh`), `cd` to the copied directory and call `loadRegistry("<file.dir.on.remote>", "<work.dir.on.remote>", writeable = TRUE)`.
+This function will (a) source the local configuration file so that you can talk to the cluster (verify by checking the output of `reg$cluster.functions`) and (b) use the file and work directory paths of the new system.
 After loading the Registry, it is advised to test some jobs again with `testJob()` before submitting all of them with `submitJobs(resources = list())` (remember you now need to set resources!).
 After some jobs are finished, the `file.dir` can be copied back (do not merge with the previous directory!) and loaded again with `loadRegistry()`.
 
 This approach is totally viable as long as some general rules are followed:
 
-1. Make sure you have all packages installed. Package versions can be synchronized across machines with, e.g., [`checkpoint`](https://cran.r-project.org/package=checkpoint) or [`packrat`](https://cran.r-project.org/package=packrat).
-2. Test jobs on the remote system prior to submit to ensure that paths are resolved correctly.
+1. Make sure you have all packages installed. Package versions can be synchronized across machines with, e.g., [`renv`](https://cran.r-project.org/package=renv).
+2. Test jobs on the remote system before submitting to ensure that paths are resolved correctly.
 3. Make sure you have set the cluster functions in a configuration file, and stick to one backend as long as jobs are running.
 4. The status can only be monitored on the remote system (for obvious reasons).
 5. Partial results can be inspected both on the remote system and on the local system.

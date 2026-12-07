@@ -3,7 +3,7 @@
 #' @description
 #' Cluster functions for LSF (\url{https://www.ibm.com/products/hpc-workload-management}).
 #'
-#' Job files are created based on the brew template \code{template.file}. This
+#' Job files are created based on the brew template \code{template}. This
 #' file is processed with brew and then submitted to the queue using the
 #' \code{bsub} command. Jobs are killed using the \code{bkill} command and the
 #' list of running jobs is retrieved using \code{bjobs -u $USER -w}. The user

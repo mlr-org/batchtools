@@ -33,7 +33,7 @@ Number of parallel jobs to assume for runtime estimation.}
  \dQuote{runtimes} is a \code{\link[data.table]{data.table}} with columns \dQuote{job.id},
  \dQuote{runtime} (in seconds) and \dQuote{type} (\dQuote{estimated} if runtime is estimated,
  \dQuote{observed} if runtime was observed).
- The other element of the list named \dQuote{model}] contains the fitted random forest object.
+ The other element of the list named \dQuote{model} contains the fitted random forest object.
 }
 \description{
 Estimates the runtimes of jobs using the random forest implemented in \pkg{ranger}.

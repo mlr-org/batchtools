@@ -14,6 +14,7 @@ Either a path to a \pkg{brew} template file (with extension \dQuote{tmpl}), or a
   \item \dQuote{batchtools.[template].tmpl} in the current working directory.
   \item \dQuote{[template].tmpl} in the user config directory (see \code{\link[rappdirs]{user_config_dir}}); on linux this is usually \dQuote{~/.config/batchtools/[template].tmpl}.
   \item \dQuote{.batchtools.[template].tmpl} in the home directory.
+  \item \dQuote{[template].tmpl} in the site config directory (see \code{\link[rappdirs]{site_config_dir}}).
   \item \dQuote{[template].tmpl} in the package installation directory in the subfolder \dQuote{templates}.
 }
 The template is plain text (usually a shell script) which is processed with \code{\link[brew]{brew}} for each job and then passed to the scheduler.
@@ -23,9 +24,9 @@ Use \code{resources} to pass arbitrary values into the template, e.g. the name o
 See the section on template files in \code{vignette("batchtools")}.}
 }
 \value{
-[\code{character}] Path to the file or \code{NA} if no template template file was found.
+[\code{character}] Path to the file or \code{NA} if no template file was found.
 }
 \description{
-This functions returns the path to a template file on the file system.
+This function returns the path to a template file on the file system.
 }
 \keyword{internal}

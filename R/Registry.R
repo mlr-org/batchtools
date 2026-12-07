@@ -3,10 +3,10 @@
 #' @description
 #' \code{makeRegistry} constructs the inter-communication object for all functions in \code{batchtools}.
 #' All communication transactions are processed via the file system:
-#' All information required to run a job is stored as \code{\link{JobCollection}} in a file in the
+#' All information required to run a job is stored as \code{\link{JobCollection}} in a file in
 #' a subdirectory of the \code{file.dir} directory.
-#' Each jobs stores its results as well as computational status information (start time, end time, error message, ...)
-#' also on the file system which is regular merged parsed by the master using \code{\link{syncRegistry}}.
+#' Each job stores its results as well as computational status information (start time, end time, error message, ...)
+#' also on the file system, which is regularly parsed and merged by the main R session using \code{\link{syncRegistry}}.
 #' After integrating the new information into the Registry, the Registry is serialized to the file system via \code{\link{saveRegistry}}.
 #' Both \code{\link{syncRegistry}} and \code{\link{saveRegistry}} are called whenever required internally.
 #' Therefore it should be safe to quit the R session at any time.
@@ -225,7 +225,7 @@ print.Registry = function(x, ...) {
 #' @description
 #' Assert that a given object is a \code{batchtools} registry.
 #' Additionally can sync the registry, check if it is writeable, or check if jobs are running.
-#' If any check fails, throws an error indicting the reason for the failure.
+#' If any check fails, throws an error indicating the reason for the failure.
 #'
 #' @param reg [\code{\link{Registry}}]\cr
 #'   The object asserted to be a \code{Registry}.

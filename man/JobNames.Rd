@@ -25,7 +25,7 @@ Character vector of the same length as provided ids.}
 Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
 }
 \value{
-\code{setJobNames} returns \code{NULL} invisibly, \code{getJobTable}
+\code{setJobNames} returns \code{NULL} invisibly, \code{getJobNames}
  returns a \code{data.table} with columns \code{job.id} and \code{job.name}.
 }
 \description{

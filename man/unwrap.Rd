@@ -28,7 +28,7 @@ If you provide \code{sep}, the variable column name will be constructed as
 [\code{\link[data.table]{data.table}}].
 }
 \description{
-Some functions (e.g., \code{\link{getJobPars}}, \code{\link{getJobResources}} or \code{\link{reduceResultsDataTable}}
+Some functions (e.g., \code{\link{getJobPars}}, \code{\link{getJobResources}} or \code{\link{reduceResultsDataTable}})
 return a \code{data.table} with columns of type \code{list}.
 These columns can be unnested/unwrapped with this function.
 The contents of these columns  will be transformed to a \code{data.table} and \code{\link[base]{cbind}}-ed

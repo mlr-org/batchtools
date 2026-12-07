@@ -50,7 +50,7 @@ tmp = makeRegistry(file.dir = NA, make.default = FALSE)
 xs = 1:100
 f = function(aggr, x) aggr + x
 
-# sum 20 numbers on each slave process, i.e. 5 jobs
+# sum 5 numbers in each job, i.e. 20 jobs
 chunks = chunk(xs, chunk.size = 5)
 batchReduce(fun = f, 1:100, init = 0, chunks = chunks, reg = tmp)
 submitJobs(reg = tmp)

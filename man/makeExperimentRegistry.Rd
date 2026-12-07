@@ -99,7 +99,7 @@ Default is \code{TRUE}.}
 \code{makeExperimentRegistry} constructs a special \code{\link{Registry}} which
 is suitable for the definition of large scale computer experiments.
 
-Each experiments consists of a \code{\link{Problem}} and an \code{\link{Algorithm}}.
+Each experiment consists of a \code{\link{Problem}} and an \code{\link{Algorithm}}.
 These can be parametrized with \code{\link{addExperiments}} to actually define computational
 jobs.
 }
@@ -107,7 +107,7 @@ jobs.
 \dontshow{ batchtools:::example_push_temp(1) }
 tmp = makeExperimentRegistry(file.dir = NA, make.default = FALSE)
 
-# Definde one problem, two algorithms and add them with some parameters:
+# Define one problem, two algorithms and add them with some parameters:
 addProblem(reg = tmp, "p1",
   fun = function(job, data, n, mean, sd, ...) rnorm(n, mean = mean, sd = sd))
 addAlgorithm(reg = tmp, "a1", fun = function(job, data, instance, ...) mean(instance))

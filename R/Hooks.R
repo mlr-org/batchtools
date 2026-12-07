@@ -1,15 +1,15 @@
 #' @title Trigger Evaluation of Custom Function
 #'
 #' @description
-#' Hooks allow to trigger functions calls on specific events.
+#' Hooks allow triggering function calls on specific events.
 #' They can be specified via the \code{\link{ClusterFunctions}} and are triggered on the following events:
 #' \describe{
-#'   \item{\code{pre.sync}}{\code{function(reg, fns, ...)}: Run before synchronizing the registry on the master. \code{fn} is the character vector of paths to the update files.}
+#'   \item{\code{pre.sync}}{\code{function(reg, fns, ...)}: Run before synchronizing the registry on the master. \code{fns} is the character vector of paths to the update files.}
 #'   \item{\code{post.sync}}{\code{function(reg, updates, ...)}: Run after synchronizing the registry on the master. \code{updates} is the data.table of processed updates.}
 #'   \item{\code{pre.submit.job}}{\code{function(reg, ...)}: Run before a job is successfully submitted to the scheduler on the master.}
 #'   \item{\code{post.submit.job}}{\code{function(reg, ...)}: Run after a job is successfully submitted to the scheduler on the master.}
 #'   \item{\code{pre.submit}}{\code{function(reg, ...)}: Run before any job is submitted to the scheduler.}
-#'   \item{\code{post.submit}}{\code{function(reg, ...)}: Run after a jobs are submitted to the schedule.}
+#'   \item{\code{post.submit}}{\code{function(reg, ...)}: Run after jobs are submitted to the scheduler.}
 #'   \item{\code{pre.do.collection}}{\code{function(reg, reader, ...)}: Run before starting the job collection on the slave.
 #'     \code{reader} is an internal cache object.}
 #'   \item{\code{post.do.collection}}{\code{function(reg, updates, reader, ...)}: Run after all jobs in the chunk are terminated on the slave.

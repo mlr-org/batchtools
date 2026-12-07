@@ -1,4 +1,4 @@
-#' @title Execute a Single Jobs
+#' @title Execute a Single Job
 #'
 #' @description
 #' Executes a single job (as created by \code{\link{makeJob}}) and returns

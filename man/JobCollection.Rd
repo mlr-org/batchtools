@@ -30,12 +30,12 @@ necessary information for the calculation with \code{\link{doJobCollection}}. It
 with the following variables:
 \describe{
  \item{file.dir}{\code{file.dir} of the \link{Registry}.}
- \item{work.dir:}{\code{work.dir} of the \link{Registry}.}
+ \item{work.dir}{\code{work.dir} of the \link{Registry}.}
  \item{job.hash}{Unique identifier of the job. Used to create names on the file system.}
  \item{jobs}{\code{\link[data.table]{data.table}} holding individual job information. See examples.}
  \item{log.file}{Location of the designated log file for this job.}
- \item{resources:}{Named list of of specified computational resources.}
- \item{uri}{Location of the job description file (saved with \code{link[base]{saveRDS}} on the file system.}
+ \item{resources}{Named list of specified computational resources.}
+ \item{uri}{Location of the job description file (saved with \code{\link[base]{saveRDS}} on the file system).}
  \item{seed}{\code{integer(1)} Seed of the \link{Registry}.}
  \item{packages}{\code{character} with required packages to load via \code{\link[base]{require}}.}
  \item{namespaces}{\code{character} with required packages to load via \code{\link[base]{requireNamespace}}.}

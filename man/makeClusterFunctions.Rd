@@ -25,7 +25,7 @@ Name of cluster functions.}
 
 \item{submitJob}{[\code{function(reg, jc, ...)}]\cr
 Function to submit new jobs. Must return a \code{\link{SubmitJobResult}} object.
-The arguments are \code{reg} (\code{\link{Registry}}) and \code{jobs} (\code{\link{JobCollection}}).}
+The arguments are \code{reg} (\code{\link{Registry}}) and \code{jc} (\code{\link{JobCollection}}).}
 
 \item{killJob}{[\code{function(reg, batch.id)}]\cr
 Function to kill a job on the batch system. Make sure that you definitely kill the job! Return
@@ -36,16 +36,16 @@ Set \code{killJob} to \code{NULL} if killing jobs cannot be supported.}
 
 \item{listJobsQueued}{[\code{function(reg)}]\cr
 List all queued jobs on the batch system for the current user.
-Must return an character vector of batch ids, same format as they
+Must return a character vector of batch ids, same format as they
 are returned by \code{submitJob}.
 Set \code{listJobsQueued} to \code{NULL} if listing of queued jobs is not supported.}
 
 \item{listJobsRunning}{[\code{function(reg)}]\cr
 List all running jobs on the batch system for the current user.
-Must return an character vector of batch ids, same format as they
+Must return a character vector of batch ids, same format as they
 are returned by \code{submitJob}. It does not matter if you return a few job ids too many (e.g.
 all for the current user instead of all for the current registry), but you have to include all
-relevant ones. Must have the argument are \code{reg} (\code{\link{Registry}}).
+relevant ones. Must have the argument \code{reg} (\code{\link{Registry}}).
 Set \code{listJobsRunning} to \code{NULL} if listing of running jobs is not supported.}
 
 \item{array.var}{[\code{character(1)}]\cr
@@ -72,7 +72,7 @@ access files and directories.
 Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.}
 
 \item{hooks}{[\code{list}]\cr
-Named list of functions which will we called on certain events like \dQuote{pre.submit} or \dQuote{post.sync}.
+Named list of functions which will be called on certain events like \dQuote{pre.submit} or \dQuote{post.sync}.
 See \link{Hooks}.}
 }
 \description{

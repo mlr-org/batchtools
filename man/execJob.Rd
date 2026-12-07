@@ -2,7 +2,7 @@
 % Please edit documentation in R/execJob.R
 \name{execJob}
 \alias{execJob}
-\title{Execute a Single Jobs}
+\title{Execute a Single Job}
 \usage{
 execJob(job)
 }

@@ -18,6 +18,7 @@ Either a path to a \pkg{brew} template file (with extension \dQuote{tmpl}), or a
   \item \dQuote{batchtools.[template].tmpl} in the current working directory.
   \item \dQuote{[template].tmpl} in the user config directory (see \code{\link[rappdirs]{user_config_dir}}); on linux this is usually \dQuote{~/.config/batchtools/[template].tmpl}.
   \item \dQuote{.batchtools.[template].tmpl} in the home directory.
+  \item \dQuote{[template].tmpl} in the site config directory (see \code{\link[rappdirs]{site_config_dir}}).
   \item \dQuote{[template].tmpl} in the package installation directory in the subfolder \dQuote{templates}.
 }
 The template is plain text (usually a shell script) which is processed with \code{\link[brew]{brew}} for each job and then passed to the scheduler.
@@ -42,7 +43,7 @@ Usually safe to set to \code{0} to disable the heuristic, e.g. if you are workin
 \description{
 Cluster functions for LSF (\url{https://www.ibm.com/products/hpc-workload-management}).
 
-Job files are created based on the brew template \code{template.file}. This
+Job files are created based on the brew template \code{template}. This
 file is processed with brew and then submitted to the queue using the
 \code{bsub} command. Jobs are killed using the \code{bkill} command and the
 list of running jobs is retrieved using \code{bjobs -u $USER -w}. The user

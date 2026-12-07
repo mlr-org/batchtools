@@ -34,7 +34,7 @@ Function to apply to each result. The result is passed unnamed as first argument
 If the function has the formal argument \dQuote{job}, the \code{\link{Job}}/\code{\link{Experiment}} is also passed to the function.}
 
 \item{...}{[\code{ANY}]\cr
-Additional arguments passed to to function \code{fun}.}
+Additional arguments passed to function \code{fun}.}
 
 \item{missing.val}{[\code{ANY}]\cr
 Value to impute as result for a job which is not finished.
@@ -51,10 +51,10 @@ Registry. If not explicitly passed, uses the default registry (see \code{\link{s
 \description{
 Applies a function on the results of your finished jobs and thereby collects
 them in a \code{\link[base]{list}} or \code{\link[data.table]{data.table}}.
-The later requires the provided function to return a list (or \code{data.frame}) of scalar values.
+The latter requires the provided function to return a list (or \code{data.frame}) of scalar values.
 See \code{\link[data.table]{rbindlist}} for features and limitations of the aggregation.
 
-If not all jobs are terminated, the respective result will be \code{NULL}.
+If not all jobs are terminated, an error is raised unless \code{missing.val} is provided.
 }
 \note{
 If you have thousands of jobs, disabling the progress bar (\code{options(batchtools.progress = FALSE)})
@@ -100,7 +100,7 @@ algo.designs$deviation = data.table()
 addExperiments(prob.designs, algo.designs, reg = tmp)
 submitJobs(reg = tmp)
 
-# collect results and join them with problem and algorithm paramters
+# collect results and join them with problem and algorithm parameters
 res = ijoin(
   getJobPars(reg = tmp),
   reduceResultsDataTable(reg = tmp, fun = function(x) list(res = x))

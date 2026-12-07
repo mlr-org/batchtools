@@ -9,7 +9,7 @@
 #'   Name of cluster functions.
 #' @param submitJob [\code{function(reg, jc, ...)}]\cr
 #'   Function to submit new jobs. Must return a \code{\link{SubmitJobResult}} object.
-#'   The arguments are \code{reg} (\code{\link{Registry}}) and \code{jobs} (\code{\link{JobCollection}}).
+#'   The arguments are \code{reg} (\code{\link{Registry}}) and \code{jc} (\code{\link{JobCollection}}).
 #' @param killJob [\code{function(reg, batch.id)}]\cr
 #'   Function to kill a job on the batch system. Make sure that you definitely kill the job! Return
 #'   value is currently ignored. Must have the arguments \code{reg} (\code{\link{Registry}}) and
@@ -18,15 +18,15 @@
 #'   Set \code{killJob} to \code{NULL} if killing jobs cannot be supported.
 #' @param listJobsQueued [\code{function(reg)}]\cr
 #'   List all queued jobs on the batch system for the current user.
-#'   Must return an character vector of batch ids, same format as they
+#'   Must return a character vector of batch ids, same format as they
 #'   are returned by \code{submitJob}.
 #'   Set \code{listJobsQueued} to \code{NULL} if listing of queued jobs is not supported.
 #' @param listJobsRunning [\code{function(reg)}]\cr
 #'   List all running jobs on the batch system for the current user.
-#'   Must return an character vector of batch ids, same format as they
+#'   Must return a character vector of batch ids, same format as they
 #'   are returned by \code{submitJob}. It does not matter if you return a few job ids too many (e.g.
 #'   all for the current user instead of all for the current registry), but you have to include all
-#'   relevant ones. Must have the argument are \code{reg} (\code{\link{Registry}}).
+#'   relevant ones. Must have the argument \code{reg} (\code{\link{Registry}}).
 #'   Set \code{listJobsRunning} to \code{NULL} if listing of running jobs is not supported.
 #' @param array.var [\code{character(1)}]\cr
 #'   Name of the environment variable set by the scheduler to identify IDs of job arrays.
@@ -47,7 +47,7 @@
 #'   access files and directories.
 #'   Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.
 #' @param hooks [\code{list}]\cr
-#'   Named list of functions which will we called on certain events like \dQuote{pre.submit} or \dQuote{post.sync}.
+#'   Named list of functions which will be called on certain events like \dQuote{pre.submit} or \dQuote{post.sync}.
 #'   See \link{Hooks}.
 #' @export
 #' @aliases ClusterFunctions
@@ -137,14 +137,13 @@ print.SubmitJobResult = function(x, ...) {
 #' @description
 #' This function is only intended for use in your own cluster functions implementation.
 #'
-#' This function is only intended for use in your own cluster functions implementation.
-#' Simply reads your template file and returns it as a character vector.
+#' Simply reads your template file and returns it as a single string.
 #'
 #' @param template [\code{character(1)}]\cr
 #'   Path to template file which is then passed to \code{\link[brew]{brew}}.
 #' @param comment.string [\code{character(1)}]\cr
 #'   Ignore lines starting with this string.
-#' @return [\code{character}].
+#' @return [\code{character(1)}].
 #' @family ClusterFunctionsHelper
 #' @export
 cfReadBrewTemplate = function(template, comment.string = NA_character_) {
@@ -171,7 +170,7 @@ cfReadBrewTemplate = function(template, comment.string = NA_character_) {
 #' @template reg
 #' @param text [\code{character(1)}]\cr
 #'   String ready to be brewed. See \code{\link{cfReadBrewTemplate}} to read a template from the file system.
-#' @param jc [\code{\link{JobCollection})}]\cr
+#' @param jc [\code{\link{JobCollection}}]\cr
 #'   Will be used as environment to brew the template file in. See \code{\link{JobCollection}} for a list of all
 #'   available variables.
 #' @return [\code{character(1)}]. File path to brewed template file.
@@ -240,7 +239,7 @@ cfHandleUnknownSubmitError = function(cmd, exit.code, output) {
 #' @param args [\code{character}]\cr
 #'   Arguments to \code{cmd}, including the batch id.
 #' @param max.tries [\code{integer(1)}]\cr
-#'   Number of total times to try execute the OS command in cases of failures.
+#'   Number of total times to try to execute the OS command in cases of failures.
 #'   Default is \code{3}.
 #' @inheritParams runOSCommand
 #' @return \code{TRUE} on success. An exception is raised otherwise.
@@ -291,9 +290,9 @@ getBatchIds = function(reg, status = "all") {
 #' @title Find a batchtools Template File
 #'
 #' @description
-#' This functions returns the path to a template file on the file system.
+#' This function returns the path to a template file on the file system.
 #' @template template
-#' @return [\code{character}] Path to the file or \code{NA} if no template template file was found.
+#' @return [\code{character}] Path to the file or \code{NA} if no template file was found.
 #' @keywords internal
 #' @export
 findTemplateFile = function(template) {
