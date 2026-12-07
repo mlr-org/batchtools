@@ -16,13 +16,13 @@
 #'   on the slave.
 #' @param ... [ANY]\cr
 #'   Arguments to vectorize over (list or vector).
-#'   Shorter vectors will be recycled (possibly with a warning any length is not a multiple of the longest length).
+#'   Shorter vectors will be recycled (possibly with a warning if any length is not a multiple of the longest length).
 #'   Mutually exclusive with \code{args}.
 #'   Note that although it is possible to iterate over large objects (e.g., lists of data frames or matrices), this usually
 #'   hurts the overall performance and thus is discouraged.
 #' @param args [\code{list} | \code{data.frame}]\cr
 #'   Arguments to vectorize over as (named) list or data frame.
-#'   Shorter vectors will be recycled (possibly with a warning any length is not a multiple of the longest length).
+#'   Shorter vectors will be recycled (possibly with a warning if any length is not a multiple of the longest length).
 #'   Mutually exclusive with \code{...}.
 #' @template more.args
 #' @template reg

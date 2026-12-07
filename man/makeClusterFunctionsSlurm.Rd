@@ -20,6 +20,7 @@ Either a path to a \pkg{brew} template file (with extension \dQuote{tmpl}), or a
   \item \dQuote{batchtools.[template].tmpl} in the current working directory.
   \item \dQuote{[template].tmpl} in the user config directory (see \code{\link[rappdirs]{user_config_dir}}); on linux this is usually \dQuote{~/.config/batchtools/[template].tmpl}.
   \item \dQuote{.batchtools.[template].tmpl} in the home directory.
+  \item \dQuote{[template].tmpl} in the site config directory (see \code{\link[rappdirs]{site_config_dir}}).
   \item \dQuote{[template].tmpl} in the package installation directory in the subfolder \dQuote{templates}.
 }
 The template is plain text (usually a shell script) which is processed with \code{\link[brew]{brew}} for each job and then passed to the scheduler.
@@ -32,7 +33,7 @@ See the section on template files in \code{vignette("batchtools")}.}
 If array jobs are disabled on the computing site, set to \code{FALSE}.}
 
 \item{nodename}{[\code{character(1)}]\cr
-Nodename of the master host. All commands are send via SSH to this host. Only works iff
+Nodename of the master host. All commands are sent via SSH to this host. Only works iff
 \enumerate{
   \item{Passwordless authentication (e.g., via SSH public key authentication) is set up.}
   \item{The file directory is shared across machines, e.g. mounted via SSHFS.}
@@ -55,7 +56,7 @@ Usually safe to set to \code{0} to disable the heuristic, e.g. if you are workin
 \description{
 Cluster functions for Slurm (\url{https://slurm.schedmd.com/}).
 
-Job files are created based on the brew template \code{template.file}. This
+Job files are created based on the brew template \code{template}. This
 file is processed with brew and then submitted to the queue using the
 \code{sbatch} command. Jobs are killed using the \code{scancel} command and
 the list of running jobs is retrieved using \code{squeue}. The user must

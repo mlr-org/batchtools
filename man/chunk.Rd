@@ -22,7 +22,7 @@ Requested number of chunks.
 The function \code{chunk} distributes the number of elements in \code{x} evenly while
 \code{lpt} tries to even out the sum of elements in each chunk.
 If more chunks than necessary are requested, empty chunks are ignored.
-Mutually exclusive with \code{chunks.size}.}
+Mutually exclusive with \code{chunk.size}.}
 
 \item{chunk.size}{[\code{integer(1)}]\cr
 Requested chunk size for each single chunk.
@@ -48,9 +48,9 @@ into a variable number of groups with a fixed number of maximum elements.
 
 The function \code{lpt} also groups \code{x} into a fixed number of chunks,
 but uses the actual values of \code{x} in a greedy \dQuote{Longest Processing Time} algorithm.
-As a result, the maximum sum of elements in minimized.
+As a result, the maximum sum of elements is minimized.
 
-\code{binpack} splits \code{x} into a variable number of groups whose sum of elements do
+\code{binpack} splits \code{x} into a variable number of groups whose sum of elements does
 not exceed the upper limit provided by \code{chunk.size}.
 
 See examples of \code{\link{estimateRuntimes}} for an application of \code{binpack} and \code{lpt}.
@@ -93,7 +93,7 @@ submitJobs(ids = ids, reg = tmp)
 tmp = makeExperimentRegistry(file.dir = NA, make.default = FALSE)
 prob = addProblem(reg = tmp, "prob1", data = iris, fun = function(job, data) nrow(data))
 prob = addProblem(reg = tmp, "prob2", data = Titanic, fun = function(job, data) nrow(data))
-algo = addAlgorithm(reg = tmp, "algo", fun = function(job, data, instance, i, ...) problem)
+algo = addAlgorithm(reg = tmp, "algo", fun = function(job, data, instance, i, ...) instance)
 prob.designs = list(prob1 = data.table(), prob2 = data.table(x = 1:2))
 algo.designs = list(algo = data.table(i = 1:3))
 addExperiments(prob.designs, algo.designs, repls = 3, reg = tmp)

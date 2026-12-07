@@ -21,7 +21,7 @@
 #'  \dQuote{runtimes} is a \code{\link[data.table]{data.table}} with columns \dQuote{job.id},
 #'  \dQuote{runtime} (in seconds) and \dQuote{type} (\dQuote{estimated} if runtime is estimated,
 #'  \dQuote{observed} if runtime was observed).
-#'  The other element of the list named \dQuote{model}] contains the fitted random forest object.
+#'  The other element of the list named \dQuote{model} contains the fitted random forest object.
 #' @export
 #' @seealso \code{\link{binpack}} and \code{\link{lpt}} to chunk jobs according to their estimated runtimes.
 #' @examples

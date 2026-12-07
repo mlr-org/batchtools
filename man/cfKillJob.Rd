@@ -23,7 +23,7 @@ OS command, e.g. \dQuote{qdel}.}
 Arguments to \code{cmd}, including the batch id.}
 
 \item{max.tries}{[\code{integer(1)}]\cr
-Number of total times to try execute the OS command in cases of failures.
+Number of total times to try to execute the OS command in cases of failures.
 Default is \code{3}.}
 
 \item{nodename}{[\code{character(1)}]\cr

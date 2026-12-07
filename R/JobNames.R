@@ -12,7 +12,7 @@
 #' @param names [\code{character}]\cr
 #'  Character vector of the same length as provided ids.
 #' @template reg
-#' @return \code{setJobNames} returns \code{NULL} invisibly, \code{getJobTable}
+#' @return \code{setJobNames} returns \code{NULL} invisibly, \code{getJobNames}
 #'  returns a \code{data.table} with columns \code{job.id} and \code{job.name}.
 #' @export
 #' @examples

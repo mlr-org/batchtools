@@ -10,7 +10,7 @@ findConfFile()
 [\code{character(1)}] Path to the configuration file or \code{NA} if no configuration file was found.
 }
 \description{
-This functions returns the path to the first configuration file found in the following locations:
+This function returns the path to the first configuration file found in the following locations:
   \enumerate{
    \item{File \dQuote{batchtools.conf.R} in the path specified by the environment variable \dQuote{R_BATCHTOOLS_SEARCH_PATH}.}
    \item{File \dQuote{batchtools.conf.R} in the current working directory.}

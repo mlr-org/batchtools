@@ -79,7 +79,7 @@ Regular expression pattern to match problem names.
 If not provided, all problems are matched.}
 
 \item{algo.name}{[\code{character}]\cr
-Exact name of the problem (no substring matching).
+Exact name of the algorithm (no substring matching).
 If not provided, all algorithms are matched.}
 
 \item{algo.pattern}{[\code{character}]\cr

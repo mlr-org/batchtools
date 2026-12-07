@@ -4,7 +4,7 @@
 #' @description
 #' These helper functions perform join operations on data tables.
 #' Most of them are basically one-liners.
-#' See \url{https://rpubs.com/ronasta/join_data_tables} for a overview of join operations in
+#' See \url{https://rpubs.com/ronasta/join_data_tables} for an overview of join operations in
 #' data table or alternatively \pkg{dplyr}'s vignette on two table verbs.
 #'
 #' @param x [\code{\link{data.frame}}]\cr
@@ -16,11 +16,11 @@
 #'   If not provided, a heuristic similar to the one described in the \pkg{dplyr} vignette is used:
 #'   \enumerate{
 #'     \item If \code{x} is keyed, the existing key will be used if \code{y} has the same column(s).
-#'     \item If \code{x} is not keyed, the intersect of common columns names is used if not empty.
+#'     \item If \code{x} is not keyed, the intersect of common column names is used if not empty.
 #'     \item Raise an exception.
 #'   }
 #'   You may pass a named character vector to merge on columns with different names in \code{x} and
-#'   \code{y}: \code{by = c("x.id" = "y.id")} will match \code{x}'s \dQuote{x.id} column with \code{y}\'s
+#'   \code{y}: \code{by = c("x.id" = "y.id")} will match \code{x}'s \dQuote{x.id} column with \code{y}'s
 #'   \dQuote{y.id} column.
 #' @return [\code{\link[data.table]{data.table}}] with key identical to \code{by}.
 #' @export

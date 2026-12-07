@@ -37,5 +37,5 @@ If \code{FALSE} throw an error if jobs associated with the registry are currentl
 \description{
 Assert that a given object is a \code{batchtools} registry.
 Additionally can sync the registry, check if it is writeable, or check if jobs are running.
-If any check fails, throws an error indicting the reason for the failure.
+If any check fails, throws an error indicating the reason for the failure.
 }

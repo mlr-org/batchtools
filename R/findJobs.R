@@ -64,7 +64,7 @@ findJobs = function(expr, ids = NULL, reg = getDefaultRegistry()) {
 #'   Regular expression pattern to match problem names.
 #'   If not provided, all problems are matched.
 #' @param algo.name [\code{character}]\cr
-#'   Exact name of the problem (no substring matching).
+#'   Exact name of the algorithm (no substring matching).
 #'   If not provided, all algorithms are matched.
 #' @param algo.pattern [\code{character}]\cr
 #'   Regular expression pattern to match algorithm names.

@@ -14,13 +14,12 @@ Path to template file which is then passed to \code{\link[brew]{brew}}.}
 Ignore lines starting with this string.}
 }
 \value{
-[\code{character}].
+[\code{character(1)}].
 }
 \description{
 This function is only intended for use in your own cluster functions implementation.
 
-This function is only intended for use in your own cluster functions implementation.
-Simply reads your template file and returns it as a character vector.
+Simply reads your template file and returns it as a single string.
 }
 \seealso{
 Other ClusterFunctionsHelper:

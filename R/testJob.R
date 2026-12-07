@@ -6,7 +6,7 @@
 #' @template id
 #' @param external [\code{logical(1)}]\cr
 #'  Run the job in an external R session? If \code{TRUE}, starts a fresh R
-#'  session on the local machine to execute the with \code{\link{execJob}}.
+#'  session on the local machine to execute the job with \code{\link{execJob}}.
 #'  You will not be able to use debug tools like \code{\link[base]{traceback}}
 #'  or \code{\link[base]{browser}}.
 #'

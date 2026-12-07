@@ -22,7 +22,7 @@ Unique identifier for the algorithm.}
   If you do not provide a function, it defaults to a function which just returns the instance.}
 
 \item{reg}{[\code{\link{ExperimentRegistry}}]\cr
-Registry. If not explicitly passed, uses the last created registry.}
+Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
 }
 \value{
 [\code{Algorithm}]. Object of class \dQuote{Algorithm}.

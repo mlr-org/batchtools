@@ -4,13 +4,13 @@
 #' Problems may consist of up to two parts: A static, immutable part (\code{data} in \code{addProblem})
 #' and a dynamic, stochastic part (\code{fun} in \code{addProblem}).
 #' For example, for statistical learning problems a data frame would be the static problem part while
-#' a resampling function would be the stochastic part which creates problem instance.
+#' a resampling function would be the stochastic part which creates a problem instance.
 #' This instance is then typically passed to a learning algorithm like a wrapper around a statistical model
 #' (\code{fun} in \code{\link{addAlgorithm}}).
 #'
-#' This function serialize all components to the file system and registers the problem in the \code{\link{ExperimentRegistry}}.
+#' This function serializes all components to the file system and registers the problem in the \code{\link{ExperimentRegistry}}.
 #'
-#' \code{removeProblem} removes all jobs from the registry which depend on the specific problem.
+#' \code{removeProblems} removes all jobs from the registry which depend on the specific problem.
 #' \code{reg$problems} holds the IDs of already defined problems.
 #'
 #' @param name [\code{character(1)}]\cr

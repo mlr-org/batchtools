@@ -19,8 +19,8 @@
 #'   a timeout, set this to \code{Inf}. Default is \code{604800} (one week).
 #' @param expire.after [\code{integer(1)}]\cr
 #'   Jobs count as \dQuote{expired} if they are not found on the system but have not communicated back
-#'   their results (or error message). This frequently happens on managed system if the scheduler kills
-#'   a job because the job has hit the walltime or request more memory than reserved.
+#'   their results (or error message). This frequently happens on managed systems if the scheduler kills
+#'   a job because the job has hit the walltime or requested more memory than reserved.
 #'   On the other hand, network file systems often require several seconds for new files to be found,
 #'   which can lead to false positives in the detection heuristic.
 #'   \code{waitForJobs} treats such jobs as expired after they have not been detected on the system

@@ -13,7 +13,7 @@ Registry. If not explicitly passed, uses the default registry (see \code{\link{s
 \item{text}{[\code{character(1)}]\cr
 String ready to be brewed. See \code{\link{cfReadBrewTemplate}} to read a template from the file system.}
 
-\item{jc}{[\code{\link{JobCollection})}]\cr
+\item{jc}{[\code{\link{JobCollection}}]\cr
 Will be used as environment to brew the template file in. See \code{\link{JobCollection}} for a list of all
 available variables.}
 }

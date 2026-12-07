@@ -27,7 +27,7 @@
 #'
 #' @section Chunking of Jobs:
 #' Multiple jobs can be grouped (chunked) together to be executed sequentially on the batch system as a single batch job.
-#' This is especially useful to avoid overburding the scheduler by submitting thousands of jobs simultaneously.
+#' This is especially useful to avoid overburdening the scheduler by submitting thousands of jobs simultaneously.
 #' To chunk jobs together, job ids must be provided as \code{data.frame} with columns \dQuote{job.id} and \dQuote{chunk} (integer).
 #' All jobs with the same chunk number will be executed sequentially inside the same batch job.
 #' The utility functions \code{\link{chunk}}, \code{\link{binpack}} and \code{\link{lpt}}
@@ -75,7 +75,7 @@
 #' The function provided by the user just has to call \code{\link[parallelMap]{parallelMap}} to start parallelization using the preconfigured backend.
 #'
 #' To control the number of CPUs, you have to set the resource \code{ncpus}.
-#' Otherwise \code{ncpus} defaults to the number of available CPUs (as reported by (see \code{\link[parallel]{detectCores}}))
+#' Otherwise \code{ncpus} defaults to the number of available CPUs (as reported by \code{\link[parallel]{detectCores}})
 #' on the executing machine for multicore and socket mode and defaults to the return value of \code{\link[Rmpi]{mpi.universe.size}-1} for MPI.
 #' Your template must be set up to handle the parallelization, e.g. request the right number of CPUs or start R with \code{mpirun}.
 #' You may pass further options like \code{level} to \code{\link[parallelMap]{parallelStart}} via the named list \dQuote{pm.opts}.
@@ -85,11 +85,11 @@
 #' \dQuote{mpi} (\pkg{doMPI}), the requested \pkg{foreach} backend is automatically registered on the slave.
 #' Again, the resource \code{ncpus} is used to determine the number of CPUs.
 #'
-#' Neither the namespace of \pkg{parallelMap} nor the namespace \pkg{foreach} are attached.
+#' Neither the namespace of \pkg{parallelMap} nor the namespace of \pkg{foreach} is attached.
 #' You have to do this manually via \code{\link[base]{library}} or let the registry load the packages for you.
 #'
 #' @note
-#' If you a large number of jobs, disabling the progress bar (\code{options(batchtools.progress = FALSE)})
+#' If you have a large number of jobs, disabling the progress bar (\code{options(batchtools.progress = FALSE)})
 #' can significantly increase the performance of \code{submitJobs}.
 #'
 #' @templateVar ids.default findNotSubmitted
@@ -115,7 +115,7 @@
 #' ### Example 1: Submit subsets of jobs
 #' tmp = makeRegistry(file.dir = NA, make.default = FALSE)
 #'
-#' # toy function which fails if x is even and an input file does not exists
+#' # toy function which fails if x is even and an input file does not exist
 #' fun = function(x, fn) if (x %% 2 == 0 && !file.exists(fn)) stop("file not found") else x
 #'
 #' # define jobs via batchMap
@@ -160,7 +160,7 @@
 #' # Submit jobs using the currently configured cluster functions
 #' submitJobs(ids, resources = res, reg = tmp)
 #'
-#' # Retrive information about memory, combine with parameters
+#' # Retrieve information about memory, combine with parameters
 #' info = ijoin(getJobStatus(reg = tmp)[, .(job.id, mem.used)], getJobPars(reg = tmp))
 #' print(unwrap(info))
 #'
@@ -181,15 +181,15 @@
 #' # Set resources: Use parallelMap in multicore mode with 4 CPUs
 #' # batchtools internally loads the namespace of parallelMap and then
 #' # calls parallelStart() before the job and parallelStop() right
-#' # after the job last job in the chunk terminated.
+#' # after the last job in the chunk terminated.
 #' res = list(pm.backend = "multicore", ncpus = 4)
 #'
 #' \dontrun{
-#' # Submit both jobs and wait for them
+#' # Submit the job and wait for it
 #' submitJobs(resources = res, reg = tmp)
 #' waitForJobs(reg = tmp)
 #'
-#' # If successfull, the running time should be ~10s
+#' # If successful, the running time should be ~10s
 #' getJobTable(reg = tmp)[, .(job.id, time.running)]
 #'
 #' # There should also be a note in the log:

@@ -9,8 +9,8 @@
 #' and \code{killJob} is not implemented for the same reasons.
 #'
 #' @param external [\code{logical(1)}]\cr
-#'   If set to \code{TRUE}, jobs are started in a fresh R session instead of currently active but still
-#'   waits for its termination.
+#'   If set to \code{TRUE}, jobs are started in a fresh R session instead of the currently active one,
+#'   but the session still waits for their termination.
 #'   Default is \code{FALSE}.
 #' @param write.logs [\code{logical(1)}]\cr
 #'   Sink the output to log files. Turning logging off can increase the speed of

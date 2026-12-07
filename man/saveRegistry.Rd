@@ -2,7 +2,7 @@
 % Please edit documentation in R/saveRegistry.R
 \name{saveRegistry}
 \alias{saveRegistry}
-\title{Store the Registy to the File System}
+\title{Store the Registry to the File System}
 \usage{
 saveRegistry(reg = getDefaultRegistry())
 }

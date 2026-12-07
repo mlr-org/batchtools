@@ -15,13 +15,13 @@
 #'
 #' \code{listJobsRunning} uses \code{docker [docker.args] ps --format=\{\{.ID\}\}} to filter for running jobs.
 #'
-#' \code{killJobs} uses \code{docker [docker.args] kill [batch.id]} to filter for running jobs.
+#' \code{killJob} uses \code{docker [docker.args] kill [batch.id]} to kill jobs.
 #'
 #' These cluster functions use a \link{Hook} to remove finished jobs before a new submit and every time the \link{Registry}
 #' is synchronized (using \code{\link{syncRegistry}}).
 #' This is currently required because docker does not remove terminated containers automatically.
 #' Use \code{docker ps -a --filter 'label=batchtools' --filter 'status=exited'} to identify and remove terminated
-#' containers manually (or usa a cron job).
+#' containers manually (or use a cron job).
 #'
 #' @param image [\code{character(1)}]\cr
 #'   Name of the docker image to run.

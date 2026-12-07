@@ -30,7 +30,7 @@
 #'   the correct length).
 #' @param combine [\code{character(1)}]\cr
 #'   How to combine the rows of a single problem design with the rows of a single algorithm design?
-#'   Default is \dQuote{crossprod} which combines each row of the problem design which each row of the algorithm design
+#'   Default is \dQuote{crossprod} which combines each row of the problem design with each row of the algorithm design
 #'   in a cross-product fashion. Set to \dQuote{bind} to just \code{\link[base]{cbind}} the tables of
 #'   problem and algorithm designs where the shorter table is repeated if necessary.
 #' @template expreg
