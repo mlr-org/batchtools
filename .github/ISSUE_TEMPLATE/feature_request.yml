@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a new feature, backend or improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: The task or workflow this would help with, and how you handle it today.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How it could work, if you have an idea. Code sketches welcome.
+
+  - type: input
+    id: backend
+    attributes:
+      label: Cluster functions or scheduler
+      description: If the request concerns a specific backend, which one and which version.
