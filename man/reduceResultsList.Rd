@@ -110,9 +110,9 @@ unwrap(res, sep = ".")
 \seealso{
 \code{\link{reduceResults}}
 
-Other Results: 
-\code{\link{batchMapResults}()},
-\code{\link{loadResult}()},
-\code{\link{reduceResults}()}
+Other Results:
+\code{\link[=batchMapResults]{batchMapResults()}},
+\code{\link[=loadResult]{loadResult()}},
+\code{\link[=reduceResults]{reduceResults()}}
 }
 \concept{Results}

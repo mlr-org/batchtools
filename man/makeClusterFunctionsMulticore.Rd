@@ -25,18 +25,25 @@ Usually safe to set to \code{0} to disable the heuristic, e.g. if you are workin
 Jobs are spawned asynchronously using the functions \code{mcparallel} and \code{mccollect} (both in \pkg{parallel}).
 Does not work on Windows, use \code{\link{makeClusterFunctionsSocket}} instead.
 }
+\section{Lifetime of jobs}{
+
+This backend runs jobs inside the R session that calls \code{\link{submitJobs}}, or in its child processes.
+Keep the session open until all jobs have finished, closing it can stop jobs that are still running or waiting.
+Other backends that do not depend on the R session are listed in the vignette (\code{vignette("batchtools")}).
+}
+
 \seealso{
-Other ClusterFunctions: 
-\code{\link{makeClusterFunctions}()},
-\code{\link{makeClusterFunctionsDocker}()},
-\code{\link{makeClusterFunctionsHyperQueue}()},
-\code{\link{makeClusterFunctionsInteractive}()},
-\code{\link{makeClusterFunctionsLSF}()},
-\code{\link{makeClusterFunctionsOpenLava}()},
-\code{\link{makeClusterFunctionsSGE}()},
-\code{\link{makeClusterFunctionsSSH}()},
-\code{\link{makeClusterFunctionsSlurm}()},
-\code{\link{makeClusterFunctionsSocket}()},
-\code{\link{makeClusterFunctionsTORQUE}()}
+Other ClusterFunctions:
+\code{\link[=makeClusterFunctions]{makeClusterFunctions()}},
+\code{\link[=makeClusterFunctionsDocker]{makeClusterFunctionsDocker()}},
+\code{\link[=makeClusterFunctionsHyperQueue]{makeClusterFunctionsHyperQueue()}},
+\code{\link[=makeClusterFunctionsInteractive]{makeClusterFunctionsInteractive()}},
+\code{\link[=makeClusterFunctionsLSF]{makeClusterFunctionsLSF()}},
+\code{\link[=makeClusterFunctionsOpenLava]{makeClusterFunctionsOpenLava()}},
+\code{\link[=makeClusterFunctionsSGE]{makeClusterFunctionsSGE()}},
+\code{\link[=makeClusterFunctionsSSH]{makeClusterFunctionsSSH()}},
+\code{\link[=makeClusterFunctionsSlurm]{makeClusterFunctionsSlurm()}},
+\code{\link[=makeClusterFunctionsSocket]{makeClusterFunctionsSocket()}},
+\code{\link[=makeClusterFunctionsTORQUE]{makeClusterFunctionsTORQUE()}}
 }
 \concept{ClusterFunctions}

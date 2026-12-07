@@ -21,9 +21,9 @@ Registry. If not explicitly passed, uses the default registry (see \code{\link{s
 Loads the result of a single job.
 }
 \seealso{
-Other Results: 
-\code{\link{batchMapResults}()},
-\code{\link{reduceResults}()},
-\code{\link{reduceResultsList}()}
+Other Results:
+\code{\link[=batchMapResults]{batchMapResults()}},
+\code{\link[=reduceResults]{reduceResults()}},
+\code{\link[=reduceResultsList]{reduceResultsList()}}
 }
 \concept{Results}

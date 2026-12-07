@@ -28,18 +28,25 @@ The job name is set to the job hash and logs are handled internally by batchtool
 Listing jobs uses \code{hq job list} and cancelling jobs uses \code{hq job cancel}.
 A running HyperQueue server and workers are required.
 }
+\section{Lifetime of jobs}{
+
+\code{\link{submitJobs}} hands the jobs to the queue of the scheduler, which starts them when resources are free.
+Once \code{\link{submitJobs}} has returned, the R session can be closed and the jobs keep running.
+Check on them later from a new session with \code{\link{loadRegistry}}.
+}
+
 \seealso{
-Other ClusterFunctions: 
-\code{\link{makeClusterFunctions}()},
-\code{\link{makeClusterFunctionsDocker}()},
-\code{\link{makeClusterFunctionsInteractive}()},
-\code{\link{makeClusterFunctionsLSF}()},
-\code{\link{makeClusterFunctionsMulticore}()},
-\code{\link{makeClusterFunctionsOpenLava}()},
-\code{\link{makeClusterFunctionsSGE}()},
-\code{\link{makeClusterFunctionsSSH}()},
-\code{\link{makeClusterFunctionsSlurm}()},
-\code{\link{makeClusterFunctionsSocket}()},
-\code{\link{makeClusterFunctionsTORQUE}()}
+Other ClusterFunctions:
+\code{\link[=makeClusterFunctions]{makeClusterFunctions()}},
+\code{\link[=makeClusterFunctionsDocker]{makeClusterFunctionsDocker()}},
+\code{\link[=makeClusterFunctionsInteractive]{makeClusterFunctionsInteractive()}},
+\code{\link[=makeClusterFunctionsLSF]{makeClusterFunctionsLSF()}},
+\code{\link[=makeClusterFunctionsMulticore]{makeClusterFunctionsMulticore()}},
+\code{\link[=makeClusterFunctionsOpenLava]{makeClusterFunctionsOpenLava()}},
+\code{\link[=makeClusterFunctionsSGE]{makeClusterFunctionsSGE()}},
+\code{\link[=makeClusterFunctionsSSH]{makeClusterFunctionsSSH()}},
+\code{\link[=makeClusterFunctionsSlurm]{makeClusterFunctionsSlurm()}},
+\code{\link[=makeClusterFunctionsSocket]{makeClusterFunctionsSocket()}},
+\code{\link[=makeClusterFunctionsTORQUE]{makeClusterFunctionsTORQUE()}}
 }
 \concept{ClusterFunctions}

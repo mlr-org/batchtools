@@ -129,21 +129,29 @@ import(data.table)
 import(stringi)
 import(utils)
 importFrom(R6,R6Class)
-importFrom(base64url,base32_decode)
-importFrom(base64url,base32_encode)
+importFrom(base64url,
+  base32_decode,
+  base32_encode
+)
 importFrom(brew,brew)
 importFrom(digest,digest)
 importFrom(progress,progress_bar)
-importFrom(rappdirs,site_config_dir)
-importFrom(rappdirs,user_config_dir)
-importFrom(stats,pexp)
-importFrom(stats,predict)
-importFrom(stats,runif)
-importFrom(withr,local_dir)
-importFrom(withr,local_options)
-importFrom(withr,with_dir)
-importFrom(withr,with_options)
-importFrom(withr,with_seed)
+importFrom(rappdirs,
+  site_config_dir,
+  user_config_dir
+)
+importFrom(stats,
+  pexp,
+  predict,
+  runif
+)
+importFrom(withr,
+  local_dir,
+  local_options,
+  with_dir,
+  with_options,
+  with_seed
+)
 useDynLib(batchtools,c_binpack)
 useDynLib(batchtools,c_lpt)
 useDynLib(batchtools,count_not_missing)

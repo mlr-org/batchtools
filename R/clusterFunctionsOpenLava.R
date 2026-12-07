@@ -22,6 +22,7 @@
 #' @inheritParams makeClusterFunctions
 #' @return [\code{\link{ClusterFunctions}}].
 #' @family ClusterFunctions
+#' @template cf-scheduler
 #' @export
 makeClusterFunctionsOpenLava = function(template = "openlava", scheduler.latency = 1, fs.latency = 65) { # nocov start
   template = findTemplateFile(template)

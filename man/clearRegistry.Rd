@@ -14,13 +14,13 @@ Registry. If not explicitly passed, uses the default registry (see \code{\link{s
 Removes all jobs from a registry and calls \code{\link{sweepRegistry}}.
 }
 \seealso{
-Other Registry: 
-\code{\link{getDefaultRegistry}()},
-\code{\link{loadRegistry}()},
-\code{\link{makeRegistry}()},
-\code{\link{removeRegistry}()},
-\code{\link{saveRegistry}()},
-\code{\link{sweepRegistry}()},
-\code{\link{syncRegistry}()}
+Other Registry:
+\code{\link[=getDefaultRegistry]{getDefaultRegistry()}},
+\code{\link[=loadRegistry]{loadRegistry()}},
+\code{\link[=makeRegistry]{makeRegistry()}},
+\code{\link[=removeRegistry]{removeRegistry()}},
+\code{\link[=saveRegistry]{saveRegistry()}},
+\code{\link[=sweepRegistry]{sweepRegistry()}},
+\code{\link[=syncRegistry]{syncRegistry()}}
 }
 \concept{Registry}

@@ -53,18 +53,25 @@ as well as all variables stored in the \code{\link{JobCollection}}.
 It is the template file's job to choose a queue for the job and handle the desired resource
 allocations.
 }
+\section{Lifetime of jobs}{
+
+\code{\link{submitJobs}} hands the jobs to the queue of the scheduler, which starts them when resources are free.
+Once \code{\link{submitJobs}} has returned, the R session can be closed and the jobs keep running.
+Check on them later from a new session with \code{\link{loadRegistry}}.
+}
+
 \seealso{
-Other ClusterFunctions: 
-\code{\link{makeClusterFunctions}()},
-\code{\link{makeClusterFunctionsDocker}()},
-\code{\link{makeClusterFunctionsHyperQueue}()},
-\code{\link{makeClusterFunctionsInteractive}()},
-\code{\link{makeClusterFunctionsLSF}()},
-\code{\link{makeClusterFunctionsMulticore}()},
-\code{\link{makeClusterFunctionsOpenLava}()},
-\code{\link{makeClusterFunctionsSGE}()},
-\code{\link{makeClusterFunctionsSSH}()},
-\code{\link{makeClusterFunctionsSlurm}()},
-\code{\link{makeClusterFunctionsSocket}()}
+Other ClusterFunctions:
+\code{\link[=makeClusterFunctions]{makeClusterFunctions()}},
+\code{\link[=makeClusterFunctionsDocker]{makeClusterFunctionsDocker()}},
+\code{\link[=makeClusterFunctionsHyperQueue]{makeClusterFunctionsHyperQueue()}},
+\code{\link[=makeClusterFunctionsInteractive]{makeClusterFunctionsInteractive()}},
+\code{\link[=makeClusterFunctionsLSF]{makeClusterFunctionsLSF()}},
+\code{\link[=makeClusterFunctionsMulticore]{makeClusterFunctionsMulticore()}},
+\code{\link[=makeClusterFunctionsOpenLava]{makeClusterFunctionsOpenLava()}},
+\code{\link[=makeClusterFunctionsSGE]{makeClusterFunctionsSGE()}},
+\code{\link[=makeClusterFunctionsSSH]{makeClusterFunctionsSSH()}},
+\code{\link[=makeClusterFunctionsSlurm]{makeClusterFunctionsSlurm()}},
+\code{\link[=makeClusterFunctionsSocket]{makeClusterFunctionsSocket()}}
 }
 \concept{ClusterFunctions}

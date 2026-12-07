@@ -51,6 +51,7 @@
 * The vignette FAQ now explains why `batchMap(pkg::fun)` needs `pkg` in the R session that submits the jobs, and how to throttle tasks within a Slurm array job, which `max.concurrent.jobs` does not limit (#298, #198).
 * Documented that jobs in a chunk run in ascending order of their job id (#272), and the columns `prob.pars` and `algo.pars` of `getJobPars()` (#133).
 * Fixed documentation of the Slurm resource `cluster` in `?submitJobs`, which was listed as `clusters` (#297), and of `store.job.collection` in `makeClusterFunctions()` (#333, @n3orma).
+* Cluster functions are grouped by what happens to running jobs when the R session that submitted them is closed, in the reference index, the vignette and a new section "Lifetime of jobs" on each help page.
 
 # batchtools 0.9.18
 

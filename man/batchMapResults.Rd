@@ -71,9 +71,9 @@ print(results)
 ijoin(results, unwrap(reduceResultsDataTable(reg = tmp)), by = c(".id" = "job.id"))
 }
 \seealso{
-Other Results: 
-\code{\link{loadResult}()},
-\code{\link{reduceResults}()},
-\code{\link{reduceResultsList}()}
+Other Results:
+\code{\link[=loadResult]{loadResult()}},
+\code{\link[=reduceResults]{reduceResults()}},
+\code{\link[=reduceResultsList]{reduceResultsList()}}
 }
 \concept{Results}

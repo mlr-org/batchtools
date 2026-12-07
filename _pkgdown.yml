@@ -99,23 +99,42 @@ reference:
       - Job
       - Experiment
       - JobCollection
-  - title: Cluster Functions
+  - title: "Cluster functions: in the R session"
+    desc: Jobs run in the R session that submits them or in its child processes. Keep the session open until all jobs have finished.
     contents:
+      - makeClusterFunctionsInteractive
+      - makeClusterFunctionsMulticore
+      - makeClusterFunctionsSocket
+  - title: "Cluster functions: background processes"
+    desc: Jobs run as background processes without a queue. `submitJobs()` returns after the last job has started, then the session can be closed.
+    contents:
+      - makeClusterFunctionsSSH
+      - Worker
+      - makeClusterFunctionsDocker
+  - title: "Cluster functions: schedulers"
+    desc: Jobs go to the queue of a scheduler. The session can be closed as soon as `submitJobs()` has returned.
+    contents:
+      - makeClusterFunctionsSlurm
+      - makeClusterFunctionsSGE
+      - makeClusterFunctionsLSF
+      - makeClusterFunctionsOpenLava
+      - makeClusterFunctionsTORQUE
+      - makeClusterFunctionsHyperQueue
+  - title: Writing your own cluster functions
+    contents:
+      - makeClusterFunctions
       - cfKillJob
       - cfBrewTemplate
       - cfReadBrewTemplate
       - cfHandleUnknownSubmitError
-      - ClusterFunctions
-      - starts_with("makeCluster")
       - SubmitJobResult
       - Hook
-      - Worker
+      - runOSCommand
   - title: Miscellaneous
     contents:
       - Tags
       - btlapply
       - JoinTables
-      - runOSCommand
       - execJob
       - doJobCollection
       - estimateRuntimes
