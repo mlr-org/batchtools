@@ -92,8 +92,8 @@ summarizeExperiments(reg = tmp)
 unwrap(getJobPars(reg = tmp))
 }
 \seealso{
-Other Experiment: 
-\code{\link{removeExperiments}()},
-\code{\link{summarizeExperiments}()}
+Other Experiment:
+\code{\link[=removeExperiments]{removeExperiments()}},
+\code{\link[=summarizeExperiments]{summarizeExperiments()}}
 }
 \concept{Experiment}

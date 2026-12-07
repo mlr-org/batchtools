@@ -21,13 +21,13 @@ for construction in \code{\link{makeRegistry}}, can be accessed via
 This function is usually called internally whenever needed.
 }
 \seealso{
-Other Registry: 
-\code{\link{clearRegistry}()},
-\code{\link{getDefaultRegistry}()},
-\code{\link{loadRegistry}()},
-\code{\link{makeRegistry}()},
-\code{\link{removeRegistry}()},
-\code{\link{sweepRegistry}()},
-\code{\link{syncRegistry}()}
+Other Registry:
+\code{\link[=clearRegistry]{clearRegistry()}},
+\code{\link[=getDefaultRegistry]{getDefaultRegistry()}},
+\code{\link[=loadRegistry]{loadRegistry()}},
+\code{\link[=makeRegistry]{makeRegistry()}},
+\code{\link[=removeRegistry]{removeRegistry()}},
+\code{\link[=sweepRegistry]{sweepRegistry()}},
+\code{\link[=syncRegistry]{syncRegistry()}}
 }
 \concept{Registry}

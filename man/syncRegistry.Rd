@@ -18,13 +18,13 @@ Parses update files written by the slaves to the file system and updates the
 internal data base.
 }
 \seealso{
-Other Registry: 
-\code{\link{clearRegistry}()},
-\code{\link{getDefaultRegistry}()},
-\code{\link{loadRegistry}()},
-\code{\link{makeRegistry}()},
-\code{\link{removeRegistry}()},
-\code{\link{saveRegistry}()},
-\code{\link{sweepRegistry}()}
+Other Registry:
+\code{\link[=clearRegistry]{clearRegistry()}},
+\code{\link[=getDefaultRegistry]{getDefaultRegistry()}},
+\code{\link[=loadRegistry]{loadRegistry()}},
+\code{\link[=makeRegistry]{makeRegistry()}},
+\code{\link[=removeRegistry]{removeRegistry()}},
+\code{\link[=saveRegistry]{saveRegistry()}},
+\code{\link[=sweepRegistry]{sweepRegistry()}}
 }
 \concept{Registry}

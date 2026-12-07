@@ -54,7 +54,7 @@ Default is \code{NA} for no array support.}
 
 \item{store.job.collection}{[\code{logical(1)}]\cr
 Flag to indicate that the cluster function implementation of \code{submitJob} can not directly handle \code{\link{JobCollection}} objects.
-If set to \code{FALSE}, the \code{\link{JobCollection}} is serialized to the file system before submitting the job.}
+If set to \code{TRUE}, the \code{\link{JobCollection}} is serialized to the file system before submitting the job.}
 
 \item{store.job.files}{[\code{logical(1)}]\cr
 Flag to indicate that job files need to be stored in the file directory.
@@ -81,26 +81,26 @@ Note that some standard implementations for TORQUE, Slurm, LSF, SGE, etc. ship
 with the package.
 }
 \seealso{
-Other ClusterFunctions: 
-\code{\link{makeClusterFunctionsDocker}()},
-\code{\link{makeClusterFunctionsHyperQueue}()},
-\code{\link{makeClusterFunctionsInteractive}()},
-\code{\link{makeClusterFunctionsLSF}()},
-\code{\link{makeClusterFunctionsMulticore}()},
-\code{\link{makeClusterFunctionsOpenLava}()},
-\code{\link{makeClusterFunctionsSGE}()},
-\code{\link{makeClusterFunctionsSSH}()},
-\code{\link{makeClusterFunctionsSlurm}()},
-\code{\link{makeClusterFunctionsSocket}()},
-\code{\link{makeClusterFunctionsTORQUE}()}
+Other ClusterFunctions:
+\code{\link[=makeClusterFunctionsDocker]{makeClusterFunctionsDocker()}},
+\code{\link[=makeClusterFunctionsHyperQueue]{makeClusterFunctionsHyperQueue()}},
+\code{\link[=makeClusterFunctionsInteractive]{makeClusterFunctionsInteractive()}},
+\code{\link[=makeClusterFunctionsLSF]{makeClusterFunctionsLSF()}},
+\code{\link[=makeClusterFunctionsMulticore]{makeClusterFunctionsMulticore()}},
+\code{\link[=makeClusterFunctionsOpenLava]{makeClusterFunctionsOpenLava()}},
+\code{\link[=makeClusterFunctionsSGE]{makeClusterFunctionsSGE()}},
+\code{\link[=makeClusterFunctionsSSH]{makeClusterFunctionsSSH()}},
+\code{\link[=makeClusterFunctionsSlurm]{makeClusterFunctionsSlurm()}},
+\code{\link[=makeClusterFunctionsSocket]{makeClusterFunctionsSocket()}},
+\code{\link[=makeClusterFunctionsTORQUE]{makeClusterFunctionsTORQUE()}}
 
-Other ClusterFunctionsHelper: 
-\code{\link{cfBrewTemplate}()},
-\code{\link{cfHandleUnknownSubmitError}()},
-\code{\link{cfKillJob}()},
-\code{\link{cfReadBrewTemplate}()},
-\code{\link{makeSubmitJobResult}()},
-\code{\link{runOSCommand}()}
+Other ClusterFunctionsHelper:
+\code{\link[=cfBrewTemplate]{cfBrewTemplate()}},
+\code{\link[=cfHandleUnknownSubmitError]{cfHandleUnknownSubmitError()}},
+\code{\link[=cfKillJob]{cfKillJob()}},
+\code{\link[=cfReadBrewTemplate]{cfReadBrewTemplate()}},
+\code{\link[=makeSubmitJobResult]{makeSubmitJobResult()}},
+\code{\link[=runOSCommand]{runOSCommand()}}
 }
 \concept{ClusterFunctions}
 \concept{ClusterFunctionsHelper}

@@ -157,13 +157,13 @@ tmp$packages = c("MASS")
 saveRegistry(reg = tmp)
 }
 \seealso{
-Other Registry: 
-\code{\link{clearRegistry}()},
-\code{\link{getDefaultRegistry}()},
-\code{\link{loadRegistry}()},
-\code{\link{removeRegistry}()},
-\code{\link{saveRegistry}()},
-\code{\link{sweepRegistry}()},
-\code{\link{syncRegistry}()}
+Other Registry:
+\code{\link[=clearRegistry]{clearRegistry()}},
+\code{\link[=getDefaultRegistry]{getDefaultRegistry()}},
+\code{\link[=loadRegistry]{loadRegistry()}},
+\code{\link[=removeRegistry]{removeRegistry()}},
+\code{\link[=saveRegistry]{saveRegistry()}},
+\code{\link[=sweepRegistry]{sweepRegistry()}},
+\code{\link[=syncRegistry]{syncRegistry()}}
 }
 \concept{Registry}

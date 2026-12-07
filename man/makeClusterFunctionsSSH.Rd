@@ -37,17 +37,17 @@ makeClusterFunctionsSSH(list(Worker$new("localhost", ncpus = 2)))
 }
 }
 \seealso{
-Other ClusterFunctions: 
-\code{\link{makeClusterFunctions}()},
-\code{\link{makeClusterFunctionsDocker}()},
-\code{\link{makeClusterFunctionsHyperQueue}()},
-\code{\link{makeClusterFunctionsInteractive}()},
-\code{\link{makeClusterFunctionsLSF}()},
-\code{\link{makeClusterFunctionsMulticore}()},
-\code{\link{makeClusterFunctionsOpenLava}()},
-\code{\link{makeClusterFunctionsSGE}()},
-\code{\link{makeClusterFunctionsSlurm}()},
-\code{\link{makeClusterFunctionsSocket}()},
-\code{\link{makeClusterFunctionsTORQUE}()}
+Other ClusterFunctions:
+\code{\link[=makeClusterFunctions]{makeClusterFunctions()}},
+\code{\link[=makeClusterFunctionsDocker]{makeClusterFunctionsDocker()}},
+\code{\link[=makeClusterFunctionsHyperQueue]{makeClusterFunctionsHyperQueue()}},
+\code{\link[=makeClusterFunctionsInteractive]{makeClusterFunctionsInteractive()}},
+\code{\link[=makeClusterFunctionsLSF]{makeClusterFunctionsLSF()}},
+\code{\link[=makeClusterFunctionsMulticore]{makeClusterFunctionsMulticore()}},
+\code{\link[=makeClusterFunctionsOpenLava]{makeClusterFunctionsOpenLava()}},
+\code{\link[=makeClusterFunctionsSGE]{makeClusterFunctionsSGE()}},
+\code{\link[=makeClusterFunctionsSlurm]{makeClusterFunctionsSlurm()}},
+\code{\link[=makeClusterFunctionsSocket]{makeClusterFunctionsSocket()}},
+\code{\link[=makeClusterFunctionsTORQUE]{makeClusterFunctionsTORQUE()}}
 }
 \concept{ClusterFunctions}

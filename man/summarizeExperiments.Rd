@@ -32,8 +32,8 @@ Returns a frequency table of defined experiments.
 See \code{\link{ExperimentRegistry}} for an example.
 }
 \seealso{
-Other Experiment: 
-\code{\link{addExperiments}()},
-\code{\link{removeExperiments}()}
+Other Experiment:
+\code{\link[=addExperiments]{addExperiments()}},
+\code{\link[=removeExperiments]{removeExperiments()}}
 }
 \concept{Experiment}

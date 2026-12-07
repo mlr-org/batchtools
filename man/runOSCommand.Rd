@@ -54,12 +54,12 @@ runOSCommand("notfound")
 }
 }
 \seealso{
-Other ClusterFunctionsHelper: 
-\code{\link{cfBrewTemplate}()},
-\code{\link{cfHandleUnknownSubmitError}()},
-\code{\link{cfKillJob}()},
-\code{\link{cfReadBrewTemplate}()},
-\code{\link{makeClusterFunctions}()},
-\code{\link{makeSubmitJobResult}()}
+Other ClusterFunctionsHelper:
+\code{\link[=cfBrewTemplate]{cfBrewTemplate()}},
+\code{\link[=cfHandleUnknownSubmitError]{cfHandleUnknownSubmitError()}},
+\code{\link[=cfKillJob]{cfKillJob()}},
+\code{\link[=cfReadBrewTemplate]{cfReadBrewTemplate()}},
+\code{\link[=makeClusterFunctions]{makeClusterFunctions()}},
+\code{\link[=makeSubmitJobResult]{makeSubmitJobResult()}}
 }
 \concept{ClusterFunctionsHelper}

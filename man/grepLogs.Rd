@@ -40,12 +40,12 @@ Crawls through log files and reports jobs with lines matching the \code{pattern}
 See \code{\link{showLog}} for an example.
 }
 \seealso{
-Other debug: 
-\code{\link{getErrorMessages}()},
-\code{\link{getStatus}()},
-\code{\link{killJobs}()},
-\code{\link{resetJobs}()},
-\code{\link{showLog}()},
-\code{\link{testJob}()}
+Other debug:
+\code{\link[=getErrorMessages]{getErrorMessages()}},
+\code{\link[=getStatus]{getStatus()}},
+\code{\link[=killJobs]{killJobs()}},
+\code{\link[=resetJobs]{resetJobs()}},
+\code{\link[=showLog]{showLog()}},
+\code{\link[=testJob]{testJob()}}
 }
 \concept{debug}
