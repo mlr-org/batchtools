@@ -2,7 +2,7 @@ Package: batchtools
 Title: Tools for Computation on Batch Systems
 Version: 0.10.0
 Authors@R: c(
-    person("Michel", "Lang", , "michellang@gmail.com", role = c("cre", "aut"),
+    person("Michel", "Lang", , "michellang@gmail.com", role = "aut",
            comment = c(ORCID = "0000-0001-9754-0393")),
     person("Bernd", "Bischl", , "bernd_bischl@gmx.net", role = "aut"),
     person("Dirk", "Surmann", , "surmann@statistik.tu-dortmund.de", role = "ctb",
