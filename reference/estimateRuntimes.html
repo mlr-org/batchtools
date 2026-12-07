@@ -172,7 +172,7 @@ Number of parallel jobs to assume for runtime estimation.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 496:    496    496         NA         NA         NA   &lt;NA&gt;       NA          NA</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 497:    497    497         NA         NA         NA   &lt;NA&gt;       NA          NA</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 498:    498    498         NA         NA         NA   &lt;NA&gt;       NA          NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 499:    499    499 1796585641 1796585641 1796586141   &lt;NA&gt;       NA           1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 499:    499    499 1796603858 1796603858 1796604358   &lt;NA&gt;       NA           1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 500:    500    500         NA         NA         NA   &lt;NA&gt;       NA          NA</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           batch.id log.file                            job.hash job.name  repl</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             &lt;char&gt;   &lt;char&gt;                              &lt;char&gt;   &lt;char&gt; &lt;int&gt;</span>
@@ -185,62 +185,62 @@ Number of parallel jobs to assume for runtime estimation.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 496:          &lt;NA&gt;     &lt;NA&gt;                                &lt;NA&gt;     &lt;NA&gt;     1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 497:          &lt;NA&gt;     &lt;NA&gt;                                &lt;NA&gt;     &lt;NA&gt;     1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 498:          &lt;NA&gt;     &lt;NA&gt;                                &lt;NA&gt;     &lt;NA&gt;     1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 499: cfInteractive     &lt;NA&gt; job66108d8aa83ad7bb544161060de243ce     &lt;NA&gt;     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 499: cfInteractive     &lt;NA&gt; jobb1feda69b46ccdfbfb5f6402335a593d     &lt;NA&gt;     1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 500:          &lt;NA&gt;     &lt;NA&gt;                                &lt;NA&gt;     &lt;NA&gt;     1</span>
 <span class="r-in"><span><span class="fu"><a href="JoinTables.html">rjoin</a></span><span class="op">(</span><span class="fu"><a href="JoinTables.html">sjoin</a></span><span class="op">(</span><span class="va">tab</span>, <span class="va">ids</span><span class="op">)</span>, <span class="fu"><a href="getJobTable.html">getJobStatus</a></span><span class="op">(</span><span class="va">ids</span>, reg <span class="op">=</span> <span class="va">tmp</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"job.id"</span>, <span class="st">"time.running"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;job.id&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     job.id problem algorithm     x      y   time.running</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      &lt;int&gt;  &lt;char&gt;    &lt;char&gt; &lt;int&gt; &lt;char&gt;     &lt;difftime&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1:     32    iris      nrow     7      b 1100.0303 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2:     42    iris      nrow     9      b 1100.0256 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3:     47    iris      nrow    10      b 1100.0258 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4:     66    iris      nrow    14      a 1100.0259 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5:     73    iris      nrow    15      c  100.0257 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6:     75    iris      nrow    15      e  100.0260 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7:     86    iris      nrow    18      a 1100.0295 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8:    100    iris      nrow    20      e  100.0259 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  9:    101    iris      nrow    21      a 1100.0256 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10:    103    iris      nrow    21      c  100.0257 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11:    123    iris      nrow    25      c  100.0257 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12:    125    iris      nrow    25      e  100.0260 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13:    161    iris      nrow    33      a 1100.0297 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14:    165    iris      nrow    33      e  100.0258 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15:    169    iris      nrow    34      d  100.0271 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16:    183    iris      nrow    37      c  100.0261 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17:    184    iris      nrow    37      d  100.0259 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18:    203    iris      nrow    41      c  100.0279 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19:    207    iris      nrow    42      b 1100.0290 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20:    209    iris      nrow    42      d  100.0259 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21:    220    iris      nrow    44      e  100.0266 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22:    227    iris      nrow    46      b 1100.0269 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23:    229    iris      nrow    46      d  100.0264 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24:    231    iris      nrow    47      a 1100.0259 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25:    244    iris      nrow    49      d  100.0257 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26:    260    iris      ncol     2      e  500.0257 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27:    276    iris      ncol     6      a 1500.0260 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28:    278    iris      ncol     6      c  500.0261 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29:    279    iris      ncol     6      d  500.0260 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 30:    296    iris      ncol    10      a 1500.0290 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 31:    320    iris      ncol    14      e  500.0257 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 32:    340    iris      ncol    18      e  500.0257 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 33:    347    iris      ncol    20      b 1500.0260 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 34:    363    iris      ncol    23      c  500.0257 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 35:    369    iris      ncol    24      d  500.0256 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 36:    373    iris      ncol    25      c  500.0258 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 37:    387    iris      ncol    28      b 1500.0257 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 38:    410    iris      ncol    32      e  500.0258 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 39:    421    iris      ncol    35      a 1500.0259 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 40:    436    iris      ncol    38      a 1500.0257 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 41:    444    iris      ncol    39      d  500.0291 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 42:    448    iris      ncol    40      c  500.0257 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 43:    456    iris      ncol    42      a 1500.0258 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 44:    459    iris      ncol    42      d  500.0263 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 45:    467    iris      ncol    44      b 1500.0260 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 46:    468    iris      ncol    44      c  500.0258 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 47:    475    iris      ncol    45      e  500.0258 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 48:    482    iris      ncol    47      b 1500.0258 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 49:    492    iris      ncol    49      b 1500.0258 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 50:    499    iris      ncol    50      d  500.0258 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1:     32    iris      nrow     7      b 1100.0366 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2:     42    iris      nrow     9      b 1100.0374 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3:     47    iris      nrow    10      b 1100.0413 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4:     66    iris      nrow    14      a 1100.0368 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  5:     73    iris      nrow    15      c  100.0407 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6:     75    iris      nrow    15      e  100.0362 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  7:     86    iris      nrow    18      a 1100.0368 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8:    100    iris      nrow    20      e  100.0364 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  9:    101    iris      nrow    21      a 1100.0365 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10:    103    iris      nrow    21      c  100.0364 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11:    123    iris      nrow    25      c  100.0407 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12:    125    iris      nrow    25      e  100.0366 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13:    161    iris      nrow    33      a 1100.0367 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14:    165    iris      nrow    33      e  100.0362 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15:    169    iris      nrow    34      d  100.0363 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16:    183    iris      nrow    37      c  100.0364 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17:    184    iris      nrow    37      d  100.0411 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18:    203    iris      nrow    41      c  100.0368 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19:    207    iris      nrow    42      b 1100.0368 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20:    209    iris      nrow    42      d  100.0368 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21:    220    iris      nrow    44      e  100.0371 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22:    227    iris      nrow    46      b 1100.0441 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23:    229    iris      nrow    46      d  100.0418 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24:    231    iris      nrow    47      a 1100.0387 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25:    244    iris      nrow    49      d  100.0368 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26:    260    iris      ncol     2      e  500.0370 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27:    276    iris      ncol     6      a 1500.0414 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28:    278    iris      ncol     6      c  500.0379 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29:    279    iris      ncol     6      d  500.0383 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30:    296    iris      ncol    10      a 1500.0370 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31:    320    iris      ncol    14      e  500.0373 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32:    340    iris      ncol    18      e  500.0406 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33:    347    iris      ncol    20      b 1500.0363 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34:    363    iris      ncol    23      c  500.0376 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35:    369    iris      ncol    24      d  500.0369 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36:    373    iris      ncol    25      c  500.0370 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37:    387    iris      ncol    28      b 1500.0387 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38:    410    iris      ncol    32      e  500.0381 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 39:    421    iris      ncol    35      a 1500.0373 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 40:    436    iris      ncol    38      a 1500.0369 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 41:    444    iris      ncol    39      d  500.0405 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 42:    448    iris      ncol    40      c  500.0375 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 43:    456    iris      ncol    42      a 1500.0373 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 44:    459    iris      ncol    42      d  500.0365 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 45:    467    iris      ncol    44      b 1500.0411 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46:    468    iris      ncol    44      c  500.0368 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 47:    475    iris      ncol    45      e  500.0365 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 48:    482    iris      ncol    47      b 1500.0364 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 49:    492    iris      ncol    49      b 1500.0411 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50:    499    iris      ncol    50      d  500.0365 secs</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     job.id problem algorithm     x      y   time.running</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      &lt;int&gt;  &lt;char&gt;    &lt;char&gt; &lt;int&gt; &lt;char&gt;     &lt;difftime&gt;</span>
 <span class="r-in"><span></span></span>
@@ -248,47 +248,47 @@ Number of parallel jobs to assume for runtime estimation.</p></dd>
 <span class="r-in"><span><span class="va">est</span> <span class="op">=</span> <span class="fu">estimateRuntimes</span><span class="op">(</span><span class="va">tab</span>, reg <span class="op">=</span> <span class="va">tmp</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">est</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Runtime Estimate for 500 jobs with 1 CPUs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Done     : 0d 09h 43m 21.3s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Remaining: 3d 17h 35m 18.1s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Total    : 4d 03h 18m 39.4s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Done     : 0d 09h 43m 21.9s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Remaining: 3d 17h 38m 5.1s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total    : 4d 03h 21m 27.0s</span>
 <span class="r-in"><span><span class="fu"><a href="JoinTables.html">rjoin</a></span><span class="op">(</span><span class="va">tab</span>, <span class="va">est</span><span class="op">$</span><span class="va">runtimes</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;job.id&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      job.id problem algorithm     x      y      type   runtime</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;int&gt;  &lt;char&gt;    &lt;char&gt; &lt;int&gt; &lt;char&gt;    &lt;fctr&gt;     &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1:      1    iris      nrow     1      a estimated 1105.2411</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2:      2    iris      nrow     1      b estimated 1089.1955</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3:      3    iris      nrow     1      c estimated  336.2328</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4:      4    iris      nrow     1      d estimated  315.8585</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   5:      5    iris      nrow     1      e estimated  316.1425</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1:      1    iris      nrow     1      a estimated 1107.6517</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2:      2    iris      nrow     1      b estimated 1091.6066</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3:      3    iris      nrow     1      c estimated  338.6049</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4:      4    iris      nrow     1      d estimated  319.6037</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5:      5    iris      nrow     1      e estimated  317.9138</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                                          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 496:    496    iris      ncol    50      a estimated 1386.9399</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 497:    497    iris      ncol    50      b estimated 1393.8695</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 498:    498    iris      ncol    50      c estimated  616.8833</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 499:    499    iris      ncol    50      d  observed  500.0258</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 500:    500    iris      ncol    50      e estimated  577.8755</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 496:    496    iris      ncol    50      a estimated 1383.5574</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 497:    497    iris      ncol    50      b estimated 1391.0077</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 498:    498    iris      ncol    50      c estimated  616.6597</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 499:    499    iris      ncol    50      d  observed  500.0365</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 500:    500    iris      ncol    50      e estimated  577.0118</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">est</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Runtime Estimate for 500 jobs with 10 CPUs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Done     : 0d 09h 43m 21.3s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Remaining: 3d 17h 35m 18.1s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Parallel : 0d 08h 58m 16.2s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Total    : 4d 03h 18m 39.4s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Done     : 0d 09h 43m 21.9s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Remaining: 3d 17h 38m 5.1s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Parallel : 0d 08h 58m 29.6s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total    : 4d 03h 21m 27.0s</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Submit jobs with longest runtime first:</span></span></span>
 <span class="r-in"><span><span class="va">ids</span> <span class="op">=</span> <span class="va">est</span><span class="op">$</span><span class="va">runtimes</span><span class="op">[</span><span class="va">type</span> <span class="op">==</span> <span class="st">"estimated"</span><span class="op">]</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">runtime</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">ids</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      job.id      type   runtime</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;int&gt;    &lt;fctr&gt;     &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1:    466 estimated 1424.2005</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2:    461 estimated 1420.8072</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3:    462 estimated 1417.8605</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4:    457 estimated 1417.8605</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   5:    472 estimated 1417.4138</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1:    466 estimated 1422.0542</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2:    461 estimated 1420.6606</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3:    462 estimated 1417.6746</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4:    457 estimated 1417.6745</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5:    487 estimated 1416.5262</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 446:    164 estimated  133.5459</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 447:    185 estimated  133.4533</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 448:    189 estimated  132.6134</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 449:    174 estimated  131.1960</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 450:    179 estimated  130.0493</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 446:    164 estimated  133.5573</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 447:    185 estimated  133.4642</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 448:    204 estimated  131.6061</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 449:    174 estimated  131.2073</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 450:    179 estimated  130.0611</span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="submitJobs.html">submitJobs</a></span><span class="op">(</span><span class="va">ids</span>, reg <span class="op">=</span> <span class="va">tmp</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
@@ -299,126 +299,126 @@ Number of parallel jobs to assume for runtime estimation.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;job.id&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      job.id      type   runtime chunk</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;int&gt;    &lt;fctr&gt;     &lt;num&gt; &lt;int&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1:      1 estimated 1105.2411    48</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2:      2 estimated 1089.1955    51</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3:      3 estimated  336.2328    45</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4:      4 estimated  315.8585    68</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   5:      5 estimated  316.1425    31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1:      1 estimated 1107.6517    47</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2:      2 estimated 1091.6066    50</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3:      3 estimated  338.6049    53</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4:      4 estimated  319.6037    33</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5:      5 estimated  317.9138    32</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 446:    495 estimated  582.8101    15</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 447:    496 estimated 1386.9399    18</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 448:    497 estimated 1393.8695    13</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 449:    498 estimated  616.8833     4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 450:    500 estimated  577.8755    22</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 446:    495 estimated  583.9464    15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 447:    496 estimated 1383.5574    20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 448:    497 estimated 1391.0077    14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 449:    498 estimated  616.6597     4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 450:    500 estimated  577.0118    22</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">ids</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;job.id&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      job.id      type   runtime chunk</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;int&gt;    &lt;fctr&gt;     &lt;num&gt; &lt;int&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1:      1 estimated 1105.2411    48</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2:      2 estimated 1089.1955    51</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3:      3 estimated  336.2328    45</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4:      4 estimated  315.8585    68</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   5:      5 estimated  316.1425    31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1:      1 estimated 1107.6517    47</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2:      2 estimated 1091.6066    50</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3:      3 estimated  338.6049    53</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4:      4 estimated  319.6037    33</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5:      5 estimated  317.9138    32</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 446:    495 estimated  582.8101    15</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 447:    496 estimated 1386.9399    18</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 448:    497 estimated 1393.8695    13</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 449:    498 estimated  616.8833     4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 450:    500 estimated  577.8755    22</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 446:    495 estimated  583.9464    15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 447:    496 estimated 1383.5574    20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 448:    497 estimated 1391.0077    14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 449:    498 estimated  616.6597     4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 450:    500 estimated  577.0118    22</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">ids</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>runtime <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">runtime</span><span class="op">)</span><span class="op">)</span>, by <span class="op">=</span> <span class="va">chunk</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     chunk  runtime</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;int&gt;    &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1:    48 3488.801</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2:    51 3595.545</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3:    45 3522.582</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4:    68 3494.253</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5:    31 3599.519</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6:    49 3486.856</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7:    53 3595.692</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8:    69 3491.914</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  9:    32 3598.565</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10:    52 3599.692</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11:    54 3585.522</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12:    70 3490.014</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13:    33 3594.442</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14:    55 3578.980</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15:    71 3488.240</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16:    67 3496.524</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17:    46 3524.857</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18:    50 3599.908</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19:    42 3571.047</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20:    64 3513.821</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21:    43 3567.366</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22:    65 3511.054</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23:    62 3520.203</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24:    38 3599.993</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25:    61 3528.697</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26:    60 3532.210</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27:    47 3494.932</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28:    39 3593.097</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29:    56 3566.934</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 30:    36 3599.485</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 31:    41 3580.596</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 32:    59 3542.436</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 33:    40 3583.450</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 34:    57 3559.721</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 35:    58 3547.040</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 36:    44 3530.465</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 37:    34 3599.708</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 38:    35 3594.495</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 39:    37 3599.828</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 40:    63 3516.054</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 41:    66 3507.274</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 42:    27 3592.119</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 43:    26 3584.968</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 44:    28 3570.618</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 45:    25 3599.472</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 46:    29 3561.945</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 47:    23 3599.600</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 48:    75 3599.952</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 49:    20 3519.502</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 50:    74 3471.029</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 51:     9 3587.244</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 52:    12 3564.197</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 53:    72 3499.856</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 54:     8 3595.842</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 55:     5 3599.386</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 56:     6 3598.479</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 57:     7 3599.022</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 58:    11 3576.981</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 59:    73 3484.027</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 60:    80 3489.013</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 61:    83 3599.990</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 62:    82 3598.882</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 63:    81 3473.447</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 64:    79 3498.493</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 65:    78 3505.242</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 66:    76 3584.096</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 67:    88 3559.898</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 68:    91 2034.885</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 69:    77 3525.221</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 70:    90 3525.181</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 71:    89 3549.219</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 72:     4 3593.741</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 73:    85 3588.145</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 74:    87 3569.028</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 75:    86 3578.083</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 76:     1 3599.246</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 77:    84 3597.269</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 78:     2 3599.739</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 79:     3 3599.478</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 80:    10 3581.671</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 81:    30 3557.633</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 82:    18 3575.483</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 83:    14 3598.665</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 84:    22 3597.375</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 85:    19 3570.977</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 86:    17 3584.251</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 87:    21 3599.107</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 88:    13 3599.445</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 89:    24 3596.530</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 90:    16 3594.253</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 91:    15 3598.374</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1:    47 3495.805</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2:    50 3599.982</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3:    53 3592.829</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4:    33 3598.957</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  5:    32 3599.893</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6:    51 3594.423</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  7:    54 3584.595</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8:    34 3594.178</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  9:    70 3491.856</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10:    48 3494.255</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11:    55 3574.861</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12:    71 3490.666</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13:    56 3566.654</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14:    69 3494.589</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15:    72 3486.355</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16:    46 3521.382</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17:    38 3597.859</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18:    52 3598.697</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19:    67 3507.775</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20:    43 3569.326</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21:    63 3516.033</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22:    68 3504.160</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23:    42 3579.126</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24:    60 3534.746</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25:    62 3523.584</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26:    39 3598.721</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27:    57 3558.717</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28:    59 3540.771</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29:    49 3488.182</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30:    41 3588.700</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31:    37 3599.658</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32:    36 3599.527</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33:    40 3596.775</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34:    58 3544.181</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35:    61 3528.417</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36:    44 3539.301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37:    35 3594.911</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38:    65 3511.969</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 39:    45 3538.501</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 40:    64 3512.626</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 41:    66 3509.780</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 42:    28 3592.007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 43:    25 3594.734</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 44:    26 3591.294</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 45:    27 3595.370</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46:    24 3598.075</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 47:    29 3570.406</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 48:    74 3475.552</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 49:    75 3599.990</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50:    20 3523.117</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 51:     8 3599.824</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 52:    31 3599.393</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 53:    12 3564.504</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 54:    10 3584.647</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 55:     5 3599.564</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 56:     6 3597.805</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 57:     7 3598.148</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 58:    11 3575.629</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 59:    81 3480.466</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 60:    84 3596.580</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 61:     4 3598.902</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 62:    82 3470.578</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 63:    83 3599.463</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 64:    73 3490.996</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 65:    79 3497.859</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 66:    80 3486.285</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 67:    76 3584.085</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 68:    85 3588.102</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 69:    86 3580.375</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 70:    91 2307.525</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 71:    77 3522.128</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 72:    90 3542.503</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 73:    89 3556.894</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 74:    88 3566.322</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 75:     3 3599.374</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 76:    78 3508.556</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 77:    87 3574.089</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 78:     2 3599.994</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 79:     9 3594.423</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 80:    22 3596.604</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 81:    18 3572.227</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 82:    13 3597.835</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 83:    30 3556.935</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 84:    19 3566.924</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 85:    16 3586.239</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 86:    21 3599.375</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 87:    17 3577.484</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 88:    23 3598.666</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 89:    14 3598.898</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90:    15 3594.696</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 91:     1 3470.333</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     chunk  runtime</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;int&gt;    &lt;num&gt;</span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
@@ -431,30 +431,30 @@ Number of parallel jobs to assume for runtime estimation.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;job.id&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      job.id      type   runtime chunk</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;int&gt;    &lt;fctr&gt;     &lt;num&gt; &lt;int&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1:      1 estimated 1105.2411     2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2:      2 estimated 1089.1955     7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3:      3 estimated  336.2328    10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4:      4 estimated  315.8585     9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   5:      5 estimated  316.1425     6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1:      1 estimated 1107.6517     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2:      2 estimated 1091.6066     3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3:      3 estimated  338.6049     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4:      4 estimated  319.6037     3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5:      5 estimated  317.9138     7</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 446:    495 estimated  582.8101     8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 447:    496 estimated 1386.9399     5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 448:    497 estimated 1393.8695     9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 449:    498 estimated  616.8833     6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 450:    500 estimated  577.8755     8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 446:    495 estimated  583.9464     7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 447:    496 estimated 1383.5574     9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 448:    497 estimated 1391.0077     7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 449:    498 estimated  616.6597     2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 450:    500 estimated  577.0118     6</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">ids</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>runtime <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">runtime</span><span class="op">)</span><span class="op">)</span>, by <span class="op">=</span> <span class="va">chunk</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     chunk  runtime</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;int&gt;    &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1:     2 32214.62</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2:     7 32295.07</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3:    10 32214.78</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4:     9 32294.01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5:     6 32219.59</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6:     8 32214.61</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7:     1 32296.21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8:     3 32213.09</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  9:     5 32278.21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10:     4 32277.92</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1:     1 32231.99</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2:     3 32235.74</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3:     7 32297.90</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4:     2 32309.63</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  5:     6 32231.30</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6:     4 32231.84</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  7:    10 32297.68</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8:     8 32308.49</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  9:     5 32309.29</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10:     9 32231.24</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

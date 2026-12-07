@@ -160,6 +160,9 @@
   [`makeClusterFunctions()`](https://batchtools.mlr-org.com/reference/makeClusterFunctions.md)
   ([\#333](https://github.com/mlr-org/batchtools/issues/333),
   [@n3orma](https://github.com/n3orma)).
+- Cluster functions are grouped by what happens to running jobs when the
+  R session that submitted them is closed, in the reference index, the
+  vignette and a new section “Lifetime of jobs” on each help page.
 
 ## batchtools 0.9.18
 

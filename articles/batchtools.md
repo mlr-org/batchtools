@@ -11,7 +11,12 @@ which defines how jobs are submitted on your system. Furthermore, you
 may provide functions to list queued/running jobs and to kill jobs.
 
 Usually you do not have to start from scratch but can just use one of
-the cluster functions which ship with the package:
+the cluster functions which ship with the package. They fall into three
+groups, which differ in what happens when you close the R session that
+submitted the jobs.
+
+Jobs run in the R session or in its child processes, so keep the session
+open until all jobs have finished:
 
 - Interactive Cluster Functions (default):
   [`makeClusterFunctionsInteractive()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsInteractive.md),
@@ -22,27 +27,47 @@ the cluster functions which ship with the package:
 - Socket Cluster Functions:
   [`makeClusterFunctionsSocket()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSocket.md),
   [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSocket.R)
-- Makeshift SSH cluster:
+
+Jobs run as background processes without a queue.
+[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
+returns after the last job has started, then you can close the session
+and the jobs keep running:
+
+- Makeshift SSH cluster, also useful on a single workstation with
+  `"localhost"`:
   [`makeClusterFunctionsSSH()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSSH.md),
   [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSSH.R)
 - Docker Swarm:
   [`makeClusterFunctionsDocker()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsDocker.md),
   [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsDocker.R)
+
+Jobs go to the queue of a scheduler, and you can close the session as
+soon as
+[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
+has returned:
+
+- Slurm:
+  [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSlurm.md),
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSlurm.R)
+- Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine (SGE):
+  [`makeClusterFunctionsSGE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSGE.md),
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSGE.R)
 - IBM Spectrum Load Sharing Facility (LSF):
   [`makeClusterFunctionsLSF()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsLSF.md),
   [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsLSF.R)
 - OpenLava:
   [`makeClusterFunctionsOpenLava()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsOpenLava.md),
   [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsOpenLava.R)
-- Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine (SGE):
-  [`makeClusterFunctionsSGE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSGE.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSGE.R)
-- Slurm:
-  [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSlurm.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSlurm.R)
 - TORQUE/OpenPBS:
   [`makeClusterFunctionsTORQUE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsTORQUE.md),
   [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsTORQUE.R)
+- HyperQueue, a lightweight scheduler whose server and workers you start
+  yourself:
+  [`makeClusterFunctionsHyperQueue()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsHyperQueue.md),
+  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsHyperQueue.R)
+
+In all groups, a new R session can check on the jobs with
+[`loadRegistry()`](https://batchtools.mlr-org.com/reference/loadRegistry.md).
 
 To use the package with the socket cluster functions, you would call the
 respective constructor
@@ -474,7 +499,7 @@ submitted jobs can be checked with
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-06 19:34:49:
+    ## Status for 10 jobs at 2026-12-07 00:38:42:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -1066,7 +1091,7 @@ to display a summary of the current state of the system.
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-06 19:34:53:
+    ## Status for 10 jobs at 2026-12-07 00:38:46:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)

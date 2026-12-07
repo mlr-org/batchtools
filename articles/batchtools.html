@@ -91,7 +91,11 @@ cluster functions. They are created with the constructor
 on your system. Furthermore, you may provide functions to list
 queued/running jobs and to kill jobs.</p>
 <p>Usually you do not have to start from scratch but can just use one of
-the cluster functions which ship with the package:</p>
+the cluster functions which ship with the package. They fall into three
+groups, which differ in what happens when you close the R session that
+submitted the jobs.</p>
+<p>Jobs run in the R session or in its child processes, so keep the
+session open until all jobs have finished:</p>
 <ul>
 <li>Interactive Cluster Functions (default):
 <code><a href="../reference/makeClusterFunctionsInteractive.html">makeClusterFunctionsInteractive()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsInteractive.R" class="external-link">implementation</a>
@@ -102,23 +106,38 @@ the cluster functions which ship with the package:</p>
 <li>Socket Cluster Functions: <code><a href="../reference/makeClusterFunctionsSocket.html">makeClusterFunctionsSocket()</a></code>,
 <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSocket.R" class="external-link">implementation</a>
 </li>
-<li>Makeshift SSH cluster: <code><a href="../reference/makeClusterFunctionsSSH.html">makeClusterFunctionsSSH()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSSH.R" class="external-link">implementation</a>
+</ul>
+<p>Jobs run as background processes without a queue.
+<code><a href="../reference/submitJobs.html">submitJobs()</a></code> returns after the last job has started, then
+you can close the session and the jobs keep running:</p>
+<ul>
+<li>Makeshift SSH cluster, also useful on a single workstation with
+<code>"localhost"</code>: <code><a href="../reference/makeClusterFunctionsSSH.html">makeClusterFunctionsSSH()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSSH.R" class="external-link">implementation</a>
 </li>
 <li>Docker Swarm: <code><a href="../reference/makeClusterFunctionsDocker.html">makeClusterFunctionsDocker()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsDocker.R" class="external-link">implementation</a>
+</li>
+</ul>
+<p>Jobs go to the queue of a scheduler, and you can close the session as
+soon as <code><a href="../reference/submitJobs.html">submitJobs()</a></code> has returned:</p>
+<ul>
+<li>Slurm: <code><a href="../reference/makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSlurm.R" class="external-link">implementation</a>
+</li>
+<li>Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine
+(SGE): <code><a href="../reference/makeClusterFunctionsSGE.html">makeClusterFunctionsSGE()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSGE.R" class="external-link">implementation</a>
 </li>
 <li>IBM Spectrum Load Sharing Facility (LSF):
 <code><a href="../reference/makeClusterFunctionsLSF.html">makeClusterFunctionsLSF()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsLSF.R" class="external-link">implementation</a>
 </li>
 <li>OpenLava: <code><a href="../reference/makeClusterFunctionsOpenLava.html">makeClusterFunctionsOpenLava()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsOpenLava.R" class="external-link">implementation</a>
 </li>
-<li>Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine
-(SGE): <code><a href="../reference/makeClusterFunctionsSGE.html">makeClusterFunctionsSGE()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSGE.R" class="external-link">implementation</a>
-</li>
-<li>Slurm: <code><a href="../reference/makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSlurm.R" class="external-link">implementation</a>
-</li>
 <li>TORQUE/OpenPBS: <code><a href="../reference/makeClusterFunctionsTORQUE.html">makeClusterFunctionsTORQUE()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsTORQUE.R" class="external-link">implementation</a>
 </li>
+<li>HyperQueue, a lightweight scheduler whose server and workers you
+start yourself: <code><a href="../reference/makeClusterFunctionsHyperQueue.html">makeClusterFunctionsHyperQueue()</a></code>, <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsHyperQueue.R" class="external-link">implementation</a>
+</li>
 </ul>
+<p>In all groups, a new R session can check on the jobs with
+<code><a href="../reference/loadRegistry.html">loadRegistry()</a></code>.</p>
 <p>To use the package with the socket cluster functions, you would call
 the respective constructor
 <code><a href="../reference/makeClusterFunctionsSocket.html">makeClusterFunctionsSocket()</a></code>:</p>
@@ -554,7 +573,7 @@ and for the maximum memory requirements are set. The progress of the
 submitted jobs can be checked with <code><a href="../reference/getStatus.html">getStatus()</a></code>.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 19:34:49:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-07 00:38:42:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>
@@ -972,7 +991,7 @@ wrong, the first thing to do is to run <code><a href="../reference/getStatus.htm
 display a summary of the current state of the system.</p>
 <div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/getStatus.html">getStatus</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-06 19:34:53:</span></span>
+<pre><code><span><span class="co">## Status for 10 jobs at 2026-12-07 00:38:46:</span></span>
 <span><span class="co">##   Submitted    : 10 (100.0%)</span></span>
 <span><span class="co">##   -- Queued    :  0 (  0.0%)</span></span>
 <span><span class="co">##   -- Started   : 10 (100.0%)</span></span>

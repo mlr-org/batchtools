@@ -85,7 +85,7 @@ makeClusterFunctions(
   Flag to indicate that the cluster function implementation of
   `submitJob` can not directly handle
   [`JobCollection`](https://batchtools.mlr-org.com/reference/JobCollection.md)
-  objects. If set to `FALSE`, the
+  objects. If set to `TRUE`, the
   [`JobCollection`](https://batchtools.mlr-org.com/reference/JobCollection.md)
   is serialized to the file system before submitting the job.
 
