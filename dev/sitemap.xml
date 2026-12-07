@@ -44,6 +44,7 @@
 <url><loc>https://batchtools.mlr-org.com/dev/reference/loadResult.html</loc></url>
 <url><loc>https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.html</loc></url>
 <url><loc>https://batchtools.mlr-org.com/dev/reference/makeClusterFunctionsDocker.html</loc></url>
+<url><loc>https://batchtools.mlr-org.com/dev/reference/makeClusterFunctionsHyperQueue.html</loc></url>
 <url><loc>https://batchtools.mlr-org.com/dev/reference/makeClusterFunctionsInteractive.html</loc></url>
 <url><loc>https://batchtools.mlr-org.com/dev/reference/makeClusterFunctionsLSF.html</loc></url>
 <url><loc>https://batchtools.mlr-org.com/dev/reference/makeClusterFunctionsMulticore.html</loc></url>
