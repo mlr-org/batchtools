@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Questions and ideas
+    url: https://github.com/mlr-org/batchtools/discussions
+    about: Usage questions, setup help, and ideas that are not a concrete bug or feature yet.
   - name: future.batchtools issues
     url: https://github.com/futureverse/future.batchtools/issues
     about: Problems that only occur with futures, e.g. "BatchtoolsExpiration" errors.

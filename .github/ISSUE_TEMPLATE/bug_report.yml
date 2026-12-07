@@ -32,10 +32,9 @@ body:
       description: The backend set in your configuration file or via `reg$cluster.functions`.
       options:
         - Slurm
-        - SGE / Univa / Oracle Grid Engine
-        - LSF
-        - OpenLava
-        - TORQUE / OpenPBS
+        - SGE / Grid Engine (Altair, Open Cluster Scheduler)
+        - LSF / OpenLava
+        - TORQUE / PBS
         - HyperQueue
         - SSH
         - Docker
