@@ -1,0 +1,108 @@
+name: Bug report
+description: Jobs fail, hang, or batchtools reports an error or a wrong status.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+        Problems on clusters often depend on the local setup, so the details below make the difference between a quick fix and a long back-and-forth.
+
+        **Using batchtools through future.batchtools or targets?**
+        Please check the issue trackers of [future.batchtools](https://github.com/futureverse/future.batchtools/issues) and [targets](https://github.com/ropensci/targets/discussions) first, the problem may be known there.
+        If you can, reproduce it with batchtools alone (`makeRegistry()`, `batchMap()`, `submitJobs()`).
+        A reproducible example without the packages on top is the most helpful thing you can provide.
+
+  - type: dropdown
+    id: usage
+    attributes:
+      label: How do you use batchtools?
+      options:
+        - Directly (makeRegistry, batchMap, submitJobs, ...)
+        - Through future.batchtools
+        - Through targets
+        - Through mlr3batchmark
+        - Through another package
+    validations:
+      required: true
+
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Cluster functions
+      description: The backend set in your configuration file or via `reg$cluster.functions`.
+      options:
+        - Slurm
+        - SGE / Univa / Oracle Grid Engine
+        - LSF
+        - OpenLava
+        - TORQUE / OpenPBS
+        - HyperQueue
+        - SSH
+        - Docker
+        - Multicore
+        - Socket
+        - Interactive
+        - Custom (makeClusterFunctions)
+        - Don't know
+    validations:
+      required: true
+
+  - type: input
+    id: scheduler-version
+    attributes:
+      label: Scheduler version
+      description: For schedulers, e.g. the output of `sbatch --version`, `qstat -help | head -1`, `bsub -V` or `hq --version`.
+      placeholder: slurm 25.11.0
+
+  - type: dropdown
+    id: filesystem
+    attributes:
+      label: Where is the registry (file.dir)?
+      description: Many problems with schedulers come from file systems shared between nodes.
+      options:
+        - Local disk
+        - Network file system shared with the compute nodes (NFS, Lustre, GPFS, BeeGFS, ...)
+        - Don't know
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reprex
+    attributes:
+      label: Reproducible example
+      description: The smallest code that shows the problem, ideally with batchtools alone.
+      render: r
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Error messages and logs
+      description: |
+        The error in your session, and for failed jobs the output of `getErrorMessages()` and `getLog(<job id>)`.
+        For a job that never started, the scheduler's own log or `sacct -j <batch id>` can help.
+      render: text
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration file and template
+      description: |
+        Your `batchtools.conf.R` (or `~/.config/batchtools/config.R`) and the template file you use, if any.
+        If you started from one of the templates shipped with batchtools, say which one.
+        Remove anything confidential, such as account names or paths.
+      render: r
+
+  - type: textarea
+    id: session
+    attributes:
+      label: Session info
+      description: The output of `sessionInfo()` in the session that submits the jobs. It includes the batchtools version and the operating system.
+      render: text
+    validations:
+      required: true

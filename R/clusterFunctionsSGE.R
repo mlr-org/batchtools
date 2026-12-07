@@ -24,6 +24,7 @@
 #' @template nodename
 #' @return [\code{\link{ClusterFunctions}}].
 #' @family ClusterFunctions
+#' @template cf-scheduler
 #' @export
 makeClusterFunctionsSGE = function(template = "sge", nodename = "localhost", scheduler.latency = 1, fs.latency = 65) { # nocov start
   assertString(nodename)

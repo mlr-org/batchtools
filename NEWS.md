@@ -52,6 +52,7 @@
 * Documented that jobs in a chunk run in ascending order of their job id (#272), and the columns `prob.pars` and `algo.pars` of `getJobPars()` (#133).
 * Fixed documentation of the Slurm resource `cluster` in `?submitJobs`, which was listed as `clusters` (#297), and of `store.job.collection` in `makeClusterFunctions()` (#333, @n3orma).
 * Fixed typos and wording throughout the documentation, and corrected statements that no longer matched the code, e.g. the `writeable` advice in `?loadRegistry`, the porting table in the vignette and the template search order.
+* Cluster functions are grouped by what happens to running jobs when the R session that submitted them is closed, in the reference index, the vignette and a new section "Lifetime of jobs" on each help page.
 
 # batchtools 0.9.18
 

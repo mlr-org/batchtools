@@ -1,4 +1,4 @@
-# pkgdown workflow of the mlr3 ecosystem v0.1.0
+# pkgdown workflow of the mlr3 ecosystem v0.2.0
 # https://github.com/mlr-org/actions
 on:
   push:
@@ -20,9 +20,10 @@ jobs:
 
     concurrency:
       group: pkgdown-${{ github.event_name != 'pull_request' || github.run_id }}
+
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
-      TORCH_INSTALL: 1
+      BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
     steps:
       - uses: actions/checkout@v7
 
@@ -30,14 +31,9 @@ jobs:
 
       - uses: r-lib/actions/setup-r@v2
 
-      - name: Install system dependencies
-        if: runner.os == 'Linux'
-        run: |
-          while read -r cmd
-          do
-            eval sudo $cmd
-          done < <(Rscript -e 'writeLines(remotes::system_requirements("ubuntu", "20.04"))')
-          sudo apt-get install -y libopenmpi-dev openmpi-bin
+      # Rmpi (via doMPI in Suggests) comes as a binary without its system library
+      - name: Install OpenMPI
+        run: sudo apt-get update && sudo apt-get install -y libopenmpi-dev openmpi-bin
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:

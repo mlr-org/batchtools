@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: future.batchtools issues
+    url: https://github.com/futureverse/future.batchtools/issues
+    about: Problems that only occur with futures, e.g. "BatchtoolsExpiration" errors.
+  - name: targets discussions
+    url: https://github.com/ropensci/targets/discussions
+    about: Questions about running targets pipelines on a cluster.

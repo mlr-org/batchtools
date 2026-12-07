@@ -12,6 +12,7 @@
 #' @inheritParams makeClusterFunctions
 #' @return [ClusterFunctions].
 #' @family ClusterFunctions
+#' @template cf-scheduler
 #' @export
 makeClusterFunctionsHyperQueue = function(scheduler.latency = 1, fs.latency = 65) {
   submitJob = function(reg, jc) {
