@@ -1,6 +1,6 @@
 # Changelog
 
-## batchtools 0.10.0
+## batchtools (development version)
 
 ### Changes in behavior
 

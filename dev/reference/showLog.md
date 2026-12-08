@@ -69,7 +69,7 @@ submitJobs(reg = tmp)
 waitForJobs(reg = tmp)
 #> [1] FALSE
 getStatus(reg = tmp)
-#> Status for 5 jobs at 2026-12-08 16:58:59:
+#> Status for 5 jobs at 2026-12-08 17:05:00:
 #>   Submitted    : 5 (100.0%)
 #>   -- Queued    : 0 (  0.0%)
 #>   -- Started   : 5 (100.0%)
@@ -79,7 +79,7 @@ getStatus(reg = tmp)
 #>   ---- Expired : 0 (  0.0%)
 
 writeLines(getLog(ids[1], reg = tmp))
-#> ### [bt]: This is batchtools v0.10.0
+#> ### [bt]: This is batchtools v0.9.18.9000
 #> ### [bt]: Starting calculation of 1 jobs
 #> ### [bt]: Setting working directory to '/home/runner/work/batchtools/batchtools/docs/dev/reference'
 #> ### [bt]: Memory measurement disabled
