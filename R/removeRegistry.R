@@ -34,3 +34,25 @@ removeRegistry = function(wait = 5, reg = getDefaultRegistry()) {
   info("Recursively removing files in '%s' ...", reg$file.dir)
   fs::dir_delete(reg$file.dir)
 }
+
+# makeRegistry(overwrite = TRUE): only ever deletes a directory holding a registry
+removeRegistryDir = function(file.dir, work.dir) {
+  if (!fs::file_exists(fs::path(file.dir, "registry.rds"))) {
+    stopf("Refusing to overwrite '%s': directory does not contain a registry (no file 'registry.rds')", file.dir)
+  }
+  # file.dir may be a symlink, e.g. to a scratch file system
+  real.dir = fs::path_real(file.dir)
+  if (fs::path_has_parent(fs::path_real(work.dir), real.dir)) {
+    stopf("Refusing to overwrite '%s': it contains the work.dir '%s'", file.dir, work.dir)
+  }
+
+  default.dir = batchtools$default.registry$file.dir
+  if (!is.null(default.dir) && fs::dir_exists(default.dir) && fs::path_real(default.dir) == real.dir) {
+    info("Unsetting registry as default")
+    setDefaultRegistry(NULL)
+  }
+  info("Removing existing registry in '%s' ...", file.dir)
+  fs::dir_delete(real.dir)
+  # keeps a symlinked file.dir from dangling
+  fs::dir_create(real.dir)
+}

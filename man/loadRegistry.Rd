@@ -16,6 +16,7 @@ loadRegistry(
 \item{file.dir}{(\code{character(1)})\cr
 Path where all files of the registry are saved.
 Default is directory \dQuote{registry} in the current working directory.
+Missing parent directories are created.
 The provided path will get normalized unless it is given relative to the home directory
 (i.e., starting with \dQuote{~}). Note that some templates do not handle relative paths well.
 
