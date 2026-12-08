@@ -49,13 +49,6 @@ makeExperimentRegistry(
   between nodes, you can set it in your configuration file by setting
   the variable `temp.dir`.
 
-  When jobs run on other machines (e.g., with Slurm, SGE, LSF or
-  TORQUE), the `file.dir` must be on a file system shared with the
-  compute nodes, e.g. in your home directory on most clusters. The
-  default [`tempdir()`](https://rdrr.io/r/base/tempfile.html) is usually
-  local to the submitting machine, so the jobs cannot access the
-  registry and are reported as expired.
-
 - work.dir:
 
   \[`character(1)`\]  

@@ -9,7 +9,7 @@ the log as character vector.
 ``` r
 showLog(id, reg = getDefaultRegistry())
 
-getLog(id, reg = getDefaultRegistry(), missing.as.empty = FALSE)
+getLog(id, reg = getDefaultRegistry())
 ```
 
 ## Arguments
@@ -26,16 +26,9 @@ getLog(id, reg = getDefaultRegistry(), missing.as.empty = FALSE)
   Registry. If not explicitly passed, uses the default registry (see
   [`setDefaultRegistry`](https://batchtools.mlr-org.com/reference/getDefaultRegistry.md)).
 
-- missing.as.empty:
-
-  \[`logical(1)`\]  
-  Only used by `getLog`. If `TRUE`, return an empty character vector if
-  the log file does not exist (yet). Default is `FALSE`, which throws an
-  error.
-
 ## Value
 
-`showLog` returns nothing, `getLog` a character vector of log lines.
+Nothing.
 
 ## See also
 
@@ -69,7 +62,7 @@ submitJobs(reg = tmp)
 waitForJobs(reg = tmp)
 #> [1] FALSE
 getStatus(reg = tmp)
-#> Status for 5 jobs at 2026-12-07 00:38:32:
+#> Status for 5 jobs at 2026-12-08 17:09:01:
 #>   Submitted    : 5 (100.0%)
 #>   -- Queued    : 0 (  0.0%)
 #>   -- Started   : 5 (100.0%)
@@ -79,7 +72,7 @@ getStatus(reg = tmp)
 #>   ---- Expired : 0 (  0.0%)
 
 writeLines(getLog(ids[1], reg = tmp))
-#> ### [bt]: This is batchtools v0.10.0
+#> ### [bt]: This is batchtools v0.9.18
 #> ### [bt]: Starting calculation of 1 jobs
 #> ### [bt]: Setting working directory to '/home/runner/work/batchtools/batchtools/docs/reference'
 #> ### [bt]: Memory measurement disabled

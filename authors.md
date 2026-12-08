@@ -10,12 +10,10 @@
 - **Dirk Surmann**. Contributor.
   [](https://orcid.org/0000-0003-0873-137X)
 
-- **Lukas Burk**. Contributor. [](https://orcid.org/0000-0001-7528-3795)
-
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/mlr-org/batchtools/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/mlr-org/batchtools/blob/v0.9.18/inst/CITATION)
 
 Michel Lang, Bernd Bischl, Dirk Surmann (2017). batchtools: Tools for R
 to work on batch systems. The Journal of Open Source Software, 2(10).

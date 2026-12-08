@@ -120,19 +120,6 @@ with the following columns (not necessarily in this order):
   [`ExperimentRegistry`](https://batchtools.mlr-org.com/reference/makeExperimentRegistry.md):
   the algorithm identifier.
 
-- prob.pars:
-
-  Only for
-  [`ExperimentRegistry`](https://batchtools.mlr-org.com/reference/makeExperimentRegistry.md):
-  list of problem parameters. Get their names with
-  `unique(unlist(lapply(getJobPars(reg = reg)$prob.pars, names)))`.
-
-- algo.pars:
-
-  Only for
-  [`ExperimentRegistry`](https://batchtools.mlr-org.com/reference/makeExperimentRegistry.md):
-  list of algorithm parameters, analogous to `prob.pars`.
-
 ## Examples
 
 ``` r
@@ -155,9 +142,9 @@ getJobTable(reg = tmp)
 #> Key: <job.id>
 #>    job.id           submitted             started                done
 #>     <int>              <POSc>              <POSc>              <POSc>
-#> 1:      1 2026-12-07 00:37:42 2026-12-07 00:37:42 2026-12-07 00:37:42
-#> 2:      2 2026-12-07 00:37:42 2026-12-07 00:37:42 2026-12-07 00:37:43
-#> 3:      3 2026-12-07 00:37:43 2026-12-07 00:37:43 2026-12-07 00:37:43
+#> 1:      1 2026-12-08 17:08:23 2026-12-08 17:08:23 2026-12-08 17:08:23
+#> 2:      2 2026-12-08 17:08:23 2026-12-08 17:08:23 2026-12-08 17:08:23
+#> 3:      3 2026-12-08 17:08:23 2026-12-08 17:08:23 2026-12-08 17:08:23
 #>                                      error mem.used      batch.id log.file
 #>                                     <char>    <num>        <char>   <char>
 #> 1: Error in (function (x)  : x must be > 0       NA cfInteractive     <NA>
@@ -165,9 +152,9 @@ getJobTable(reg = tmp)
 #> 3:                                    <NA>       NA cfInteractive     <NA>
 #>                               job.hash job.name      time.queued   time.running
 #>                                 <char>   <char>       <difftime>     <difftime>
-#> 1: jobbadbc9b0a4a0bc79077647436ab20b4a     <NA> 0.005100012 secs 0.2389002 secs
-#> 2: job350b3a096f564232d96bc6a6238c1ef9     <NA> 0.004200220 secs 0.2261999 secs
-#> 3: jobbfab76ddd436827faae9478bd1a9845a     <NA> 0.005000114 secs 0.2520001 secs
+#> 1: job3e7e65e88feb14ae45ee19e994b820d4     <NA> 0.003399849 secs 0.1685002 secs
+#> 2: jobaea45dd3c03646bca74fc2a70999067d     <NA> 0.003300190 secs 0.1580999 secs
+#> 3: job1672d851e32450320cb177741b8f106a     <NA> 0.003200054 secs 0.1764998 secs
 #>     job.pars resources      tags
 #>       <list>    <list>    <char>
 #> 1: <list[1]> <list[0]>      tag1

@@ -134,7 +134,7 @@ nomenclature to avoid confusion:
 
   Start a foreach backend on the slave.
 
-- cluster::
+- clusters::
 
   Resource used for Slurm to select the set of clusters to run
   `sbatch`/`squeue`/`scancel` on.
@@ -171,9 +171,7 @@ defined automatically) and finally executed.
 Jobs are submitted in the order of chunks, i.e. jobs which have chunk
 number `sort(unique(ids$chunk))[1]` first, then jobs with chunk number
 `sort(unique(ids$chunk))[2]` and so on. If no chunks are provided, jobs
-are submitted in the order of `ids$job.id`. Within a chunk, jobs are
-executed in ascending order of their job id, regardless of the order in
-`ids`.
+are submitted in the order of `ids$job.id`.
 
 ## Limiting the Number of Jobs
 
@@ -184,12 +182,7 @@ configuration file (see
 [`Registry`](https://batchtools.mlr-org.com/reference/makeRegistry.md))
 or by setting the resource “max.concurrent.jobs” to the maximum number
 of jobs to run simultaneously. If both are set, the setting via the
-resource takes precedence over the setting in the configuration. A chunk
-submitted as an array job (resource `chunks.as.arrayjobs`) is submitted
-as a whole, so this does not limit how many tasks of a single array job
-run at once. See the FAQ in
-[`vignette("batchtools")`](https://batchtools.mlr-org.com/articles/batchtools.md)
-for how to throttle a Slurm array job.
+resource takes precedence over the setting in the configuration.
 
 ## Measuring Memory
 
@@ -268,7 +261,7 @@ submitJobs(ids, reg = tmp)
 waitForJobs(ids, reg = tmp)
 #> [1] FALSE
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-07 00:38:33:
+#> Status for 20 jobs at 2026-12-08 17:09:02:
 #>   Submitted    : 10 ( 50.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 10 ( 50.0%)
@@ -283,7 +276,7 @@ file.create(fn)
 submitJobs(findErrors(ids, reg = tmp), reg = tmp)
 #> Submitting 5 jobs in 5 chunks using cluster functions 'Interactive' ...
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-07 00:38:33:
+#> Status for 20 jobs at 2026-12-08 17:09:02:
 #>   Submitted    : 10 ( 50.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 10 ( 50.0%)
@@ -297,7 +290,7 @@ ids = findNotSubmitted(reg = tmp)
 submitJobs(ids, reg = tmp)
 #> Submitting 10 jobs in 10 chunks using cluster functions 'Interactive' ...
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-07 00:38:34:
+#> Status for 20 jobs at 2026-12-08 17:09:02:
 #>   Submitted    : 20 (100.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 20 (100.0%)
@@ -405,20 +398,20 @@ print(unwrap(info))
 #> Key: <job.id>
 #>    job.id mem.used     n     p
 #>     <int>    <num> <num> <num>
-#> 1:      1 164.9763 1e+04    10
-#> 2:      2 164.9771 1e+04    50
-#> 3:      3 164.9770 1e+05    10
-#> 4:      4 164.9769 1e+05    50
+#> 1:      1 164.2714 1e+04    10
+#> 2:      2 164.2722 1e+04    50
+#> 3:      3 164.2721 1e+05    10
+#> 4:      4 164.2725 1e+05    50
 
 # Combine job info with results -> each job is aggregated using mean()
 unwrap(ijoin(info, reduceResultsDataTable(fun = function(res) list(res = mean(res)), reg = tmp)))
 #> Key: <job.id>
 #>    job.id mem.used     n     p       res
 #>     <int>    <num> <num> <num>     <num>
-#> 1:      1 164.9763 1e+04    10 0.5005778
-#> 2:      2 164.9771 1e+04    50 0.4992527
-#> 3:      3 164.9770 1e+05    10 0.5000026
-#> 4:      4 164.9769 1e+05    50 0.4999301
+#> 1:      1 164.2714 1e+04    10 0.5005778
+#> 2:      2 164.2722 1e+04    50 0.4992527
+#> 3:      3 164.2721 1e+05    10 0.5000026
+#> 4:      4 164.2725 1e+05    50 0.4999301
 
 ### Example 3: Multicore execution on the slave
 tmp = makeRegistry(file.dir = NA, make.default = FALSE)

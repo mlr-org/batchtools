@@ -1,10 +1,8 @@
 # Check Consistency and Remove Obsolete Information
 
 Canceled jobs and jobs submitted multiple times may leave stray files
-behind. Job collection files and job scripts in the “jobs” directory are
-kept after the jobs ran, so that requeued jobs can read them again. This
-function checks the registry for consistency and removes obsolete files
-and redundant data base entries.
+behind. This function checks the registry for consistency and removes
+obsolete files and redundant data base entries.
 
 ## Usage
 

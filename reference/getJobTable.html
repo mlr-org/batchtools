@@ -21,7 +21,7 @@ getJobTable returns all these tables joined."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,7 +53,7 @@ getJobTable returns all these tables joined."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Query Job Information</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/main/R/JobTables.R" class="external-link"><code>R/JobTables.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/v0.9.18/R/JobTables.R" class="external-link"><code>R/JobTables.R</code></a></small>
       <div class="d-none name"><code>getJobTable.Rd</code></div>
     </div>
 
@@ -146,13 +146,6 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
     <dt>algorithm</dt>
 <dd><p>Only for <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>: the algorithm identifier.</p></dd>
 
-    <dt>prob.pars</dt>
-<dd><p>Only for <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>: list of problem parameters.
-      Get their names with <code>unique(unlist(lapply(getJobPars(reg = reg)$prob.pars, names)))</code>.</p></dd>
-
-    <dt>algo.pars</dt>
-<dd><p>Only for <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>: list of algorithm parameters, analogous to <code>prob.pars</code>.</p></dd>
-
 
 </dl></div>
 
@@ -177,9 +170,9 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;job.id&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    job.id           submitted             started                done</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;int&gt;              &lt;POSc&gt;              &lt;POSc&gt;              &lt;POSc&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      1 2026-12-07 00:37:42 2026-12-07 00:37:42 2026-12-07 00:37:42</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:      2 2026-12-07 00:37:42 2026-12-07 00:37:42 2026-12-07 00:37:43</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:      3 2026-12-07 00:37:43 2026-12-07 00:37:43 2026-12-07 00:37:43</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      1 2026-12-08 17:08:23 2026-12-08 17:08:23 2026-12-08 17:08:23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:      2 2026-12-08 17:08:23 2026-12-08 17:08:23 2026-12-08 17:08:23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:      3 2026-12-08 17:08:23 2026-12-08 17:08:23 2026-12-08 17:08:23</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                      error mem.used      batch.id log.file</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                     &lt;char&gt;    &lt;num&gt;        &lt;char&gt;   &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1: Error in (function (x)  : x must be &gt; 0       NA cfInteractive     &lt;NA&gt;</span>
@@ -187,9 +180,9 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3:                                    &lt;NA&gt;       NA cfInteractive     &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                               job.hash job.name      time.queued   time.running</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                 &lt;char&gt;   &lt;char&gt;       &lt;difftime&gt;     &lt;difftime&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: jobbadbc9b0a4a0bc79077647436ab20b4a     &lt;NA&gt; 0.005100012 secs 0.2389002 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: job350b3a096f564232d96bc6a6238c1ef9     &lt;NA&gt; 0.004200220 secs 0.2261999 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: jobbfab76ddd436827faae9478bd1a9845a     &lt;NA&gt; 0.005000114 secs 0.2520001 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: job3e7e65e88feb14ae45ee19e994b820d4     &lt;NA&gt; 0.003399849 secs 0.1685002 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: jobaea45dd3c03646bca74fc2a70999067d     &lt;NA&gt; 0.003300190 secs 0.1580999 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3: job1672d851e32450320cb177741b8f106a     &lt;NA&gt; 0.003200054 secs 0.1764998 secs</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     job.pars resources      tags</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;list&gt;    &lt;list&gt;    &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1: &lt;list[1]&gt; &lt;list[0]&gt;      tag1</span>

@@ -17,7 +17,7 @@ with the package."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,7 @@ with the package."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>ClusterFunctions Constructor</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctions.R" class="external-link"><code>R/clusterFunctions.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/v0.9.18/R/clusterFunctions.R" class="external-link"><code>R/clusterFunctions.R</code></a></small>
       <div class="d-none name"><code>makeClusterFunctions.Rd</code></div>
     </div>
 
@@ -127,7 +127,7 @@ Default is <code>NA</code> for no array support.</p></dd>
 <dt id="arg-store-job-collection">store.job.collection<a class="anchor" aria-label="anchor" href="#arg-store-job-collection"></a></dt>
 <dd><p>[<code>logical(1)</code>]<br>
 Flag to indicate that the cluster function implementation of <code>submitJob</code> can not directly handle <code><a href="JobCollection.html">JobCollection</a></code> objects.
-If set to <code>TRUE</code>, the <code><a href="JobCollection.html">JobCollection</a></code> is serialized to the file system before submitting the job.</p></dd>
+If set to <code>FALSE</code>, the <code><a href="JobCollection.html">JobCollection</a></code> is serialized to the file system before submitting the job.</p></dd>
 
 
 <dt id="arg-store-job-files">store.job.files<a class="anchor" aria-label="anchor" href="#arg-store-job-files"></a></dt>
@@ -161,7 +161,6 @@ See <a href="runHook.html">Hooks</a>.</p></dd>
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other ClusterFunctions:
 <code><a href="makeClusterFunctionsDocker.html">makeClusterFunctionsDocker()</a></code>,
-<code><a href="makeClusterFunctionsHyperQueue.html">makeClusterFunctionsHyperQueue()</a></code>,
 <code><a href="makeClusterFunctionsInteractive.html">makeClusterFunctionsInteractive()</a></code>,
 <code><a href="makeClusterFunctionsLSF.html">makeClusterFunctionsLSF()</a></code>,
 <code><a href="makeClusterFunctionsMulticore.html">makeClusterFunctionsMulticore()</a></code>,

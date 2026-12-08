@@ -2,24 +2,9 @@
 
 Loads a registry from its `file.dir`.
 
-Objects previously exported with
-[`batchExport`](https://batchtools.mlr-org.com/reference/batchExport.md)
-are automatically loaded into the global environment when the registry
-is loaded. Existing objects with the same names may be overwritten.
-
-The configuration file specified by `conf.file` is sourced each time the
-registry is loaded. This also reloads the cluster functions configured
-there, so changes to the configuration or to a referenced scheduler
-template can be applied by calling `loadRegistry()` again instead of
-recreating the registry.
-
-Only jobs submitted with
-[`submitJobs`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-after reloading the registry use the updated configuration. Jobs that
-have already been submitted or queued are not affected. Multiple R
-sessions accessing the same registry simultaneously can lead to database
-inconsistencies. This is especially dangerous if the same `file.dir` is
-accessed from multiple machines, e.g. via a mount.
+Multiple R sessions accessing the same registry simultaneously can lead
+to database inconsistencies. This is especially dangerous if the same
+`file.dir` is accessed from multiple machines, e.g. via a mount.
 
 If you just need to check on the status or peek into some preliminary
 results while another process is still submitting or waiting for pending
@@ -70,13 +55,6 @@ loadRegistry(
   you want to use another directory, e.g. a directory which is shared
   between nodes, you can set it in your configuration file by setting
   the variable `temp.dir`.
-
-  When jobs run on other machines (e.g., with Slurm, SGE, LSF or
-  TORQUE), the `file.dir` must be on a file system shared with the
-  compute nodes, e.g. in your home directory on most clusters. The
-  default [`tempdir()`](https://rdrr.io/r/base/tempfile.html) is usually
-  local to the submitting machine, so the jobs cannot access the
-  registry and are reported as expired.
 
 - work.dir:
 

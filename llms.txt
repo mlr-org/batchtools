@@ -36,16 +36,16 @@ Install the stable version from CRAN:
 install.packages("batchtools")
 ```
 
-For the development version, use [pak](https://pak.r-lib.org/):
+For the development version, use
+[devtools](https://cran.r-project.org/package=devtools):
 
 ``` r
 
-pak::pak("mlr-org/batchtools")
+devtools::install_github("mlr-org/batchtools")
 ```
 
 Next, you need to setup `batchtools` for your HPC (it will run
-sequentially otherwise).  
-See the
+sequentially otherwise). See the
 [vignette](https://batchtools.mlr-org.com/articles/batchtools.html) for
 instructions.
 
@@ -92,18 +92,20 @@ contains a section comparing the packages.
 Please cite the [JOSS paper](https://doi.org/10.21105/joss.00135) using
 the following BibTeX entry:
 
-    @article{,
-      doi = {10.21105/joss.00135},
-      url = {https://doi.org/10.21105/joss.00135},
-      year  = {2017},
-      month = {feb},
-      publisher = {The Open Journal},
-      volume = {2},
-      number = {10},
-      author = {Michel Lang and Bernd Bischl and Dirk Surmann},
-      title = {batchtools: Tools for R to work on batch systems},
-      journal = {The Journal of Open Source Software}
-    }
+``` R
+@article{,
+  doi = {10.21105/joss.00135},
+  url = {https://doi.org/10.21105/joss.00135},
+  year  = {2017},
+  month = {feb},
+  publisher = {The Open Journal},
+  volume = {2},
+  number = {10},
+  author = {Michel Lang and Bernd Bischl and Dirk Surmann},
+  title = {batchtools: Tools for R to work on batch systems},
+  journal = {The Journal of Open Source Software}
+}
+```
 
 ## Related Software
 
@@ -277,55 +279,8 @@ and send a pull request.
 - [`makeJobCollection()`](https://batchtools.mlr-org.com/reference/JobCollection.md)
   : JobCollection Constructor
 
-## Cluster functions: in the R session
+## Cluster Functions
 
-Jobs run in the R session that submits them or in its child processes.
-Keep the session open until all jobs have finished.
-
-- [`makeClusterFunctionsInteractive()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsInteractive.md)
-  : ClusterFunctions for Sequential Execution in the Running R Session
-- [`makeClusterFunctionsMulticore()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsMulticore.md)
-  : ClusterFunctions for Parallel Multicore Execution
-- [`makeClusterFunctionsSocket()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSocket.md)
-  : ClusterFunctions for Parallel Socket Execution
-
-## Cluster functions: background processes
-
-Jobs run as background processes without a queue.
-[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-returns after the last job has started, then the session can be closed.
-
-- [`makeClusterFunctionsSSH()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSSH.md)
-  : ClusterFunctions for Remote SSH Execution
-- [`Worker`](https://batchtools.mlr-org.com/reference/Worker.md) :
-  Create a Linux-Worker
-- [`makeClusterFunctionsDocker()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsDocker.md)
-  : ClusterFunctions for Docker
-
-## Cluster functions: schedulers
-
-Jobs go to the queue of a scheduler. The session can be closed as soon
-as
-[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-has returned.
-
-- [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSlurm.md)
-  : ClusterFunctions for Slurm Systems
-- [`makeClusterFunctionsSGE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSGE.md)
-  : ClusterFunctions for SGE Systems
-- [`makeClusterFunctionsLSF()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsLSF.md)
-  : ClusterFunctions for LSF Systems
-- [`makeClusterFunctionsOpenLava()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsOpenLava.md)
-  : ClusterFunctions for OpenLava
-- [`makeClusterFunctionsTORQUE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsTORQUE.md)
-  : ClusterFunctions for OpenPBS/TORQUE Systems
-- [`makeClusterFunctionsHyperQueue()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsHyperQueue.md)
-  : ClusterFunctions for HyperQueue
-
-## Writing your own cluster functions
-
-- [`makeClusterFunctions()`](https://batchtools.mlr-org.com/reference/makeClusterFunctions.md)
-  : ClusterFunctions Constructor
 - [`cfKillJob()`](https://batchtools.mlr-org.com/reference/cfKillJob.md)
   : Cluster Functions Helper to Kill Batch Jobs
 - [`cfBrewTemplate()`](https://batchtools.mlr-org.com/reference/cfBrewTemplate.md)
@@ -334,12 +289,34 @@ has returned.
   : Cluster Functions Helper to Parse a Brew Template
 - [`cfHandleUnknownSubmitError()`](https://batchtools.mlr-org.com/reference/cfHandleUnknownSubmitError.md)
   : Cluster Functions Helper to Handle Unknown Errors
+- [`makeClusterFunctions()`](https://batchtools.mlr-org.com/reference/makeClusterFunctions.md)
+  : ClusterFunctions Constructor
+- [`makeClusterFunctionsDocker()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsDocker.md)
+  : ClusterFunctions for Docker
+- [`makeClusterFunctionsInteractive()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsInteractive.md)
+  : ClusterFunctions for Sequential Execution in the Running R Session
+- [`makeClusterFunctionsLSF()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsLSF.md)
+  : ClusterFunctions for LSF Systems
+- [`makeClusterFunctionsMulticore()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsMulticore.md)
+  : ClusterFunctions for Parallel Multicore Execution
+- [`makeClusterFunctionsOpenLava()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsOpenLava.md)
+  : ClusterFunctions for OpenLava
+- [`makeClusterFunctionsSGE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSGE.md)
+  : ClusterFunctions for SGE Systems
+- [`makeClusterFunctionsSSH()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSSH.md)
+  : ClusterFunctions for Remote SSH Execution
+- [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSlurm.md)
+  : ClusterFunctions for Slurm Systems
+- [`makeClusterFunctionsSocket()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSocket.md)
+  : ClusterFunctions for Parallel Socket Execution
+- [`makeClusterFunctionsTORQUE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsTORQUE.md)
+  : ClusterFunctions for OpenPBS/TORQUE Systems
 - [`makeSubmitJobResult()`](https://batchtools.mlr-org.com/reference/makeSubmitJobResult.md)
   : Create a SubmitJobResult
 - [`runHook()`](https://batchtools.mlr-org.com/reference/runHook.md) :
   Trigger Evaluation of Custom Function
-- [`runOSCommand()`](https://batchtools.mlr-org.com/reference/runOSCommand.md)
-  : Run OS Commands on Local or Remote Machines
+- [`Worker`](https://batchtools.mlr-org.com/reference/Worker.md) :
+  Create a Linux-Worker
 
 ## Miscellaneous
 
@@ -358,6 +335,8 @@ has returned.
   [`ajoin()`](https://batchtools.mlr-org.com/reference/JoinTables.md)
   [`ujoin()`](https://batchtools.mlr-org.com/reference/JoinTables.md) :
   Inner, Left, Right, Outer, Semi and Anti Join for Data Tables
+- [`runOSCommand()`](https://batchtools.mlr-org.com/reference/runOSCommand.md)
+  : Run OS Commands on Local or Remote Machines
 - [`execJob()`](https://batchtools.mlr-org.com/reference/execJob.md) :
   Execute a Single Jobs
 - [`doJobCollection()`](https://batchtools.mlr-org.com/reference/doJobCollection.md)

@@ -50,18 +50,6 @@ makeClusterFunctionsLSF(
   5.  “\[template\].tmpl” in the package installation directory in the
       subfolder “templates”.
 
-  The template is plain text (usually a shell script) which is processed
-  with [`brew`](https://rdrr.io/pkg/brew/man/brew.html) for each job and
-  then passed to the scheduler. batchtools does not interpret scheduler
-  directives such as “#SBATCH” itself. All fields of the
-  [`JobCollection`](https://batchtools.mlr-org.com/reference/JobCollection.md)
-  are available as variables, including the named list `resources`
-  passed to
-  [`submitJobs`](https://batchtools.mlr-org.com/reference/submitJobs.md).
-  Use `resources` to pass arbitrary values into the template, e.g. the
-  name of a conda environment. See the section on template files in
-  [`vignette("batchtools")`](https://batchtools.mlr-org.com/articles/batchtools.md).
-
 - scheduler.latency:
 
   \[`numeric(1)`\]  
@@ -86,22 +74,11 @@ makeClusterFunctionsLSF(
 
 Array jobs are currently not supported.
 
-## Lifetime of jobs
-
-[`submitJobs`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-hands the jobs to the queue of the scheduler, which starts them when
-resources are free. Once
-[`submitJobs`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-has returned, the R session can be closed and the jobs keep running.
-Check on them later from a new session with
-[`loadRegistry`](https://batchtools.mlr-org.com/reference/loadRegistry.md).
-
 ## See also
 
 Other ClusterFunctions:
 [`makeClusterFunctions()`](https://batchtools.mlr-org.com/reference/makeClusterFunctions.md),
 [`makeClusterFunctionsDocker()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsDocker.md),
-[`makeClusterFunctionsHyperQueue()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsHyperQueue.md),
 [`makeClusterFunctionsInteractive()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsInteractive.md),
 [`makeClusterFunctionsMulticore()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsMulticore.md),
 [`makeClusterFunctionsOpenLava()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsOpenLava.md),

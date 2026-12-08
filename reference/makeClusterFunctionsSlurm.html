@@ -37,7 +37,7 @@ otherwise the commands for listing and killing jobs will not work."></head><body
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,7 @@ otherwise the commands for listing and killing jobs will not work."></head><body
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>ClusterFunctions for Slurm Systems</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSlurm.R" class="external-link"><code>R/clusterFunctionsSlurm.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/v0.9.18/R/clusterFunctionsSlurm.R" class="external-link"><code>R/clusterFunctionsSlurm.R</code></a></small>
       <div class="d-none name"><code>makeClusterFunctionsSlurm.Rd</code></div>
     </div>
 
@@ -111,11 +111,7 @@ Either a path to a <span class="pkg">brew</span> template file (with extension �
 <li><p>“[template].tmpl” in the user config directory (see <code><a href="https://rappdirs.r-lib.org/reference/user_data_dir.html" class="external-link">user_config_dir</a></code>); on linux this is usually “~/.config/batchtools/[template].tmpl”.</p></li>
 <li><p>“.batchtools.[template].tmpl” in the home directory.</p></li>
 <li><p>“[template].tmpl” in the package installation directory in the subfolder “templates”.</p></li>
-</ol><p>The template is plain text (usually a shell script) which is processed with <code><a href="https://rdrr.io/pkg/brew/man/brew.html" class="external-link">brew</a></code> for each job and then passed to the scheduler.
-batchtools does not interpret scheduler directives such as “#SBATCH” itself.
-All fields of the <code><a href="JobCollection.html">JobCollection</a></code> are available as variables, including the named list <code>resources</code> passed to <code><a href="submitJobs.html">submitJobs</a></code>.
-Use <code>resources</code> to pass arbitrary values into the template, e.g. the name of a conda environment.
-See the section on template files in <code><a href="../articles/batchtools.html">vignette("batchtools")</a></code>.</p></dd>
+</ol></dd>
 
 
 <dt id="arg-array-jobs">array.jobs<a class="anchor" aria-label="anchor" href="#arg-array-jobs"></a></dt>
@@ -150,19 +146,10 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
     <p>[<code><a href="makeClusterFunctions.html">ClusterFunctions</a></code>].</p>
     </div>
     <div class="section level2">
-    <h2 id="lifetime-of-jobs">Lifetime of jobs<a class="anchor" aria-label="anchor" href="#lifetime-of-jobs"></a></h2>
-
-
-<p><code><a href="submitJobs.html">submitJobs</a></code> hands the jobs to the queue of the scheduler, which starts them when resources are free.
-Once <code><a href="submitJobs.html">submitJobs</a></code> has returned, the R session can be closed and the jobs keep running.
-Check on them later from a new session with <code><a href="loadRegistry.html">loadRegistry</a></code>.</p>
-    </div>
-    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other ClusterFunctions:
 <code><a href="makeClusterFunctions.html">makeClusterFunctions()</a></code>,
 <code><a href="makeClusterFunctionsDocker.html">makeClusterFunctionsDocker()</a></code>,
-<code><a href="makeClusterFunctionsHyperQueue.html">makeClusterFunctionsHyperQueue()</a></code>,
 <code><a href="makeClusterFunctionsInteractive.html">makeClusterFunctionsInteractive()</a></code>,
 <code><a href="makeClusterFunctionsLSF.html">makeClusterFunctionsLSF()</a></code>,
 <code><a href="makeClusterFunctionsMulticore.html">makeClusterFunctionsMulticore()</a></code>,

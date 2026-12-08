@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -86,11 +86,10 @@
 <p>Install the stable version from CRAN:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"batchtools"</span><span class="op">)</span></span></code></pre></div>
-<p>For the development version, use <a href="https://pak.r-lib.org/" class="external-link">pak</a>:</p>
+<p>For the development version, use <a href="https://cran.r-project.org/package=devtools" class="external-link">devtools</a>:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"mlr-org/batchtools"</span><span class="op">)</span></span></code></pre></div>
-<p>Next, you need to setup <code>batchtools</code> for your HPC (it will run sequentially otherwise).<br>
-See the <a href="https://batchtools.mlr-org.com/articles/batchtools.html">vignette</a> for instructions.</p>
+<code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"mlr-org/batchtools"</span><span class="op">)</span></span></code></pre></div>
+<p>Next, you need to setup <code>batchtools</code> for your HPC (it will run sequentially otherwise). See the <a href="https://batchtools.mlr-org.com/articles/batchtools.html">vignette</a> for instructions.</p>
 </div>
 <div class="section level2">
 <h2 id="why-batchtools">Why batchtools?<a class="anchor" aria-label="anchor" href="#why-batchtools"></a>
@@ -118,18 +117,18 @@ See the <a href="https://batchtools.mlr-org.com/articles/batchtools.html">vignet
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
 <p>Please cite the <a href="https://doi.org/10.21105/joss.00135" class="external-link">JOSS paper</a> using the following BibTeX entry:</p>
-<pre><code>@article{,
-  doi = {10.21105/joss.00135},
-  url = {https://doi.org/10.21105/joss.00135},
-  year  = {2017},
-  month = {feb},
-  publisher = {The Open Journal},
-  volume = {2},
-  number = {10},
-  author = {Michel Lang and Bernd Bischl and Dirk Surmann},
-  title = {batchtools: Tools for R to work on batch systems},
-  journal = {The Journal of Open Source Software}
-}</code></pre>
+<div class="sourceCode" id="cb3"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="sc">@</span>article{,</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.21105</span><span class="sc">/</span>joss<span class="fl">.00135</span>},</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>doi.org<span class="sc">/</span><span class="fl">10.21105</span><span class="sc">/</span>joss<span class="fl">.00135</span>},</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  year  <span class="ot">=</span> {<span class="dv">2017</span>},</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  month <span class="ot">=</span> {feb},</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  publisher <span class="ot">=</span> {The Open Journal},</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">2</span>},</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">10</span>},</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>  author <span class="ot">=</span> {Michel Lang and Bernd Bischl and Dirk Surmann},</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>  title <span class="ot">=</span> {batchtools<span class="sc">:</span> Tools <span class="cf">for</span> R to work on batch systems},</span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>  journal <span class="ot">=</span> {The Journal of Open Source Software}</span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>}</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="related-software">Related Software<a class="anchor" aria-label="anchor" href="#related-software"></a>

@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,7 +45,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>ClusterFunctions for Parallel Socket Execution</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSocket.R" class="external-link"><code>R/clusterFunctionsSocket.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/v0.9.18/R/clusterFunctionsSocket.R" class="external-link"><code>R/clusterFunctionsSocket.R</code></a></small>
       <div class="d-none name"><code>makeClusterFunctionsSocket.Rd</code></div>
     </div>
 
@@ -82,19 +82,10 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
     <p>[<code><a href="makeClusterFunctions.html">ClusterFunctions</a></code>].</p>
     </div>
     <div class="section level2">
-    <h2 id="lifetime-of-jobs">Lifetime of jobs<a class="anchor" aria-label="anchor" href="#lifetime-of-jobs"></a></h2>
-
-
-<p>This backend runs jobs inside the R session that calls <code><a href="submitJobs.html">submitJobs</a></code>, or in its child processes.
-Keep the session open until all jobs have finished, closing it can stop jobs that are still running or waiting.
-Other backends that do not depend on the R session are listed in the vignette (<code><a href="../articles/batchtools.html">vignette("batchtools")</a></code>).</p>
-    </div>
-    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other ClusterFunctions:
 <code><a href="makeClusterFunctions.html">makeClusterFunctions()</a></code>,
 <code><a href="makeClusterFunctionsDocker.html">makeClusterFunctionsDocker()</a></code>,
-<code><a href="makeClusterFunctionsHyperQueue.html">makeClusterFunctionsHyperQueue()</a></code>,
 <code><a href="makeClusterFunctionsInteractive.html">makeClusterFunctionsInteractive()</a></code>,
 <code><a href="makeClusterFunctionsLSF.html">makeClusterFunctionsLSF()</a></code>,
 <code><a href="makeClusterFunctionsMulticore.html">makeClusterFunctionsMulticore()</a></code>,

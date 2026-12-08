@@ -38,15 +38,9 @@ Useful links:
 
 Authors:
 
-- Michel Lang <michellang@gmail.com>
-  ([ORCID](https://orcid.org/0000-0001-9754-0393))
-
 - Bernd Bischl <bernd_bischl@gmx.net>
 
 Other contributors:
 
 - Dirk Surmann <surmann@statistik.tu-dortmund.de>
   ([ORCID](https://orcid.org/0000-0003-0873-137X)) \[contributor\]
-
-- Lukas Burk <git@quantenbrot.de>
-  ([ORCID](https://orcid.org/0000-0001-7528-3795)) \[contributor\]

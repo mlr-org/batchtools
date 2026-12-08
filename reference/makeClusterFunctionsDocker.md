@@ -84,23 +84,10 @@ makeClusterFunctionsDocker(
 
 \[[`ClusterFunctions`](https://batchtools.mlr-org.com/reference/makeClusterFunctions.md)\].
 
-## Lifetime of jobs
-
-This backend starts jobs as background processes that do not depend on
-the R session that calls
-[`submitJobs`](https://batchtools.mlr-org.com/reference/submitJobs.md).
-There is no queue outside of R, so
-[`submitJobs`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-only returns after the last job has been started. After that, the R
-session can be closed and the jobs keep running. Check on them later
-from a new session with
-[`loadRegistry`](https://batchtools.mlr-org.com/reference/loadRegistry.md).
-
 ## See also
 
 Other ClusterFunctions:
 [`makeClusterFunctions()`](https://batchtools.mlr-org.com/reference/makeClusterFunctions.md),
-[`makeClusterFunctionsHyperQueue()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsHyperQueue.md),
 [`makeClusterFunctionsInteractive()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsInteractive.md),
 [`makeClusterFunctionsLSF()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsLSF.md),
 [`makeClusterFunctionsMulticore()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsMulticore.md),

@@ -11,63 +11,38 @@ which defines how jobs are submitted on your system. Furthermore, you
 may provide functions to list queued/running jobs and to kill jobs.
 
 Usually you do not have to start from scratch but can just use one of
-the cluster functions which ship with the package. They fall into three
-groups, which differ in what happens when you close the R session that
-submitted the jobs.
-
-Jobs run in the R session or in its child processes, so keep the session
-open until all jobs have finished:
+the cluster functions which ship with the package:
 
 - Interactive Cluster Functions (default):
   [`makeClusterFunctionsInteractive()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsInteractive.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsInteractive.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsInteractive.R)
 - Multicore Cluster Functions:
   [`makeClusterFunctionsMulticore()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsMulticore.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsMulticore.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsMulticore.R)
 - Socket Cluster Functions:
   [`makeClusterFunctionsSocket()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSocket.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSocket.R)
-
-Jobs run as background processes without a queue.
-[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-returns after the last job has started, then you can close the session
-and the jobs keep running:
-
-- Makeshift SSH cluster, also useful on a single workstation with
-  `"localhost"`:
+  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSocket.R)
+- Makeshift SSH cluster:
   [`makeClusterFunctionsSSH()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSSH.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSSH.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSSH.R)
 - Docker Swarm:
   [`makeClusterFunctionsDocker()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsDocker.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsDocker.R)
-
-Jobs go to the queue of a scheduler, and you can close the session as
-soon as
-[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-has returned:
-
-- Slurm:
-  [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSlurm.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSlurm.R)
-- Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine (SGE):
-  [`makeClusterFunctionsSGE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSGE.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSGE.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsDocker.R)
 - IBM Spectrum Load Sharing Facility (LSF):
   [`makeClusterFunctionsLSF()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsLSF.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsLSF.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsLSF.R)
 - OpenLava:
   [`makeClusterFunctionsOpenLava()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsOpenLava.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsOpenLava.R)
+  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsOpenLava.R)
+- Univa Grid Engine / Oracle Grid Engine (OGE) / Sun Grid Engine (SGE):
+  [`makeClusterFunctionsSGE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSGE.md),
+  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSGE.R)
+- Slurm:
+  [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSlurm.md),
+  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsSlurm.R)
 - TORQUE/OpenPBS:
   [`makeClusterFunctionsTORQUE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsTORQUE.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsTORQUE.R)
-- HyperQueue, a lightweight scheduler whose server and workers you start
-  yourself:
-  [`makeClusterFunctionsHyperQueue()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsHyperQueue.md),
-  [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsHyperQueue.R)
-
-In all groups, a new R session can check on the jobs with
-[`loadRegistry()`](https://batchtools.mlr-org.com/reference/loadRegistry.md).
+  [implementation](https://github.com/mlr-org/batchtools/blob/master/R/clusterFunctionsTORQUE.R)
 
 To use the package with the socket cluster functions, you would call the
 respective constructor
@@ -79,11 +54,7 @@ reg = makeRegistry(NA)
 reg$cluster.functions = makeClusterFunctionsSocket(2)
 ```
 
-Here, `makeRegistry(NA)` creates a disposable registry in the temporary
-directory of the current R session. This works for the local socket
-backend, but not for a real scheduler (see [Registry
-Location](#registry-location) below). To make this selection permanent
-for this registry, save the
+To make this selection permanent for this registry, save the
 [`?Registry`](https://batchtools.mlr-org.com/reference/makeRegistry.md)
 with
 [`saveRegistry()`](https://batchtools.mlr-org.com/reference/saveRegistry.md).
@@ -110,86 +81,15 @@ templates are used to communicate with the scheduler and contain
 placeholders to evaluate arbitrary R expressions. Internally, the [brew
 package](https://cran.r-project.org/package=brew) is used for this
 purpose. Some exemplary template files can be found
-[here](https://github.com/mlr-org/batchtools/tree/main/inst/templates).
+[here](https://github.com/mlr-org/batchtools/tree/master/inst/templates).
 It would be great if you would help expand this collection to cover more
 exotic configurations. To do so, open a new pull request.
 
-#### How templates are processed
-
-A template is a plain text file, usually a shell script. For each
-submitted job (or chunk of jobs), batchtools reads the file, evaluates
-the R code in `<% ... %>` and `<%= ... %>` tags with brew, writes the
-result to a job file and passes that file to the scheduler
-(e.g. `sbatch` or `qsub`). batchtools does not interpret the remaining
-lines. Scheduler directives such as `#SBATCH`, `#$` or `#PBS` are read
-by the scheduler when it receives the job file, and to the shell they
-are ordinary comments. Leading and trailing whitespace and empty lines
-are removed before brewing. The Slurm and TORQUE cluster functions also
-drop lines starting with `##`, so you can use those for comments that
-should not end up in the job file.
-
-The template is evaluated in the
+Note that all variables defined in a
 [`?JobCollection`](https://batchtools.mlr-org.com/reference/JobCollection.md)
-of the job, so all its fields are available as variables,
-e.g. `job.name`, `log.file`, `uri`, `jobs` and `array.jobs`. The
-`resources` passed to
-[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-(merged with `default.resources` from the configuration file) are
-available as the named list `resources`. batchtools only checks a few
-standard resources such as `ncpus` or `walltime`, so `resources` is the
-general way to pass arbitrary values into a template:
-
-``` r
-
-submitJobs(resources = list(walltime = 3600, memory = 1024, partition = "short", conda.env = "my-env"))
-```
-
-Use these values in the template via `resources$partition` or
-`resources$conda.env`. A resource that is not set is `NULL`, so guard
-optional ones like the shipped `slurm-simple.tmpl` does for the
-partition:
-
-    <%= if (!is.null(resources$partition)) paste0("#SBATCH --partition=", resources$partition) %>
-
-An R error raised while brewing stops the submission with a message on
-your machine. Problems in the shell part only show up on the node, where
-they often prevent R from starting, so the job is listed as expired
-without an error message. It can therefore help to validate resources at
-the top of the template:
-
-    <% stopifnot(is.numeric(resources$walltime), resources$walltime > 0) -%>
-
-The shipped `slurm-bips.tmpl` is a larger example from a production
-cluster. It checks resources with clear error messages, derives the QoS
-from the walltime, accepts the walltime in several units and supports
-throttling array jobs. Because of a [bug in
-brew](https://github.com/gregfrog/brew/issues/4), an object in your
-global environment that is named like a base function, such as `eval`,
-breaks brewing and leaves the job file empty. batchtools then stops with
-an error, and renaming or removing the object fixes it (#275).
-
-#### Software environments: conda and environment modules
-
-Commands that prepare the software environment on the node belong in the
-template, before the line that starts R. To activate a conda environment
-chosen per submission:
-
-    eval "$(conda shell.bash hook)"
-    conda activate <%= resources$conda.env %>
-
-Older conda installations use
-`source activate <%= resources$conda.env %>` instead. Environment
-modules work the same way, e.g. `module load R/4.4.1` or
-`<%= paste("module load", resources$modules) %>`. Set a default in your
-configuration file,
-e.g. `default.resources = list(conda.env = "my-env")`, and override it
-in
-[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-when needed. Write `resources$conda.env`, not `conda.env`: resources are
-not available as top-level variables. If activation fails, the job is
-reported as expired and the shell error is only in the job’s log file.
-
-#### Custom cluster functions
+can be used inside the template. If you need to pass extra variables,
+you can set them via the argument `resources` of
+[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md).
 
 If the flexibility which comes with templating is not sufficient, you
 can still construct a custom cluster function implementation yourself
@@ -229,33 +129,6 @@ packages = union(packages, "checkmate")
 See the documentation on
 [`?Registry`](https://batchtools.mlr-org.com/reference/makeRegistry.md)
 for a more complete list of supported configuration options.
-
-### Registry Location
-
-The examples below use `file.dir = NA` so that they run on any machine
-without leaving files behind. Only use a temporary registry for local
-backends, i.e. the interactive, multicore or socket cluster functions.
-With a scheduler like Slurm, SGE, LSF or TORQUE, or with SSH workers on
-other machines, the jobs run on compute nodes which read their input
-from the registry and write their results back to it. The temporary
-directory of your R session is usually local to the machine you are
-logged in to, so the nodes cannot access it. The jobs then fail without
-writing a log file, and
-[`getStatus()`](https://batchtools.mlr-org.com/reference/getStatus.md)
-reports them as expired.
-
-On a cluster, put the registry on a file system that is shared with the
-compute nodes. On most clusters, this includes your home directory, but
-check the documentation of your system:
-
-``` r
-
-reg = makeRegistry(file.dir = "~/batchtools/pi", seed = 1)
-```
-
-Alternatively, set `temp.dir` in your configuration file to a shared
-directory. Registries created with `file.dir = NA` are then placed
-there.
 
 ## Migration from `BatchJobs`/`Batchexperiments`
 
@@ -405,9 +278,7 @@ which provides an alternative way to define computational jobs and
 thereby is tailored for a broad range of large scale computer
 experiments. Here, we use a temporary registry which is stored in the
 temp directory of the system and gets automatically deleted if you close
-the R session. This is convenient for this example, but on a cluster the
-registry must be on a shared file system (see [Registry
-Location](#registry-location)).
+the R session.
 
 ``` r
 
@@ -499,7 +370,7 @@ submitted jobs can be checked with
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-07 00:38:42:
+    ## Status for 10 jobs at 2026-12-08 17:09:10:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -561,56 +432,6 @@ mean(unlist(res))
 ```
 
     ## [1] 3.14124
-
-### Parameter Grids and Replications
-
-Suppose you want 10 replications of `piApprox()` for each of five values
-of `n`, and replication \\i\\ should use the same seed for every `n` so
-that the results are comparable. By default, each job uses the registry
-seed plus its job ID, so the seeds differ between values of `n`. One way
-is to make the seed a parameter and set it in a wrapper.
-[`data.table::CJ()`](https://rdrr.io/pkg/data.table/man/J.html) builds
-the full grid, which
-[`batchMap()`](https://batchtools.mlr-org.com/reference/batchMap.md)
-takes via its `args` argument:
-
-``` r
-
-reg = makeRegistry(file.dir = NA)
-piSeeded = function(n, seed) {
-  set.seed(seed)
-  piApprox(n)
-}
-batchMap(piSeeded, args = CJ(n = 1:5 * 1000, seed = 1:10))
-```
-
-The same design fits an
-[`?ExperimentRegistry`](https://batchtools.mlr-org.com/reference/makeExperimentRegistry.md)
-(introduced in the next example) without a wrapper. The problem does not
-need a `data` argument: its function receives `data` and `job` and can
-generate the instance itself. If the problem has a `seed`, replication
-\\r\\ instantiates the problem with seed `seed + r - 1`, independent of
-the other parameters. The algorithm here just returns the instance:
-
-``` r
-
-reg = makeExperimentRegistry(file.dir = NA)
-addProblem("pi", fun = function(data, job, n) piApprox(n), seed = 1)
-addAlgorithm("identity", fun = function(data, job, instance) instance)
-addExperiments(prob.designs = list(pi = CJ(n = 1:5 * 1000)), repls = 10)
-summarizeExperiments(by = c("problem", "n"))
-```
-
-    ##    problem     n .count
-    ##     <char> <num>  <int>
-    ## 1:      pi  1000     10
-    ## 2:      pi  2000     10
-    ## 3:      pi  3000     10
-    ## 4:      pi  4000     10
-    ## 5:      pi  5000     10
-
-Replication \\r\\ in this registry gives the same result as `seed = r`
-in the previous one.
 
 ## Example 2: Machine Learning
 
@@ -1091,7 +912,7 @@ to display a summary of the current state of the system.
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-07 00:38:46:
+    ## Status for 10 jobs at 2026-12-08 17:09:14:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -1278,90 +1099,3 @@ followed:
 6.  Avoid accessing the `file.dir` with multiple sessions
     simultaneously. This includes accessing the registry via a mount!
     Simultaneous access may lead to inconsistencies and missing results.
-
-## Frequently Asked Questions
-
-### How do I pass my own values to a template?
-
-Add them to `resources` in
-[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-or to `default.resources` in the configuration file, and read them in
-the template as `resources$<name>`. See [How templates are
-processed](#how-templates-are-processed). The same applies to activating
-a conda environment or loading environment modules, see [Software
-environments](#software-environments-conda-and-environment-modules).
-
-### Can I submit jobs from inside a container?
-
-batchtools runs the scheduler’s command line tools (for Slurm: `sbatch`,
-`squeue` and `scancel`) from the R session that calls
-[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md),
-and later to list and kill jobs. If this R session runs inside a
-Singularity/Apptainer or Docker container, for example a `targets`
-pipeline started in a container, these commands must work inside the
-container. Otherwise you get errors such as “Listing of jobs failed
-(exit code 127) … command not found”. There are two options:
-
-1.  Make the scheduler client available in the container. For Slurm this
-    means bind-mounting the binaries, their libraries, the Slurm
-    configuration and the munge socket, and making your user known
-    inside the container (e.g. `/etc/passwd`). The paths depend on the
-    site, so ask your administrators.
-2.  Run the commands on a host outside the container.
-    [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSlurm.md)
-    and
-    [`makeClusterFunctionsSGE()`](https://batchtools.mlr-org.com/reference/makeClusterFunctionsSGE.md)
-    accept a `nodename`, and all scheduler commands are then sent via
-    `ssh` to that host. This needs an `ssh` client in the container,
-    passwordless authentication and a `file.dir` that is reachable under
-    the same path on both sides.
-
-The job itself runs whatever the template says on the compute node,
-outside of your container. If R and your packages only exist in the
-image, start R through the container in the template,
-e.g. `apptainer exec image.sif Rscript -e 'batchtools::doJobCollection("<%= uri %>")'`.
-
-### Why does `batchMap(pkg::fun, ...)` fail with “there is no package called ‘pkg’”?
-
-`pkg::fun` is an ordinary R expression, and R evaluates it in the R
-session that submits the jobs as soon as
-[`batchMap()`](https://batchtools.mlr-org.com/reference/batchMap.md)
-uses its argument. This loads the namespace of `pkg`, so the call fails
-if `pkg` is only installed on the compute nodes, e.g. inside a container
-(see [Can I submit jobs from inside a
-container?](#can-i-submit-jobs-from-inside-a-container)). Wrap the call
-in a function, so that `pkg::fun` is only looked up when the job runs on
-the node:
-
-``` r
-
-f = function(...) pkg::fun(...)
-batchMap(f, 1:10)
-```
-
-Results are loaded into the submitting session, e.g. by
-[`loadResult()`](https://batchtools.mlr-org.com/reference/loadResult.md)
-or
-[`reduceResultsList()`](https://batchtools.mlr-org.com/reference/reduceResultsList.md).
-If they contain objects from `pkg`, such as fitted models, reading or
-using them may need `pkg` there as well. Return plain values such as
-numbers or data frames from the job to avoid this.
-
-### How do I limit how many tasks of a Slurm array job run at once?
-
-With `max.concurrent.jobs` (set in the configuration file or as a
-resource),
-[`submitJobs()`](https://batchtools.mlr-org.com/reference/submitJobs.md)
-waits before submitting the next chunk until fewer than that many jobs
-of the registry are queued or running. If chunks are submitted as array
-jobs (`chunks.as.arrayjobs = TRUE`), each chunk is a single submission,
-so a chunk of 1000 jobs is submitted at once and all its tasks may run
-at the same time. To throttle the tasks within an array, use Slurm’s
-`--array=1-N%K` syntax. Copy your template (e.g. `slurm-simple.tmpl`)
-and replace its `--array` line with one that reads a custom resource:
-
-    <%= if (array.jobs) sprintf("#SBATCH --array=1-%i%s", nrow(jobs), if (is.null(resources$array.throttle)) "" else paste0("%", resources$array.throttle)) else "" %>
-
-Then
-`submitJobs(resources = list(chunks.as.arrayjobs = TRUE, array.throttle = 50))`
-runs at most 50 tasks of each array at the same time.
