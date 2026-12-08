@@ -73,6 +73,7 @@ Other ClusterFunctions:
 \code{\link[=makeClusterFunctionsInteractive]{makeClusterFunctionsInteractive()}},
 \code{\link[=makeClusterFunctionsLSF]{makeClusterFunctionsLSF()}},
 \code{\link[=makeClusterFunctionsMulticore]{makeClusterFunctionsMulticore()}},
+\code{\link[=makeClusterFunctionsProcessx]{makeClusterFunctionsProcessx()}},
 \code{\link[=makeClusterFunctionsSGE]{makeClusterFunctionsSGE()}},
 \code{\link[=makeClusterFunctionsSSH]{makeClusterFunctionsSSH()}},
 \code{\link[=makeClusterFunctionsSlurm]{makeClusterFunctionsSlurm()}},

@@ -40,6 +40,7 @@ Other ClusterFunctions:
 \code{\link[=makeClusterFunctionsInteractive]{makeClusterFunctionsInteractive()}},
 \code{\link[=makeClusterFunctionsLSF]{makeClusterFunctionsLSF()}},
 \code{\link[=makeClusterFunctionsOpenLava]{makeClusterFunctionsOpenLava()}},
+\code{\link[=makeClusterFunctionsProcessx]{makeClusterFunctionsProcessx()}},
 \code{\link[=makeClusterFunctionsSGE]{makeClusterFunctionsSGE()}},
 \code{\link[=makeClusterFunctionsSSH]{makeClusterFunctionsSSH()}},
 \code{\link[=makeClusterFunctionsSlurm]{makeClusterFunctionsSlurm()}},

@@ -57,6 +57,8 @@ Suggests:
     jsonlite,
     knitr,
     parallelMap,
+    processx,
+    ps,
     ranger,
     rmarkdown,
     rpart,

@@ -84,6 +84,7 @@ Other ClusterFunctions:
 \code{\link[=makeClusterFunctionsLSF]{makeClusterFunctionsLSF()}},
 \code{\link[=makeClusterFunctionsMulticore]{makeClusterFunctionsMulticore()}},
 \code{\link[=makeClusterFunctionsOpenLava]{makeClusterFunctionsOpenLava()}},
+\code{\link[=makeClusterFunctionsProcessx]{makeClusterFunctionsProcessx()}},
 \code{\link[=makeClusterFunctionsSSH]{makeClusterFunctionsSSH()}},
 \code{\link[=makeClusterFunctionsSlurm]{makeClusterFunctionsSlurm()}},
 \code{\link[=makeClusterFunctionsSocket]{makeClusterFunctionsSocket()}},
