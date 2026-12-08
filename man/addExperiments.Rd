@@ -9,7 +9,8 @@ addExperiments(
   algo.designs = NULL,
   repls = 1L,
   combine = "crossprod",
-  reg = getDefaultRegistry()
+  reg = getDefaultRegistry(),
+  tags = character(0L)
 )
 }
 \arguments{
@@ -35,6 +36,11 @@ problem and algorithm designs where the shorter table is repeated if necessary.}
 
 \item{reg}{(\link{ExperimentRegistry})\cr
 Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
+
+\item{tags}{(\code{character})\cr
+Tags to add to the newly created jobs, see \code{\link[=addJobTags]{addJobTags()}}.
+Experiments skipped as duplicates are not tagged.
+Default is \code{character(0)} (no tags).}
 }
 \value{
 (\code{\link[data.table:data.table]{data.table::data.table()}}) with ids of added jobs stored in column \dQuote{job.id}.

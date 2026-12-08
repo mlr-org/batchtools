@@ -34,6 +34,10 @@
 #'   in a cross-product fashion. Set to \dQuote{bind} to just [base::cbind()] the tables of
 #'   problem and algorithm designs where the shorter table is repeated if necessary.
 #' @template expreg
+#' @param tags (`character`)\cr
+#'   Tags to add to the newly created jobs, see [addJobTags()].
+#'   Experiments skipped as duplicates are not tagged.
+#'   Default is `character(0)` (no tags).
 #' @return ([data.table::data.table()]) with ids of added jobs stored in column \dQuote{job.id}.
 #' @export
 #' @family Experiment
@@ -76,7 +80,8 @@ addExperiments = function(
   algo.designs = NULL,
   repls = 1L,
   combine = "crossprod",
-  reg = getDefaultRegistry()
+  reg = getDefaultRegistry(),
+  tags = character(0L)
 ) {
   convertDesigns = function(type, designs, keywords) {
     check.factors = getRversion() < "4.0.0" && default.stringsAsFactors()
@@ -133,6 +138,7 @@ addExperiments = function(
   repls = asInteger(repls, lower = 1L, any.missing = FALSE)
   repls = rep_len(repls, length(prob.designs))
   assertChoice(combine, c("crossprod", "bind"))
+  assertCharacter(tags, any.missing = FALSE, pattern = "^[[:alnum:]_.]+$")
 
   all.ids = integer(0L)
 
@@ -207,12 +213,16 @@ addExperiments = function(
     }
   }
 
-  if (length(all.ids)) {
+  all.ids = data.table(job.id = all.ids, key = "job.id")
+  if (nrow(all.ids)) {
     setkeyv(reg$defs, "def.id")
     setkeyv(reg$status, "job.id")
+    if (length(tags) > 0L) {
+      insertJobTags(reg, all.ids, tags)
+    }
     saveRegistry(reg)
   }
-  invisible(data.table(job.id = all.ids, key = "job.id"))
+  invisible(all.ids)
 }
 
 calculateHash = function(tab) {

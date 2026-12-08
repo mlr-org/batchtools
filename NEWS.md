@@ -1,5 +1,7 @@
 # batchtools (development version)
 
+* `addExperiments()` gains argument `tags` to tag the newly created jobs (#120).
+
 # batchtools 0.10.0
 
 ## Changes in behavior

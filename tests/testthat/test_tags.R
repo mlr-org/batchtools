@@ -39,3 +39,33 @@ test_that("tags work", {
 
   checkTables(reg)
 })
+
+test_that("batchMap passes an argument named tags to the function", {
+  reg = makeTestRegistry()
+  ids = batchMap(function(tags) tags, tags = c("a", "b"), reg = reg)
+  expect_data_table(ids, nrows = 2L)
+  expect_data_table(reg$tags, nrows = 0L)
+})
+
+test_that("addExperiments tags new jobs (#120)", {
+  reg = makeTestExperimentRegistry()
+  addProblem("p1", data = 1, reg = reg)
+  addAlgorithm("a1", fun = function(job, data, instance, x) x, reg = reg)
+  ids = addExperiments(algo.designs = list(a1 = data.table(x = 1:2)), tags = "first", reg = reg)
+  expect_equal(findTagged("first", reg = reg)$job.id, ids$job.id)
+
+  # duplicates are skipped and not tagged
+  ids = addExperiments(algo.designs = list(a1 = data.table(x = 2:3)), tags = c("second", "more"), reg = reg)
+  expect_equal(ids$job.id, 3L)
+  expect_equal(findTagged("second", reg = reg)$job.id, 3L)
+  expect_equal(findTagged("more", reg = reg)$job.id, 3L)
+  expect_equal(findTagged("first", reg = reg)$job.id, 1:2)
+
+  ids = addExperiments(algo.designs = list(a1 = data.table(x = 3L)), tags = "none.new", reg = reg)
+  expect_data_table(ids, nrows = 0L)
+  expect_equal(getUsedJobTags(reg = reg), c("first", "second", "more"))
+
+  expect_error(addExperiments(tags = "no spaces", reg = reg), "tags")
+  expect_data_table(findExperiments(reg = reg), nrows = 3L)
+  checkTables(reg)
+})
