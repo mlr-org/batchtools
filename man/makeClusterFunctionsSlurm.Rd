@@ -9,7 +9,8 @@ makeClusterFunctionsSlurm(
   array.jobs = TRUE,
   nodename = "localhost",
   scheduler.latency = 1,
-  fs.latency = 65
+  fs.latency = 65,
+  sacct = FALSE
 )
 }
 \arguments{
@@ -49,6 +50,10 @@ Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
 Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.}
+
+\item{sacct}{[\code{logical(1)}]\cr
+Cross-check jobs missing from \code{squeue} with \code{sacct}, see Details.
+Default is \code{FALSE}.}
 }
 \value{
 (\link{ClusterFunctions}).
@@ -70,6 +75,16 @@ allocations.
 
 Note that you might have to specify the cluster name here if you do not want to use the default,
 otherwise the commands for listing and killing jobs will not work.
+
+\code{squeue} only lists jobs the controller currently knows about.
+Jobs can be missing from its output, e.g. shortly after submission, after a controller timeout,
+or once a finished job has been purged after \code{MinJobAge}.
+Such jobs are counted as expired.
+With \code{sacct = TRUE}, jobs which \code{squeue} does not list are looked up in the Slurm
+accounting database with \code{sacct}, and reported as queued or running if the database says so.
+Jobs in a terminal state (e.g. \code{COMPLETED}, \code{TIMEOUT}) are never reported as queued or running.
+This requires job accounting (\code{slurmdbd}) on the site.
+If \code{sacct} fails on its first use, a message is shown and only \code{squeue} is used for the rest of the session.
 }
 \section{Lifetime of jobs}{
 
