@@ -108,6 +108,7 @@ reference:
   - title: "Cluster functions: background processes"
     desc: Jobs run as background processes without a queue. `submitJobs()` returns after the last job has started, then the session can be closed.
     contents:
+      - makeClusterFunctionsProcessx
       - makeClusterFunctionsSSH
       - Worker
       - makeClusterFunctionsDocker
