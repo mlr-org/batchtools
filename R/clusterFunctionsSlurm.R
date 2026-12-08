@@ -25,8 +25,8 @@
 #' With \code{sacct = TRUE}, jobs which \code{squeue} does not list are looked up in the Slurm
 #' accounting database with \code{sacct}, and reported as queued or running if the database says so.
 #' Jobs in a terminal state (e.g. \code{COMPLETED}, \code{TIMEOUT}) are never reported as queued or running.
-#' This requires job accounting (\code{slurmdbd}) on the site.
-#' If \code{sacct} fails on its first use, a message is shown and only \code{squeue} is used for the rest of the session.
+#' This requires job accounting (\code{slurmdbd}) on the site, check that \code{sacct} lists your jobs before enabling it.
+#' If \code{sacct} fails, listing the jobs fails, as it does for \code{squeue}.
 #'
 #' @template template
 #' @param array.jobs (`logical(1)`)\cr
@@ -144,9 +144,6 @@ makeClusterFunctionsSlurm = function(
     listJobs(reg, args)
   }
 
-  # NA until the first sacct call, then whether sacct works on this site
-  sacct.available = NA
-
   listJobsCrossChecked = function(reg, which) {
     assertRegistry(reg, writeable = FALSE)
     # One squeue call for both state sets, so that sacct is only asked about ids squeue lists in neither
@@ -172,18 +169,15 @@ makeClusterFunctionsSlurm = function(
 
     submitted = done = batch.id = NULL
     missing = reg$status[!is.na(submitted) & is.na(done) & !is.na(batch.id) & batch.id %chnin% jobs$batch.id]
-    if (nrow(missing) > 0L && !isFALSE(sacct.available)) {
+    if (nrow(missing) > 0L) {
       acct = querySacct(reg, missing, clusters)
-      if (!is.null(acct)) {
-        acct = acct[batch.id %chin% missing$batch.id]
-        acct$status = slurm.sacct.states[acct$state]
-        jobs = rbind(jobs, acct)
-      }
+      acct = acct[batch.id %chin% missing$batch.id]
+      acct$status = slurm.sacct.states[acct$state]
+      jobs = rbind(jobs, acct)
     }
     unique(jobs$batch.id[jobs$status %chin% which])
   }
 
-  # Returns NULL if sacct fails, so the caller keeps the squeue result
   querySacct = function(reg, missing, clusters) {
     # Without an explicit start, sacct starts at midnight. 15 min allow for clock skew.
     # A relative start time avoids time zone differences with the host sacct runs on.
@@ -200,19 +194,10 @@ makeClusterFunctionsSlurm = function(
     if (length(clusters)) {
       args = c(args, sprintf("--clusters=%s", clusters))
     }
-    res = runOSCommand("sacct", args, stderr = NA, nodename = nodename)
+    res = runOSCommand("sacct", args, nodename = nodename)
     if (res$exit.code > 0L) {
-      if (is.na(sacct.available)) {
-        sacct.available <<- FALSE
-        messagef(
-          "sacct is not usable, only squeue is used to list jobs (sacct exit code %i: %s)",
-          res$exit.code,
-          stri_flatten(stri_trim_both(c(res$output, res$stderr)), " ")
-        )
-      }
-      return(NULL)
+      OSError("Listing of jobs in the accounting database failed", res)
     }
-    sacct.available <<- TRUE
     parseSlurmJobStates(res$output, "|")
   }
 

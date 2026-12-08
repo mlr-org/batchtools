@@ -83,8 +83,8 @@ Such jobs are counted as expired.
 With \code{sacct = TRUE}, jobs which \code{squeue} does not list are looked up in the Slurm
 accounting database with \code{sacct}, and reported as queued or running if the database says so.
 Jobs in a terminal state (e.g. \code{COMPLETED}, \code{TIMEOUT}) are never reported as queued or running.
-This requires job accounting (\code{slurmdbd}) on the site.
-If \code{sacct} fails on its first use, a message is shown and only \code{squeue} is used for the rest of the session.
+This requires job accounting (\code{slurmdbd}) on the site, check that \code{sacct} lists your jobs before enabling it.
+If \code{sacct} fails, listing the jobs fails, as it does for \code{squeue}.
 }
 \section{Lifetime of jobs}{
 

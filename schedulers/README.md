@@ -31,7 +31,7 @@ The first build of a version compiles Slurm and takes a few minutes, later runs 
 It adds MariaDB and `slurmdbd` to the container and enables `AccountingStorageType=accounting_storage/slurmdbd`, so that `sacct` works.
 It also sets `MinJobAge=5`, so finished jobs drop out of `squeue` quickly.
 The tests for `makeClusterFunctionsSlurm(sacct = TRUE)` need this image and are skipped in the default one.
-The default image stays without accounting, like many sites, and covers the fallback to `squeue` alone.
+The default image stays without accounting, like many sites, and covers the error a misconfigured `sacct = TRUE` gives.
 
 Not covered yet: multiple nodes.
 

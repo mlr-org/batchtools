@@ -154,13 +154,10 @@ test_that("sacct = FALSE only asks squeue", {
   expect_match(args[2L], "--states=PD,CF,RF,RH,RQ,SE --noheader --format=%i -r", fixed = TRUE)
 })
 
-test_that("failing sacct falls back to squeue once", {
+test_that("failing sacct is an error", {
   skip_on_os("windows")
   dir = local_fake_slurm(squeue = "101,R", sacct = "Slurm accounting storage is disabled", sacct.exit = 1L)
   reg = makeFakeSlurmRegistry(sacct = TRUE)
-  expect_message(running <- reg$cluster.functions$listJobsRunning(reg), "sacct is not usable")
-  expect_identical(running, "101")
-  expect_silent(queued <- reg$cluster.functions$listJobsQueued(reg))
-  expect_length(queued, 0L)
+  expect_error(reg$cluster.functions$listJobsRunning(reg), "accounting storage is disabled")
   expect_length(fakeArgs(dir, "sacct"), 1L)
 })

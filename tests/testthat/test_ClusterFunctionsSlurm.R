@@ -164,7 +164,7 @@ test_that("sacct: killJobs and listing", {
   expect_data_table(findDone(reg = reg), nrow = 0L)
 })
 
-test_that("sacct: unavailable accounting falls back to squeue", {
+test_that("sacct: unavailable accounting is an error", {
   skip_if_not_scheduler("slurm")
   if (slurmAccountingAvailable()) {
     local_slurm_stub("sacct", "Slurm accounting storage is disabled", exit = 1L)
@@ -174,9 +174,5 @@ test_that("sacct: unavailable accounting falls back to squeue", {
   # submitted jobs the system has never heard of
   reg$status[, c("submitted", "batch.id") := list(as.integer(Sys.time()), c("999998", "999999"))]
 
-  expect_message(ids <- getBatchIds(reg), "sacct is not usable")
-  expect_data_table(ids, nrows = 0L)
-  expect_silent(ids <- getBatchIds(reg))
-  expect_data_table(ids, nrows = 0L)
-  expect_identical(silent(getStatus(reg = reg))$expired, 2L)
+  expect_error(getBatchIds(reg), "accounting")
 })
