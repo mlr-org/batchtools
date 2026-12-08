@@ -7,8 +7,7 @@ template:
   package: mlr3pkgdowntemplate
 
 development:
-  # devel until the 0.10.0 release, then back to auto with the .9000 convention
-  mode: devel
+  mode: auto
   version_label: default
   version_tooltip: "Version"
 
