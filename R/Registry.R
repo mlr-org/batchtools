@@ -35,6 +35,7 @@
 #' @param file.dir (`character(1)`)\cr
 #'   Path where all files of the registry are saved.
 #'   Default is directory \dQuote{registry} in the current working directory.
+#'   Missing parent directories are created.
 #'   The provided path will get normalized unless it is given relative to the home directory
 #'   (i.e., starting with \dQuote{~}). Note that some templates do not handle relative paths well.
 #'
@@ -141,7 +142,8 @@ makeRegistry = function(
   make.default = TRUE
 ) {
   assertString(file.dir, na.ok = TRUE)
-  if (!is.na(file.dir)) {
+  # missing parent directories are created below
+  if (!is.na(file.dir) && fs::dir_exists(fs::path_dir(file.dir))) {
     assertPathForOutput(file.dir, overwrite = FALSE)
   }
   assertString(work.dir)

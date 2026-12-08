@@ -226,3 +226,11 @@ test_that("xz compression", {
   expect_identical(summary(fd)$class, "xzfile")
   close(fd)
 })
+
+test_that("missing parent directories of file.dir are created", {
+  d = fs::file_temp()
+  on.exit(fs::dir_delete(d))
+  reg = makeTestRegistry(file.dir = fs::path(d, "a", "registry"))
+  expect_file_exists(fs::path(d, "a", "registry", "registry.rds"))
+  expect_error(makeTestRegistry(file.dir = fs::path(d, "a", "registry")), "already exists")
+})
