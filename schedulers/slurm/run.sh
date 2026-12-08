@@ -4,12 +4,14 @@ set -euo pipefail
 
 usage() {
   cat <<USAGE
-Usage: schedulers/slurm/run.sh [--slurm-version X.Y.Z] [--shell] [--no-build]
+Usage: schedulers/slurm/run.sh [--slurm-version X.Y.Z] [--accounting] [--shell] [--no-build]
 
 Builds the image batchtools-slurm:<version> (cached by docker), installs this checkout
 into it and runs tests/testthat/test_ClusterFunctionsSlurm.R as user 'tester'.
 
   --slurm-version X.Y.Z  Slurm release to build (default: 25.11.9)
+  --accounting           enable job accounting (MariaDB and slurmdbd, so that sacct works),
+                         image batchtools-slurm:<version>-accounting
   --shell                open an interactive shell as 'tester' instead of running the tests
   --no-build             use an existing image instead of (re)building it
   --help                 show this help
@@ -19,12 +21,14 @@ USAGE
 slurm_version="25.11.9"
 mode="test"
 build=1
+accounting=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --slurm-version)
       [[ $# -ge 2 ]] || { echo "--slurm-version needs a value, e.g. 24.11.7" >&2; exit 2; }
       slurm_version="$2"; shift 2 ;;
+    --accounting) accounting=1; shift ;;
     --shell) mode="shell"; shift ;;
     --no-build) build=0; shift ;;
     --help|-h) usage; exit 0 ;;
@@ -44,11 +48,16 @@ fi
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 image="batchtools-slurm:${slurm_version}"
+target="slurm"
+if [[ "$accounting" -eq 1 ]]; then
+  image="${image}-accounting"
+  target="accounting"
+fi
 
 echo "Slurm ${slurm_version}, image ${image}, checkout ${repo_root}, mode ${mode}" >&2
 
 if [[ "$build" -eq 1 ]]; then
-  docker build --quiet --build-arg "SLURM_VERSION=${slurm_version}" -t "$image" \
+  docker build --quiet --build-arg "SLURM_VERSION=${slurm_version}" --target "$target" -t "$image" \
     -f "${repo_root}/schedulers/slurm/Dockerfile" "$repo_root" > /dev/null
 elif ! docker image inspect "$image" > /dev/null 2>&1; then
   echo "Image ${image} does not exist. Run without --no-build first." >&2
