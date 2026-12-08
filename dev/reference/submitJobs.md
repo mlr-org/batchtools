@@ -268,7 +268,7 @@ submitJobs(ids, reg = tmp)
 waitForJobs(ids, reg = tmp)
 #> [1] FALSE
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-07 02:50:49:
+#> Status for 20 jobs at 2026-12-08 16:59:00:
 #>   Submitted    : 10 ( 50.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 10 ( 50.0%)
@@ -283,7 +283,7 @@ file.create(fn)
 submitJobs(findErrors(ids, reg = tmp), reg = tmp)
 #> Submitting 5 jobs in 5 chunks using cluster functions 'Interactive' ...
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-07 02:50:49:
+#> Status for 20 jobs at 2026-12-08 16:59:00:
 #>   Submitted    : 10 ( 50.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 10 ( 50.0%)
@@ -297,7 +297,7 @@ ids = findNotSubmitted(reg = tmp)
 submitJobs(ids, reg = tmp)
 #> Submitting 10 jobs in 10 chunks using cluster functions 'Interactive' ...
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-07 02:50:50:
+#> Status for 20 jobs at 2026-12-08 16:59:00:
 #>   Submitted    : 20 (100.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 20 (100.0%)
@@ -405,20 +405,20 @@ print(unwrap(info))
 #> Key: <job.id>
 #>    job.id mem.used     n     p
 #>     <int>    <num> <num> <num>
-#> 1:      1 164.9660 1e+04    10
-#> 2:      2 164.9668 1e+04    50
-#> 3:      3 164.9667 1e+05    10
-#> 4:      4 164.9670 1e+05    50
+#> 1:      1 164.9744 1e+04    10
+#> 2:      2 164.9752 1e+04    50
+#> 3:      3 164.9751 1e+05    10
+#> 4:      4 164.9755 1e+05    50
 
 # Combine job info with results -> each job is aggregated using mean()
 unwrap(ijoin(info, reduceResultsDataTable(fun = function(res) list(res = mean(res)), reg = tmp)))
 #> Key: <job.id>
 #>    job.id mem.used     n     p       res
 #>     <int>    <num> <num> <num>     <num>
-#> 1:      1 164.9660 1e+04    10 0.5005778
-#> 2:      2 164.9668 1e+04    50 0.4992527
-#> 3:      3 164.9667 1e+05    10 0.5000026
-#> 4:      4 164.9670 1e+05    50 0.4999301
+#> 1:      1 164.9744 1e+04    10 0.5005778
+#> 2:      2 164.9752 1e+04    50 0.4992527
+#> 3:      3 164.9751 1e+05    10 0.5000026
+#> 4:      4 164.9755 1e+05    50 0.4999301
 
 ### Example 3: Multicore execution on the slave
 tmp = makeRegistry(file.dir = NA, make.default = FALSE)
