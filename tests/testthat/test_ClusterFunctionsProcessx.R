@@ -137,3 +137,18 @@ test_that("cf processx jobs survive the submitting R session", {
   silent(expect_true(waitForJobs(sleep = 0.5, reg = reg)))
   expect_equal(findDone(reg = reg), findJobs(reg = reg))
 })
+
+test_that("cf processx passes the library paths of the session", {
+  skip_if_no_processx()
+
+  lib = fs::path_real(withr::local_tempdir())
+  withr::local_libpaths(lib, action = "prefix")
+  reg = makeTestRegistry()
+  reg$cluster.functions = makeClusterFunctionsProcessx(1)
+  batchMap(function(x) .libPaths(), x = 1, reg = reg)
+  silent({
+    submitJobs(reg = reg)
+    expect_true(waitForJobs(sleep = 0.5, reg = reg))
+  })
+  expect_identical(fs::path_real(loadResult(1, reg = reg)[1L]), lib)
+})

@@ -33,6 +33,8 @@ Each job process and all processes it starts, e.g. via \code{\link[parallel]{mcl
 \code{\link{killJobs}} uses it to find and terminate the whole process tree, even from a new R session, and a process which later reuses the PID is never affected.
 Processes that clear their environment escape this mechanism.
 
+The jobs see the library paths of the submitting session, passed via the environment variable \env{R_LIBS}.
+
 On Unix-like systems, the job runs inside a small \code{sh} wrapper which appends the exit status of the R process to the log file once it terminates, e.g.
 \dQuote{### [bt]: R process was killed by signal 9 (KILL)}.
 This line is shown by \code{\link{getLog}} and helps to tell a crash or an out-of-memory kill (status \dQuote{expired}) apart from other causes.

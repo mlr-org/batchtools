@@ -12,6 +12,8 @@
 #' \code{\link{killJobs}} uses it to find and terminate the whole process tree, even from a new R session, and a process which later reuses the PID is never affected.
 #' Processes that clear their environment escape this mechanism.
 #'
+#' The jobs see the library paths of the submitting session, passed via the environment variable \env{R_LIBS}.
+#'
 #' On Unix-like systems, the job runs inside a small \code{sh} wrapper which appends the exit status of the R process to the log file once it terminates, e.g.
 #' \dQuote{### [bt]: R process was killed by signal 9 (KILL)}.
 #' This line is shown by \code{\link{getLog}} and helps to tell a crash or an out-of-memory kill (status \dQuote{expired}) apart from other causes.
@@ -124,7 +126,8 @@ exit "$s"'
 startProcessx = function(jc) {
   # ps::ps_find_tree() expects "<name>_<creation time>_..." and only scans processes created after that time
   marker = sprintf("BATCHTOOLS_%i_%s", as.integer(Sys.time()), jc$job.hash)
-  env = c("current", stats::setNames("YES", marker))
+  # Library paths set at runtime (.libPaths(), renv) would otherwise be lost in the new process
+  env = c("current", stats::setNames(c("YES", paste(.libPaths(), collapse = .Platform$path.sep)), c(marker, "R_LIBS")))
 
   if (testOS("windows")) {
     p = processx::process$new(
