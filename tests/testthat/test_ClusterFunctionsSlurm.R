@@ -159,9 +159,9 @@ test_that("sacct: killJobs and listing", {
   batchMap(function(x) Sys.sleep(300), 1:3, reg = reg)
   silent(submitJobs(reg = reg))
   expect_true(waitUntil(function() nrow(findRunning(reg = reg)) == 2L && nrow(findQueued(reg = reg)) == 1L))
-  expect_data_table(silent(killJobs(reg = reg)), nrow = 3L)
+  expect_data_table(silent(killJobs(reg = reg)), nrows = 3L)
   expect_true(waitUntil(function() nrow(findRunning(reg = reg)) == 0L && nrow(findQueued(reg = reg)) == 0L))
-  expect_data_table(findDone(reg = reg), nrow = 0L)
+  expect_data_table(findDone(reg = reg), nrows = 0L)
 })
 
 test_that("sacct: unavailable accounting is an error", {
