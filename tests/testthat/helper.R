@@ -5,6 +5,7 @@ library("stringi")
 requireNamespace("withr")
 
 options(datatable.rbindlist.check="error")
+options(warnPartialMatchArgs = TRUE, warnPartialMatchAttr = TRUE, warnPartialMatchDollar = TRUE)
 
 is_on_ci = function() {
   identical(Sys.getenv("APPVEYOR"), "True") || identical(Sys.getenv("TRAVIS"), "true")
@@ -120,7 +121,7 @@ checkTables = function(reg, ...) {
   expect_key_set_equal(reg$defs, reg$status, by = "def.id")
   expect_key_set_equal(reg$status[!is.na(resource.id)], reg$resources, by = "resource.id")
   if (nrow(reg$status) > 0L)
-    checkmate::expect_data_table(ajoin(reg$tags, reg$status, by = "job.id"), nrow = 0)
+    checkmate::expect_data_table(ajoin(reg$tags, reg$status, by = "job.id"), nrows = 0)
   else
     expect_equal(nrow(reg$tags), 0)
 }

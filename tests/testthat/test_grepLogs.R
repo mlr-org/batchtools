@@ -27,7 +27,7 @@ test_that("grepLogs", {
   expect_true(any(grepl("CCC", getLog(3, reg = reg))))
   expect_false(any(grepl("AAA", getLog(2, reg = reg))))
 
-  expect_data_table(grepLogs(pattern = "FOOBAR", reg = reg), ncol = 2, key = "job.id")
+  expect_data_table(grepLogs(pattern = "FOOBAR", reg = reg), ncols = 2, key = "job.id")
   expect_equal(grepLogs(pattern = "FOOBAR", reg = reg)$job.id, 1:4)
   expect_equal(grepLogs(pattern = "XXX", reg = reg)$job.id, integer(0L))
   expect_error(grepLogs(pattern = "", reg = reg), "at least")
@@ -39,9 +39,9 @@ test_that("grepLogs", {
   expect_equal(grepLogs(pattern = "aaa", reg = reg)$job.id, integer(0L))
   expect_equal(grepLogs(pattern = "aaa", ignore.case = TRUE, reg = reg)$job.id, 1L)
 
-  expect_data_table(grepLogs(pattern = "F..BAR", reg = reg), ncol = 2, nrow = 4, key = "job.id")
-  expect_data_table(grepLogs(pattern = "F..BAR", fixed = TRUE, reg = reg), ncol = 2, nrow = 0, key = "job.id")
+  expect_data_table(grepLogs(pattern = "F..BAR", reg = reg), ncols = 2, nrows = 4, key = "job.id")
+  expect_data_table(grepLogs(pattern = "F..BAR", fixed = TRUE, reg = reg), ncols = 2, nrows = 0, key = "job.id")
 
-  expect_data_table(grepLogs(1:2, pattern = "CCC", reg = reg), nrow = 0, ncol = 2)
-  expect_data_table(grepLogs(5, pattern = "CCC", reg = reg), nrow = 0, ncol = 2)
+  expect_data_table(grepLogs(1:2, pattern = "CCC", reg = reg), nrows = 0, ncols = 2)
+  expect_data_table(grepLogs(5, pattern = "CCC", reg = reg), nrows = 0, ncols = 2)
 })

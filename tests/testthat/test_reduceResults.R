@@ -14,8 +14,8 @@ test_that("loadResult", {
 test_that("batchMapResults", {
   target = makeTestRegistry()
   x = batchMapResults(target = target, function(x, c, d) x$a+x$b + c + d, c = 11:13, source = reg, more.args = list(d = 2))
-  expect_data_table(x, nrow = 3, key = "job.id")
-  expect_data_table(target$status, nrow = 3)
+  expect_data_table(x, nrows = 3, key = "job.id")
+  expect_data_table(target$status, nrows = 3)
   submitAndWait(target)
   res = unwrap(reduceResultsDataTable(reg = target))
   expect_equal(res[[2L]], 11:13 + rep(5, 3) + 2)
@@ -74,24 +74,24 @@ test_that("reduceResultsList", {
 test_that("reduceResultsDataTable", {
   silent({
     tab = unwrap(reduceResultsDataTable(reg = reg))
-    expect_data_table(tab, nrow = 3, ncol = 3, key = "job.id")
+    expect_data_table(tab, nrows = 3, ncols = 3, key = "job.id")
     expect_null(tab$result)
     expect_equal(tab$a, 1:3)
 
     tab = unwrap(reduceResultsDataTable(reg = reg, fun = function(x) list(a = x$a)))
-    expect_data_table(tab, nrow = 3, ncol = 2, key = "job.id")
+    expect_data_table(tab, nrows = 3, ncols = 2, key = "job.id")
     expect_equal(tab$a, 1:3)
 
     tab = unwrap(reduceResultsDataTable(reg = reg, ids = 3:2, fun = function(x) list(a = x$a)))
-    expect_data_table(tab, nrow = 2, ncol = 2, key = "job.id")
+    expect_data_table(tab, nrows = 2, ncols = 2, key = "job.id")
     expect_equal(tab$a, 2:3)
 
     tab = unwrap(reduceResultsDataTable(reg = reg, fun = function(x) x$a))
-    expect_data_table(tab, nrow = 3, ncol = 2, key = "job.id")
+    expect_data_table(tab, nrows = 3, ncols = 2, key = "job.id")
     expect_equal(tab$result.1, 1:3)
 
     tab = unwrap(reduceResultsDataTable(reg = reg, fun = function(x, y) x$a + y, y = 1))
-    expect_data_table(tab, nrow = 3, ncol = 2, key = "job.id")
+    expect_data_table(tab, nrows = 3, ncols = 2, key = "job.id")
     expect_equal(tab$result.1, 1:3 + 1L)
   })
 })
@@ -99,11 +99,11 @@ test_that("reduceResultsDataTable", {
 test_that("reduceResultsDataTable/unwrap simple", {
   silent({
     tab = reduceResultsDataTable(reg = reg)
-    expect_data_table(tab, nrow = 3, ncol = 2, key = "job.id")
+    expect_data_table(tab, nrows = 3, ncols = 2, key = "job.id")
     expect_set_equal(names(tab), c("job.id", "result"))
     expect_list(tab$result[[1]], types = "numeric", len = 2)
     tab = unwrap(tab)
-    expect_data_table(tab, ncol = 3)
+    expect_data_table(tab, ncols = 3)
     expect_equal(tab$job.id, 1:3)
     expect_equal(tab$a, 1:3)
     expect_equal(tab$b, 4:2)
@@ -168,7 +168,7 @@ test_that("reduceResultsDataTable/multiRowResults", {
     ids = batchMap(fun, a = c(10, 100), reg = reg)
     submitAndWait(reg, ids)
     res = reduceResultsDataTable(reg = reg)
-    expect_data_frame(res, ncol = 2, nrow = 2)
+    expect_data_frame(res, ncols = 2, nrows = 2)
     expect_list(res$result, types = "data.frame", len = 2L)
   })
 })
@@ -180,7 +180,7 @@ test_that("reduceResultsDataTable/unwrap objects", {
     ids = batchMap(fun, i = 1:2, reg = reg)
     submitAndWait(reg, 1:2)
     tab = reduceResultsDataTable(reg = reg)
-    expect_data_table(tab, nrow = 2, ncol = 2, key = "job.id")
+    expect_data_table(tab, nrows = 2, ncols = 2, key = "job.id")
     expect_set_equal(names(tab), c("job.id", "result"))
     expect_list(tab$result, types = "data.frame", names = "unnamed")
   })

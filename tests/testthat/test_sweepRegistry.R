@@ -7,14 +7,14 @@ test_that("sweepRegistry", {
   submitAndWait(reg, 1, resources = list(foo = 2))
   writeRDS(makeJobCollection(1, reg = reg), fs::path(reg$file.dir, "jobs", "test.rds"))
 
-  expect_data_table(reg$resources, nrow = 2)
+  expect_data_table(reg$resources, nrows = 2)
   expect_character(list.files(dir(reg, "logs")), len = 2L)
   expect_character(list.files(fs::path(reg$file.dir, "jobs"), pattern = "\\.rds$"), len = 1L + reg$cluster.functions$store.job.collection * 2L)
   expect_character(list.files(fs::path(reg$file.dir, "jobs"), pattern = "\\.job$"), len = (batchtools$debug && array.jobs) * 2L)
 
   expect_true(sweepRegistry(reg))
 
-  expect_data_table(reg$resources, nrow = 1)
+  expect_data_table(reg$resources, nrows = 1)
   expect_character(list.files(dir(reg, "logs")), len = 1L)
   if (reg$cluster.functions$store.job.collection)
     expect_character(list.files(fs::path(reg$file.dir, "jobs")), len = 0L)
@@ -26,9 +26,9 @@ test_that("sweepRegistry", {
   algo = addAlgorithm(reg = reg, "a1", fun = function(job, data, instance, ...) NULL)
   addExperiments(prob.designs = list(p1 = data.table(i = 1:10)), reg = reg)
   addJobTags(6:10, "foo", reg = reg)
-  expect_data_table(reg$tags, nrow = 5, any.missing = FALSE)
+  expect_data_table(reg$tags, nrows = 5, any.missing = FALSE)
   removeExperiments(ids = 6:10, reg = reg)
-  expect_data_table(reg$tags, nrow = 0)
+  expect_data_table(reg$tags, nrows = 0)
 
   checkTables(reg)
 })

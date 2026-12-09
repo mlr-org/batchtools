@@ -1,7 +1,7 @@
 test_that("export works", {
   reg = makeTestRegistry()
   x = batchExport(list(exported_obj = 42L), reg = reg)
-  expect_data_table(x, nrow = 1, ncol = 2)
+  expect_data_table(x, nrows = 1, ncols = 2)
   expect_set_equal(names(x), c("name", "uri"))
   expect_equal(x$name, "exported_obj")
   expect_file_exists(fs::path(reg$file.dir, "exports", mangle("exported_obj")))
@@ -9,12 +9,12 @@ test_that("export works", {
   expect_equal(get("exported_obj", envir = .GlobalEnv), 42L)
 
   x = batchExport(reg = reg)
-  expect_data_table(x, nrow = 1, ncol = 2)
+  expect_data_table(x, nrows = 1, ncols = 2)
   expect_set_equal(names(x), c("name", "uri"))
   expect_equal(x$name, "exported_obj")
 
   x = batchExport(unexport = "exported_obj", reg = reg)
-  expect_data_table(x, nrow = 0, ncol = 2)
+  expect_data_table(x, nrows = 0, ncols = 2)
   expect_set_equal(names(x), c("name", "uri"))
   expect_false(fs::file_exists(fs::path(reg$file.dir, "exports", mangle("exported_obj"))))
 
@@ -29,7 +29,7 @@ test_that("export works", {
 test_that("export works with funny variable names", {
   reg = makeTestRegistry()
   x = batchExport(list(`%bla%` = function(x, y, ...) 42), reg = reg)
-  expect_data_table(x, nrow = 1, ncol = 2)
+  expect_data_table(x, nrows = 1, ncols = 2)
   expect_set_equal(names(x), c("name", "uri"))
   expect_equal(x$name, "%bla%")
   expect_file_exists(fs::path(reg$file.dir, "exports", mangle("%bla%")))
@@ -38,7 +38,7 @@ test_that("export works with funny variable names", {
   expect_equal(1 %bla% 2, 42)
 
   x = batchExport(unexport = "%bla%", reg = reg)
-  expect_data_table(x, nrow = 0, ncol = 2)
+  expect_data_table(x, nrows = 0, ncols = 2)
   expect_set_equal(names(x), c("name", "uri"))
   expect_false(fs::file_exists(fs::path(reg$file.dir, "exports", mangle("%bla%"))))
 

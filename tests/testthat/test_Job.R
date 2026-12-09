@@ -4,7 +4,7 @@ test_that("Job", {
   ids = batchMap(fun, i = 1:3, reg = reg, more.args = list(x = 1))
   submitAndWait(reg, 1, resources = list(foo = "bar"))
 
-  job = makeJob(reg = reg, i = 1)
+  job = makeJob(reg = reg, id = 1)
   expect_is(job, "Job")
   expect_identical(job$id, 1L)
   expect_equal(job$pars, list(i = 1L, x = 1))

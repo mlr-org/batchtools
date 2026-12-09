@@ -6,11 +6,11 @@ test_that("addExperiments handles parameters correctly", {
   algo.designs = list(a1 = data.table(a = list(list(x = 1)), b = list(iris)))
   repls = 2
   ids = addExperiments(prob.designs, algo.designs, repls = repls, reg = reg)
-  expect_data_table(ids, nrow = 4, key = "job.id")
+  expect_data_table(ids, nrows = 4, key = "job.id")
   ids = addExperiments(prob.designs, algo.designs, repls = repls, reg = reg)
-  expect_data_table(ids, nrow = 0, key = "job.id")
+  expect_data_table(ids, nrows = 0, key = "job.id")
   ids = addExperiments(prob.designs, algo.designs, repls = repls + 1L, reg = reg)
-  expect_data_table(ids, nrow = 2, key = "job.id")
+  expect_data_table(ids, nrows = 2, key = "job.id")
 
   submitAndWait(reg, ids)
   expect_true(nrow(findErrors(reg = reg)) == 0)
@@ -37,7 +37,7 @@ test_that("addExperiments / user provided designs", {
   prob.designs = list(p1 = data.table(a = 1, b = 2:4))
   algo.designs = list(a1 = data.table(c = 3:8), a2 = data.table())
   ids = addExperiments(reg = reg, prob.designs = prob.designs, algo.designs = algo.designs, combine = "bind")
-  expect_data_table(ids, nrow = 9, key = "job.id")
+  expect_data_table(ids, nrows = 9, key = "job.id")
   tab = getJobPars(reg = reg)
   pars = unwrap(getJobPars(reg = reg))
   expect_set_equal(pars$problem, "p1")
@@ -50,12 +50,12 @@ test_that("addExperiments / user provided designs", {
 
   prob.designs = c(prob.designs, list(p2 = data.table()))
   ids = addExperiments(reg = reg, prob.designs = prob.designs, algo.designs = algo.designs, combine = "bind")
-  expect_data_table(ids, nrow = 7, key = "job.id")
-  expect_data_table(unwrap(getJobPars(reg = reg)), nrow = 16)
+  expect_data_table(ids, nrows = 7, key = "job.id")
+  expect_data_table(unwrap(getJobPars(reg = reg)), nrows = 16)
 
   ids = addExperiments(reg = reg, prob.designs = prob.designs, algo.designs = algo.designs, combine = "crossprod")
-  expect_data_table(ids, nrow = 12, key = "job.id")
-  expect_data_table(unwrap(getJobPars(reg = reg)), nrow = 28)
+  expect_data_table(ids, nrows = 12, key = "job.id")
+  expect_data_table(unwrap(getJobPars(reg = reg)), nrows = 28)
 
   if (getRversion() < "4.0.0") {
     pd = list(p1 = data.frame(foo = letters[1:2]))

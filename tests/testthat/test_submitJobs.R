@@ -36,7 +36,7 @@ test_that("per job resources", {
   submitAndWait(reg, ids = ids)
 
   res = reg$resources
-  expect_data_table(res, nrow = 2)
+  expect_data_table(res, nrows = 2)
   expect_equal(uniqueN(res, by = "resource.hash"), 2L)
   expect_set_equal(rbindlist(res$resources)$walltime, c(120L, 180L))
 

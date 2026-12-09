@@ -5,7 +5,7 @@ test_that("getErrorMessages", {
   submitAndWait(reg, 1:4)
 
   tab = getErrorMessages(ids, reg = reg)
-  expect_data_table(tab, nrow = 5, ncol = 4, key = "job.id")
+  expect_data_table(tab, nrows = 5, ncols = 4, key = "job.id")
   expect_set_equal(names(tab), c("job.id", "terminated", "error", "message"))
   expect_identical(tab$job.id, 1:5)
   expect_equal(tab$terminated, c(rep(TRUE, 4), FALSE))
@@ -15,7 +15,7 @@ test_that("getErrorMessages", {
   expect_string(tab$message[3], fixed = "foobar")
 
   tab = getErrorMessages(ids, missing.as.error = TRUE, reg = reg)
-  expect_data_table(tab, nrow = 5, ncol = 4, key = "job.id")
+  expect_data_table(tab, nrows = 5, ncols = 4, key = "job.id")
   expect_set_equal(names(tab), c("job.id", "terminated", "error", "message"))
   expect_identical(tab$job.id, 1:5)
   expect_equal(tab$terminated, c(rep(TRUE, 4), FALSE))

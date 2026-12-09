@@ -59,7 +59,7 @@ test_that("Subsetting", {
   expect_equal(findDone(ids = 3, reg = reg), none)
   expect_equal(findErrors(ids = 1:2, reg = reg), none)
   expect_equal(findSubmitted(1:5, reg = reg), all)
-  expect_data_table(findSubmitted(6, reg = reg), ncol = 1L, nrow = 0L)
+  expect_data_table(findSubmitted(6, reg = reg), ncols = 1L, nrows = 0L)
 })
 
 test_that("findJobs", {
@@ -100,58 +100,58 @@ test_that("findExperiments", {
   addExperiments(prob.designs, algo.designs, repls = repls, reg = reg)
 
   tab = findExperiments(reg = reg)
-  expect_data_table(tab, nrow = 90, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 90, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, prob.name = "p1")
-  expect_data_table(tab, nrow = 60, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 60, ncols = 1, key = "job.id")
 
   expect_error(findExperiments(reg = reg, prob.name = c("p1", "p2")), "length 1")
 
   tab = findExperiments(reg = reg, prob.pattern = "p.")
-  expect_data_table(tab, nrow = 90, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 90, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, prob.pattern = "2$")
-  expect_data_table(tab, nrow = 30, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 30, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, prob.pattern = "p1", algo.pattern = "a1", repls = 3:4)
-  expect_data_table(tab, nrow = 12, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 12, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, prob.pattern = c("^p"))
-  expect_data_table(tab, nrow = 90, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 90, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, prob.name = "p2")
-  expect_data_table(tab, nrow = 30, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 30, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, ids = 1:10, prob.name = "p1")
-  expect_data_table(tab, nrow = 10, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 10, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, algo.name = "a1")
-  expect_data_table(tab, nrow = 90, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 90, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, prob.name = "p1", prob.pars = n == 10)
-  expect_data_table(tab, nrow = 30, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 30, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, algo.pars = sq == 2)
-  expect_data_table(tab, nrow = 30, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 30, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, algo.name = "a1")
-  expect_data_table(tab, nrow = 90, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 90, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, algo.pattern = "a.")
-  expect_data_table(tab, nrow = 90, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 90, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, prob.name = "p")
-  expect_data_table(tab, nrow = 0, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 0, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, algo.name = "a")
-  expect_data_table(tab, nrow = 0, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 0, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, prob.name = "xxx")
-  expect_data_table(tab, nrow = 0, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 0, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, algo.name = "xxx")
-  expect_data_table(tab, nrow = 0, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 0, ncols = 1, key = "job.id")
 
   tab = findExperiments(reg = reg, repls = 1:2)
-  expect_data_table(tab, nrow = 18, ncol = 1, key = "job.id")
+  expect_data_table(tab, nrows = 18, ncols = 1, key = "job.id")
 })

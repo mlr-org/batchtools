@@ -132,7 +132,7 @@ test_that("clearRegistry", {
   submitAndWait(reg, ids)
 
   clearRegistry(reg)
-  checkTables(reg, nrow = 0L)
+  checkTables(reg, nrows = 0L)
 
   expect_identical(list.files(dir(reg, "jobs")), character(0))
   expect_identical(list.files(dir(reg, "logs")), character(0))
@@ -160,8 +160,8 @@ test_that("read only mode", {
 
   # query status
   expect_class(getStatus(reg = reg), "Status")
-  expect_data_table(findDone(reg = reg), nrow = 3)
-  expect_data_table(findErrors(reg = reg), nrow = 1)
+  expect_data_table(findDone(reg = reg), nrows = 3)
+  expect_data_table(findErrors(reg = reg), nrows = 1)
   expect_character(fs::dir_ls(fs::path(reg$file.dir, "updates")), len = 1L)
 
   # load results
@@ -170,7 +170,7 @@ test_that("read only mode", {
   expect_character(fs::dir_ls(fs::path(reg$file.dir, "updates")), len = 1L)
 
   # inspect errors
-  expect_data_table(getErrorMessages(reg = reg), nrow = 1)
+  expect_data_table(getErrorMessages(reg = reg), nrows = 1)
   expect_character(getLog(3L, reg = reg))
   expect_character(getLog(4L, reg = reg))
 
@@ -192,7 +192,7 @@ test_that("read only mode", {
   addExperiments(reg = reg)
   reg$writeable = FALSE
 
-  expect_data_table(summarizeExperiments(reg = reg), nrow = 1L)
+  expect_data_table(summarizeExperiments(reg = reg), nrows = 1L)
   expect_data_table(findExperiments(reg = reg))
 
   expect_error(addProblem("foo2", iris, reg = reg), "writeable")

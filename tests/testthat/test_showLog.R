@@ -36,7 +36,7 @@ test_that("empty log files", {
   fs::file_create(log.file)
 
   x = readLog(data.table(job.id = 1), reg = reg)
-  expect_data_table(x, ncol = 2, nrow = 0, index = "job.id")
+  expect_data_table(x, ncols = 2, nrows = 0, index = "job.id")
 
   expect_equal(getLog(1, reg = reg), character(0L))
 })

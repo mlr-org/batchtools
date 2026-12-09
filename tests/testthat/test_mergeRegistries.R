@@ -11,12 +11,12 @@ test_that("mergeRegistries", {
 
   submitAndWait(target, data.table(job.id = 1:4, chunk = 1L))
   submitAndWait(source, data.table(job.id = 6:9, chunk = c(1L, 1L, 1L, 2L)))
-  expect_data_table(findDone(reg = source), nrow = 4)
-  expect_data_table(findDone(reg = target), nrow = 4)
+  expect_data_table(findDone(reg = source), nrows = 4)
+  expect_data_table(findDone(reg = target), nrows = 4)
 
   mergeRegistries(source, target)
-  expect_data_table(findDone(reg = source), nrow = 4)
-  expect_data_table(findDone(reg = target), nrow = 8)
+  expect_data_table(findDone(reg = source), nrows = 4)
+  expect_data_table(findDone(reg = target), nrows = 8)
 
   checkTables(target)
 

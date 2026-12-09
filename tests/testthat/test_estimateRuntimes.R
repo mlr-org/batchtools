@@ -21,7 +21,7 @@ test_that("estimateRuntimes", {
   expect_is(res, "RuntimeEstimate")
   expect_set_equal(names(res), c("runtimes", "model"))
   expect_is(res$model, "ranger")
-  expect_data_table(res$runtimes, key = "job.id", nrow = nrow(reg$status))
+  expect_data_table(res$runtimes, key = "job.id", nrows = nrow(reg$status))
   expect_output(print(res), "Runtime Estimate for")
   # there is a problem with "null value passed as symbol address"
   # this has probably to do with rcpp/ranger

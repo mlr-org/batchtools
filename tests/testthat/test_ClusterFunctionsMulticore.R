@@ -9,7 +9,7 @@ test_that("cf multicore", {
     expect_equal(findOnSystem(reg = reg), findJobs(reg = reg))
     expect_true(waitForJobs(sleep = 0.2, expire.after = 1, reg = reg))
   })
-  expect_data_table(findOnSystem(reg = reg), nrow = 0)
+  expect_data_table(findOnSystem(reg = reg), nrows = 0)
   expect_equal(findDone(reg = reg), findJobs(reg = reg))
 
 
@@ -33,7 +33,7 @@ if (FALSE) {
   for (i in 1:4) {
     p$spawn(makeJobCollection(i, reg = reg))
   }
-  expect_data_table(p$jobs, ncol = 2)
+  expect_data_table(p$jobs, ncols = 2)
   expect_integer(p$jobs$pid, len = 4L, any.missing = FALSE, lower = 0L)
   expect_integer(p$jobs$count, len = 4L, any.missing = FALSE, lower = 0L, upper = 1L)
   Sys.sleep(1.5)

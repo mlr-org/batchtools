@@ -43,7 +43,7 @@ test_that("Problem and Algorithm seed", {
   expect_true(all(results$res == c(a1, a2, a3)))
 
   silent({
-    ids = findExperiments(prob.name = "p1", repl = 2, reg = reg)
+    ids = findExperiments(prob.name = "p1", repls = 2, reg = reg)
     results = rbindlist(reduceResultsList(ids, reg = reg), use.names = TRUE)
   })
   expect_true(all(results$instance == p2))
@@ -61,7 +61,7 @@ test_that("Seed is correctly reported (#203)", {
   batchMap(function(x, .job) list(seed = .job$seed), x = 1:3, reg = reg)
   submitAndWait(reg)
   res = unwrap(reduceResultsDataTable(reg = reg))
-  expect_data_table(res, nrow = 3, ncol = 2)
+  expect_data_table(res, nrows = 3, ncols = 2)
   expect_identical(res$seed, 2:4)
 
   expect_true(any(stri_detect_fixed(getLog(1, reg = reg), "Setting seed to 2")))
@@ -77,7 +77,7 @@ test_that("Seed is correctly reported (#203)", {
   submitAndWait(reg)
 
   res = unwrap(reduceResultsDataTable(reg = reg))
-  expect_data_table(res, nrow = 2, ncol = 3)
+  expect_data_table(res, nrows = 2, ncols = 3)
   expect_identical(res$instance, 2:3)
   expect_identical(res$seed, 2:3)
 

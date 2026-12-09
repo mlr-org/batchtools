@@ -31,8 +31,8 @@ test_that("doJobCollection does not swallow warning messages", {
   fun = function(x) warning("GREPME")
   batchMap(fun, 1, reg = reg)
   submitAndWait(reg, 1)
-  expect_data_table(findErrors(reg = reg), nrow = 0L)
-  expect_data_table(grepLogs(pattern = "GREPME", reg = reg), nrow = 1L)
+  expect_data_table(findErrors(reg = reg), nrows = 0L)
+  expect_data_table(grepLogs(pattern = "GREPME", reg = reg), nrows = 1L)
 })
 
 test_that("doJobCollection signals slave errors", {
@@ -47,7 +47,7 @@ test_that("doJobCollection signals slave errors", {
   expect_error(withr::with_dir(reg$work.dir, loadRegistryDependencies(reg, must.work = TRUE)), "y_on_master")
   batchMap(identity, 1, reg = reg)
   submitAndWait(reg, 1)
-  expect_data_table(findErrors(reg = reg), nrow = 1)
+  expect_data_table(findErrors(reg = reg), nrows = 1)
   expect_string(getErrorMessages(reg = reg)$message, fixed = "y_on_master")
   fs::file_delete(fn)
 })

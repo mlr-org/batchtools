@@ -10,6 +10,6 @@ test_that("cf socket", {
     expect_equal(findOnSystem(reg = reg), findJobs(reg = reg))
     expect_true(waitForJobs(sleep = 0.5, reg = reg))
   })
-  expect_data_table(findOnSystem(reg = reg), nrow = 0)
+  expect_data_table(findOnSystem(reg = reg), nrows = 0)
   expect_equal(findDone(reg = reg), findJobs(reg = reg))
 })
