@@ -2,15 +2,15 @@
 
 ## Authors
 
-- **Michel Lang**. Maintainer, author.
-  [](https://orcid.org/0000-0001-9754-0393)
+- **Michel Lang**. Author. [](https://orcid.org/0000-0001-9754-0393)
 
 - **Bernd Bischl**. Author.
 
 - **Dirk Surmann**. Contributor.
   [](https://orcid.org/0000-0003-0873-137X)
 
-- **Lukas Burk**. Contributor. [](https://orcid.org/0000-0001-7528-3795)
+- **Lukas Burk**. Author, maintainer.
+  [](https://orcid.org/0000-0001-7528-3795)
 
 ## Citation
 

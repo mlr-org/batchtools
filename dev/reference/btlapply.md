@@ -139,7 +139,7 @@ btlapply(1:3, function(x) x^2)
 #> 
 btmapply(function(x, y, z) x + y + z, x = 1:3, y = 1:3, more.args = list(z = 1), simplify = TRUE)
 #> No readable configuration file found
-#> Created registry in '/tmp/Rtmp9zpXTw/registry1f6e15a62f45' using cluster functions 'Interactive'
+#> Created registry in '/tmp/RtmpwWugMA/registry1e901c84bac8' using cluster functions 'Interactive'
 #> Adding 3 jobs ...
 #> Submitting 3 jobs in 3 chunks using cluster functions 'Interactive' ...
 #> [1] 3 5 7
