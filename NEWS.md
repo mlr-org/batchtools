@@ -19,6 +19,7 @@
 * `runOSCommand()` gains arguments `stdout` and `stderr`, passed to `system2()`.
   With `stderr = NA`, standard error is returned separately as element `stderr` instead of being merged into `output`.
   The defaults keep the previous behavior (#331, @HenrikBengtsson).
+* `makeClusterFunctionsSlurm()` gains argument `states` to set the Slurm job state codes used to list queued and running jobs, e.g. to drop `SI` for old Slurm versions that reject it (#300).
 
 ## More robust on clusters and network file systems
 
