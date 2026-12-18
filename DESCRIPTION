@@ -14,7 +14,7 @@ Description: As a successor of the packages 'BatchJobs' and
     'BatchExperiments', this package provides a parallel implementation of
     the Map function for high performance computing systems managed by
     schedulers 'IBM Spectrum LSF'
-    (<https://www.ibm.com/products/hpc-workload-management>), 'Univa Grid
+    (<https://www.ibm.com/products/spectrum-lsf>), 'Univa Grid
     Engine'/'Oracle Grid Engine'
     (<https://altair.com/hpc-cloud-applications/>), 'Slurm'
     (<https://slurm.schedmd.com/>), 'TORQUE/PBS'

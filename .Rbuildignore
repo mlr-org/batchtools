@@ -19,3 +19,5 @@ registry/
 ^\.claude$
 ^air\.toml$
 ^TODO\.md$
+^revdep$
+^cran-comments\.md$
