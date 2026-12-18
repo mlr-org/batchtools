@@ -268,7 +268,7 @@ submitJobs(ids, reg = tmp)
 waitForJobs(ids, reg = tmp)
 #> [1] FALSE
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-18 22:45:22:
+#> Status for 20 jobs at 2026-12-18 22:50:05:
 #>   Submitted    : 10 ( 50.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 10 ( 50.0%)
@@ -283,7 +283,7 @@ file.create(fn)
 submitJobs(findErrors(ids, reg = tmp), reg = tmp)
 #> Submitting 5 jobs in 5 chunks using cluster functions 'Interactive' ...
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-18 22:45:22:
+#> Status for 20 jobs at 2026-12-18 22:50:05:
 #>   Submitted    : 10 ( 50.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 10 ( 50.0%)
@@ -297,7 +297,7 @@ ids = findNotSubmitted(reg = tmp)
 submitJobs(ids, reg = tmp)
 #> Submitting 10 jobs in 10 chunks using cluster functions 'Interactive' ...
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-18 22:45:23:
+#> Status for 20 jobs at 2026-12-18 22:50:05:
 #>   Submitted    : 20 (100.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 20 (100.0%)
@@ -407,7 +407,7 @@ print(unwrap(info))
 #>     <int>    <num> <num> <num>
 #> 1:      1 165.0144 1e+04    10
 #> 2:      2 165.0152 1e+04    50
-#> 3:      3 165.0150 1e+05    10
+#> 3:      3 165.0151 1e+05    10
 #> 4:      4 165.0154 1e+05    50
 
 # Combine job info with results -> each job is aggregated using mean()
@@ -417,7 +417,7 @@ unwrap(ijoin(info, reduceResultsDataTable(fun = function(res) list(res = mean(re
 #>     <int>    <num> <num> <num>     <num>
 #> 1:      1 165.0144 1e+04    10 0.5005778
 #> 2:      2 165.0152 1e+04    50 0.4992527
-#> 3:      3 165.0150 1e+05    10 0.5000026
+#> 3:      3 165.0151 1e+05    10 0.5000026
 #> 4:      4 165.0154 1e+05    50 0.4999301
 
 ### Example 3: Multicore execution on the slave
