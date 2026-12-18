@@ -23,7 +23,7 @@ For a synchronous Map-like execution, see btmapply."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,7 +55,7 @@ For a synchronous Map-like execution, see btmapply."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Map Operation for Batch Systems</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/v0.9.18/R/batchMap.R" class="external-link"><code>R/batchMap.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/main/R/batchMap.R" class="external-link"><code>R/batchMap.R</code></a></small>
       <div class="d-none name"><code>batchMap.Rd</code></div>
     </div>
 
@@ -94,7 +94,7 @@ on the slave.</p></dd>
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>[ANY]<br>
 Arguments to vectorize over (list or vector).
-Shorter vectors will be recycled (possibly with a warning any length is not a multiple of the longest length).
+Shorter vectors will be recycled (possibly with a warning if any length is not a multiple of the longest length).
 Mutually exclusive with <code>args</code>.
 Note that although it is possible to iterate over large objects (e.g., lists of data frames or matrices), this usually
 hurts the overall performance and thus is discouraged.</p></dd>
@@ -103,7 +103,7 @@ hurts the overall performance and thus is discouraged.</p></dd>
 <dt id="arg-args">args<a class="anchor" aria-label="anchor" href="#arg-args"></a></dt>
 <dd><p>[<code>list</code> | <code>data.frame</code>]<br>
 Arguments to vectorize over as (named) list or data frame.
-Shorter vectors will be recycled (possibly with a warning any length is not a multiple of the longest length).
+Shorter vectors will be recycled (possibly with a warning if any length is not a multiple of the longest length).
 Mutually exclusive with <code>...</code>.</p></dd>
 
 
@@ -201,7 +201,7 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michel Lang, Bernd Bischl.</p>
+  <p>Developed by Michel Lang, Bernd Bischl, Lukas Burk.</p>
 </div>
 
 <div class="pkgdown-footer-right">

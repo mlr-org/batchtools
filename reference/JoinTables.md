@@ -2,7 +2,7 @@
 
 These helper functions perform join operations on data tables. Most of
 them are basically one-liners. See
-<https://rpubs.com/ronasta/join_data_tables> for a overview of join
+<https://rpubs.com/ronasta/join_data_tables> for an overview of join
 operations in data table or alternatively dplyr's vignette on two table
 verbs.
 
@@ -46,14 +46,14 @@ ujoin(x, y, all.y = FALSE, by = NULL)
   1.  If `x` is keyed, the existing key will be used if `y` has the same
       column(s).
 
-  2.  If `x` is not keyed, the intersect of common columns names is used
+  2.  If `x` is not keyed, the intersect of common column names is used
       if not empty.
 
   3.  Raise an exception.
 
   You may pass a named character vector to merge on columns with
   different names in `x` and `y`: `by = c("x.id" = "y.id")` will match
-  `x`'s “x.id” column with `y`\\s “y.id” column.
+  `x`'s “x.id” column with `y`'s “y.id” column.
 
 - all.y:
 

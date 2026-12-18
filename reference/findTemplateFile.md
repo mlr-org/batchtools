@@ -1,6 +1,6 @@
 # Find a batchtools Template File
 
-This functions returns the path to a template file on the file system.
+This function returns the path to a template file on the file system.
 
 ## Usage
 
@@ -28,10 +28,24 @@ findTemplateFile(template)
 
   4.  “.batchtools.\[template\].tmpl” in the home directory.
 
-  5.  “\[template\].tmpl” in the package installation directory in the
+  5.  “\[template\].tmpl” in the site config directory (see
+      [`site_config_dir`](https://rappdirs.r-lib.org/reference/site_data_dir.html)).
+
+  6.  “\[template\].tmpl” in the package installation directory in the
       subfolder “templates”.
+
+  The template is plain text (usually a shell script) which is processed
+  with [`brew`](https://rdrr.io/pkg/brew/man/brew.html) for each job and
+  then passed to the scheduler. batchtools does not interpret scheduler
+  directives such as “#SBATCH” itself. All fields of the
+  [`JobCollection`](https://batchtools.mlr-org.com/reference/JobCollection.md)
+  are available as variables, including the named list `resources`
+  passed to
+  [`submitJobs`](https://batchtools.mlr-org.com/reference/submitJobs.md).
+  Use `resources` to pass arbitrary values into the template, e.g. the
+  name of a conda environment. See the section on template files in
+  [`vignette("batchtools")`](https://batchtools.mlr-org.com/articles/batchtools.md).
 
 ## Value
 
-\[`character`\] Path to the file or `NA` if no template template file
-was found.
+\[`character`\] Path to the file or `NA` if no template file was found.

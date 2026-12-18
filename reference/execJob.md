@@ -1,4 +1,4 @@
-# Execute a Single Jobs
+# Execute a Single Job
 
 Executes a single job (as created by
 [`makeJob`](https://batchtools.mlr-org.com/reference/JobExperiment.md))

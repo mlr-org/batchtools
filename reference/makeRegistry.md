@@ -4,10 +4,10 @@
 functions in `batchtools`. All communication transactions are processed
 via the file system: All information required to run a job is stored as
 [`JobCollection`](https://batchtools.mlr-org.com/reference/JobCollection.md)
-in a file in the a subdirectory of the `file.dir` directory. Each jobs
-stores its results as well as computational status information (start
-time, end time, error message, ...) also on the file system which is
-regular merged parsed by the master using
+in a file in a subdirectory of the `file.dir` directory. Each job stores
+its results as well as computational status information (start time, end
+time, error message, ...) also on the file system, which is regularly
+parsed and merged by the main R session using
 [`syncRegistry`](https://batchtools.mlr-org.com/reference/syncRegistry.md).
 After integrating the new information into the Registry, the Registry is
 serialized to the file system via
@@ -67,6 +67,13 @@ makeRegistry(
   you want to use another directory, e.g. a directory which is shared
   between nodes, you can set it in your configuration file by setting
   the variable `temp.dir`.
+
+  When jobs run on other machines (e.g., with Slurm, SGE, LSF or
+  TORQUE), the `file.dir` must be on a file system shared with the
+  compute nodes, e.g. in your home directory on most clusters. The
+  default [`tempdir()`](https://rdrr.io/r/base/tempfile.html) is usually
+  local to the submitting machine, so the jobs cannot access the
+  registry and are reported as expired.
 
 - work.dir:
 

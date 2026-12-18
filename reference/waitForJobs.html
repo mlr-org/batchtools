@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,7 +45,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Wait for Termination of Jobs</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/v0.9.18/R/waitForJobs.R" class="external-link"><code>R/waitForJobs.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/main/R/waitForJobs.R" class="external-link"><code>R/waitForJobs.R</code></a></small>
       <div class="d-none name"><code>waitForJobs.Rd</code></div>
     </div>
 
@@ -100,8 +100,8 @@ a timeout, set this to <code>Inf</code>. Default is <code>604800</code> (one wee
 <dt id="arg-expire-after">expire.after<a class="anchor" aria-label="anchor" href="#arg-expire-after"></a></dt>
 <dd><p>[<code>integer(1)</code>]<br>
 Jobs count as “expired” if they are not found on the system but have not communicated back
-their results (or error message). This frequently happens on managed system if the scheduler kills
-a job because the job has hit the walltime or request more memory than reserved.
+their results (or error message). This frequently happens on managed systems if the scheduler kills
+a job because the job has hit the walltime or requested more memory than reserved.
 On the other hand, network file systems often require several seconds for new files to be found,
 which can lead to false positives in the detection heuristic.
 <code>waitForJobs</code> treats such jobs as expired after they have not been detected on the system
@@ -139,7 +139,7 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michel Lang, Bernd Bischl.</p>
+  <p>Developed by Michel Lang, Bernd Bischl, Lukas Burk.</p>
 </div>
 
 <div class="pkgdown-footer-right">

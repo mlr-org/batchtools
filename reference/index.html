@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,7 +106,7 @@
           <code><a href="saveRegistry.html">saveRegistry()</a></code>
 
         </dt>
-        <dd>Store the Registy to the File System</dd>
+        <dd>Store the Registry to the File System</dd>
 
         <dt>
 
@@ -402,7 +402,118 @@
         </dt>
         <dd>JobCollection Constructor</dd>
       </dl></div><div class="section level2">
-      <h2 id="cluster-functions">Cluster Functions<a class="anchor" aria-label="anchor" href="#cluster-functions"></a></h2>
+      <h2 id="cluster-functions-in-the-r-session">Cluster functions: in the R session<a class="anchor" aria-label="anchor" href="#cluster-functions-in-the-r-session"></a></h2>
+
+      <div class="section-desc"><p>Jobs run in the R session that submits them or in its child processes. Keep the session open until all jobs have finished.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="makeClusterFunctionsInteractive.html">makeClusterFunctionsInteractive()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions for Sequential Execution in the Running R Session</dd>
+
+        <dt>
+
+          <code><a href="makeClusterFunctionsMulticore.html">makeClusterFunctionsMulticore()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions for Parallel Multicore Execution</dd>
+
+        <dt>
+
+          <code><a href="makeClusterFunctionsSocket.html">makeClusterFunctionsSocket()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions for Parallel Socket Execution</dd>
+      </dl></div><div class="section level2">
+      <h2 id="cluster-functions-background-processes">Cluster functions: background processes<a class="anchor" aria-label="anchor" href="#cluster-functions-background-processes"></a></h2>
+
+      <div class="section-desc"><p>Jobs run as background processes without a queue. <code><a href="../reference/submitJobs.html">submitJobs()</a></code> returns after the last job has started, then the session can be closed.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="makeClusterFunctionsSSH.html">makeClusterFunctionsSSH()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions for Remote SSH Execution</dd>
+
+        <dt>
+
+          <code><a href="Worker.html">Worker</a></code>
+
+        </dt>
+        <dd>Create a Linux-Worker</dd>
+
+        <dt>
+
+          <code><a href="makeClusterFunctionsDocker.html">makeClusterFunctionsDocker()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions for Docker</dd>
+      </dl></div><div class="section level2">
+      <h2 id="cluster-functions-schedulers">Cluster functions: schedulers<a class="anchor" aria-label="anchor" href="#cluster-functions-schedulers"></a></h2>
+
+      <div class="section-desc"><p>Jobs go to the queue of a scheduler. The session can be closed as soon as <code><a href="../reference/submitJobs.html">submitJobs()</a></code> has returned.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions for Slurm Systems</dd>
+
+        <dt>
+
+          <code><a href="makeClusterFunctionsSGE.html">makeClusterFunctionsSGE()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions for SGE Systems</dd>
+
+        <dt>
+
+          <code><a href="makeClusterFunctionsLSF.html">makeClusterFunctionsLSF()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions for LSF Systems</dd>
+
+        <dt>
+
+          <code><a href="makeClusterFunctionsOpenLava.html">makeClusterFunctionsOpenLava()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions for OpenLava</dd>
+
+        <dt>
+
+          <code><a href="makeClusterFunctionsTORQUE.html">makeClusterFunctionsTORQUE()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions for OpenPBS/TORQUE Systems</dd>
+
+        <dt>
+
+          <code><a href="makeClusterFunctionsHyperQueue.html">makeClusterFunctionsHyperQueue()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions for HyperQueue</dd>
+      </dl></div><div class="section level2">
+      <h2 id="writing-your-own-cluster-functions">Writing your own cluster functions<a class="anchor" aria-label="anchor" href="#writing-your-own-cluster-functions"></a></h2>
 
 
 
@@ -412,6 +523,13 @@
 
 
       <dl><dt>
+
+          <code><a href="makeClusterFunctions.html">makeClusterFunctions()</a></code>
+
+        </dt>
+        <dd>ClusterFunctions Constructor</dd>
+
+        <dt>
 
           <code><a href="cfKillJob.html">cfKillJob()</a></code>
 
@@ -441,83 +559,6 @@
 
         <dt>
 
-          <code><a href="makeClusterFunctions.html">makeClusterFunctions()</a></code>
-
-        </dt>
-        <dd>ClusterFunctions Constructor</dd>
-
-        <dt>
-
-          <code><a href="makeClusterFunctionsDocker.html">makeClusterFunctionsDocker()</a></code>
-
-        </dt>
-        <dd>ClusterFunctions for Docker</dd>
-
-        <dt>
-
-          <code><a href="makeClusterFunctionsInteractive.html">makeClusterFunctionsInteractive()</a></code>
-
-        </dt>
-        <dd>ClusterFunctions for Sequential Execution in the Running R Session</dd>
-
-        <dt>
-
-          <code><a href="makeClusterFunctionsLSF.html">makeClusterFunctionsLSF()</a></code>
-
-        </dt>
-        <dd>ClusterFunctions for LSF Systems</dd>
-
-        <dt>
-
-          <code><a href="makeClusterFunctionsMulticore.html">makeClusterFunctionsMulticore()</a></code>
-
-        </dt>
-        <dd>ClusterFunctions for Parallel Multicore Execution</dd>
-
-        <dt>
-
-          <code><a href="makeClusterFunctionsOpenLava.html">makeClusterFunctionsOpenLava()</a></code>
-
-        </dt>
-        <dd>ClusterFunctions for OpenLava</dd>
-
-        <dt>
-
-          <code><a href="makeClusterFunctionsSGE.html">makeClusterFunctionsSGE()</a></code>
-
-        </dt>
-        <dd>ClusterFunctions for SGE Systems</dd>
-
-        <dt>
-
-          <code><a href="makeClusterFunctionsSSH.html">makeClusterFunctionsSSH()</a></code>
-
-        </dt>
-        <dd>ClusterFunctions for Remote SSH Execution</dd>
-
-        <dt>
-
-          <code><a href="makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm()</a></code>
-
-        </dt>
-        <dd>ClusterFunctions for Slurm Systems</dd>
-
-        <dt>
-
-          <code><a href="makeClusterFunctionsSocket.html">makeClusterFunctionsSocket()</a></code>
-
-        </dt>
-        <dd>ClusterFunctions for Parallel Socket Execution</dd>
-
-        <dt>
-
-          <code><a href="makeClusterFunctionsTORQUE.html">makeClusterFunctionsTORQUE()</a></code>
-
-        </dt>
-        <dd>ClusterFunctions for OpenPBS/TORQUE Systems</dd>
-
-        <dt>
-
           <code><a href="makeSubmitJobResult.html">makeSubmitJobResult()</a></code>
 
         </dt>
@@ -532,10 +573,10 @@
 
         <dt>
 
-          <code><a href="Worker.html">Worker</a></code>
+          <code><a href="runOSCommand.html">runOSCommand()</a></code>
 
         </dt>
-        <dd>Create a Linux-Worker</dd>
+        <dd>Run OS Commands on Local or Remote Machines</dd>
       </dl></div><div class="section level2">
       <h2 id="miscellaneous">Miscellaneous<a class="anchor" aria-label="anchor" href="#miscellaneous"></a></h2>
 
@@ -569,17 +610,10 @@
 
         <dt>
 
-          <code><a href="runOSCommand.html">runOSCommand()</a></code>
-
-        </dt>
-        <dd>Run OS Commands on Local or Remote Machines</dd>
-
-        <dt>
-
           <code><a href="execJob.html">execJob()</a></code>
 
         </dt>
-        <dd>Execute a Single Jobs</dd>
+        <dd>Execute a Single Job</dd>
 
         <dt>
 
@@ -600,7 +634,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michel Lang, Bernd Bischl.</p>
+  <p>Developed by Michel Lang, Bernd Bischl, Lukas Burk.</p>
 </div>
 
 <div class="pkgdown-footer-right">

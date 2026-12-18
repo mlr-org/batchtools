@@ -5,7 +5,7 @@
 which is suitable for the definition of large scale computer
 experiments.
 
-Each experiments consists of a
+Each experiment consists of a
 [`Problem`](https://batchtools.mlr-org.com/reference/addProblem.md) and
 an
 [`Algorithm`](https://batchtools.mlr-org.com/reference/addAlgorithm.md).
@@ -48,6 +48,13 @@ makeExperimentRegistry(
   you want to use another directory, e.g. a directory which is shared
   between nodes, you can set it in your configuration file by setting
   the variable `temp.dir`.
+
+  When jobs run on other machines (e.g., with Slurm, SGE, LSF or
+  TORQUE), the `file.dir` must be on a file system shared with the
+  compute nodes, e.g. in your home directory on most clusters. The
+  default [`tempdir()`](https://rdrr.io/r/base/tempfile.html) is usually
+  local to the submitting machine, so the jobs cannot access the
+  registry and are reported as expired.
 
 - work.dir:
 
@@ -157,7 +164,7 @@ tmp = makeExperimentRegistry(file.dir = NA, make.default = FALSE)
 #> No readable configuration file found
 #> Created registry in '/tmp/batchtools-example/reg' using cluster functions 'Interactive'
 
-# Definde one problem, two algorithms and add them with some parameters:
+# Define one problem, two algorithms and add them with some parameters:
 addProblem(reg = tmp, "p1",
   fun = function(job, data, n, mean, sd, ...) rnorm(n, mean = mean, sd = sd))
 #> Adding problem 'p1'

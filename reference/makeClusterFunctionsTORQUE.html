@@ -6,7 +6,7 @@
     }
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="ClusterFunctions for OpenPBS/TORQUE Systems — makeClusterFunctionsTORQUE"><meta name="description" content="Cluster functions for TORQUE/PBS (https://adaptivecomputing.com/cherry-services/torque-resource-manager/).
-Job files are created based on the brew template template.file. This file is processed
+Job files are created based on the brew template template. This file is processed
 with brew and then submitted to the queue using the qsub command. Jobs are killed using
 the qdel command and the list of running jobs is retrieved using qselect. The user
 must have the appropriate privileges to submit, delete and list jobs on the cluster (this is
@@ -15,7 +15,7 @@ The template file can access all resources passed to submitJobs
 as well as all variables stored in the JobCollection.
 It is the template file's job to choose a queue for the job and handle the desired resource
 allocations."><meta property="og:description" content="Cluster functions for TORQUE/PBS (https://adaptivecomputing.com/cherry-services/torque-resource-manager/).
-Job files are created based on the brew template template.file. This file is processed
+Job files are created based on the brew template template. This file is processed
 with brew and then submitted to the queue using the qsub command. Jobs are killed using
 the qdel command and the list of running jobs is retrieved using qselect. The user
 must have the appropriate privileges to submit, delete and list jobs on the cluster (this is
@@ -31,7 +31,7 @@ allocations."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,13 +63,13 @@ allocations."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>ClusterFunctions for OpenPBS/TORQUE Systems</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/v0.9.18/R/clusterFunctionsTORQUE.R" class="external-link"><code>R/clusterFunctionsTORQUE.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsTORQUE.R" class="external-link"><code>R/clusterFunctionsTORQUE.R</code></a></small>
       <div class="d-none name"><code>makeClusterFunctionsTORQUE.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
     <p>Cluster functions for TORQUE/PBS (<a href="https://adaptivecomputing.com/cherry-services/torque-resource-manager/" class="external-link">https://adaptivecomputing.com/cherry-services/torque-resource-manager/</a>).</p>
-<p>Job files are created based on the brew template <code>template.file</code>. This file is processed
+<p>Job files are created based on the brew template <code>template</code>. This file is processed
 with brew and then submitted to the queue using the <code>qsub</code> command. Jobs are killed using
 the <code>qdel</code> command and the list of running jobs is retrieved using <code>qselect</code>. The user
 must have the appropriate privileges to submit, delete and list jobs on the cluster (this is
@@ -99,8 +99,13 @@ Either a path to a <span class="pkg">brew</span> template file (with extension �
 <li><p>“batchtools.[template].tmpl” in the current working directory.</p></li>
 <li><p>“[template].tmpl” in the user config directory (see <code><a href="https://rappdirs.r-lib.org/reference/user_data_dir.html" class="external-link">user_config_dir</a></code>); on linux this is usually “~/.config/batchtools/[template].tmpl”.</p></li>
 <li><p>“.batchtools.[template].tmpl” in the home directory.</p></li>
+<li><p>“[template].tmpl” in the site config directory (see <code><a href="https://rappdirs.r-lib.org/reference/site_data_dir.html" class="external-link">site_config_dir</a></code>).</p></li>
 <li><p>“[template].tmpl” in the package installation directory in the subfolder “templates”.</p></li>
-</ol></dd>
+</ol><p>The template is plain text (usually a shell script) which is processed with <code><a href="https://rdrr.io/pkg/brew/man/brew.html" class="external-link">brew</a></code> for each job and then passed to the scheduler.
+batchtools does not interpret scheduler directives such as “#SBATCH” itself.
+All fields of the <code><a href="JobCollection.html">JobCollection</a></code> are available as variables, including the named list <code>resources</code> passed to <code><a href="submitJobs.html">submitJobs</a></code>.
+Use <code>resources</code> to pass arbitrary values into the template, e.g. the name of a conda environment.
+See the section on template files in <code><a href="../articles/batchtools.html">vignette("batchtools")</a></code>.</p></dd>
 
 
 <dt id="arg-scheduler-latency">scheduler.latency<a class="anchor" aria-label="anchor" href="#arg-scheduler-latency"></a></dt>
@@ -122,10 +127,19 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
     <p>[<code><a href="makeClusterFunctions.html">ClusterFunctions</a></code>].</p>
     </div>
     <div class="section level2">
+    <h2 id="lifetime-of-jobs">Lifetime of jobs<a class="anchor" aria-label="anchor" href="#lifetime-of-jobs"></a></h2>
+
+
+<p><code><a href="submitJobs.html">submitJobs</a></code> hands the jobs to the queue of the scheduler, which starts them when resources are free.
+Once <code><a href="submitJobs.html">submitJobs</a></code> has returned, the R session can be closed and the jobs keep running.
+Check on them later from a new session with <code><a href="loadRegistry.html">loadRegistry</a></code>.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other ClusterFunctions:
 <code><a href="makeClusterFunctions.html">makeClusterFunctions()</a></code>,
 <code><a href="makeClusterFunctionsDocker.html">makeClusterFunctionsDocker()</a></code>,
+<code><a href="makeClusterFunctionsHyperQueue.html">makeClusterFunctionsHyperQueue()</a></code>,
 <code><a href="makeClusterFunctionsInteractive.html">makeClusterFunctionsInteractive()</a></code>,
 <code><a href="makeClusterFunctionsLSF.html">makeClusterFunctionsLSF()</a></code>,
 <code><a href="makeClusterFunctionsMulticore.html">makeClusterFunctionsMulticore()</a></code>,
@@ -141,7 +155,7 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michel Lang, Bernd Bischl.</p>
+  <p>Developed by Michel Lang, Bernd Bischl, Lukas Burk.</p>
 </div>
 
 <div class="pkgdown-footer-right">

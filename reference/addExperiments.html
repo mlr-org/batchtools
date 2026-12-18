@@ -21,7 +21,7 @@ addExperiments creates experiments for all parameters for the combinations (p1, 
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,7 +53,7 @@ addExperiments creates experiments for all parameters for the combinations (p1, 
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Add Experiments to the Registry</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/v0.9.18/R/addExperiments.R" class="external-link"><code>R/addExperiments.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/main/R/addExperiments.R" class="external-link"><code>R/addExperiments.R</code></a></small>
       <div class="d-none name"><code>addExperiments.Rd</code></div>
     </div>
 
@@ -103,14 +103,14 @@ the correct length).</p></dd>
 <dt id="arg-combine">combine<a class="anchor" aria-label="anchor" href="#arg-combine"></a></dt>
 <dd><p>[<code>character(1)</code>]<br>
 How to combine the rows of a single problem design with the rows of a single algorithm design?
-Default is “crossprod” which combines each row of the problem design which each row of the algorithm design
+Default is “crossprod” which combines each row of the problem design with each row of the algorithm design
 in a cross-product fashion. Set to “bind” to just <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></code> the tables of
 problem and algorithm designs where the shorter table is repeated if necessary.</p></dd>
 
 
 <dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
 <dd><p>[<code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>]<br>
-Registry. If not explicitly passed, uses the last created registry.</p></dd>
+Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry</a></code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -258,7 +258,7 @@ Therefore, this function will warn about factor variables if the following condi
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michel Lang, Bernd Bischl.</p>
+  <p>Developed by Michel Lang, Bernd Bischl, Lukas Burk.</p>
 </div>
 
 <div class="pkgdown-footer-right">

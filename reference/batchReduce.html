@@ -23,7 +23,7 @@ loadResult."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,7 +55,7 @@ loadResult."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Reduce Operation for Batch Systems</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/v0.9.18/R/batchReduce.R" class="external-link"><code>R/batchReduce.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/main/R/batchReduce.R" class="external-link"><code>R/batchReduce.R</code></a></small>
       <div class="d-none name"><code>batchReduce.Rd</code></div>
     </div>
 
@@ -132,7 +132,7 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-in"><span><span class="va">xs</span> <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">100</span></span></span>
 <span class="r-in"><span><span class="va">f</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">aggr</span>, <span class="va">x</span><span class="op">)</span> <span class="va">aggr</span> <span class="op">+</span> <span class="va">x</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># sum 20 numbers on each slave process, i.e. 5 jobs</span></span></span>
+<span class="r-in"><span><span class="co"># sum 5 numbers in each job, i.e. 20 jobs</span></span></span>
 <span class="r-in"><span><span class="va">chunks</span> <span class="op">=</span> <span class="fu"><a href="chunk.html">chunk</a></span><span class="op">(</span><span class="va">xs</span>, chunk.size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">batchReduce</span><span class="op">(</span>fun <span class="op">=</span> <span class="va">f</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">100</span>, init <span class="op">=</span> <span class="fl">0</span>, chunks <span class="op">=</span> <span class="va">chunks</span>, reg <span class="op">=</span> <span class="va">tmp</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding 20 jobs ...</span>
@@ -151,7 +151,7 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michel Lang, Bernd Bischl.</p>
+  <p>Developed by Michel Lang, Bernd Bischl, Lukas Burk.</p>
 </div>
 
 <div class="pkgdown-footer-right">

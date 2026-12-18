@@ -16,7 +16,7 @@ will be used. After all jobs are terminated (see
 the results are collected and returned as a list.
 
 Note that these functions are only suitable for short and fail-safe
-operations on batch system. If some jobs fail, you have to retrieve
+operations on batch systems. If some jobs fail, you have to retrieve
 partial results from the registry directory yourself.
 
 ## Usage
@@ -136,7 +136,7 @@ btlapply(1:3, function(x) x^2)
 #> 
 btmapply(function(x, y, z) x + y + z, x = 1:3, y = 1:3, more.args = list(z = 1), simplify = TRUE)
 #> No readable configuration file found
-#> Created registry in '/tmp/RtmpI7Tfz1/registry1e3d422527f5' using cluster functions 'Interactive'
+#> Created registry in '/tmp/RtmpJKZpbj/registry1c2c734dd923' using cluster functions 'Interactive'
 #> Adding 3 jobs ...
 #> Submitting 3 jobs in 3 chunks using cluster functions 'Interactive' ...
 #> [1] 3 5 7

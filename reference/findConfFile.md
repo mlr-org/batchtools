@@ -1,6 +1,6 @@
 # Find a batchtools Configuration File
 
-This functions returns the path to the first configuration file found in
+This function returns the path to the first configuration file found in
 the following locations:
 
 1.  File “batchtools.conf.R” in the path specified by the environment

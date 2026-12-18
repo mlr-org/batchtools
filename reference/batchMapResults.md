@@ -1,8 +1,8 @@
 # Map Over Results to Create New Jobs
 
 This function allows you to create new computational jobs (just like
-[`batchMap`](https://batchtools.mlr-org.com/reference/batchMap.md) based
-on the results of a
+[`batchMap`](https://batchtools.mlr-org.com/reference/batchMap.md))
+based on the results of a
 [`Registry`](https://batchtools.mlr-org.com/reference/makeRegistry.md).
 
 ## Usage
@@ -114,7 +114,7 @@ print(results)
 #> 4:      4     7     7
 #> 5:      5     8     8
 
-# Parameter '.id' points to job.id in 'source'. Use a inner join to combine:
+# Parameter '.id' points to job.id in 'source'. Use an inner join to combine:
 ijoin(results, unwrap(reduceResultsDataTable(reg = tmp)), by = c(".id" = "job.id"))
 #> Key: <.id>
 #>    job.id   .id  sqrt square

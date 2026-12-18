@@ -30,7 +30,7 @@ cfBrewTemplate(reg, text, jc)
 
 - jc:
 
-  \[[`JobCollection`](https://batchtools.mlr-org.com/reference/JobCollection.md)`)`\]  
+  \[[`JobCollection`](https://batchtools.mlr-org.com/reference/JobCollection.md)\]  
   Will be used as environment to brew the template file in. See
   [`JobCollection`](https://batchtools.mlr-org.com/reference/JobCollection.md)
   for a list of all available variables.

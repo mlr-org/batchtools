@@ -16,12 +16,12 @@ and &amp;#8220;OPENBLAS_NUM_THREADS&amp;#8221;.
 To reliably identify jobs in the swarm, jobs are labeled with &amp;#8220;batchtools=[job.hash]&amp;#8221; and named
 using the current login name (label &amp;#8220;user&amp;#8221;) and the job hash (label &amp;#8220;batchtools&amp;#8221;).
 listJobsRunning uses docker [docker.args] ps --format={{.ID}} to filter for running jobs.
-killJobs uses docker [docker.args] kill [batch.id] to filter for running jobs.
+killJob uses docker [docker.args] kill [batch.id] to kill jobs.
 These cluster functions use a Hook to remove finished jobs before a new submit and every time the Registry
 is synchronized (using syncRegistry).
 This is currently required because docker does not remove terminated containers automatically.
 Use docker ps -a --filter 'label=batchtools' --filter 'status=exited' to identify and remove terminated
-containers manually (or usa a cron job)."><meta property="og:description" content="Cluster functions for Docker/Docker Swarm (https://docs.docker.com/engine/swarm/).
+containers manually (or use a cron job)."><meta property="og:description" content="Cluster functions for Docker/Docker Swarm (https://docs.docker.com/engine/swarm/).
 The submitJob function executes
 docker [docker.args] run --detach=true [image.args] [resources] [image] [cmd].
 Arguments docker.args, image.args and image can be set on construction.
@@ -32,12 +32,12 @@ and &amp;#8220;OPENBLAS_NUM_THREADS&amp;#8221;.
 To reliably identify jobs in the swarm, jobs are labeled with &amp;#8220;batchtools=[job.hash]&amp;#8221; and named
 using the current login name (label &amp;#8220;user&amp;#8221;) and the job hash (label &amp;#8220;batchtools&amp;#8221;).
 listJobsRunning uses docker [docker.args] ps --format={{.ID}} to filter for running jobs.
-killJobs uses docker [docker.args] kill [batch.id] to filter for running jobs.
+killJob uses docker [docker.args] kill [batch.id] to kill jobs.
 These cluster functions use a Hook to remove finished jobs before a new submit and every time the Registry
 is synchronized (using syncRegistry).
 This is currently required because docker does not remove terminated containers automatically.
 Use docker ps -a --filter 'label=batchtools' --filter 'status=exited' to identify and remove terminated
-containers manually (or usa a cron job)."></head><body>
+containers manually (or use a cron job)."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -45,7 +45,7 @@ containers manually (or usa a cron job)."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.18</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,7 +77,7 @@ containers manually (or usa a cron job)."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>ClusterFunctions for Docker</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/v0.9.18/R/clusterFunctionsDocker.R" class="external-link"><code>R/clusterFunctionsDocker.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsDocker.R" class="external-link"><code>R/clusterFunctionsDocker.R</code></a></small>
       <div class="d-none name"><code>makeClusterFunctionsDocker.Rd</code></div>
     </div>
 
@@ -93,12 +93,12 @@ and “OPENBLAS_NUM_THREADS”.
 To reliably identify jobs in the swarm, jobs are labeled with “batchtools=[job.hash]” and named
 using the current login name (label “user”) and the job hash (label “batchtools”).</p>
 <p><code>listJobsRunning</code> uses <code>docker [docker.args] ps --format={{.ID}}</code> to filter for running jobs.</p>
-<p><code>killJobs</code> uses <code>docker [docker.args] kill [batch.id]</code> to filter for running jobs.</p>
+<p><code>killJob</code> uses <code>docker [docker.args] kill [batch.id]</code> to kill jobs.</p>
 <p>These cluster functions use a <a href="runHook.html">Hook</a> to remove finished jobs before a new submit and every time the <a href="makeRegistry.html">Registry</a>
 is synchronized (using <code><a href="syncRegistry.html">syncRegistry</a></code>).
 This is currently required because docker does not remove terminated containers automatically.
 Use <code>docker ps -a --filter 'label=batchtools' --filter 'status=exited'</code> to identify and remove terminated
-containers manually (or usa a cron job).</p>
+containers manually (or use a cron job).</p>
     </div>
 
     <div class="section level2">
@@ -150,9 +150,19 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
     <p>[<code><a href="makeClusterFunctions.html">ClusterFunctions</a></code>].</p>
     </div>
     <div class="section level2">
+    <h2 id="lifetime-of-jobs">Lifetime of jobs<a class="anchor" aria-label="anchor" href="#lifetime-of-jobs"></a></h2>
+
+
+<p>This backend starts jobs as background processes that do not depend on the R session that calls <code><a href="submitJobs.html">submitJobs</a></code>.
+There is no queue outside of R, so <code><a href="submitJobs.html">submitJobs</a></code> only returns after the last job has been started.
+After that, the R session can be closed and the jobs keep running.
+Check on them later from a new session with <code><a href="loadRegistry.html">loadRegistry</a></code>.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other ClusterFunctions:
 <code><a href="makeClusterFunctions.html">makeClusterFunctions()</a></code>,
+<code><a href="makeClusterFunctionsHyperQueue.html">makeClusterFunctionsHyperQueue()</a></code>,
 <code><a href="makeClusterFunctionsInteractive.html">makeClusterFunctionsInteractive()</a></code>,
 <code><a href="makeClusterFunctionsLSF.html">makeClusterFunctionsLSF()</a></code>,
 <code><a href="makeClusterFunctionsMulticore.html">makeClusterFunctionsMulticore()</a></code>,
@@ -169,7 +179,7 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michel Lang, Bernd Bischl.</p>
+  <p>Developed by Michel Lang, Bernd Bischl, Lukas Burk.</p>
 </div>
 
 <div class="pkgdown-footer-right">

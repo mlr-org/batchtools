@@ -4,7 +4,7 @@ Some functions (e.g.,
 [`getJobPars`](https://batchtools.mlr-org.com/reference/getJobTable.md),
 [`getJobResources`](https://batchtools.mlr-org.com/reference/getJobTable.md)
 or
-[`reduceResultsDataTable`](https://batchtools.mlr-org.com/reference/reduceResultsList.md)
+[`reduceResultsDataTable`](https://batchtools.mlr-org.com/reference/reduceResultsList.md))
 return a `data.table` with columns of type `list`. These columns can be
 unnested/unwrapped with this function. The contents of these columns
 will be transformed to a `data.table` and

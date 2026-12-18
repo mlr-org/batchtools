@@ -53,8 +53,8 @@ waitForJobs(
   \[`integer(1)`\]  
   Jobs count as “expired” if they are not found on the system but have
   not communicated back their results (or error message). This
-  frequently happens on managed system if the scheduler kills a job
-  because the job has hit the walltime or request more memory than
+  frequently happens on managed systems if the scheduler kills a job
+  because the job has hit the walltime or requested more memory than
   reserved. On the other hand, network file systems often require
   several seconds for new files to be found, which can lead to false
   positives in the detection heuristic. `waitForJobs` treats such jobs
