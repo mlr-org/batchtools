@@ -22,14 +22,26 @@
 #' @param array.jobs [\code{logical(1)}]\cr
 #'  If array jobs are disabled on the computing site, set to \code{FALSE}.
 #' @template nodename
+#' @param states [\code{list}]\cr
+#'  Named list with the entries \dQuote{running} and \dQuote{queued} holding the Slurm job state codes
+#'  that are passed to \code{squeue --states} when listing jobs.
+#'  The defaults are \code{"R,S,CG,RS,SI,SO,ST"} for running and \code{"PD,CF,RF,RH,RQ,SE"} for queued jobs.
+#'  Older Slurm versions may reject some codes (e.g. \dQuote{SI} on Slurm 16, #300), so a site can drop them
+#'  here, e.g. in the configuration file.
 #' @inheritParams makeClusterFunctions
 #' @return [\code{\link{ClusterFunctions}}].
 #' @family ClusterFunctions
 #' @template cf-scheduler
 #' @export
-makeClusterFunctionsSlurm = function(template = "slurm", array.jobs = TRUE, nodename = "localhost", scheduler.latency = 1, fs.latency = 65) { # nocov start
+makeClusterFunctionsSlurm = function(template = "slurm", array.jobs = TRUE, nodename = "localhost", scheduler.latency = 1, fs.latency = 65,
+  states = list(running = "R,S,CG,RS,SI,SO,ST", queued = "PD,CF,RF,RH,RQ,SE")) { # nocov start
   assertFlag(array.jobs)
   assertString(nodename)
+  assertList(states, types = "character", any.missing = FALSE, names = "unique")
+  assertSubset(names(states), c("running", "queued"))
+  for (nm in names(states))
+    assertString(states[[nm]], min.chars = 1L)
+  states = modifyList(list(running = "R,S,CG,RS,SI,SO,ST", queued = "PD,CF,RF,RH,RQ,SE"), states)
   template = findTemplateFile(template)
   if (testScalarNA(template))
     stopf("Argument 'template' (=\"%s\") must point to a readable template file", template)
@@ -101,12 +113,12 @@ makeClusterFunctionsSlurm = function(template = "slurm", array.jobs = TRUE, node
   
 
   listJobsQueued = function(reg) {
-    args = c(quote("--user=$USER"), "--states=PD,CF,RF,RH,RQ,SE")
+    args = c(quote("--user=$USER"), sprintf("--states=%s", states$queued))
     listJobs(reg, args)
   }
 
   listJobsRunning = function(reg) {
-    args = c(quote("--user=$USER"), "--states=R,S,CG,RS,SI,SO,ST")
+    args = c(quote("--user=$USER"), sprintf("--states=%s", states$running))
     listJobs(reg, args)
   }
 

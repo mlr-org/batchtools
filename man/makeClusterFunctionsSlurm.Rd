@@ -9,7 +9,8 @@ makeClusterFunctionsSlurm(
   array.jobs = TRUE,
   nodename = "localhost",
   scheduler.latency = 1,
-  fs.latency = 65
+  fs.latency = 65,
+  states = list(running = "R,S,CG,RS,SI,SO,ST", queued = "PD,CF,RF,RH,RQ,SE")
 )
 }
 \arguments{
@@ -49,6 +50,13 @@ Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
 Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.}
+
+\item{states}{[\code{list}]\cr
+Named list with the entries \dQuote{running} and \dQuote{queued} holding the Slurm job state codes
+that are passed to \code{squeue --states} when listing jobs.
+The defaults are \code{"R,S,CG,RS,SI,SO,ST"} for running and \code{"PD,CF,RF,RH,RQ,SE"} for queued jobs.
+Older Slurm versions may reject some codes (e.g. \dQuote{SI} on Slurm 16, #300), so a site can drop them
+here, e.g. in the configuration file.}
 }
 \value{
 [\code{\link{ClusterFunctions}}].
