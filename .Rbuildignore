@@ -15,6 +15,7 @@
 registry/
 ^\.lintr$
 ^schedulers$
+^\.git$
 ^\.claude$
 ^air\.toml$
 ^TODO\.md$
