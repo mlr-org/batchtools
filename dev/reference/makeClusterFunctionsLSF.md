@@ -1,7 +1,6 @@
 # ClusterFunctions for LSF Systems
 
-Cluster functions for LSF
-(<https://www.ibm.com/products/hpc-workload-management>).
+Cluster functions for LSF (<https://www.ibm.com/products/spectrum-lsf>).
 
 Job files are created based on the brew template `template`. This file
 is processed with brew and then submitted to the queue using the `bsub`
