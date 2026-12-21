@@ -2,15 +2,15 @@
 #'
 #' @description
 #' All files will be erased from the file system, including all results.
-#' If you wish to remove only intermediate files, use \code{\link{sweepRegistry}}.
+#' If you wish to remove only intermediate files, use [sweepRegistry()].
 #'
-#' @param wait [\code{numeric(1)}]\cr
+#' @param wait (`numeric(1)`)\cr
 #'   Seconds to wait before proceeding. This is a safety measure to not
 #'   accidentally remove your precious files. Set to 0 in
 #'   non-interactive scripts to disable this precaution.
 #' @template reg
 #'
-#' @return [\code{character(1)}]: Path of the deleted file directory.
+#' @return (`character(1)`): Path of the deleted file directory.
 #' @export
 #' @family Registry
 #' @examples

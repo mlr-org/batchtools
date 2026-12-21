@@ -2,17 +2,17 @@
 #'
 #' @description
 #' Cluster functions for Univa Grid Engine / Oracle Grid Engine /
-#' Sun Grid Engine (\url{https://altair.com/hpc-cloud-applications/}).
+#' Sun Grid Engine (<https://altair.com/hpc-cloud-applications/>).
 #'
-#' Job files are created based on the brew template \code{template}. This
+#' Job files are created based on the brew template `template`. This
 #' file is processed with brew and then submitted to the queue using the
-#' \code{qsub} command. Jobs are killed using the \code{qdel} command and the
-#' list of running jobs is retrieved using \code{qselect}. The user must have
+#' `qsub` command. Jobs are killed using the `qdel` command and the
+#' list of running jobs is retrieved using `qselect`. The user must have
 #' the appropriate privileges to submit, delete and list jobs on the cluster
 #' (this is usually the case).
 #'
-#' The template file can access all resources passed to \code{\link{submitJobs}}
-#' as well as all variables stored in the \code{\link{JobCollection}}.
+#' The template file can access all resources passed to [submitJobs()]
+#' as well as all variables stored in the [JobCollection].
 #' It is the template file's job to choose a queue for the job and handle the desired resource
 #' allocations.
 #'
@@ -22,7 +22,7 @@
 #' @template template
 #' @inheritParams makeClusterFunctions
 #' @template nodename
-#' @return [\code{\link{ClusterFunctions}}].
+#' @return ([ClusterFunctions]).
 #' @family ClusterFunctions
 #' @template cf-scheduler
 #' @export

@@ -3,15 +3,15 @@
 #' @description
 #' Cluster functions for OpenLava.
 #'
-#' Job files are created based on the brew template \code{template}. This
+#' Job files are created based on the brew template `template`. This
 #' file is processed with brew and then submitted to the queue using the
-#' \code{bsub} command. Jobs are killed using the \code{bkill} command and the
-#' list of running jobs is retrieved using \code{bjobs -u $USER -w}. The user
+#' `bsub` command. Jobs are killed using the `bkill` command and the
+#' list of running jobs is retrieved using `bjobs -u $USER -w`. The user
 #' must have the appropriate privileges to submit, delete and list jobs on the
 #' cluster (this is usually the case).
 #'
-#' The template file can access all resources passed to \code{\link{submitJobs}}
-#' as well as all variables stored in the \code{\link{JobCollection}}.
+#' The template file can access all resources passed to [submitJobs()]
+#' as well as all variables stored in the [JobCollection].
 #' It is the template file's job to choose a queue for the job and handle the desired resource
 #' allocations.
 #'
@@ -20,7 +20,7 @@
 #'
 #' @template template
 #' @inheritParams makeClusterFunctions
-#' @return [\code{\link{ClusterFunctions}}].
+#' @return ([ClusterFunctions]).
 #' @family ClusterFunctions
 #' @template cf-scheduler
 #' @export

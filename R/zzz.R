@@ -1,17 +1,17 @@
 #' @description
 #' For bug reports and feature requests please use the tracker:
-#' \url{https://github.com/mlr-org/batchtools}.
+#' <https://github.com/mlr-org/batchtools>.
 #'
 #' @section Package options:
 #' \describe{
-#'   \item{\code{batchtools.verbose}}{
-#'     Verbosity. Set to \code{FALSE} to suppress info messages and progress bars.
+#'   \item{`batchtools.verbose`}{
+#'     Verbosity. Set to `FALSE` to suppress info messages and progress bars.
 #'   }
-#'   \item{\code{batchtools.progress}}{
-#'     Progress bars. Set to \code{FALSE} to disable them.
+#'   \item{`batchtools.progress`}{
+#'     Progress bars. Set to `FALSE` to disable them.
 #'   }
-#'   \item{\code{batchtools.timestamps}}{
-#'     Add time stamps to log output. Set to \code{TRUE} to enable them.
+#'   \item{`batchtools.timestamps`}{
+#'     Add time stamps to log output. Set to `TRUE` to enable them.
 #'   }
 #' }
 #' Furthermore, you may enable a debug mode using the \pkg{debugme} package by

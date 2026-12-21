@@ -1,3 +1,3 @@
-#' @param more.args [\code{list}]\cr
-#'   A list of further arguments passed to \code{fun}.
+#' @param more.args (`list`)\cr
+#'   A list of further arguments passed to `fun`.
 #'   Default is an empty list.

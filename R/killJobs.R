@@ -5,12 +5,12 @@
 #'
 #' In case of an error when killing, the function tries - after a short sleep - to kill the remaining
 #' batch jobs again. If this fails three times for some jobs, the function gives up. Jobs that could be
-#' successfully killed are reset in the \link{Registry}.
+#' successfully killed are reset in the [Registry].
 #'
 #' @templateVar ids.default findOnSystem
 #' @template ids
 #' @template reg
-#' @return [\code{\link[data.table]{data.table}}] with columns \dQuote{job.id}, the corresponding \dQuote{batch.id} and
+#' @return ([data.table::data.table()]) with columns \dQuote{job.id}, the corresponding \dQuote{batch.id} and
 #'   the logical flag \dQuote{killed} indicating success.
 #' @family debug
 #' @export

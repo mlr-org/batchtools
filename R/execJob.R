@@ -1,10 +1,10 @@
 #' @title Execute a Single Job
 #'
 #' @description
-#' Executes a single job (as created by \code{\link{makeJob}}) and returns
+#' Executes a single job (as created by [makeJob()]) and returns
 #' its result. Also works for Experiments.
 #'
-#' @param job [\code{\link{Job}} | \code{\link{Experiment}}]\cr
+#' @param job ([Job] | [Experiment])\cr
 #'   Job/Experiment to execute.
 #' @return Result of the job.
 #' @export

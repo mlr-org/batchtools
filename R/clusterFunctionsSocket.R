@@ -63,7 +63,7 @@ Socket = R6Class(
 #'
 #' @template ncpus
 #' @inheritParams makeClusterFunctions
-#' @return [\code{\link{ClusterFunctions}}].
+#' @return ([ClusterFunctions]).
 #' @family ClusterFunctions
 #' @template cf-session
 #' @export

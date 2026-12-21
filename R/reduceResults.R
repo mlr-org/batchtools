@@ -1,32 +1,32 @@
 #' @title Reduce Results
 #'
 #' @description
-#' A version of \code{\link[base]{Reduce}} for \code{\link{Registry}} objects
+#' A version of [base::Reduce()] for [Registry] objects
 #' which iterates over finished jobs and aggregates them.
 #' All jobs must have terminated, an error is raised otherwise.
 #'
 #' @note
-#' If you have thousands of jobs, disabling the progress bar (\code{options(batchtools.progress = FALSE)})
+#' If you have thousands of jobs, disabling the progress bar (`options(batchtools.progress = FALSE)`)
 #' can significantly increase the performance.
 #'
 #' @templateVar ids.default findDone
 #' @template ids
-#' @param fun [\code{function}]\cr
+#' @param fun (`function`)\cr
 #'   A function to reduce the results. The result of previous iterations (or
-#'   the \code{init}) will be passed as first argument, the result of the
-#'   i-th iteration as second. See \code{\link[base]{Reduce}} for some
+#'   the `init`) will be passed as first argument, the result of the
+#'   i-th iteration as second. See [base::Reduce()] for some
 #'   examples.
-#'   If the function has the formal argument \dQuote{job}, the \code{\link{Job}}/\code{\link{Experiment}}
+#'   If the function has the formal argument \dQuote{job}, the [Job]/[Experiment]
 #'   is also passed to the function (named).
-#' @param init [\code{ANY}]\cr
-#'   Initial element, as used in \code{\link[base]{Reduce}}.
-#'   If missing, the reduction uses the result of the first job as \code{init} and the reduction starts
+#' @param init (`ANY`)\cr
+#'   Initial element, as used in [base::Reduce()].
+#'   If missing, the reduction uses the result of the first job as `init` and the reduction starts
 #'   with the second job.
-#' @param ... [\code{ANY}]\cr
-#'   Additional arguments passed to function \code{fun}.
+#' @param ... (`ANY`)\cr
+#'   Additional arguments passed to function `fun`.
 #' @return Aggregated results in the same order as provided ids.
-#'   Return type depends on the user function. If \code{ids}
-#'   is empty, \code{reduceResults} returns \code{init} (if available) or \code{NULL} otherwise.
+#'   Return type depends on the user function. If `ids`
+#'   is empty, `reduceResults` returns `init` (if available) or `NULL` otherwise.
 #' @template reg
 #' @family Results
 #' @export
@@ -111,29 +111,29 @@ reduceResults = function(fun, ids = NULL, init, ..., reg = getDefaultRegistry())
 #'
 #' @description
 #' Applies a function on the results of your finished jobs and thereby collects
-#' them in a \code{\link[base]{list}} or \code{\link[data.table]{data.table}}.
-#' The latter requires the provided function to return a list (or \code{data.frame}) of scalar values.
-#' See \code{\link[data.table]{rbindlist}} for features and limitations of the aggregation.
+#' them in a [base::list()] or [data.table::data.table()].
+#' The latter requires the provided function to return a list (or `data.frame`) of scalar values.
+#' See [data.table::rbindlist()] for features and limitations of the aggregation.
 #'
-#' If not all jobs are terminated, an error is raised unless \code{missing.val} is provided.
+#' If not all jobs are terminated, an error is raised unless `missing.val` is provided.
 #'
 #' @note
-#' If you have thousands of jobs, disabling the progress bar (\code{options(batchtools.progress = FALSE)})
+#' If you have thousands of jobs, disabling the progress bar (`options(batchtools.progress = FALSE)`)
 #' can significantly increase the performance.
 #'
 #' @templateVar ids.default findDone
 #' @template ids
-#' @param fun [\code{function}]\cr
-#'   Function to apply to each result. The result is passed unnamed as first argument. If \code{NULL}, the identity is used.
-#'   If the function has the formal argument \dQuote{job}, the \code{\link{Job}}/\code{\link{Experiment}} is also passed to the function.
-#' @param ... [\code{ANY}]\cr
-#'   Additional arguments passed to function \code{fun}.
+#' @param fun (`function`)\cr
+#'   Function to apply to each result. The result is passed unnamed as first argument. If `NULL`, the identity is used.
+#'   If the function has the formal argument \dQuote{job}, the [Job]/[Experiment] is also passed to the function.
+#' @param ... (`ANY`)\cr
+#'   Additional arguments passed to function `fun`.
 #' @template missing.val
 #' @template reg
-#' @return \code{reduceResultsList} returns a list of the results in the same order as the provided ids.
-#'   \code{reduceResultsDataTable} returns a \code{\link[data.table]{data.table}} with columns \dQuote{job.id} and additional result columns
-#'   created via \code{\link[data.table]{rbindlist}}, sorted by \dQuote{job.id}.
-#' @seealso \code{\link{reduceResults}}
+#' @return `reduceResultsList` returns a list of the results in the same order as the provided ids.
+#'   `reduceResultsDataTable` returns a [data.table::data.table()] with columns \dQuote{job.id} and additional result columns
+#'   created via [data.table::rbindlist()], sorted by \dQuote{job.id}.
+#' @seealso [reduceResults()]
 #' @family Results
 #' @export
 #' @examples

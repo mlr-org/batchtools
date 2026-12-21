@@ -1,23 +1,23 @@
 #' @title Find and Filter Jobs
 #'
 #' @description
-#' These functions are used to find and filter jobs, depending on either their parameters (\code{findJobs} and
-#' \code{findExperiments}), their tags (\code{findTagged}), or their computational status (all other functions,
-#' see \code{\link{getStatus}} for an overview).
+#' These functions are used to find and filter jobs, depending on either their parameters (`findJobs` and
+#' `findExperiments`), their tags (`findTagged`), or their computational status (all other functions,
+#' see [getStatus()] for an overview).
 #'
-#' Note that \code{findQueued}, \code{findRunning}, \code{findOnSystem} and \code{findExpired} are somewhat heuristic
-#' and may report misleading results, depending on the state of the system and the \code{\link{ClusterFunctions}} implementation.
+#' Note that `findQueued`, `findRunning`, `findOnSystem` and `findExpired` are somewhat heuristic
+#' and may report misleading results, depending on the state of the system and the [ClusterFunctions] implementation.
 #'
-#' See \code{\link{JoinTables}} for convenient set operations (unions, intersects, differences) on tables with job ids.
+#' See [JoinTables] for convenient set operations (unions, intersects, differences) on tables with job ids.
 #'
-#' @param expr [\code{expression}]\cr
+#' @param expr (`expression`)\cr
 #'   Predicate expression evaluated in the job parameters.
-#'   Jobs for which \code{expr} evaluates to \code{TRUE} are returned.
+#'   Jobs for which `expr` evaluates to `TRUE` are returned.
 #' @templateVar ids.default all
 #' @template ids
 #' @template reg
-#' @return [\code{\link[data.table]{data.table}}] with column \dQuote{job.id} containing matched jobs.
-#' @seealso \code{\link{getStatus}} \code{\link{JoinTables}}
+#' @return ([data.table::data.table()]) with column \dQuote{job.id} containing matched jobs.
+#' @seealso [getStatus()] [JoinTables]
 #' @export
 #' @examples
 #' \dontshow{ batchtools:::example_push_temp(1) }
@@ -58,23 +58,23 @@ findJobs = function(expr, ids = NULL, reg = getDefaultRegistry()) {
 
 #' @export
 #' @rdname findJobs
-#' @param prob.name [\code{character}]\cr
+#' @param prob.name (`character`)\cr
 #'   Exact name of the problem (no substring matching).
 #'   If not provided, all problems are matched.
-#' @param prob.pattern [\code{character}]\cr
+#' @param prob.pattern (`character`)\cr
 #'   Regular expression pattern to match problem names.
 #'   If not provided, all problems are matched.
-#' @param algo.name [\code{character}]\cr
+#' @param algo.name (`character`)\cr
 #'   Exact name of the algorithm (no substring matching).
 #'   If not provided, all algorithms are matched.
-#' @param algo.pattern [\code{character}]\cr
+#' @param algo.pattern (`character`)\cr
 #'   Regular expression pattern to match algorithm names.
 #'   If not provided, all algorithms are matched.
-#' @param prob.pars [\code{expression}]\cr
+#' @param prob.pars (`expression`)\cr
 #'   Predicate expression evaluated in the problem parameters.
-#' @param algo.pars [\code{expression}]\cr
+#' @param algo.pars (`expression`)\cr
 #'   Predicate expression evaluated in the algorithm parameters.
-#' @param repls [\code{integer}]\cr
+#' @param repls (`integer`)\cr
 #'   Whitelist of replication numbers. If not provided, all replications are matched.
 findExperiments = function(
   ids = NULL,
@@ -290,7 +290,7 @@ findExpired = function(ids = NULL, reg = getDefaultRegistry()) {
 
 #' @export
 #' @rdname findJobs
-#' @param tags [\code{character}]\cr
+#' @param tags (`character`)\cr
 #'   Return jobs which are tagged with any of the tags provided.
 findTagged = function(tags = character(0L), ids = NULL, reg = getDefaultRegistry()) {
   assertRegistry(reg)

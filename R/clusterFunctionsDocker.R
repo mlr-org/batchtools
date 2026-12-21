@@ -1,36 +1,36 @@
 #' @title ClusterFunctions for Docker
 #'
 #' @description
-#' Cluster functions for Docker/Docker Swarm (\url{https://docs.docker.com/engine/swarm/}).
+#' Cluster functions for Docker/Docker Swarm (<https://docs.docker.com/engine/swarm/>).
 #'
-#' The \code{submitJob} function executes
-#' \code{docker [docker.args] run --detach=true [image.args] [resources] [image] [cmd]}.
-#' Arguments \code{docker.args}, \code{image.args} and \code{image} can be set on construction.
-#' The \code{resources} part takes the named resources \code{ncpus} and \code{memory}
-#' from \code{\link{submitJobs}} and maps them to the arguments \code{--cpu-shares} and \code{--memory}
-#' (in Megabytes). The resource \code{threads} is mapped to the environment variables \dQuote{OMP_NUM_THREADS}
+#' The `submitJob` function executes
+#' `docker [docker.args] run --detach=true [image.args] [resources] [image] [cmd]`.
+#' Arguments `docker.args`, `image.args` and `image` can be set on construction.
+#' The `resources` part takes the named resources `ncpus` and `memory`
+#' from [submitJobs()] and maps them to the arguments `--cpu-shares` and `--memory`
+#' (in Megabytes). The resource `threads` is mapped to the environment variables \dQuote{OMP_NUM_THREADS}
 #' and \dQuote{OPENBLAS_NUM_THREADS}.
-#' To reliably identify jobs in the swarm, jobs are labeled with \dQuote{batchtools=[job.hash]} and named
+#' To reliably identify jobs in the swarm, jobs are labeled with `batchtools=[job.hash]` and named
 #' using the current login name (label \dQuote{user}) and the job hash (label \dQuote{batchtools}).
 #'
-#' \code{listJobsRunning} uses \code{docker [docker.args] ps --format=\{\{.ID\}\}} to filter for running jobs.
+#' `listJobsRunning` uses `docker [docker.args] ps --format={{.ID}}` to filter for running jobs.
 #'
-#' \code{killJob} uses \code{docker [docker.args] kill [batch.id]} to kill jobs.
+#' `killJob` uses `docker [docker.args] kill [batch.id]` to kill jobs.
 #'
-#' These cluster functions use a \link{Hook} to remove finished jobs before a new submit and every time the \link{Registry}
-#' is synchronized (using \code{\link{syncRegistry}}).
+#' These cluster functions use a [Hook] to remove finished jobs before a new submit and every time the [Registry]
+#' is synchronized (using [syncRegistry()]).
 #' This is currently required because docker does not remove terminated containers automatically.
-#' Use \code{docker ps -a --filter 'label=batchtools' --filter 'status=exited'} to identify and remove terminated
+#' Use `docker ps -a --filter 'label=batchtools' --filter 'status=exited'` to identify and remove terminated
 #' containers manually (or use a cron job).
 #'
-#' @param image [\code{character(1)}]\cr
+#' @param image (`character(1)`)\cr
 #'   Name of the docker image to run.
-#' @param docker.args [\code{character}]\cr
+#' @param docker.args (`character`)\cr
 #'   Additional arguments passed to \dQuote{docker} *before* the command (\dQuote{run}, \dQuote{ps} or \dQuote{kill}) to execute (e.g., the docker host).
-#' @param image.args [\code{character}]\cr
+#' @param image.args (`character`)\cr
 #'   Additional arguments passed to \dQuote{docker run} (e.g., to define mounts or environment variables).
 #' @inheritParams makeClusterFunctions
-#' @return [\code{\link{ClusterFunctions}}].
+#' @return ([ClusterFunctions]).
 #' @family ClusterFunctions
 #' @template cf-background
 #' @export

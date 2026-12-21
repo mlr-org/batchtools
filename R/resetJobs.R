@@ -1,7 +1,7 @@
 #' @title Reset the Computational State of Jobs
 #'
 #' @description
-#' Resets the computational state of jobs in the \code{\link{Registry}}.
+#' Resets the computational state of jobs in the [Registry].
 #' This function automatically checks if any of the jobs to reset is either pending or running.
 #' However, if the implemented heuristic fails, this can lead to inconsistencies in the data base.
 #' Use with care while jobs are running.
@@ -9,8 +9,8 @@
 #' @templateVar ids.default none
 #' @template ids
 #' @template reg
-#' @return [\code{\link[data.table]{data.table}}] of job ids which have been reset.
-#'   See \code{\link{JoinTables}} for examples on working with job tables.
+#' @return ([data.table::data.table()]) of job ids which have been reset.
+#'   See [JoinTables] for examples on working with job tables.
 #' @family debug
 #' @export
 resetJobs = function(ids = NULL, reg = getDefaultRegistry()) {

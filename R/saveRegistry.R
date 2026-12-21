@@ -2,13 +2,13 @@
 #'
 #' @description
 #' Stores the registry on the file system in its \dQuote{file.dir} (specified
-#' for construction in \code{\link{makeRegistry}}, can be accessed via
-#' \code{reg$file.dir}).
+#' for construction in [makeRegistry()], can be accessed via
+#' `reg$file.dir`).
 #' This function is usually called internally whenever needed.
 #'
 #' @template reg
-#' @return [\code{logical(1)}]: \code{TRUE} if the registry was saved,
-#'   \code{FALSE} otherwise (if the registry is read-only).
+#' @return (`logical(1)`): `TRUE` if the registry was saved,
+#'   `FALSE` otherwise (if the registry is read-only).
 #' @family Registry
 #' @export
 saveRegistry = function(reg = getDefaultRegistry()) {

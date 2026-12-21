@@ -1,27 +1,27 @@
 #' @title Reduce Operation for Batch Systems
 #'
 #' @description
-#' A parallel and asynchronous \code{\link[base]{Reduce}} for batch systems.
+#' A parallel and asynchronous [base::Reduce()] for batch systems.
 #' Note that this function only defines the computational jobs.
 #' Each job reduces a certain number of elements on one slave.
-#' The actual computation is started with \code{\link{submitJobs}}.
-#' Results and partial results can be collected with \code{\link{reduceResultsList}}, \code{\link{reduceResults}} or
-#' \code{\link{loadResult}}.
+#' The actual computation is started with [submitJobs()].
+#' Results and partial results can be collected with [reduceResultsList()], [reduceResults()] or
+#' [loadResult()].
 #'
-#' @param fun [\code{function(aggr, x, ...)}]\cr
-#'   Function to reduce \code{xs} with.
-#' @param xs [\code{vector}]\cr
+#' @param fun (`function(aggr, x, ...)`)\cr
+#'   Function to reduce `xs` with.
+#' @param xs (`vector`)\cr
 #'   Vector to reduce.
-#' @param init [ANY]\cr
-#'   Initial object for reducing. See \code{\link[base]{Reduce}}.
-#' @param chunks [\code{integer(length(xs))}]\cr
-#'   Group for each element of \code{xs}. Can be generated with \code{\link{chunk}}.
-#' @param more.args [\code{list}]\cr
-#'   A list of additional arguments passed to \code{fun}.
+#' @param init (ANY)\cr
+#'   Initial object for reducing. See [base::Reduce()].
+#' @param chunks (`integer(length(xs))`)\cr
+#'   Group for each element of `xs`. Can be generated with [chunk()].
+#' @param more.args (`list`)\cr
+#'   A list of additional arguments passed to `fun`.
 #' @template reg
-#' @return [\code{\link[data.table]{data.table}}] with ids of added jobs stored in column \dQuote{job.id}.
+#' @return ([data.table::data.table()]) with ids of added jobs stored in column \dQuote{job.id}.
 #' @export
-#' @seealso \code{\link{batchMap}}
+#' @seealso [batchMap()]
 #' @examples
 #' \dontshow{ batchtools:::example_push_temp(1) }
 #' # define function to reduce on slave, we want to sum a vector

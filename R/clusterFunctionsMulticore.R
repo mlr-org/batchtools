@@ -78,12 +78,12 @@ Multicore = R6Class(
 #' @title ClusterFunctions for Parallel Multicore Execution
 #'
 #' @description
-#' Jobs are spawned asynchronously using the functions \code{mcparallel} and \code{mccollect} (both in \pkg{parallel}).
-#' Does not work on Windows, use \code{\link{makeClusterFunctionsSocket}} instead.
+#' Jobs are spawned asynchronously using the functions `mcparallel` and `mccollect` (both in \pkg{parallel}).
+#' Does not work on Windows, use [makeClusterFunctionsSocket()] instead.
 #'
 #' @template ncpus
 #' @inheritParams makeClusterFunctions
-#' @return [\code{\link{ClusterFunctions}}].
+#' @return ([ClusterFunctions]).
 #' @family ClusterFunctions
 #' @template cf-session
 #' @export

@@ -1,7 +1,7 @@
 #' @title Remove Experiments
 #'
 #' @description
-#' Remove Experiments from an \code{\link{ExperimentRegistry}}.
+#' Remove Experiments from an [ExperimentRegistry].
 #' This function automatically checks if any of the jobs to remove is either pending or running.
 #' However, if the implemented heuristic fails, this can lead to inconsistencies in the data base.
 #' Use with care while jobs are running.
@@ -9,7 +9,7 @@
 #' @templateVar ids.default none
 #' @template ids
 #' @template expreg
-#' @return [\code{\link[data.table]{data.table}}] of removed job ids, invisibly.
+#' @return ([data.table::data.table()]) of removed job ids, invisibly.
 #' @export
 #' @family Experiment
 removeExperiments = function(ids = NULL, reg = getDefaultRegistry()) {

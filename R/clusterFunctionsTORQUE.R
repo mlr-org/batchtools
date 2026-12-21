@@ -1,22 +1,22 @@
 #' @title ClusterFunctions for OpenPBS/TORQUE Systems
 #'
 #' @description
-#' Cluster functions for TORQUE/PBS (\url{https://adaptivecomputing.com/cherry-services/torque-resource-manager/}).
+#' Cluster functions for TORQUE/PBS (<https://adaptivecomputing.com/cherry-services/torque-resource-manager/>).
 #'
-#' Job files are created based on the brew template \code{template}. This file is processed
-#' with brew and then submitted to the queue using the \code{qsub} command. Jobs are killed using
-#' the \code{qdel} command and the list of running jobs is retrieved using \code{qselect}. The user
+#' Job files are created based on the brew template `template`. This file is processed
+#' with brew and then submitted to the queue using the `qsub` command. Jobs are killed using
+#' the `qdel` command and the list of running jobs is retrieved using `qselect`. The user
 #' must have the appropriate privileges to submit, delete and list jobs on the cluster (this is
 #' usually the case).
 #'
-#' The template file can access all resources passed to \code{\link{submitJobs}}
-#' as well as all variables stored in the \code{\link{JobCollection}}.
+#' The template file can access all resources passed to [submitJobs()]
+#' as well as all variables stored in the [JobCollection].
 #' It is the template file's job to choose a queue for the job and handle the desired resource
 #' allocations.
 #'
 #' @template template
 #' @inheritParams makeClusterFunctions
-#' @return [\code{\link{ClusterFunctions}}].
+#' @return ([ClusterFunctions]).
 #' @family ClusterFunctions
 #' @template cf-scheduler
 #' @export

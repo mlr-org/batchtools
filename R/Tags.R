@@ -7,9 +7,9 @@
 #'
 #' @templateVar ids.default all
 #' @template ids
-#' @param tags [\code{character}]\cr
-#'   Tags to add or remove as strings. Each tag may consist of letters, numbers, underscore and dots (pattern \dQuote{^[[:alnum:]_.]+$}).
-#' @return [\code{\link[data.table]{data.table}}] with job ids affected (invisible).
+#' @param tags (`character`)\cr
+#'   Tags to add or remove as strings. Each tag may consist of letters, numbers, underscore and dots (pattern `^[[:alnum:]_.]+$`).
+#' @return ([data.table::data.table()]) with job ids affected (invisible).
 #' @template reg
 #' @export
 #' @examples

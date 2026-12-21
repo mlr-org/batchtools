@@ -68,5 +68,5 @@ VignetteBuilder:
 ByteCompile: yes
 Encoding: UTF-8
 NeedsCompilation: yes
-Roxygen: list(r6 = FALSE)
+Roxygen: list(markdown = TRUE, r6 = FALSE)
 Config/roxygen2/version: 8.1.2

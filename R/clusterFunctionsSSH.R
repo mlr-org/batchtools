@@ -1,12 +1,12 @@
 #' @title ClusterFunctions for Remote SSH Execution
 #'
 #' @description
-#' Jobs are spawned by starting multiple R sessions via \code{Rscript} over SSH.
-#' If the hostname of the \code{\link{Worker}} equals \dQuote{localhost},
-#' \code{Rscript} is called directly so that you do not need to have an SSH client installed.
+#' Jobs are spawned by starting multiple R sessions via `Rscript` over SSH.
+#' If the hostname of the [Worker] equals \dQuote{localhost},
+#' `Rscript` is called directly so that you do not need to have an SSH client installed.
 #'
-#' @param workers [\code{list} of \code{\link{Worker}}]\cr
-#'   List of Workers as constructed with \code{\link{Worker}}.
+#' @param workers (`list` of [Worker])\cr
+#'   List of Workers as constructed with [Worker].
 #' @inheritParams makeClusterFunctions
 #'
 #' @note
@@ -15,7 +15,7 @@
 #' end with the message \dQuote{Killed by signal 1} and this will break
 #' the communication with the nodes.
 #'
-#' @return [\code{\link{ClusterFunctions}}].
+#' @return ([ClusterFunctions]).
 #' @family ClusterFunctions
 #' @template cf-background
 #' @export

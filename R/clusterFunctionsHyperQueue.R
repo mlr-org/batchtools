@@ -1,16 +1,16 @@
 #' @title ClusterFunctions for HyperQueue
 #'
 #' @description
-#' Cluster functions for HyperQueue (\url{https://it4innovations.github.io/hyperqueue/stable/}).
+#' Cluster functions for HyperQueue (<https://it4innovations.github.io/hyperqueue/stable/>).
 #'
-#' Jobs are submitted via the HyperQueue CLI using \code{hq submit} and executed by  calling \code{Rscript -e "batchtools::doJobCollection(...)"}.
+#' Jobs are submitted via the HyperQueue CLI using `hq submit` and executed by  calling `Rscript -e "batchtools::doJobCollection(...)"`.
 #' The job name is set to the job hash and logs are handled internally by batchtools.
-#' Listing jobs uses \code{hq job list} and cancelling jobs uses \code{hq job cancel}.
+#' Listing jobs uses `hq job list` and cancelling jobs uses `hq job cancel`.
 #' A running HyperQueue server and workers are required.
 #'
 #'
 #' @inheritParams makeClusterFunctions
-#' @return [ClusterFunctions].
+#' @return ([ClusterFunctions]).
 #' @family ClusterFunctions
 #' @template cf-scheduler
 #' @export

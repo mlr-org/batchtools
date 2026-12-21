@@ -1,37 +1,37 @@
 #' @title Query Job Information
 #'
 #' @description
-#' \code{getJobStatus} returns the internal table which stores information about the computational
-#' status of jobs, \code{getJobPars} a table with the job parameters, \code{getJobResources} a table
-#' with the resources which were set to submit the jobs, and \code{getJobTags} the tags of the jobs
-#' (see \link{Tags}).
+#' `getJobStatus` returns the internal table which stores information about the computational
+#' status of jobs, `getJobPars` a table with the job parameters, `getJobResources` a table
+#' with the resources which were set to submit the jobs, and `getJobTags` the tags of the jobs
+#' (see [Tags]).
 #'
-#' \code{getJobTable} returns all these tables joined.
+#' `getJobTable` returns all these tables joined.
 #'
 #' @templateVar ids.default all
 #' @template ids
 #' @template reg
-#' @return [\code{\link[data.table]{data.table}}] with the following columns (not necessarily in this order):
+#' @return ([data.table::data.table()]) with the following columns (not necessarily in this order):
 #'   \describe{
 #'     \item{job.id}{Unique Job ID as integer.}
-#'     \item{submitted}{Time the job was submitted to the batch system as \code{\link[base]{POSIXct}}.}
-#'     \item{started}{Time the job was started on the batch system as \code{\link[base]{POSIXct}}.}
-#'     \item{done}{Time the job terminated (successfully or with an error) as \code{\link[base]{POSIXct}}.}
-#'     \item{error}{Either \code{NA} if the job terminated successfully or the error message.}
+#'     \item{submitted}{Time the job was submitted to the batch system as [base::POSIXct].}
+#'     \item{started}{Time the job was started on the batch system as [base::POSIXct].}
+#'     \item{done}{Time the job terminated (successfully or with an error) as [base::POSIXct].}
+#'     \item{error}{Either `NA` if the job terminated successfully or the error message.}
 #'     \item{mem.used}{Estimate of the memory usage.}
 #'     \item{batch.id}{Batch ID as reported by the scheduler.}
-#'     \item{log.file}{Log file. If missing, defaults to \code{[job.hash].log}.}
+#'     \item{log.file}{Log file. If missing, defaults to `[job.hash].log`.}
 #'     \item{job.hash}{Unique string identifying the job or chunk.}
-#'     \item{time.queued}{Time in seconds (as \code{\link[base]{difftime}}) the job was queued.}
-#'     \item{time.running}{Time in seconds (as \code{\link[base]{difftime}}) the job was running.}
+#'     \item{time.queued}{Time in seconds (as [base::difftime()]) the job was queued.}
+#'     \item{time.running}{Time in seconds (as [base::difftime()]) the job was running.}
 #'     \item{pars}{List of parameters/arguments for this job.}
 #'     \item{resources}{List of computational resources set for this job.}
 #'     \item{tags}{Tags as joined string, delimited by \dQuote{,}.}
-#'     \item{problem}{Only for \code{\link{ExperimentRegistry}}: the problem identifier.}
-#'     \item{algorithm}{Only for \code{\link{ExperimentRegistry}}: the algorithm identifier.}
-#'     \item{prob.pars}{Only for \code{\link{ExperimentRegistry}}: list of problem parameters.
-#'       Get their names with \code{unique(unlist(lapply(getJobPars(reg = reg)$prob.pars, names)))}.}
-#'     \item{algo.pars}{Only for \code{\link{ExperimentRegistry}}: list of algorithm parameters, analogous to \code{prob.pars}.}
+#'     \item{problem}{Only for [ExperimentRegistry]: the problem identifier.}
+#'     \item{algorithm}{Only for [ExperimentRegistry]: the algorithm identifier.}
+#'     \item{prob.pars}{Only for [ExperimentRegistry]: list of problem parameters.
+#'       Get their names with `unique(unlist(lapply(getJobPars(reg = reg)$prob.pars, names)))`.}
+#'     \item{algo.pars}{Only for [ExperimentRegistry]: list of algorithm parameters, analogous to `prob.pars`.}
 #'   }
 #' @export
 #' @examples
