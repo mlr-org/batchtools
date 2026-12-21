@@ -1,4 +1,6 @@
 test_that("cf socket", {
+  # snow calls seq(along = ), also when loaded
+  withr::local_options(warnPartialMatchArgs = FALSE)
   skip_if_not_installed("snow")
   # skip_on_ci()
 
