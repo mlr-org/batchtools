@@ -43,6 +43,7 @@ Jobs run in the R session or in its child processes, so keep the session open un
 Jobs run as background processes without a queue.
 `submitJobs()` returns after the last job has started, then you can close the session and the jobs keep running:
 
+* Local background R processes via processx, with a limit on concurrent jobs: `makeClusterFunctionsProcessx()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsProcessx.R)
 * Makeshift SSH cluster, also useful on a single workstation with `"localhost"`: `makeClusterFunctionsSSH()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsSSH.R)
 * Docker Swarm: `makeClusterFunctionsDocker()`, [implementation](https://github.com/mlr-org/batchtools/blob/main/R/clusterFunctionsDocker.R)
 

@@ -4,6 +4,8 @@
   The default is `FALSE`, which raises an error as before.
 * `makeRegistry()` now creates missing parent directories of `file.dir`.
 * `addExperiments()` gains argument `tags` to tag the newly created jobs (#120).
+* New `makeClusterFunctionsProcessx()` to run jobs as detached background processes on the local machine, with a limit on concurrent jobs (#42).
+  Jobs keep running if the R session is closed, `killJobs()` terminates the whole process tree, and on Unix the log records the exit status of R.
 
 # batchtools 0.10.0
 
