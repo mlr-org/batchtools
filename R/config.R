@@ -60,13 +60,15 @@ readSystemConf = function(envir, conf.file) {
 }
 
 setSystemConf = function(reg, conf.file) {
+  # the sourced file could change the working directory
+  path = if (is.na(conf.file)) NA_character_ else as.character(fs::path_abs(conf.file))
   readSystemConf(reg, conf.file)
   if (!is.na(conf.file)) {
     fs::dir_create(reg$temp.dir)
   }
 
   # only a record, set last because the sourced file could overwrite it
-  reg$conf.file = if (is.na(conf.file)) NA_character_ else as.character(fs::path_abs(conf.file))
+  reg$conf.file = path
 }
 
 # the settings a new registry would get now, or the error condition if the file is broken

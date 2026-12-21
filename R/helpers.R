@@ -72,12 +72,12 @@ catf = function(..., con = "") {
   cat(stri_flatten(sprintf(...), "\n"), "\n", sep = "", file = con)
 }
 
-# formating waring()
 # x is NULL in objects created by older versions
 pathOrDash = function(x) {
   if (is.null(x) || is.na(x)) "-" else x
 }
 
+# formating waring()
 warningf = function(...) {
   warning(simpleWarning(sprintf(...), call = sys.call(sys.parent())))
 }

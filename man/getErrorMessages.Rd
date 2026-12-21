@@ -44,6 +44,7 @@ getErrorMessages(ids, missing.as.error = TRUE, reg = tmp)
 }
 \seealso{
 Other debug:
+\code{\link[=checkSetup]{checkSetup()}},
 \code{\link[=getStatus]{getStatus()}},
 \code{\link[=grepLogs]{grepLogs()}},
 \code{\link[=killJobs]{killJobs()}},
