@@ -69,3 +69,16 @@ test_that("killJobs and listing", {
   expect_true(waitUntil(function() nrow(findRunning(reg = reg)) == 0L && nrow(findQueued(reg = reg)) == 0L))
   expect_data_table(findDone(reg = reg), nrows = 0L)
 })
+
+test_that("squeue accepts default and custom states", {
+  skip_if_not_scheduler("slurm")
+  reg = makeSlurmTestRegistry()
+  expect_character(reg$cluster.functions$listJobsQueued(reg), any.missing = FALSE)
+  expect_character(reg$cluster.functions$listJobsRunning(reg), any.missing = FALSE)
+
+  template = system.file("templates", "slurm-simple.tmpl", package = "batchtools")
+  cf = makeClusterFunctionsSlurm(template = template, states = list(queued = "PENDING", running = c("RUNNING", "R")))
+  expect_character(cf$listJobsRunning(reg), any.missing = FALSE)
+  cf = makeClusterFunctionsSlurm(template = template, states = list(queued = "PD", running = "XX"))
+  expect_error(cf$listJobsRunning(reg), "Invalid job state specified")
+})

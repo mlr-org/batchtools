@@ -9,7 +9,9 @@ makeClusterFunctionsSlurm(
   array.jobs = TRUE,
   nodename = "localhost",
   scheduler.latency = 1,
-  fs.latency = 65
+  fs.latency = 65,
+  states = list(queued = c("PD", "CF", "RF", "RH", "RQ", "SE"), running = c("R", "S",
+    "CG", "RS", "SI", "SO", "ST"))
 )
 }
 \arguments{
@@ -49,6 +51,12 @@ Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
 Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.}
+
+\item{states}{(\code{list})\cr
+Named list with elements \dQuote{queued} and \dQuote{running}, each a character vector of Slurm job state codes.
+Jobs in these states are reported as queued or running, respectively.
+An element you leave out keeps its default.
+The defaults work with current Slurm releases, see the description above for older ones.}
 }
 \value{
 (\link{ClusterFunctions}).
@@ -70,6 +78,14 @@ allocations.
 
 Note that you might have to specify the cluster name here if you do not want to use the default,
 otherwise the commands for listing and killing jobs will not work.
+
+The job state codes passed to \code{squeue --states} differ between Slurm releases.
+If listing jobs fails with \dQuote{Invalid job state specified}, your Slurm version does not know one of the default codes.
+Remove the offending code via \code{states}, e.g. in your configuration file (see \code{\link[=makeRegistry]{makeRegistry()}}):
+\preformatted{cluster.functions = makeClusterFunctionsSlurm("slurm-simple", states = list(
+  running = c("R", "S", "CG", "RS", "SO", "ST")
+))}
+The codes your site accepts are listed in that error message and in \verb{man squeue}.
 }
 \section{Lifetime of jobs}{
 
