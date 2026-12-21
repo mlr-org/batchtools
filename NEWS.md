@@ -1,5 +1,8 @@
 # batchtools (development version)
 
+* New `makeClusterFunctionsProcessx()` to run jobs as detached background processes on the local machine, with a limit on concurrent jobs (#42).
+  Jobs keep running if the R session is closed, `killJobs()` terminates the whole process tree, and on Unix the log records the exit status of R.
+
 # batchtools 0.10.0
 
 ## Changes in behavior

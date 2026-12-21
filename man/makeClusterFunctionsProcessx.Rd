@@ -7,48 +7,48 @@
 makeClusterFunctionsProcessx(ncpus = NA_integer_, fs.latency = 0)
 }
 \arguments{
-\item{ncpus}{[\code{integer(1)}]\cr
+\item{ncpus}{(\code{integer(1)})\cr
 Maximum number of jobs of the registry to run concurrently.
 Default is to use all logical cores. The total number of cores "available" can be set via the option \code{mc.cores}
-and defaults to the heuristic implemented in \code{\link[parallel]{detectCores}}.}
+and defaults to the heuristic implemented in \code{\link[parallel:detectCores]{parallel::detectCores()}}.}
 
-\item{fs.latency}{[\code{numeric(1)}]\cr
+\item{fs.latency}{(\code{numeric(1)})\cr
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
 Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.}
 }
 \value{
-[\code{\link{ClusterFunctions}}].
+(\link{ClusterFunctions}).
 }
 \description{
 Each job collection runs in a fresh \code{Rscript} process on the local machine, started with \pkg{processx}.
 The processes are detached from the R session (own session and process group), so they keep running if the session is closed or crashes.
-This makes the backend a local alternative to \code{\link{makeClusterFunctionsSSH}} with a \code{\link{Worker}} on \dQuote{localhost}.
+This makes the backend a local alternative to \code{\link[=makeClusterFunctionsSSH]{makeClusterFunctionsSSH()}} with a \link{Worker} on \dQuote{localhost}.
 
 At most \code{ncpus} jobs of the registry run at the same time.
-If this limit is reached, \code{\link{submitJobs}} waits until a job has finished.
+If this limit is reached, \code{\link[=submitJobs]{submitJobs()}} waits until a job has finished.
 
-Each job process and all processes it starts, e.g. via \code{\link[parallel]{mclapply}}, carry a unique environment variable.
-\code{\link{killJobs}} uses it to find and terminate the whole process tree, even from a new R session, and a process which later reuses the PID is never affected.
+Each job process and all processes it starts, e.g. via \code{\link[parallel:mclapply]{parallel::mclapply()}}, carry a unique environment variable.
+\code{\link[=killJobs]{killJobs()}} uses it to find and terminate the whole process tree, even from a new R session, and a process which later reuses the PID is never affected.
 Processes that clear their environment escape this mechanism.
 
 The jobs see the library paths of the submitting session, passed via the environment variable \env{R_LIBS}.
 
 On Unix-like systems, the job runs inside a small \code{sh} wrapper which appends the exit status of the R process to the log file once it terminates, e.g.
-\dQuote{### [bt]: R process was killed by signal 9 (KILL)}.
-This line is shown by \code{\link{getLog}} and helps to tell a crash or an out-of-memory kill (status \dQuote{expired}) apart from other causes.
-Jobs terminated via \code{\link{killJobs}} get no such line.
+\verb{### [bt]: R process was killed by signal 9 (KILL)}.
+This line is shown by \code{\link[=getLog]{getLog()}} and helps to tell a crash or an out-of-memory kill (status \dQuote{expired}) apart from other causes.
+Jobs terminated via \code{\link[=killJobs]{killJobs()}} get no such line.
 On Windows, the exit status is not recorded.
 
 Requires the package \pkg{processx}.
 }
 \section{Lifetime of jobs}{
 
-This backend starts jobs as background processes that do not depend on the R session that calls \code{\link{submitJobs}}.
-There is no queue outside of R, so \code{\link{submitJobs}} only returns after the last job has been started.
+This backend starts jobs as background processes that do not depend on the R session that calls \code{\link[=submitJobs]{submitJobs()}}.
+There is no queue outside of R, so \code{\link[=submitJobs]{submitJobs()}} only returns after the last job has been started.
 After that, the R session can be closed and the jobs keep running.
-Check on them later from a new session with \code{\link{loadRegistry}}.
+Check on them later from a new session with \code{\link[=loadRegistry]{loadRegistry()}}.
 }
 
 \examples{

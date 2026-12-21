@@ -1,33 +1,33 @@
 #' @title ClusterFunctions for Local Background Processes
 #'
 #' @description
-#' Each job collection runs in a fresh \code{Rscript} process on the local machine, started with \pkg{processx}.
+#' Each job collection runs in a fresh `Rscript` process on the local machine, started with \pkg{processx}.
 #' The processes are detached from the R session (own session and process group), so they keep running if the session is closed or crashes.
-#' This makes the backend a local alternative to \code{\link{makeClusterFunctionsSSH}} with a \code{\link{Worker}} on \dQuote{localhost}.
+#' This makes the backend a local alternative to [makeClusterFunctionsSSH()] with a [Worker] on \dQuote{localhost}.
 #'
-#' At most \code{ncpus} jobs of the registry run at the same time.
-#' If this limit is reached, \code{\link{submitJobs}} waits until a job has finished.
+#' At most `ncpus` jobs of the registry run at the same time.
+#' If this limit is reached, [submitJobs()] waits until a job has finished.
 #'
-#' Each job process and all processes it starts, e.g. via \code{\link[parallel]{mclapply}}, carry a unique environment variable.
-#' \code{\link{killJobs}} uses it to find and terminate the whole process tree, even from a new R session, and a process which later reuses the PID is never affected.
+#' Each job process and all processes it starts, e.g. via [parallel::mclapply()], carry a unique environment variable.
+#' [killJobs()] uses it to find and terminate the whole process tree, even from a new R session, and a process which later reuses the PID is never affected.
 #' Processes that clear their environment escape this mechanism.
 #'
 #' The jobs see the library paths of the submitting session, passed via the environment variable \env{R_LIBS}.
 #'
-#' On Unix-like systems, the job runs inside a small \code{sh} wrapper which appends the exit status of the R process to the log file once it terminates, e.g.
-#' \dQuote{### [bt]: R process was killed by signal 9 (KILL)}.
-#' This line is shown by \code{\link{getLog}} and helps to tell a crash or an out-of-memory kill (status \dQuote{expired}) apart from other causes.
-#' Jobs terminated via \code{\link{killJobs}} get no such line.
+#' On Unix-like systems, the job runs inside a small `sh` wrapper which appends the exit status of the R process to the log file once it terminates, e.g.
+#' `### [bt]: R process was killed by signal 9 (KILL)`.
+#' This line is shown by [getLog()] and helps to tell a crash or an out-of-memory kill (status \dQuote{expired}) apart from other causes.
+#' Jobs terminated via [killJobs()] get no such line.
 #' On Windows, the exit status is not recorded.
 #'
 #' Requires the package \pkg{processx}.
 #'
-#' @param ncpus [\code{integer(1)}]\cr
+#' @param ncpus (`integer(1)`)\cr
 #'   Maximum number of jobs of the registry to run concurrently.
-#'   Default is to use all logical cores. The total number of cores "available" can be set via the option \code{mc.cores}
-#'   and defaults to the heuristic implemented in \code{\link[parallel]{detectCores}}.
+#'   Default is to use all logical cores. The total number of cores "available" can be set via the option `mc.cores`
+#'   and defaults to the heuristic implemented in [parallel::detectCores()].
 #' @inheritParams makeClusterFunctions
-#' @return [\code{\link{ClusterFunctions}}].
+#' @return ([ClusterFunctions]).
 #' @family ClusterFunctions
 #' @template cf-background
 #' @export
