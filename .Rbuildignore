@@ -21,3 +21,4 @@ registry/
 ^TODO\.md$
 ^revdep$
 ^cran-comments\.md$
+^CRAN-SUBMISSION$
