@@ -38,3 +38,28 @@ test_that("readNewConf", {
   expect_match(conditionMessage(readNewConf(fn)), "default.resources")
   expect_equal(readNewConf(NA_character_)$cluster.functions$name, "Interactive")
 })
+
+test_that("skipped unreadable config file gives a warning", {
+  skip_on_os("windows")
+  d = fs::path_real(fs::dir_create(fs::file_temp()))
+  withr::local_dir(d)
+  withr::local_envvar(R_BATCHTOOLS_SEARCH_PATH = "", XDG_CONFIG_HOME = d, HOME = d)
+  writeLines("", "batchtools.conf.R")
+  fs::file_chmod("batchtools.conf.R", "000")
+  skip_if(fs::file_access("batchtools.conf.R", "read"), "running as root")
+  writeLines("", ".batchtools.conf.R")
+
+  expect_warning(reg <- makeTestRegistry(), "batchtools.conf.R' cannot be read")
+  expect_match(reg$conf.file, "/.batchtools.conf.R", fixed = TRUE)
+  expect_warning(loadRegistry(reg$file.dir, make.default = FALSE), "is used instead")
+
+  # explicit choice, and checkSetup() lists it as a problem
+  expect_no_warning(makeTestRegistry(conf.file = NA_character_))
+  expect_no_warning(x <- checkSetup(reg))
+  expect_length(x$conf.unreadable, 1)
+
+  # would not be used anyway
+  fs::file_chmod("batchtools.conf.R", "644")
+  fs::file_chmod(".batchtools.conf.R", "000")
+  expect_no_warning(makeTestRegistry())
+})

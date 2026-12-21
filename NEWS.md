@@ -4,6 +4,7 @@
 * New function `checkSetup()` shows which configuration file, cluster functions and template are in effect, and lists common problems, without submitting a job (#144).
 * Registries and cluster functions show the path of their configuration file and template when printed.
   The paths are stored in `reg$conf.file` and `reg$cluster.functions$template`, only as a record: changing them has no effect (#144).
+* `makeRegistry()` and `loadRegistry()` warn if they skip a configuration file because it cannot be read, and use another one or the defaults instead.
 * `makeClusterFunctionsSlurm()` and the other template-based cluster functions name the template in the error message if it cannot be found, instead of `NA`.
 
 # batchtools 0.10.0

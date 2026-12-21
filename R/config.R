@@ -9,13 +9,38 @@
 #'    \item{\dQuote{.batchtools.conf.R} in the home directory (\dQuote{~}).}
 #'    \item{\dQuote{config.R} in the site config directory as reported by `rappdirs::site_config_dir("batchtools")` (depending on OS). This file can be used for admins to set sane defaults for a computation site.}
 #'   }
+#' A file which exists but cannot be read is skipped with a warning if it comes before the file which is used.
 #' @return (`character(1)`) Path to the configuration file or `NA` if no configuration file was found.
 #' @keywords internal
 #' @export
 findConfFile = function() {
+  x = lookupConfFile()
+  for (msg in unreadableConfMessage(x$unreadable, x$file)) {
+    warningf("%s", msg)
+  }
+  x$file
+}
+
+lookupConfFile = function() {
   x = confFileCandidates()
-  x = x[fs::file_access(x, "read")]
-  if (length(x) == 0L) NA_character_ else x[1L]
+  readable = fs::file_access(x, "read")
+  list(
+    file = if (any(readable)) x[readable][1L] else NA_character_,
+    unused = x[readable][-1L],
+    # skipped although they come before the file which is used
+    unreadable = x[!readable & fs::file_exists(x) & cumsum(readable) == 0L]
+  )
+}
+
+unreadableConfMessage = function(unreadable, conf.file) {
+  if (length(unreadable) == 0L) {
+    return(character(0L))
+  }
+  sprintf(
+    "The configuration file '%s' cannot be read, so it is skipped%s. Check its permissions.",
+    unreadable,
+    if (is.na(conf.file)) "" else sprintf(" and '%s' is used instead", conf.file)
+  )
 }
 
 # in search order, a file reachable by several routes is listed once

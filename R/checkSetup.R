@@ -33,20 +33,16 @@ checkSetup = function(reg = NULL) {
     assertClass(reg, "Registry")
   }
 
-  conf.file = findConfFile()
-  candidates = confFileCandidates()
-  readable = fs::file_access(candidates, "read")
-  unused = candidates[readable & realPath(candidates) != realPath(conf.file)]
-  # skipped although they come before the active file
-  unreadable = candidates[!readable & fs::file_exists(candidates) & cumsum(readable) == 0L]
+  found = lookupConfFile()
+  conf.file = found$file
   conf = readNewConf(conf.file)
   conf.error = if (inherits(conf, "error")) conditionMessage(conf) else NA_character_
   cf = if (is.na(conf.error)) conf$cluster.functions
 
   x = list(
     conf.file = absPath(conf.file),
-    conf.unused = absPath(unused),
-    conf.unreadable = absPath(unreadable),
+    conf.unused = absPath(found$unused),
+    conf.unreadable = absPath(found$unreadable),
     conf.error = conf.error,
     backend = cf$name %??% NA_character_,
     template = cf$template %??% NA_character_,
@@ -207,13 +203,7 @@ findSetupProblems = function(x, cf, reg) {
         x$conf.error
       )
     },
-    if (length(x$conf.unreadable) > 0L) {
-      sprintf(
-        "The configuration file '%s' cannot be read, so it is skipped%s. Check its permissions.",
-        x$conf.unreadable,
-        if (is.na(x$conf.file)) "" else sprintf(" and '%s' is used instead", x$conf.file)
-      )
-    },
+    unreadableConfMessage(x$conf.unreadable, x$conf.file),
     if (is.na(x$conf.file)) {
       "No configuration file found, so new registries use the default: jobs run one after another in this R session. See vignette(\"batchtools\"), section \"Setup\"."
     },

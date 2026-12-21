@@ -18,5 +18,6 @@ This function returns the path to the first configuration file found in the foll
 \item{\dQuote{.batchtools.conf.R} in the home directory (\dQuote{~}).}
 \item{\dQuote{config.R} in the site config directory as reported by \code{rappdirs::site_config_dir("batchtools")} (depending on OS). This file can be used for admins to set sane defaults for a computation site.}
 }
+A file which exists but cannot be read is skipped with a warning if it comes before the file which is used.
 }
 \keyword{internal}
