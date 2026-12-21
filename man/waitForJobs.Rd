@@ -15,28 +15,28 @@ waitForJobs(
 )
 }
 \arguments{
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
-If not set, defaults to the return value of \code{\link{findSubmitted}}.
+If not set, defaults to the return value of \code{\link[=findSubmitted]{findSubmitted()}}.
 Invalid ids are ignored.}
 
-\item{sleep}{[\code{function(i)} | \code{numeric(1)}]\cr
+\item{sleep}{(\verb{function(i)} | \code{numeric(1)})\cr
 Parameter to control the duration to sleep between queries.
-You can pass an absolute numeric value in seconds or a \code{function(i)} which returns
+You can pass an absolute numeric value in seconds or a \verb{function(i)} which returns
 the number of seconds to sleep in the \code{i}-th iteration.
 If not provided (\code{NULL}), tries to read the value (number/function) from the configuration file
 (stored in \code{reg$sleep}) or defaults to a function with exponential backoff between
 5 and 120 seconds.}
 
-\item{timeout}{[\code{numeric(1)}]\cr
+\item{timeout}{(\code{numeric(1)})\cr
 After waiting \code{timeout} seconds, show a message and return
 \code{FALSE}. This argument may be required on some systems where, e.g.,
 expired jobs or jobs on hold are problematic to detect. If you don't want
 a timeout, set this to \code{Inf}. Default is \code{604800} (one week).}
 
-\item{expire.after}{[\code{integer(1)}]\cr
+\item{expire.after}{(\code{integer(1)})\cr
 Jobs count as \dQuote{expired} if they are not found on the system but have not communicated back
 their results (or error message). This frequently happens on managed systems if the scheduler kills
 a job because the job has hit the walltime or requested more memory than reserved.
@@ -47,21 +47,21 @@ for \code{expire.after} iterations.
 If not provided (\code{NULL}), tries to read the value from the configuration file (stored in \code{reg$expire.after}),
 and finally defaults to \code{3}.}
 
-\item{stop.on.error}{[\code{logical(1)}]\cr
+\item{stop.on.error}{(\code{logical(1)})\cr
 Immediately cancel if a job terminates with an error? Default is
 \code{FALSE}.}
 
-\item{stop.on.expire}{[\code{logical(1)}]\cr
+\item{stop.on.expire}{(\code{logical(1)})\cr
 Immediately cancel if jobs are detected to be expired? Default is \code{FALSE}.
 Expired jobs will then be ignored for the remainder of \code{waitForJobs()}.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{logical(1)}]. Returns \code{TRUE} if all jobs terminated
-  successfully and \code{FALSE} if either the timeout is reached or at least
-  one job terminated with an exception or expired.
+(\code{logical(1)}). Returns \code{TRUE} if all jobs terminated
+successfully and \code{FALSE} if either the timeout is reached or at least
+one job terminated with an exception or expired.
 }
 \description{
 This function simply waits until all jobs are terminated.

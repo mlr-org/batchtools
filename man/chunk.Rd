@@ -13,33 +13,33 @@ lpt(x, n.chunks = 1L)
 binpack(x, chunk.size = max(x))
 }
 \arguments{
-\item{x}{[\code{numeric}]\cr
+\item{x}{(\code{numeric})\cr
 For \code{chunk} an atomic vector (usually the \code{job.id}).
 For \code{binpack} and \code{lpt}, the weights to group.}
 
-\item{n.chunks}{[\code{integer(1)}]\cr
+\item{n.chunks}{(\code{integer(1)})\cr
 Requested number of chunks.
 The function \code{chunk} distributes the number of elements in \code{x} evenly while
 \code{lpt} tries to even out the sum of elements in each chunk.
 If more chunks than necessary are requested, empty chunks are ignored.
 Mutually exclusive with \code{chunk.size}.}
 
-\item{chunk.size}{[\code{integer(1)}]\cr
+\item{chunk.size}{(\code{integer(1)})\cr
 Requested chunk size for each single chunk.
 For \code{chunk} this is the number of elements in \code{x}, for \code{binpack} the size
 is determined by the sum of values in \code{x}.
 Mutually exclusive with \code{n.chunks}.}
 
-\item{shuffle}{[\code{logical(1)}]\cr
+\item{shuffle}{(\code{logical(1)})\cr
 Shuffles the groups. Default is \code{TRUE}.}
 }
 \value{
-[\code{integer}] giving the chunk number for each element of \code{x}.
+(\code{integer}) giving the chunk number for each element of \code{x}.
 }
 \description{
 Jobs can be partitioned into \dQuote{chunks} to be executed sequentially on the computational nodes.
 Chunks are defined by providing a data frame with columns \dQuote{job.id} and \dQuote{chunk} (integer)
-to \code{\link{submitJobs}}.
+to \code{\link[=submitJobs]{submitJobs()}}.
 All jobs with the same chunk number will be grouped together on one node to form a single
 computational job.
 
@@ -53,7 +53,7 @@ As a result, the maximum sum of elements is minimized.
 \code{binpack} splits \code{x} into a variable number of groups whose sum of elements does
 not exceed the upper limit provided by \code{chunk.size}.
 
-See examples of \code{\link{estimateRuntimes}} for an application of \code{binpack} and \code{lpt}.
+See examples of \code{\link[=estimateRuntimes]{estimateRuntimes()}} for an application of \code{binpack} and \code{lpt}.
 }
 \examples{
 \dontshow{ batchtools:::example_push_temp(2) }
@@ -106,5 +106,5 @@ ids[, chunk := .GRP, by = c("problem", "chunk")]
 dcast(ids, chunk ~ problem)
 }
 \seealso{
-\code{\link{estimateRuntimes}}
+\code{\link[=estimateRuntimes]{estimateRuntimes()}}
 }

@@ -7,39 +7,39 @@
 reduceResults(fun, ids = NULL, init, ..., reg = getDefaultRegistry())
 }
 \arguments{
-\item{fun}{[\code{function}]\cr
+\item{fun}{(\code{function})\cr
 A function to reduce the results. The result of previous iterations (or
 the \code{init}) will be passed as first argument, the result of the
-i-th iteration as second. See \code{\link[base]{Reduce}} for some
+i-th iteration as second. See \code{\link[base:Reduce]{base::Reduce()}} for some
 examples.
-If the function has the formal argument \dQuote{job}, the \code{\link{Job}}/\code{\link{Experiment}}
+If the function has the formal argument \dQuote{job}, the \link{Job}/\link{Experiment}
 is also passed to the function (named).}
 
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
-If not set, defaults to the return value of \code{\link{findDone}}.
+If not set, defaults to the return value of \code{\link[=findDone]{findDone()}}.
 Invalid ids are ignored.}
 
-\item{init}{[\code{ANY}]\cr
-Initial element, as used in \code{\link[base]{Reduce}}.
+\item{init}{(\code{ANY})\cr
+Initial element, as used in \code{\link[base:Reduce]{base::Reduce()}}.
 If missing, the reduction uses the result of the first job as \code{init} and the reduction starts
 with the second job.}
 
-\item{...}{[\code{ANY}]\cr
+\item{...}{(\code{ANY})\cr
 Additional arguments passed to function \code{fun}.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
 Aggregated results in the same order as provided ids.
-  Return type depends on the user function. If \code{ids}
-  is empty, \code{reduceResults} returns \code{init} (if available) or \code{NULL} otherwise.
+Return type depends on the user function. If \code{ids}
+is empty, \code{reduceResults} returns \code{init} (if available) or \code{NULL} otherwise.
 }
 \description{
-A version of \code{\link[base]{Reduce}} for \code{\link{Registry}} objects
+A version of \code{\link[base:Reduce]{base::Reduce()}} for \link{Registry} objects
 which iterates over finished jobs and aggregates them.
 All jobs must have terminated, an error is raised otherwise.
 }

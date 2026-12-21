@@ -7,19 +7,19 @@
 killJobs(ids = NULL, reg = getDefaultRegistry())
 }
 \arguments{
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
-If not set, defaults to the return value of \code{\link{findOnSystem}}.
+If not set, defaults to the return value of \code{\link[=findOnSystem]{findOnSystem()}}.
 Invalid ids are ignored.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{\link[data.table]{data.table}}] with columns \dQuote{job.id}, the corresponding \dQuote{batch.id} and
-  the logical flag \dQuote{killed} indicating success.
+(\code{\link[data.table:data.table]{data.table::data.table()}}) with columns \dQuote{job.id}, the corresponding \dQuote{batch.id} and
+the logical flag \dQuote{killed} indicating success.
 }
 \description{
 Kill jobs which are currently running on the batch system.

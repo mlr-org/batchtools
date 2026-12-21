@@ -7,11 +7,11 @@
 syncRegistry(reg = getDefaultRegistry())
 }
 \arguments{
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{logical(1)}]: \code{TRUE} if the state has changed, \code{FALSE} otherwise.
+(\code{logical(1)}): \code{TRUE} if the state has changed, \code{FALSE} otherwise.
 }
 \description{
 Parses update files written by the slaves to the file system and updates the

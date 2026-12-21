@@ -13,22 +13,22 @@ assertRegistry(
 )
 }
 \arguments{
-\item{reg}{[\code{\link{Registry}}]\cr
+\item{reg}{(\link{Registry})\cr
 The object asserted to be a \code{Registry}.}
 
-\item{class}{[\code{character(1)}]\cr
+\item{class}{(\code{character(1)})\cr
 If \code{NULL} (default), \code{reg} must only inherit from class \dQuote{Registry}.
 Otherwise check that \code{reg} is of class \code{class}.
-E.g., if set to \dQuote{Registry}, a \code{\link{ExperimentRegistry}} would not pass.}
+E.g., if set to \dQuote{Registry}, a \link{ExperimentRegistry} would not pass.}
 
-\item{writeable}{[\code{logical(1)}]\cr
+\item{writeable}{(\code{logical(1)})\cr
 Check if the registry is writeable.}
 
-\item{sync}{[\code{logical(1)}]\cr
+\item{sync}{(\code{logical(1)})\cr
 Try to synchronize the registry by including pending results from the file system.
-See \code{\link{syncRegistry}}.}
+See \code{\link[=syncRegistry]{syncRegistry()}}.}
 
-\item{running.ok}{[\code{logical(1)}]\cr
+\item{running.ok}{(\code{logical(1)})\cr
 If \code{FALSE} throw an error if jobs associated with the registry are currently running.}
 }
 \value{

@@ -13,31 +13,31 @@ grepLogs(
 )
 }
 \arguments{
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
-If not set, defaults to the return value of \code{\link{findStarted}}.
+If not set, defaults to the return value of \code{\link[=findStarted]{findStarted()}}.
 Invalid ids are ignored.}
 
-\item{pattern}{[\code{character(1L)}]\cr
+\item{pattern}{(\code{character(1L)})\cr
 Regular expression or string (see \code{fixed}).}
 
-\item{ignore.case}{[\code{logical(1L)}]\cr
+\item{ignore.case}{(\code{logical(1L)})\cr
 If \code{TRUE} the match will be performed case insensitively.}
 
-\item{fixed}{[\code{logical(1L)}]\cr
+\item{fixed}{(\code{logical(1L)})\cr
 If \code{FALSE} (default), \code{pattern} is a regular expression and a fixed string otherwise.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{\link[data.table]{data.table}}] with columns \dQuote{job.id} and \dQuote{message}.
+(\code{\link[data.table:data.table]{data.table::data.table()}}) with columns \dQuote{job.id} and \dQuote{message}.
 }
 \description{
 Crawls through log files and reports jobs with lines matching the \code{pattern}.
-See \code{\link{showLog}} for an example.
+See \code{\link[=showLog]{showLog()}} for an example.
 }
 \seealso{
 Other debug:

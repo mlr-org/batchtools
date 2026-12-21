@@ -22,37 +22,37 @@ reduceResultsDataTable(
 )
 }
 \arguments{
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
-If not set, defaults to the return value of \code{\link{findDone}}.
+If not set, defaults to the return value of \code{\link[=findDone]{findDone()}}.
 Invalid ids are ignored.}
 
-\item{fun}{[\code{function}]\cr
+\item{fun}{(\code{function})\cr
 Function to apply to each result. The result is passed unnamed as first argument. If \code{NULL}, the identity is used.
-If the function has the formal argument \dQuote{job}, the \code{\link{Job}}/\code{\link{Experiment}} is also passed to the function.}
+If the function has the formal argument \dQuote{job}, the \link{Job}/\link{Experiment} is also passed to the function.}
 
-\item{...}{[\code{ANY}]\cr
+\item{...}{(\code{ANY})\cr
 Additional arguments passed to function \code{fun}.}
 
-\item{missing.val}{[\code{ANY}]\cr
+\item{missing.val}{(\code{ANY})\cr
 Value to impute as result for a job which is not finished.
 If not provided and a result is missing, an exception is raised.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
 \code{reduceResultsList} returns a list of the results in the same order as the provided ids.
-  \code{reduceResultsDataTable} returns a \code{\link[data.table]{data.table}} with columns \dQuote{job.id} and additional result columns
-  created via \code{\link[data.table]{rbindlist}}, sorted by \dQuote{job.id}.
+\code{reduceResultsDataTable} returns a \code{\link[data.table:data.table]{data.table::data.table()}} with columns \dQuote{job.id} and additional result columns
+created via \code{\link[data.table:rbindlist]{data.table::rbindlist()}}, sorted by \dQuote{job.id}.
 }
 \description{
 Applies a function on the results of your finished jobs and thereby collects
-them in a \code{\link[base]{list}} or \code{\link[data.table]{data.table}}.
+them in a \code{\link[base:list]{base::list()}} or \code{\link[data.table:data.table]{data.table::data.table()}}.
 The latter requires the provided function to return a list (or \code{data.frame}) of scalar values.
-See \code{\link[data.table]{rbindlist}} for features and limitations of the aggregation.
+See \code{\link[data.table:rbindlist]{data.table::rbindlist()}} for features and limitations of the aggregation.
 
 If not all jobs are terminated, an error is raised unless \code{missing.val} is provided.
 }
@@ -108,7 +108,7 @@ res = ijoin(
 unwrap(res, sep = ".")
 }
 \seealso{
-\code{\link{reduceResults}}
+\code{\link[=reduceResults]{reduceResults()}}
 
 Other Results:
 \code{\link[=batchMapResults]{batchMapResults()}},

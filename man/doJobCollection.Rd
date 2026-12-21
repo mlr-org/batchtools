@@ -7,21 +7,21 @@
 doJobCollection(jc, output = NULL)
 }
 \arguments{
-\item{jc}{[\code{\link{JobCollection}}]\cr
+\item{jc}{(\link{JobCollection})\cr
 Either an object of class \dQuote{JobCollection} as returned by
-\code{\link{makeJobCollection}} or a string with the path to file
-containing a \dQuote{JobCollection} as RDS file (as stored by \code{\link{submitJobs}}).}
+\code{\link[=makeJobCollection]{makeJobCollection()}} or a string with the path to file
+containing a \dQuote{JobCollection} as RDS file (as stored by \code{\link[=submitJobs]{submitJobs()}}).}
 
-\item{output}{[\code{character(1)}]\cr
+\item{output}{(\code{character(1)})\cr
 Path to a file to write the output to. Defaults to \code{NULL} which means
-that output is written to the active \code{\link[base]{sink}}.
+that output is written to the active \code{\link[base:sink]{base::sink()}}.
 Do not set this if your scheduler redirects output to a log file.}
 }
 \value{
-[\code{character(1)}]: Hash of the \code{\link{JobCollection}} executed.
+(\code{character(1)}): Hash of the \link{JobCollection} executed.
 }
 \description{
-Executes every job in a \code{\link{JobCollection}}.
+Executes every job in a \link{JobCollection}.
 This function is intended to be called on the slave.
 }
 \examples{

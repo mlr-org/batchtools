@@ -10,14 +10,14 @@ unwrap(x, cols = NULL, sep = NULL)
 flatten(x, cols = NULL, sep = NULL)
 }
 \arguments{
-\item{x}{[\code{\link{data.frame}} | \code{\link[data.table]{data.table}}]\cr
+\item{x}{(\code{\link[=data.frame]{data.frame()}} | \code{\link[data.table:data.table]{data.table::data.table()}})\cr
 Data frame to flatten.}
 
-\item{cols}{[\code{character}]\cr
+\item{cols}{(\code{character})\cr
 Columns to consider for this operation. If set to \code{NULL} (default),
 will operate on all columns of type \dQuote{list}.}
 
-\item{sep}{[\code{character(1)}]\cr
+\item{sep}{(\code{character(1)})\cr
 If \code{NULL} (default), the column names of the additional columns will re-use the names
 of the nested \code{list}/\code{data.frame}.
 This may lead to name clashes.
@@ -25,13 +25,13 @@ If you provide \code{sep}, the variable column name will be constructed as
 \dQuote{[column name of x][sep][inner name]}.}
 }
 \value{
-[\code{\link[data.table]{data.table}}].
+(\code{\link[data.table:data.table]{data.table::data.table()}}).
 }
 \description{
-Some functions (e.g., \code{\link{getJobPars}}, \code{\link{getJobResources}} or \code{\link{reduceResultsDataTable}})
+Some functions (e.g., \code{\link[=getJobPars]{getJobPars()}}, \code{\link[=getJobResources]{getJobResources()}} or \code{\link[=reduceResultsDataTable]{reduceResultsDataTable()}})
 return a \code{data.table} with columns of type \code{list}.
 These columns can be unnested/unwrapped with this function.
-The contents of these columns  will be transformed to a \code{data.table} and \code{\link[base]{cbind}}-ed
+The contents of these columns  will be transformed to a \code{data.table} and \code{\link[base:cbind]{base::cbind()}}-ed
 to the input data.frame \code{x}, replacing the original nested column.
 }
 \note{

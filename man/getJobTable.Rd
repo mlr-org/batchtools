@@ -19,39 +19,39 @@ getJobPars(ids = NULL, reg = getDefaultRegistry())
 getJobTags(ids = NULL, reg = getDefaultRegistry())
 }
 \arguments{
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
 If not set, defaults to all jobs.
 Invalid ids are ignored.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{\link[data.table]{data.table}}] with the following columns (not necessarily in this order):
-  \describe{
-    \item{job.id}{Unique Job ID as integer.}
-    \item{submitted}{Time the job was submitted to the batch system as \code{\link[base]{POSIXct}}.}
-    \item{started}{Time the job was started on the batch system as \code{\link[base]{POSIXct}}.}
-    \item{done}{Time the job terminated (successfully or with an error) as \code{\link[base]{POSIXct}}.}
-    \item{error}{Either \code{NA} if the job terminated successfully or the error message.}
-    \item{mem.used}{Estimate of the memory usage.}
-    \item{batch.id}{Batch ID as reported by the scheduler.}
-    \item{log.file}{Log file. If missing, defaults to \code{[job.hash].log}.}
-    \item{job.hash}{Unique string identifying the job or chunk.}
-    \item{time.queued}{Time in seconds (as \code{\link[base]{difftime}}) the job was queued.}
-    \item{time.running}{Time in seconds (as \code{\link[base]{difftime}}) the job was running.}
-    \item{pars}{List of parameters/arguments for this job.}
-    \item{resources}{List of computational resources set for this job.}
-    \item{tags}{Tags as joined string, delimited by \dQuote{,}.}
-    \item{problem}{Only for \code{\link{ExperimentRegistry}}: the problem identifier.}
-    \item{algorithm}{Only for \code{\link{ExperimentRegistry}}: the algorithm identifier.}
-    \item{prob.pars}{Only for \code{\link{ExperimentRegistry}}: list of problem parameters.
-      Get their names with \code{unique(unlist(lapply(getJobPars(reg = reg)$prob.pars, names)))}.}
-    \item{algo.pars}{Only for \code{\link{ExperimentRegistry}}: list of algorithm parameters, analogous to \code{prob.pars}.}
-  }
+(\code{\link[data.table:data.table]{data.table::data.table()}}) with the following columns (not necessarily in this order):
+\describe{
+\item{job.id}{Unique Job ID as integer.}
+\item{submitted}{Time the job was submitted to the batch system as \link[base:POSIXct]{base::POSIXct}.}
+\item{started}{Time the job was started on the batch system as \link[base:POSIXct]{base::POSIXct}.}
+\item{done}{Time the job terminated (successfully or with an error) as \link[base:POSIXct]{base::POSIXct}.}
+\item{error}{Either \code{NA} if the job terminated successfully or the error message.}
+\item{mem.used}{Estimate of the memory usage.}
+\item{batch.id}{Batch ID as reported by the scheduler.}
+\item{log.file}{Log file. If missing, defaults to \verb{[job.hash].log}.}
+\item{job.hash}{Unique string identifying the job or chunk.}
+\item{time.queued}{Time in seconds (as \code{\link[base:difftime]{base::difftime()}}) the job was queued.}
+\item{time.running}{Time in seconds (as \code{\link[base:difftime]{base::difftime()}}) the job was running.}
+\item{pars}{List of parameters/arguments for this job.}
+\item{resources}{List of computational resources set for this job.}
+\item{tags}{Tags as joined string, delimited by \dQuote{,}.}
+\item{problem}{Only for \link{ExperimentRegistry}: the problem identifier.}
+\item{algorithm}{Only for \link{ExperimentRegistry}: the algorithm identifier.}
+\item{prob.pars}{Only for \link{ExperimentRegistry}: list of problem parameters.
+Get their names with \code{unique(unlist(lapply(getJobPars(reg = reg)$prob.pars, names)))}.}
+\item{algo.pars}{Only for \link{ExperimentRegistry}: list of algorithm parameters, analogous to \code{prob.pars}.}
+}
 }
 \description{
 \code{getJobStatus} returns the internal table which stores information about the computational

@@ -7,18 +7,18 @@
 cfBrewTemplate(reg, text, jc)
 }
 \arguments{
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 
-\item{text}{[\code{character(1)}]\cr
-String ready to be brewed. See \code{\link{cfReadBrewTemplate}} to read a template from the file system.}
+\item{text}{(\code{character(1)})\cr
+String ready to be brewed. See \code{\link[=cfReadBrewTemplate]{cfReadBrewTemplate()}} to read a template from the file system.}
 
-\item{jc}{[\code{\link{JobCollection}}]\cr
-Will be used as environment to brew the template file in. See \code{\link{JobCollection}} for a list of all
+\item{jc}{(\link{JobCollection})\cr
+Will be used as environment to brew the template file in. See \link{JobCollection} for a list of all
 available variables.}
 }
 \value{
-[\code{character(1)}]. File path to brewed template file.
+(\code{character(1)}). File path to brewed template file.
 }
 \description{
 This function is only intended for use in your own cluster functions implementation.

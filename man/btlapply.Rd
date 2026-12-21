@@ -28,16 +28,16 @@ btmapply(
 )
 }
 \arguments{
-\item{X}{[\code{\link[base]{vector}}]\cr
+\item{X}{(\code{\link[base:vector]{base::vector()}})\cr
 Vector to apply over.}
 
-\item{fun}{[\code{function}]\cr
+\item{fun}{(\code{function})\cr
 Function to apply.}
 
-\item{...}{[\code{ANY}]\cr
+\item{...}{(\code{ANY})\cr
 Additional arguments passed to \code{fun} (\code{btlapply}) or vectors to map over (\code{btmapply}).}
 
-\item{resources}{[\code{named list}]\cr
+\item{resources}{(\verb{named list})\cr
 Computational  resources for the jobs to submit. The actual elements of this list
 (e.g. something like \dQuote{walltime} or \dQuote{nodes}) depend on your template file, exceptions are outlined in the section 'Resources'.
 Default settings for a system can be set in the configuration file by defining the named list \code{default.resources}.
@@ -45,35 +45,35 @@ Note that these settings are merged by name, e.g. merging \code{list(walltime = 
 will result in \code{list(walltime = 300, memory = 512)}.
 Same holds for individual job resources passed as additional column of \code{ids} (c.f. section 'Resources').}
 
-\item{n.chunks}{[\code{integer(1)}]\cr
-Passed to \code{\link{chunk}} before \code{\link{submitJobs}}.}
+\item{n.chunks}{(\code{integer(1)})\cr
+Passed to \code{\link[=chunk]{chunk()}} before \code{\link[=submitJobs]{submitJobs()}}.}
 
-\item{chunk.size}{[\code{integer(1)}]\cr
-Passed to \code{\link{chunk}} before \code{\link{submitJobs}}.}
+\item{chunk.size}{(\code{integer(1)})\cr
+Passed to \code{\link[=chunk]{chunk()}} before \code{\link[=submitJobs]{submitJobs()}}.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 
-\item{more.args}{[\code{list}]\cr
+\item{more.args}{(\code{list})\cr
 Additional arguments passed to \code{fun}.}
 
-\item{simplify}{[\code{logical(1)}]\cr
-Simplify the results using \code{\link[base]{simplify2array}}?}
+\item{simplify}{(\code{logical(1)})\cr
+Simplify the results using \code{\link[base:simplify2array]{base::simplify2array()}}?}
 
-\item{use.names}{[\code{logical(1)}]\cr
+\item{use.names}{(\code{logical(1)})\cr
 Use names of the input to name the output?}
 }
 \value{
-[\code{list}] List with the results of the function call.
+(\code{list}) List with the results of the function call.
 }
 \description{
 This is a set of functions acting as counterparts to the sequential popular apply functions in base R:
-\code{btlapply} for \code{\link[base]{lapply}} and \code{btmapply} for \code{\link[base]{mapply}}.
+\code{btlapply} for \code{\link[base:lapply]{base::lapply()}} and \code{btmapply} for \code{\link[base:mapply]{base::mapply()}}.
 
-Internally, jobs are created using \code{\link{batchMap}} on the provided registry.
-If no registry is provided, a temporary registry (see argument \code{file.dir} of \code{\link{makeRegistry}}) and \code{\link{batchMap}}
+Internally, jobs are created using \code{\link[=batchMap]{batchMap()}} on the provided registry.
+If no registry is provided, a temporary registry (see argument \code{file.dir} of \code{\link[=makeRegistry]{makeRegistry()}}) and \code{\link[=batchMap]{batchMap()}}
 will be used.
-After all jobs are terminated (see \code{\link{waitForJobs}}), the results are collected and returned as a list.
+After all jobs are terminated (see \code{\link[=waitForJobs]{waitForJobs()}}), the results are collected and returned as a list.
 
 Note that these functions are only suitable for short and fail-safe operations
 on batch systems. If some jobs fail, you have to retrieve partial results from the

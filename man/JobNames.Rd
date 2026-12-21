@@ -11,22 +11,22 @@ setJobNames(ids = NULL, names, reg = getDefaultRegistry())
 getJobNames(ids = NULL, reg = getDefaultRegistry())
 }
 \arguments{
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
 If not set, defaults to all jobs.
 Invalid ids are ignored.}
 
-\item{names}{[\code{character}]\cr
+\item{names}{(\code{character})\cr
 Character vector of the same length as provided ids.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
 \code{setJobNames} returns \code{NULL} invisibly, \code{getJobNames}
- returns a \code{data.table} with columns \code{job.id} and \code{job.name}.
+returns a \code{data.table} with columns \code{job.id} and \code{job.name}.
 }
 \description{
 Set custom names for jobs. These are passed to the template as \sQuote{job.name}.

@@ -56,60 +56,60 @@ findExpired(ids = NULL, reg = getDefaultRegistry())
 findTagged(tags = character(0L), ids = NULL, reg = getDefaultRegistry())
 }
 \arguments{
-\item{expr}{[\code{expression}]\cr
+\item{expr}{(\code{expression})\cr
 Predicate expression evaluated in the job parameters.
 Jobs for which \code{expr} evaluates to \code{TRUE} are returned.}
 
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
 If not set, defaults to all jobs.
 Invalid ids are ignored.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 
-\item{prob.name}{[\code{character}]\cr
+\item{prob.name}{(\code{character})\cr
 Exact name of the problem (no substring matching).
 If not provided, all problems are matched.}
 
-\item{prob.pattern}{[\code{character}]\cr
+\item{prob.pattern}{(\code{character})\cr
 Regular expression pattern to match problem names.
 If not provided, all problems are matched.}
 
-\item{algo.name}{[\code{character}]\cr
+\item{algo.name}{(\code{character})\cr
 Exact name of the algorithm (no substring matching).
 If not provided, all algorithms are matched.}
 
-\item{algo.pattern}{[\code{character}]\cr
+\item{algo.pattern}{(\code{character})\cr
 Regular expression pattern to match algorithm names.
 If not provided, all algorithms are matched.}
 
-\item{prob.pars}{[\code{expression}]\cr
+\item{prob.pars}{(\code{expression})\cr
 Predicate expression evaluated in the problem parameters.}
 
-\item{algo.pars}{[\code{expression}]\cr
+\item{algo.pars}{(\code{expression})\cr
 Predicate expression evaluated in the algorithm parameters.}
 
-\item{repls}{[\code{integer}]\cr
+\item{repls}{(\code{integer})\cr
 Whitelist of replication numbers. If not provided, all replications are matched.}
 
-\item{tags}{[\code{character}]\cr
+\item{tags}{(\code{character})\cr
 Return jobs which are tagged with any of the tags provided.}
 }
 \value{
-[\code{\link[data.table]{data.table}}] with column \dQuote{job.id} containing matched jobs.
+(\code{\link[data.table:data.table]{data.table::data.table()}}) with column \dQuote{job.id} containing matched jobs.
 }
 \description{
 These functions are used to find and filter jobs, depending on either their parameters (\code{findJobs} and
 \code{findExperiments}), their tags (\code{findTagged}), or their computational status (all other functions,
-see \code{\link{getStatus}} for an overview).
+see \code{\link[=getStatus]{getStatus()}} for an overview).
 
 Note that \code{findQueued}, \code{findRunning}, \code{findOnSystem} and \code{findExpired} are somewhat heuristic
-and may report misleading results, depending on the state of the system and the \code{\link{ClusterFunctions}} implementation.
+and may report misleading results, depending on the state of the system and the \link{ClusterFunctions} implementation.
 
-See \code{\link{JoinTables}} for convenient set operations (unions, intersects, differences) on tables with job ids.
+See \link{JoinTables} for convenient set operations (unions, intersects, differences) on tables with job ids.
 }
 \examples{
 \dontshow{ batchtools:::example_push_temp(1) }
@@ -136,5 +136,5 @@ findTagged(tags = "my_tag", reg = tmp)
 ajoin(findNotDone(reg = tmp), findTagged("my_tag", reg = tmp))
 }
 \seealso{
-\code{\link{getStatus}} \code{\link{JoinTables}}
+\code{\link[=getStatus]{getStatus()}} \link{JoinTables}
 }

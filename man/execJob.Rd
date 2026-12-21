@@ -7,14 +7,14 @@
 execJob(job)
 }
 \arguments{
-\item{job}{[\code{\link{Job}} | \code{\link{Experiment}}]\cr
+\item{job}{(\link{Job} | \link{Experiment})\cr
 Job/Experiment to execute.}
 }
 \value{
 Result of the job.
 }
 \description{
-Executes a single job (as created by \code{\link{makeJob}}) and returns
+Executes a single job (as created by \code{\link[=makeJob]{makeJob()}}) and returns
 its result. Also works for Experiments.
 }
 \examples{
