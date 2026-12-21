@@ -26,6 +26,16 @@
 #' ))}
 #' The codes your site accepts are listed in that error message and in `man squeue`.
 #'
+#' `squeue` only lists jobs the controller currently knows about.
+#' Jobs can be missing from its output, e.g. shortly after submission, after a controller timeout,
+#' or once a finished job has been purged after `MinJobAge`.
+#' Such jobs are counted as expired.
+#' With `sacct = TRUE`, jobs which `squeue` does not list are looked up in the Slurm
+#' accounting database with `sacct`, and reported as queued or running if the database says so.
+#' Jobs in a terminal state (e.g. `COMPLETED`, `TIMEOUT`) are never reported as queued or running.
+#' This requires job accounting (`slurmdbd`) on the site, check that `sacct` lists your jobs before enabling it.
+#' If `sacct` fails, listing the jobs fails, as it does for `squeue`.
+#'
 #' @template template
 #' @param array.jobs (`logical(1)`)\cr
 #'  If array jobs are disabled on the computing site, set to `FALSE`.
@@ -35,6 +45,9 @@
 #'  An element you leave out keeps its default.
 #'  The defaults work with current Slurm releases, see the description above for older ones.
 #' @template nodename
+#' @param sacct (`logical(1)`)\cr
+#'  Cross-check jobs missing from `squeue` with `sacct`, see Details.
+#'  Default is `FALSE`.
 #' @inheritParams makeClusterFunctions
 #' @return ([ClusterFunctions]).
 #' @family ClusterFunctions
@@ -46,7 +59,8 @@ makeClusterFunctionsSlurm = function(
   nodename = "localhost",
   scheduler.latency = 1,
   fs.latency = 65,
-  states = list(queued = c("PD", "CF", "RF", "RH", "RQ", "SE"), running = c("R", "S", "CG", "RS", "SI", "SO", "ST"))
+  states = list(queued = c("PD", "CF", "RF", "RH", "RQ", "SE"), running = c("R", "S", "CG", "RS", "SI", "SO", "ST")),
+  sacct = FALSE
 ) {
   # nocov start
   assertFlag(array.jobs)
@@ -64,6 +78,7 @@ makeClusterFunctionsSlurm = function(
     )
   }
   states = insert(eval(formals()$states), states)
+  assertFlag(sacct)
   template = findTemplateFile(template)
   if (testScalarNA(template)) {
     stopf("Argument 'template' (=\"%s\") must point to a readable template file", template)
@@ -118,9 +133,13 @@ makeClusterFunctionsSlurm = function(
     }
   }
 
-  listJobs = function(reg, args) {
-    assertRegistry(reg, writeable = FALSE)
-    args = c(args, "--noheader", "--format=%i")
+  runSqueue = function(reg, states, format) {
+    args = c(
+      quote("--user=$USER"),
+      sprintf("--states=%s", stri_flatten(states, ",")),
+      "--noheader",
+      sprintf("--format=%s", format)
+    )
     if (array.jobs) {
       args = c(args, "-r")
     }
@@ -138,7 +157,16 @@ makeClusterFunctionsSlurm = function(
       }
       OSError("Listing of jobs failed", res)
     }
-    if (length(clusters)) tail(res$output, -1L) else res$output
+    res$output
+  }
+
+  listJobs = function(reg, which) {
+    assertRegistry(reg, writeable = FALSE)
+    if (sacct) {
+      return(listJobsCrossChecked(reg, which))
+    }
+    output = runSqueue(reg, states[[which]], "%i")
+    if (length(getClusters(reg))) tail(output, -1L) else output
   }
 
   # Full List of Slurm job state codes:
@@ -147,13 +175,55 @@ makeClusterFunctionsSlurm = function(
   # Querying by RD (RESV_DEL_HOLD) status throwing error on slurm v20.11.4
 
   listJobsQueued = function(reg) {
-    args = c(quote("--user=$USER"), sprintf("--states=%s", stri_flatten(states$queued, ",")))
-    listJobs(reg, args)
+    listJobs(reg, "queued")
   }
 
   listJobsRunning = function(reg) {
-    args = c(quote("--user=$USER"), sprintf("--states=%s", stri_flatten(states$running, ",")))
-    listJobs(reg, args)
+    listJobs(reg, "running")
+  }
+
+  listJobsCrossChecked = function(reg, which) {
+    # One squeue call for both state sets, so that sacct is only asked about ids squeue lists in neither
+    codes = c(states$queued, states$running)
+    output = runSqueue(reg, codes, "%i,%t")
+    jobs = parseSlurmJobStates(output, ",")
+    status = rep(c("queued", "running"), c(length(states$queued), length(states$running)))
+    jobs$status = status[match(jobs$state, codes)]
+    # squeue prints the short code, also if 'states' has the long name
+    jobs$status = fcoalesce(jobs$status, unname(slurm.squeue.states[jobs$state]))
+
+    submitted = done = batch.id = NULL
+    missing = reg$status[!is.na(submitted) & is.na(done) & !is.na(batch.id) & batch.id %chnin% jobs$batch.id]
+    if (nrow(missing) > 0L) {
+      acct = querySacct(reg, missing, getClusters(reg))
+      acct = acct[batch.id %chin% missing$batch.id]
+      acct$status = slurm.sacct.states[acct$state]
+      jobs = rbind(jobs, acct)
+    }
+    unique(jobs$batch.id[jobs$status %chin% which])
+  }
+
+  querySacct = function(reg, missing, clusters) {
+    # Without an explicit start, sacct starts at midnight. 15 min allow for clock skew.
+    # A relative start time avoids time zone differences with the host sacct runs on.
+    since = ceiling(as.numeric(Sys.time()) - min(missing$submitted)) + 900L
+    # No --array: it expands a stale array record into rows indistinguishable from the task rows
+    args = c(
+      quote("--user=$USER"),
+      "--allocations",
+      "--noheader",
+      "--parsable2",
+      "--format=JobID,State",
+      sprintf("--starttime=now-%.0fseconds", since)
+    )
+    if (length(clusters)) {
+      args = c(args, sprintf("--clusters=%s", clusters))
+    }
+    res = runOSCommand("sacct", args, nodename = nodename)
+    if (res$exit.code > 0L) {
+      OSError("Listing of jobs in the accounting database failed", res)
+    }
+    parseSlurmJobStates(res$output, "|")
   }
 
   # Slurm job state codes that will result in an expired status:
@@ -183,4 +253,67 @@ makeClusterFunctionsSlurm = function(
 parseSlurmBatchId = function(output) {
   output = stri_trim_both(output)
   stri_extract_first_regex(output[stri_detect_regex(output, "^[0-9]+(;.*)?$")][1L], "^[0-9]+")
+}
+
+# squeue state codes (%t) and sacct states, mapped to what batchtools lists as queued or running.
+# States not listed here are terminal, the job is no longer on the system.
+slurm.squeue.states = c(
+  PD = "queued",
+  CF = "queued",
+  RF = "queued",
+  RH = "queued",
+  RQ = "queued",
+  SE = "queued",
+  R = "running",
+  S = "running",
+  CG = "running",
+  RS = "running",
+  SI = "running",
+  SO = "running",
+  ST = "running"
+)
+
+slurm.sacct.states = c(
+  PENDING = "queued",
+  REQUEUED = "queued",
+  REQUEUE_FED = "queued",
+  REQUEUE_HOLD = "queued",
+  CONFIGURING = "queued",
+  SPECIAL_EXIT = "queued",
+  RUNNING = "running",
+  SUSPENDED = "running",
+  COMPLETING = "running",
+  RESIZING = "running",
+  SIGNALING = "running",
+  STAGE_OUT = "running",
+  STOPPED = "running"
+)
+
+# Parses "<jobid><sep><state>" lines of squeue or sacct into data.table(batch.id, state).
+# Other lines (cluster headers, banners) are dropped.
+# A task's own line beats the grouped remainder "123_[2-5]" of its array, which sacct may not have updated yet.
+# Otherwise the last line per job wins.
+parseSlurmJobStates = function(output, sep) {
+  re = sprintf("^([0-9]+(?:_(?:[0-9]+|\\[[^\\]]*\\]))?)\\Q%s\\E([A-Z_]+)", sep)
+  m = stri_match_first_regex(stri_trim_both(output), re)
+  m = m[!is.na(m[, 1L]), , drop = FALSE]
+  ids = lapply(m[, 2L], expandSlurmArrayId)
+  n = lengths(ids)
+  tab = data.table(batch.id = as.character(unlist(ids, use.names = FALSE)), state = rep(m[, 3L], n))
+  grouped = rep(stri_detect_fixed(m[, 2L], "["), n)
+  tab = tab[order(!grouped)]
+  tab[!duplicated(tab$batch.id, fromLast = TRUE)]
+}
+
+# "123_[1-3,7%2]" -> c("123_1", "123_2", "123_3", "123_7"), other ids are returned unchanged
+expandSlurmArrayId = function(id) {
+  m = stri_match_first_regex(id, "^([0-9]+)_\\[([0-9,-]+)(?:%[0-9]+)?\\]$")
+  if (is.na(m[1L, 1L])) {
+    return(id)
+  }
+  tasks = unlist(lapply(stri_split_fixed(m[1L, 3L], ",")[[1L]], function(r) {
+    r = as.integer(stri_split_fixed(r, "-")[[1L]])
+    if (length(r) == 2L) seq.int(r[1L], r[2L]) else r
+  }))
+  sprintf("%s_%i", m[1L, 2L], tasks)
 }

@@ -9,8 +9,11 @@ fail() {
   exit 1
 }
 
-install -d -o munge -g munge -m 0755 /run/munge
-runuser -u munge -- munged || fail "munged failed to start"
+# entrypoint-accounting.sh starts munged earlier, for slurmdbd.
+if ! pgrep -x munged > /dev/null; then
+  install -d -o munge -g munge -m 0755 /run/munge
+  runuser -u munge -- munged || fail "munged failed to start"
+fi
 slurmctld || fail "slurmctld failed to start"
 slurmd || fail "slurmd failed to start (Slurm before 24.05 cannot run without cgroups here)"
 

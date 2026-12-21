@@ -11,7 +11,8 @@ makeClusterFunctionsSlurm(
   scheduler.latency = 1,
   fs.latency = 65,
   states = list(queued = c("PD", "CF", "RF", "RH", "RQ", "SE"), running = c("R", "S",
-    "CG", "RS", "SI", "SO", "ST"))
+    "CG", "RS", "SI", "SO", "ST")),
+  sacct = FALSE
 )
 }
 \arguments{
@@ -57,6 +58,10 @@ Named list with elements \dQuote{queued} and \dQuote{running}, each a character 
 Jobs in these states are reported as queued or running, respectively.
 An element you leave out keeps its default.
 The defaults work with current Slurm releases, see the description above for older ones.}
+
+\item{sacct}{(\code{logical(1)})\cr
+Cross-check jobs missing from \code{squeue} with \code{sacct}, see Details.
+Default is \code{FALSE}.}
 }
 \value{
 (\link{ClusterFunctions}).
@@ -86,6 +91,16 @@ Remove the offending code via \code{states}, e.g. in your configuration file (se
   running = c("R", "S", "CG", "RS", "SO", "ST")
 ))}
 The codes your site accepts are listed in that error message and in \verb{man squeue}.
+
+\code{squeue} only lists jobs the controller currently knows about.
+Jobs can be missing from its output, e.g. shortly after submission, after a controller timeout,
+or once a finished job has been purged after \code{MinJobAge}.
+Such jobs are counted as expired.
+With \code{sacct = TRUE}, jobs which \code{squeue} does not list are looked up in the Slurm
+accounting database with \code{sacct}, and reported as queued or running if the database says so.
+Jobs in a terminal state (e.g. \code{COMPLETED}, \code{TIMEOUT}) are never reported as queued or running.
+This requires job accounting (\code{slurmdbd}) on the site, check that \code{sacct} lists your jobs before enabling it.
+If \code{sacct} fails, listing the jobs fails, as it does for \code{squeue}.
 }
 \section{Lifetime of jobs}{
 

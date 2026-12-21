@@ -7,6 +7,8 @@
 * New `makeClusterFunctionsProcessx()` to run jobs as detached background processes on the local machine, with a limit on concurrent jobs (#42).
   Jobs keep running if the R session is closed, `killJobs()` terminates the whole process tree, and on Unix the log records the exit status of R.
 * `makeClusterFunctionsSlurm()` gains argument `states` to set the job state codes passed to `squeue`, for Slurm versions that do not know all of the default codes (#300).
+* `makeClusterFunctionsSlurm()` gains argument `sacct` to look up jobs missing from `squeue` in the Slurm accounting database, so they are not reported as expired while they are still queued or running (#331).
+  The default is `FALSE`.
 
 # batchtools 0.10.0
 

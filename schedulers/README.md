@@ -20,13 +20,20 @@ A `job_submit.lua` plugin prints an `sbatch: INFO: ...` banner on every submissi
 schedulers/slurm/run.sh                          # run tests/testthat/test_ClusterFunctionsSlurm.R
 schedulers/slurm/run.sh --slurm-version 24.11.7  # same against another Slurm release
 schedulers/slurm/run.sh --shell                  # interactive shell as user 'tester'
+schedulers/slurm/run.sh --accounting             # with job accounting, so that sacct works
 ```
 
 Checked versions: 25.11.9 (default), 24.11.7, 24.05.8.
 Slurm 23.11 and older do not work: they cannot run without cgroups, which are not available in an unprivileged container.
 The first build of a version compiles Slurm and takes a few minutes, later runs reuse the cached image.
 
-Not covered yet: accounting (`sacct`, which needs `slurmdbd` and a database), multiple nodes.
+`--accounting` builds the image `batchtools-slurm:<version>-accounting` from the `accounting` target of the same Dockerfile.
+It adds MariaDB and `slurmdbd` to the container and enables `AccountingStorageType=accounting_storage/slurmdbd`, so that `sacct` works.
+It also sets `MinJobAge=5`, so finished jobs drop out of `squeue` quickly.
+The tests for `makeClusterFunctionsSlurm(sacct = TRUE)` need this image and are skipped in the default one.
+The default image stays without accounting, like many sites, and covers the error a misconfigured `sacct = TRUE` gives.
+
+Not covered yet: multiple nodes.
 
 ## Adding a scheduler
 
