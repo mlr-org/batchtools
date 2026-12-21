@@ -14,7 +14,8 @@ test_that("clusterFunctions constructor", {
         "array.var",
         "scheduler.latency",
         "fs.latency",
-        "hooks"
+        "hooks",
+        "template"
       )
     )
     expect_output(print(cf), "ClusterFunctions for mode")
@@ -36,6 +37,26 @@ test_that("clusterFunctions constructor", {
 
   skip_on_os(c("windows", "solaris")) # system2 is broken on solaris
   check(makeClusterFunctionsSSH(workers = list(Worker$new(nodename = "localhost", ncpus = 1L))))
+})
+
+test_that("template path is recorded", {
+  fn = fs::path(fs::path_temp(), "dummy.tmpl")
+  writeLines("foo", fn)
+  constructors = list(
+    makeClusterFunctionsSlurm,
+    makeClusterFunctionsSGE,
+    makeClusterFunctionsLSF,
+    makeClusterFunctionsOpenLava,
+    makeClusterFunctionsTORQUE
+  )
+  for (f in constructors) {
+    cf = f(template = fn)
+    expect_equal(as.character(cf$template), as.character(fs::path_abs(fn)))
+    expect_output(print(cf), "dummy.tmpl", fixed = TRUE)
+  }
+  expect_identical(makeClusterFunctionsInteractive()$template, NA_character_)
+  cf$template = NULL # object from an older version
+  expect_output(print(cf), "ClusterFunctions for mode")
 })
 
 

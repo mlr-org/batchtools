@@ -91,6 +91,7 @@ makeExperimentRegistry = function(
 print.ExperimentRegistry = function(x, ...) {
   cat("Experiment Registry\n")
   catf("  Backend   : %s", x$cluster.functions$name)
+  catf("  Config    : %s", pathOrDash(x$conf.file))
   catf("  File dir  : %s", x$file.dir)
   catf("  Work dir  : %s", x$work.dir)
   catf("  Jobs      : %i", nrow(x$status))

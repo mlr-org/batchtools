@@ -73,6 +73,11 @@ catf = function(..., con = "") {
 }
 
 # formating waring()
+# x is NULL in objects created by older versions
+pathOrDash = function(x) {
+  if (is.null(x) || is.na(x)) "-" else x
+}
+
 warningf = function(...) {
   warning(simpleWarning(sprintf(...), call = sys.call(sys.parent())))
 }

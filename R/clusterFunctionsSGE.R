@@ -33,6 +33,7 @@ makeClusterFunctionsSGE = function(template = "sge", nodename = "localhost", sch
   if (testScalarNA(template)) {
     stopf("Argument 'template' (=\"%s\") must point to a readable template file", template)
   }
+  template.file = template
   template = cfReadBrewTemplate(template)
   quote = if (isLocalHost(nodename)) identity else shQuote
 
@@ -82,6 +83,7 @@ makeClusterFunctionsSGE = function(template = "sge", nodename = "localhost", sch
     listJobsRunning = listJobsRunning,
     store.job.collection = TRUE,
     scheduler.latency = scheduler.latency,
-    fs.latency = fs.latency
+    fs.latency = fs.latency,
+    template = template.file
   )
 } # nocov end

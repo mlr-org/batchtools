@@ -102,6 +102,9 @@ Default is \code{TRUE}.}
 \item{\code{namespaces} (\code{character()}):}{Namespaces to load on the slaves.}
 \item{\code{seed} (\code{integer(1)}):}{Registry seed. Before each job is executed, the seed \code{seed + job.id} is set.}
 \item{\code{cluster.functions} (\code{cluster.functions}):}{Usually set in your \code{conf.file}. Set via a call to \code{\link[=makeClusterFunctions]{makeClusterFunctions()}}. See example.}
+\item{\code{conf.file} (\code{character(1)}):}{Configuration file sourced when the registry was created or loaded, \code{NA} if there was none.
+This is only a record for printing and debugging: changing it has no effect, and it is not stored on the file system.
+\code{\link[=loadRegistry]{loadRegistry()}} looks for a configuration file again and records the one it finds.}
 \item{\code{default.resources} (\verb{named list()}):}{Usually set in your \code{conf.file}. Named list of default resources.}
 \item{\code{max.concurrent.jobs} (\code{integer(1)}):}{Usually set in your \code{conf.file}. Maximum number of concurrent jobs for a single user and current registry on the system.
 \code{\link[=submitJobs]{submitJobs()}} will try to respect this setting. The resource \dQuote{max.concurrent.jobs} has higher precedence.}

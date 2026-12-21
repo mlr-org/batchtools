@@ -33,6 +33,7 @@ makeClusterFunctionsLSF = function(template = "lsf", scheduler.latency = 1, fs.l
       template
     )
   }
+  template.file = template
   template = cfReadBrewTemplate(template)
 
   # When LSB_BJOBS_CONSISTENT_EXIT_CODE = Y, the bjobs command exits with 0 only
@@ -88,7 +89,8 @@ makeClusterFunctionsLSF = function(template = "lsf", scheduler.latency = 1, fs.l
     listJobsRunning = listJobsRunning,
     store.job.collection = TRUE,
     scheduler.latency = scheduler.latency,
-    fs.latency = fs.latency
+    fs.latency = fs.latency,
+    template = template.file
   )
 } # nocov end
 

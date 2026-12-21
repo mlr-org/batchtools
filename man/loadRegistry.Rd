@@ -81,6 +81,8 @@ the registry is loaded. This also reloads the cluster functions configured
 there, so changes to the configuration or to a referenced scheduler template
 can be applied by calling \code{loadRegistry()} again instead of recreating
 the registry.
+The file used when the registry was created is not remembered.
+If \code{conf.file} is not set, it is searched for again, starting in the current working directory, and may be a different one.
 
 Only jobs submitted with \code{\link[=submitJobs]{submitJobs()}} after reloading the registry
 use the updated configuration. Jobs that have already been submitted or

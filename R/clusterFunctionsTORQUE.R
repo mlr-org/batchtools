@@ -26,6 +26,7 @@ makeClusterFunctionsTORQUE = function(template = "torque", scheduler.latency = 1
   if (testScalarNA(template)) {
     stopf("Argument 'template' (=\"%s\") must point to a readable template", template)
   }
+  template.file = template
   template = cfReadBrewTemplate(template, "##")
 
   submitJob = function(reg, jc) {
@@ -90,6 +91,7 @@ makeClusterFunctionsTORQUE = function(template = "torque", scheduler.latency = 1
     array.var = "PBS_ARRAYID",
     store.job.collection = TRUE,
     scheduler.latency = scheduler.latency,
-    fs.latency = fs.latency
+    fs.latency = fs.latency,
+    template = template.file
   )
 } # nocov end

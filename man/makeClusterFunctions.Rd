@@ -16,7 +16,8 @@ makeClusterFunctions(
   store.job.files = FALSE,
   scheduler.latency = 0,
   fs.latency = 0,
-  hooks = list()
+  hooks = list(),
+  template = NA_character_
 )
 }
 \arguments{
@@ -74,6 +75,11 @@ Usually safe to set to \code{0} to disable the heuristic, e.g. if you are workin
 \item{hooks}{(\code{list})\cr
 Named list of functions which will be called on certain events like \dQuote{pre.submit} or \dQuote{post.sync}.
 See \link{Hooks}.}
+
+\item{template}{(\code{character(1)})\cr
+Path to the template file the cluster functions were created from, or \code{NA} if there is none.
+This is only a record for printing and debugging.
+Changing it has no effect, create new cluster functions to use another template.}
 }
 \description{
 This is the constructor used to create \emph{custom} cluster functions.

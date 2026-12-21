@@ -61,4 +61,7 @@ setSystemConf = function(reg, conf.file) {
   } else {
     info("No readable configuration file found")
   }
+
+  # only a record, set last because the sourced file could overwrite it
+  reg$conf.file = if (is.na(conf.file)) NA_character_ else as.character(fs::path_abs(conf.file))
 }
