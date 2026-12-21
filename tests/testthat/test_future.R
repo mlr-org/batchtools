@@ -1,8 +1,8 @@
 test_that("futures work", {
   skip_if_not_installed("future.batchtools")
-  path = Sys.getenv("R_FUTURE_CACHE_PATH")
-  if (!nzchar(path)) {
-    Sys.setenv(R_FUTURE_CACHE_PATH = fs::path(fs::path_temp(), ".future"))
+  # future.batchtools reads R_FUTURE_CACHE_PATH only when loaded, which has already happened here
+  if (!nzchar(Sys.getenv("R_FUTURE_CACHE_PATH"))) {
+    withr::local_options(future.cache.path = fs::path(fs::path_temp(), ".future"))
   }
 
   library("future")
