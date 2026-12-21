@@ -58,7 +58,10 @@
 getJobTable = function(ids = NULL, reg = getDefaultRegistry()) {
   assertRegistry(reg)
   ids = convertIds(reg, ids)
-  getJobStatus(ids, reg = reg)[getJobPars(ids, reg = reg)][getJobResources(ids = ids, reg = reg)][getJobTags(ids = ids, reg = reg)]
+  getJobStatus(ids, reg = reg)[getJobPars(ids, reg = reg)][getJobResources(ids = ids, reg = reg)][getJobTags(
+    ids = ids,
+    reg = reg
+  )]
 }
 
 #' @export
@@ -82,7 +85,10 @@ getJobStatus = function(ids = NULL, reg = getDefaultRegistry()) {
 getJobResources = function(ids = NULL, reg = getDefaultRegistry()) {
   assertRegistry(reg)
   ids = convertIds(reg, ids)
-  tab = merge(filter(reg$status, ids, c("job.id", "resource.id")), reg$resources, all.x = TRUE, by = "resource.id")[, c("job.id", "resources")]
+  tab = merge(filter(reg$status, ids, c("job.id", "resource.id")), reg$resources, all.x = TRUE, by = "resource.id")[, c(
+    "job.id",
+    "resources"
+  )]
   setkeyv(tab, "job.id")[]
 }
 

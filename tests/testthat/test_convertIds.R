@@ -46,6 +46,6 @@ test_that("convertIds", {
 
   # issue #40
   ids = ids[list(5:10), on = "job.id"][, "chunk" := chunk(job.id, chunk.size = 3)]
-  ids = convertIds(reg, ids,  keep.extra = c("job.id", "chunk"))
+  ids = convertIds(reg, ids, keep.extra = c("job.id", "chunk"))
   expect_data_table(ids, any.missing = FALSE)
 })

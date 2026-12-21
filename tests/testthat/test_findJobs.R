@@ -76,8 +76,9 @@ test_that("findJobs", {
 
 test_that("findOnSystem", {
   reg = makeTestRegistry()
-  if (is.null(reg$cluster.functions$listJobsRunning))
+  if (is.null(reg$cluster.functions$listJobsRunning)) {
     skip("Test requires listJobsRunning")
+  }
   silent({
     ids = batchMap(reg = reg, Sys.sleep, c(10, 10))
     submitJobs(reg = reg, ids = s.chunk(ids))

@@ -50,59 +50,68 @@
 #' getJobPars(reg = tmp)
 #' testJob(6, reg = tmp)
 batchMap = function(fun, ..., args = list(), more.args = list(), reg = getDefaultRegistry()) {
-  list2dt = function(x) { # converts a list to a data.table, but avoids creating column names
+  list2dt = function(x) {
+    # converts a list to a data.table, but avoids creating column names
     nn = names(x)
-    if (is.null(nn))
+    if (is.null(nn)) {
       names(x) = rep.int("", length(x))
+    }
     as.data.table(x)
   }
 
   assertRegistry(reg, class = "Registry", writeable = TRUE)
-  if (nrow(reg$defs) > 0L)
+  if (nrow(reg$defs) > 0L) {
     stop("Registry must be empty")
+  }
   assertFunction(fun)
   assert(checkList(args), checkDataFrame(args))
   assertList(more.args)
 
   if (length(args) > 0L) {
-    if (...length() > 0L)
+    if (...length() > 0L) {
       stop("You may only provide arguments via '...' *or* 'args'")
+    }
     ddd = list2dt(args)
   } else {
     ddd = list2dt(list(...))
   }
 
-  if (".job" %chin% names(ddd))
+  if (".job" %chin% names(ddd)) {
     stop("Name '.job' not allowed as parameter name (reserved keyword)")
+  }
 
-  if (any(dim(ddd) == 0L))
+  if (any(dim(ddd) == 0L)) {
     return(noIds())
+  }
   info("Adding %i jobs ...", nrow(ddd))
 
   writeRDS(fun, file = fs::path(reg$file.dir, "user.function.rds"), compress = reg$compress)
-  if (length(more.args) > 0L)
+  if (length(more.args) > 0L) {
     writeRDS(more.args, file = fs::path(reg$file.dir, "more.args.rds"), compress = reg$compress)
+  }
   ids = seq_row(ddd)
 
   reg$defs = data.table(
-    def.id   = ids,
+    def.id = ids,
     job.pars = .mapply(list, dots = ddd, MoreArgs = list()),
-    key      = "def.id")
+    key = "def.id"
+  )
 
   reg$status = data.table(
-    job.id      = ids,
-    def.id      = ids,
-    submitted   = NA_real_,
-    started     = NA_real_,
-    done        = NA_real_,
-    error       = NA_character_,
-    mem.used    = NA_real_,
+    job.id = ids,
+    def.id = ids,
+    submitted = NA_real_,
+    started = NA_real_,
+    done = NA_real_,
+    error = NA_character_,
+    mem.used = NA_real_,
     resource.id = NA_integer_,
-    batch.id    = NA_character_,
-    log.file    = NA_character_,
-    job.hash    = NA_character_,
-    job.name    = NA_character_,
-    key         = "job.id")
+    batch.id = NA_character_,
+    log.file = NA_character_,
+    job.hash = NA_character_,
+    job.name = NA_character_,
+    key = "job.id"
+  )
 
   saveRegistry(reg)
   invisible(allIds(reg))

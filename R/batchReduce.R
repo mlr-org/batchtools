@@ -39,8 +39,9 @@
 #' reduceResults(fun = function(aggr, job, res) f(aggr, res), reg = tmp)
 batchReduce = function(fun, xs, init = NULL, chunks = seq_along(xs), more.args = list(), reg = getDefaultRegistry()) {
   assertRegistry(reg, class = "Registry", writeable = TRUE)
-  if (nrow(reg$defs) > 0L)
+  if (nrow(reg$defs) > 0L) {
     stop("Registry must be empty")
+  }
   assertFunction(fun, c("aggr", "x"))
   assertAtomicVector(xs)
   assertIntegerish(chunks, len = length(xs), any.missing = FALSE, lower = 0L)

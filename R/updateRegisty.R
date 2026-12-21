@@ -1,19 +1,23 @@
 # returns TRUE if the state possibly changed
-updateRegistry = function(reg = getDefaultRegistry()) { # nocov start
+updateRegistry = function(reg = getDefaultRegistry()) {
+  # nocov start
   "!DEBUG [updateRegistry]: Running updateRegistry"
   pv = packageVersion("batchtools")
-  if (identical(pv, reg$version))
+  if (identical(pv, reg$version)) {
     return(FALSE)
+  }
 
-  if (is.null(reg$version) || reg$version < "0.9.0")
+  if (is.null(reg$version) || reg$version < "0.9.0") {
     stop("Your registry is too old.")
+  }
 
   if (reg$version < "0.9.1-9000") {
     ### hotfix for timestamps
     if (is.integer(reg$status$submitted)) {
       info("Converting timestamps to numeric")
-      for (x in c("submitted", "started", "done"))
+      for (x in c("submitted", "started", "done")) {
         reg$status[[x]] = as.numeric(reg$status[[x]])
+      }
     }
 
     ### hotfix for log.file column
@@ -40,10 +44,12 @@ updateRegistry = function(reg = getDefaultRegistry()) { # nocov start
     getProblemIds = function(reg) levels(reg$defs$problem)
     getAlgorithmIds = function(reg) levels(reg$defs$algorithm)
 
-    for (prob in getProblemIds(reg))
+    for (prob in getProblemIds(reg)) {
       fs::file_move(fs::path(reg$file.dir, "problems", sprintf("%s.rds", digest(prob))), getProblemURI(reg, prob))
-    for (algo in getAlgorithmIds(reg))
+    }
+    for (algo in getAlgorithmIds(reg)) {
       fs::file_move(fs::path(reg$file.dir, "algorithms", sprintf("%s.rds", digest(algo))), getAlgorithmURI(reg, algo))
+    }
   }
 
   if (reg$version < "0.9.4-9001") {

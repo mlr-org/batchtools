@@ -45,8 +45,9 @@
 findJobs = function(expr, ids = NULL, reg = getDefaultRegistry()) {
   assertRegistry(reg, sync = TRUE)
   ids = convertIds(reg, ids)
-  if (missing(expr))
+  if (missing(expr)) {
     return(ids %??% allIds(reg))
+  }
 
   expr = substitute(expr)
   ee = parent.frame()
@@ -75,7 +76,17 @@ findJobs = function(expr, ids = NULL, reg = getDefaultRegistry()) {
 #'   Predicate expression evaluated in the algorithm parameters.
 #' @param repls [\code{integer}]\cr
 #'   Whitelist of replication numbers. If not provided, all replications are matched.
-findExperiments = function(ids = NULL, prob.name = NA_character_, prob.pattern = NA_character_, algo.name = NA_character_, algo.pattern = NA_character_, prob.pars, algo.pars, repls = NULL, reg = getDefaultRegistry()) {
+findExperiments = function(
+  ids = NULL,
+  prob.name = NA_character_,
+  prob.pattern = NA_character_,
+  algo.name = NA_character_,
+  algo.pattern = NA_character_,
+  prob.pars,
+  algo.pars,
+  repls = NULL,
+  reg = getDefaultRegistry()
+) {
   assertRegistry(reg, class = "ExperimentRegistry", sync = TRUE)
   assertString(prob.name, na.ok = TRUE, min.chars = 1L)
   assertString(prob.pattern, na.ok = TRUE, min.chars = 1L)
@@ -178,7 +189,7 @@ findNotStarted = function(ids = NULL, reg = getDefaultRegistry()) {
 .findNotStarted = function(reg, ids = NULL, batch.ids = getBatchIds(reg, status = "running")) {
   started = batch.id = status = NULL
   bids = batch.ids[status == "running"]$batch.id
-  filter(reg$status, ids, c("job.id", "started", "batch.id"))[is.na(started) & ! batch.id %chin% bids, "job.id"]
+  filter(reg$status, ids, c("job.id", "started", "batch.id"))[is.na(started) & !batch.id %chin% bids, "job.id"]
 }
 
 
@@ -236,10 +247,15 @@ findOnSystem = function(ids = NULL, reg = getDefaultRegistry()) {
 }
 
 .findOnSystem = function(reg, ids = NULL, cols = "job.id", batch.ids = getBatchIds(reg, status = "all")) {
-  if (length(batch.ids) == 0L)
+  if (length(batch.ids) == 0L) {
     return(noIds())
+  }
   submitted = done = batch.id = NULL
-  filter(reg$status, ids, c("job.id", "submitted", "done", "batch.id"))[!is.na(submitted) & is.na(done) & batch.id %in% batch.ids$batch.id, cols, with = FALSE]
+  filter(reg$status, ids, c("job.id", "submitted", "done", "batch.id"))[
+    !is.na(submitted) & is.na(done) & batch.id %in% batch.ids$batch.id,
+    cols,
+    with = FALSE
+  ]
 }
 
 
@@ -266,7 +282,10 @@ findExpired = function(ids = NULL, reg = getDefaultRegistry()) {
 
 .findExpired = function(reg, ids = NULL, batch.ids = getBatchIds(reg)) {
   submitted = done = batch.id = NULL
-  filter(reg$status, ids, c("job.id", "submitted", "done", "batch.id"))[!is.na(submitted) & is.na(done) & batch.id %chnin% batch.ids$batch.id, "job.id"]
+  filter(reg$status, ids, c("job.id", "submitted", "done", "batch.id"))[
+    !is.na(submitted) & is.na(done) & batch.id %chnin% batch.ids$batch.id,
+    "job.id"
+  ]
 }
 
 #' @export

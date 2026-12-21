@@ -44,7 +44,11 @@ sweepRegistry = function(reg = getDefaultRegistry()) {
     fs::file_delete(obsolete)
   }
 
-  obsolete = list.files(dir(reg, c("jobs", "results", "updates", "exports")), pattern = "\\.rds\\.tmp$", full.names = TRUE)
+  obsolete = list.files(
+    dir(reg, c("jobs", "results", "updates", "exports")),
+    pattern = "\\.rds\\.tmp$",
+    full.names = TRUE
+  )
   if (length(obsolete)) {
     info("Removing %i temporary files of interrupted writes ...", length(obsolete))
     fs::file_delete(obsolete)

@@ -24,7 +24,8 @@
 #' # create a worker for the local machine and use 4 CPUs.
 #' Worker$new("localhost", ncpus = 4)
 #' }
-Worker = R6Class("Worker",
+Worker = R6Class(
+  "Worker",
   cloneable = FALSE,
   public = list(
     nodename = NULL,
@@ -34,19 +35,27 @@ Worker = R6Class("Worker",
     status = "unknown",
 
     initialize = function(nodename, ncpus = NULL, max.load = NULL) {
-      if (testOS("windows"))
+      if (testOS("windows")) {
         stop("Windows is not supported by the Worker Class")
+      }
 
       self$nodename = assertString(nodename)
-      if (!is.null(ncpus))
+      if (!is.null(ncpus)) {
         ncpus = asCount(ncpus)
-      if (!is.null(max.load))
+      }
+      if (!is.null(max.load)) {
         assertNumber(max.load)
+      }
 
       if (nodename == "localhost") {
         self$script = system.file("bin", "linux-helper", package = "batchtools")
       } else {
-        args = c("-e", shQuote("message(\"[bt] --BOF--\\n\", \"[bt] \", system.file(\"bin/linux-helper\", package = \"batchtools\"), \"\\n[bt] --EOF--\\n\")"))
+        args = c(
+          "-e",
+          shQuote(
+            "message(\"[bt] --BOF--\\n\", \"[bt] \", system.file(\"bin/linux-helper\", package = \"batchtools\"), \"\\n[bt] --EOF--\\n\")"
+          )
+        )
         res = runOSCommand("Rscript", args, nodename = nodename)
         script = private$filter_output(res)$output
         if (!testString(script, min.chars = 1L)) {
@@ -93,8 +102,12 @@ Worker = R6Class("Worker",
       output = stri_trim_both(res$output)
       marker = stri_detect_regex(output, "^\\[bt\\] --[BE]OF--$")
       if (sum(marker) != 2L) {
-        stopf("runOSCommand failed: Expected BOF+EOF markers for '%s %s', but got:\n %s",
-          res$sys.cmd, stri_flatten(res$sys.args, " "), stri_flatten(res$output, "\n") %??% "")
+        stopf(
+          "runOSCommand failed: Expected BOF+EOF markers for '%s %s', but got:\n %s",
+          res$sys.cmd,
+          stri_flatten(res$sys.args, " "),
+          stri_flatten(res$output, "\n") %??% ""
+        )
       }
       info = stri_startswith_fixed(output, "[bt]") & !marker
       res$output = stri_trim_left(stri_sub(output[info], 5L))

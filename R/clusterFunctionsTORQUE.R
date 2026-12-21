@@ -20,10 +20,12 @@
 #' @family ClusterFunctions
 #' @template cf-scheduler
 #' @export
-makeClusterFunctionsTORQUE = function(template = "torque", scheduler.latency = 1, fs.latency = 65) { # nocov start
+makeClusterFunctionsTORQUE = function(template = "torque", scheduler.latency = 1, fs.latency = 65) {
+  # nocov start
   template = findTemplateFile(template)
-  if (testScalarNA(template))
+  if (testScalarNA(template)) {
     stopf("Argument 'template' (=\"%s\") must point to a readable template", template)
+  }
   template = cfReadBrewTemplate(template, "##")
 
   submitJob = function(reg, jc) {
@@ -36,14 +38,19 @@ makeClusterFunctionsTORQUE = function(template = "torque", scheduler.latency = 1
 
     if (res$exit.code > 0L) {
       max.jobs.msg = "Maximum number of jobs already in queue"
-      if (stri_detect_fixed(output, max.jobs.msg) || res$exit.code == 228L)
+      if (stri_detect_fixed(output, max.jobs.msg) || res$exit.code == 228L) {
         return(makeSubmitJobResult(status = 1L, batch.id = NA_character_, msg = max.jobs.msg))
+      }
       return(cfHandleUnknownSubmitError("qsub", res$exit.code, res$output))
     }
 
     if (jc$array.jobs) {
       logs = sprintf("%s-%i", fs::path_file(jc$log.file), seq_row(jc$jobs))
-      makeSubmitJobResult(status = 0L, batch.id = stri_replace_first_fixed(output, "[]", stri_paste("[", seq_row(jc$jobs), "]")), log.file = logs)
+      makeSubmitJobResult(
+        status = 0L,
+        batch.id = stri_replace_first_fixed(output, "[]", stri_paste("[", seq_row(jc$jobs), "]")),
+        log.file = logs
+      )
     } else {
       makeSubmitJobResult(status = 0L, batch.id = output)
     }
@@ -58,8 +65,9 @@ makeClusterFunctionsTORQUE = function(template = "torque", scheduler.latency = 1
   listJobs = function(reg, args) {
     assertRegistry(reg, writeable = FALSE)
     res = runOSCommand("qselect", args)
-    if (res$exit.code > 0L)
+    if (res$exit.code > 0L) {
       OSError("Listing of jobs failed", res)
+    }
     res$output
   }
 
@@ -73,7 +81,15 @@ makeClusterFunctionsTORQUE = function(template = "torque", scheduler.latency = 1
     listJobs(reg, args)
   }
 
-  makeClusterFunctions(name = "TORQUE", submitJob = submitJob, killJob = killJob, listJobsQueued = listJobsQueued,
-    listJobsRunning = listJobsRunning, array.var = "PBS_ARRAYID", store.job.collection = TRUE,
-    scheduler.latency = scheduler.latency, fs.latency = fs.latency)
+  makeClusterFunctions(
+    name = "TORQUE",
+    submitJob = submitJob,
+    killJob = killJob,
+    listJobsQueued = listJobsQueued,
+    listJobsRunning = listJobsRunning,
+    array.var = "PBS_ARRAYID",
+    store.job.collection = TRUE,
+    scheduler.latency = scheduler.latency,
+    fs.latency = fs.latency
+  )
 } # nocov end

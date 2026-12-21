@@ -30,14 +30,20 @@ test_that("unwrap behaves", {
   cols = "nested.2dlist"
   res = unwrap(x, cols, sep = "_")
   expect_data_table(res, nrows = nrow(x), ncols = ncol(x) + 1L, col.names = "unique", any.missing = TRUE)
-  expect_set_equal(names(res), c("id", "nested.list", "nested.2dlist_a", "nested.2dlist_b", "nested.df", "multi.row", "empty"))
+  expect_set_equal(
+    names(res),
+    c("id", "nested.list", "nested.2dlist_a", "nested.2dlist_b", "nested.df", "multi.row", "empty")
+  )
   expect_numeric(res[["nested.2dlist_a"]])
   expect_numeric(res[["nested.2dlist_b"]])
 
   cols = "nested.df"
   res = unwrap(x, cols, sep = "_")
   expect_data_table(res, nrows = nrow(x), ncols = ncol(x) + 1L, col.names = "unique", any.missing = TRUE)
-  expect_set_equal(names(res), c("id", "nested.list", "nested.2dlist", "nested.df_a", "nested.df_b", "multi.row", "empty"))
+  expect_set_equal(
+    names(res),
+    c("id", "nested.list", "nested.2dlist", "nested.df_a", "nested.df_b", "multi.row", "empty")
+  )
   expect_numeric(res[["nested.df_a"]])
   expect_numeric(res[["nested.df_b"]])
 

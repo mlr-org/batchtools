@@ -1,8 +1,22 @@
 test_that("clusterFunctions constructor", {
   check = function(cf) {
     expect_is(cf, "ClusterFunctions")
-    expect_set_equal(names(cf), c("name", "submitJob", "killJob", "listJobsQueued", "listJobsRunning",
-        "store.job.collection", "store.job.files", "array.var", "scheduler.latency", "fs.latency", "hooks"))
+    expect_set_equal(
+      names(cf),
+      c(
+        "name",
+        "submitJob",
+        "killJob",
+        "listJobsQueued",
+        "listJobsRunning",
+        "store.job.collection",
+        "store.job.files",
+        "array.var",
+        "scheduler.latency",
+        "fs.latency",
+        "hooks"
+      )
+    )
     expect_output(print(cf), "ClusterFunctions for mode")
   }
   reg = makeTestRegistry()
@@ -21,7 +35,7 @@ test_that("clusterFunctions constructor", {
   expect_error(makeClusterFunctionsLSF(), "point to a readable template file")
 
   skip_on_os(c("windows", "solaris")) # system2 is broken on solaris
-    check(makeClusterFunctionsSSH(workers = list(Worker$new(nodename = "localhost", ncpus = 1L))))
+  check(makeClusterFunctionsSSH(workers = list(Worker$new(nodename = "localhost", ncpus = 1L))))
 })
 
 
@@ -88,8 +102,9 @@ test_that("Special chars in directory names", {
 
 test_that("Export of environment variable DEBUGME", {
   reg = makeTestRegistry()
-  if (reg$cluster.functions$name == "Socket")
+  if (reg$cluster.functions$name == "Socket") {
     skip("Environment variables not exported for CF socket")
+  }
   batchMap(function(i) Sys.getenv("DEBUGME"), i = 1, reg = reg)
 
   withr::local_envvar(c("DEBUGME" = "grepme"))
@@ -103,9 +118,7 @@ test_that("findTemplateFile", {
   d = fs::path_temp()
   fn = fs::path(d, "batchtools.slurm.tmpl")
   fs::file_create(fn)
-  withr::with_envvar(list(R_BATCHTOOLS_SEARCH_PATH = d),
-    expect_equal(findTemplateFile("slurm"), fs::path_abs(fn))
-  )
+  withr::with_envvar(list(R_BATCHTOOLS_SEARCH_PATH = d), expect_equal(findTemplateFile("slurm"), fs::path_abs(fn)))
   fs::file_delete(fn)
 })
 

@@ -63,7 +63,11 @@ test_that("extra files are loaded", {
   rm("x_from_source", envir = .GlobalEnv)
   rm("x_from_load", envir = .GlobalEnv)
 
-  reg = makeTestRegistry(work.dir = wd, source = fs::path_file(fn$source), load = fs::path("subdir", fs::path_file(fn$load)))
+  reg = makeTestRegistry(
+    work.dir = wd,
+    source = fs::path_file(fn$source),
+    load = fs::path("subdir", fs::path_file(fn$load))
+  )
   expect_identical(get("x_from_source", .GlobalEnv), 123)
   expect_identical(get("x_from_load", .GlobalEnv), 321)
   rm("x_from_source", envir = .GlobalEnv)
@@ -84,8 +88,9 @@ test_that("loadRegistry", {
     checkTables(reg2)
     nms = union(ls(reg1, all.names = TRUE), ls(reg2, all.names = TRUE))
     nms = chsetdiff(nms, "hash")
-    for (nm in nms)
+    for (nm in nms) {
       expect_equal(reg1[[nm]], reg2[[nm]], info = nm)
+    }
 
     x = readRDS(fs::path(fd, "registry.rds"))
     expect_null(x$cluster.functions)
@@ -152,7 +157,9 @@ test_that("read only mode", {
 
   # simulate that job 4 has been started but is not terminated yet
   jc = makeJobCollection(4L, reg = reg)
-  suppressAll({doJobCollection(jc,  jc$log.file)})
+  suppressAll({
+    doJobCollection(jc, jc$log.file)
+  })
   reg$status[job.id == 4L, job.hash := jc$job.hash]
   saveRegistry(reg = reg)
 

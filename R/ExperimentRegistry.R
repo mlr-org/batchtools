@@ -47,20 +47,37 @@
 #' results = unwrap(reduceResultsDataTable(ids, fun = function(res) list(res = res), reg = tmp))
 #' tab = ljoin(pars, results)
 #' tab[, list(mres = mean(res)), by = c("n", "algorithm")]
-makeExperimentRegistry = function(file.dir = "registry", work.dir = getwd(), conf.file = findConfFile(), packages = character(0L), namespaces = character(0L),
-  source = character(0L), load = character(0L), seed = NULL, make.default = TRUE) {
-
-  reg = makeRegistry(file.dir = file.dir, work.dir = work.dir, conf.file = conf.file,
-    packages = packages, namespaces = namespaces, source = source, load = load, seed = seed, make.default = make.default)
+makeExperimentRegistry = function(
+  file.dir = "registry",
+  work.dir = getwd(),
+  conf.file = findConfFile(),
+  packages = character(0L),
+  namespaces = character(0L),
+  source = character(0L),
+  load = character(0L),
+  seed = NULL,
+  make.default = TRUE
+) {
+  reg = makeRegistry(
+    file.dir = file.dir,
+    work.dir = work.dir,
+    conf.file = conf.file,
+    packages = packages,
+    namespaces = namespaces,
+    source = source,
+    load = load,
+    seed = seed,
+    make.default = make.default
+  )
 
   fs::dir_create(fs::path(reg$file.dir, c("problems", "algorithms")))
 
-  reg$problems       = character(0L)
-  reg$algorithms     = character(0L)
-  reg$status$repl    = integer(0L)
-  reg$defs$problem   = character(0L)
+  reg$problems = character(0L)
+  reg$algorithms = character(0L)
+  reg$status$repl = integer(0L)
+  reg$defs$problem = character(0L)
   reg$defs$algorithm = character(0L)
-  reg$defs$job.pars  = NULL
+  reg$defs$job.pars = NULL
   reg$defs$prob.pars = list()
   reg$defs$algo.pars = list()
   reg$defs$pars.hash = character(0L)

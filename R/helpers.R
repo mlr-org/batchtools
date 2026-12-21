@@ -1,8 +1,9 @@
 mergedJobs = function(reg, ids, cols) {
-  if (is.null(ids))
+  if (is.null(ids)) {
     reg$defs[reg$status, cols, on = "def.id", nomatch = 0L, with = missing(cols)]
-  else
+  } else {
     reg$defs[reg$status[ids, nomatch = 0L, on = "job.id"], cols, on = "def.id", nomatch = 0L, with = missing(cols)]
+  }
 }
 
 auto_increment = function(ids, n = 1L) {
@@ -13,10 +14,11 @@ ustamp = function() {
   round(as.numeric(Sys.time()), 4L)
 }
 
-names2 = function (x, missing.val = NA_character_) {
+names2 = function(x, missing.val = NA_character_) {
   n = names(x)
-  if (is.null(n))
+  if (is.null(n)) {
     return(rep.int(missing.val, length(x)))
+  }
   replace(n, is.na(n) | !nzchar(n), missing.val)
 }
 
@@ -26,7 +28,12 @@ insert = function(x, y) {
 }
 
 makeProgressBar = function(...) {
-  if (!batchtools$debug && getOption("batchtools.verbose", TRUE) && getOption("batchtools.progress", TRUE) && getOption("width") >= 20L) {
+  if (
+    !batchtools$debug &&
+      getOption("batchtools.verbose", TRUE) &&
+      getOption("batchtools.progress", TRUE) &&
+      getOption("width") >= 20L
+  ) {
     progress_bar$new(...)
   } else {
     list(tick = function(len = 1, tokens = list()) NULL, update = function(ratio, tokens) NULL)
@@ -37,19 +44,19 @@ seq_row = function(x) {
   seq_len(nrow(x))
 }
 
-vlapply = function (x, fun, ..., use.names = TRUE) {
+vlapply = function(x, fun, ..., use.names = TRUE) {
   vapply(X = x, FUN = fun, ..., FUN.VALUE = NA, USE.NAMES = use.names)
 }
 
-viapply = function (x, fun, ..., use.names = TRUE) {
+viapply = function(x, fun, ..., use.names = TRUE) {
   vapply(X = x, FUN = fun, ..., FUN.VALUE = NA_integer_, USE.NAMES = use.names)
 }
 
-vnapply = function (x, fun, ..., use.names = TRUE) {
+vnapply = function(x, fun, ..., use.names = TRUE) {
   vapply(X = x, FUN = fun, ..., FUN.VALUE = NA_real_, USE.NAMES = use.names)
 }
 
-vcapply = function (x, fun, ..., use.names = TRUE) {
+vcapply = function(x, fun, ..., use.names = TRUE) {
   vapply(X = x, FUN = fun, ..., FUN.VALUE = NA_character_, USE.NAMES = use.names)
 }
 
@@ -59,8 +66,9 @@ is.error = function(x) {
 
 # formating info message
 info = function(...) {
-  if (getOption("batchtools.verbose", TRUE))
+  if (getOption("batchtools.verbose", TRUE)) {
     message(sprintf(...))
+  }
 }
 
 # formating cat()
@@ -106,11 +114,13 @@ filterNull = function(x) {
 }
 
 stri_trunc = function(str, length, append = "") {
-  if (is.na(str))
+  if (is.na(str)) {
     return(str)
+  }
   if (stri_length(str) > length) {
-    if (is.na(append) || !nzchar(append))
+    if (is.na(append) || !nzchar(append)) {
       return(stri_sub(str, 1L, length))
+    }
     return(stri_join(stri_sub(str, 1L, length - stri_length(append)), append))
   }
   return(str)
@@ -121,10 +131,11 @@ Rscript = function() {
 }
 
 getSeed = function(start.seed, id) {
-  if (id > .Machine$integer.max - start.seed)
+  if (id > .Machine$integer.max - start.seed) {
     start.seed - .Machine$integer.max + id
-  else
+  } else {
     start.seed + id
+  }
 }
 
 chsetdiff = function(x, y) {
@@ -142,10 +153,11 @@ rnd_hash = function(prefix = "") {
 }
 
 now = function() {
-  if (isTRUE(getOption("batchtools.timestamps", FALSE)))
+  if (isTRUE(getOption("batchtools.timestamps", FALSE))) {
     sprintf(" %s", strftime(Sys.time()))
-  else
+  } else {
     ""
+  }
 }
 
 example_push_temp = function(i = 1L) {

@@ -30,7 +30,8 @@ getErrorMessages = function(ids = NULL, missing.as.error = FALSE, reg = getDefau
   job.id = done = error = NULL
   tab = reg$status[ids, list(job.id, terminated = !is.na(done), error = !is.na(error), message = error)]
 
-  if (missing.as.error)
+  if (missing.as.error) {
     tab[!tab$terminated, c("error", "message") := list(TRUE, "[not terminated]")]
+  }
   tab[]
 }

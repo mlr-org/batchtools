@@ -16,7 +16,8 @@ summarizeExperiments = function(ids = NULL, by = c("problem", "algorithm"), reg 
   assertRegistry(reg, class = "ExperimentRegistry")
   assertCharacter(by, any.missing = FALSE, min.chars = 1L, min.len = 1L, unique = TRUE)
   tab = getJobPars(ids = ids, reg = reg)
-  if (!setequal(by, c("problem", "algorithm")))
+  if (!setequal(by, c("problem", "algorithm"))) {
     tab = unwrap(tab)
+  }
   tab[, list(.count = .N), by = by]
 }

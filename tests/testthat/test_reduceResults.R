@@ -13,7 +13,13 @@ test_that("loadResult", {
 
 test_that("batchMapResults", {
   target = makeTestRegistry()
-  x = batchMapResults(target = target, function(x, c, d) x$a+x$b + c + d, c = 11:13, source = reg, more.args = list(d = 2))
+  x = batchMapResults(
+    target = target,
+    function(x, c, d) x$a + x$b + c + d,
+    c = 11:13,
+    source = reg,
+    more.args = list(d = 2)
+  )
   expect_data_table(x, nrows = 3, key = "job.id")
   expect_data_table(target$status, nrows = 3)
   submitAndWait(target)
@@ -26,28 +32,51 @@ test_that("reduceResults", {
     expect_equal(reduceResults(fun = function(aggr, res, ...) c(aggr, res$a), init = integer(0), reg = reg), 1:3)
     expect_equal(reduceResults(ids = 1, fun = c, reg = reg), list(a = 1, b = 4))
     expect_equal(reduceResults(ids = 1, fun = c, list(c = 1), reg = reg)$c, 1)
-    expect_equal(reduceResults(fun = function(aggr, res, extra.arg, ...) aggr + res$a + extra.arg, init = 0, extra.arg = 1, reg = reg), sum(1:3 + 1))
-    expect_equal(reduceResults(fun = function(job, aggr, res) c(aggr, job$id), init = integer(0), ids = 2:3, reg = reg), 2:3)
-    expect_list(reduceResults(fun = function(job, aggr, res) c(aggr, list(job)), init = list(), ids = 2:3, reg = reg), types = "Job", len = 2)
+    expect_equal(
+      reduceResults(
+        fun = function(aggr, res, extra.arg, ...) aggr + res$a + extra.arg,
+        init = 0,
+        extra.arg = 1,
+        reg = reg
+      ),
+      sum(1:3 + 1)
+    )
+    expect_equal(
+      reduceResults(fun = function(job, aggr, res) c(aggr, job$id), init = integer(0), ids = 2:3, reg = reg),
+      2:3
+    )
+    expect_list(
+      reduceResults(fun = function(job, aggr, res) c(aggr, list(job)), init = list(), ids = 2:3, reg = reg),
+      types = "Job",
+      len = 2
+    )
 
     seen_ids = integer(0)
     expect_equal(
-      reduceResults(fun = function(aggr, res, job) {
-        seen_ids <<- c(seen_ids, job$id)
-        expect_equal(res$a, job$pars$a)
-        list(a = aggr$a + res$a)
-      }, ids = 1:3, reg = reg),
+      reduceResults(
+        fun = function(aggr, res, job) {
+          seen_ids <<- c(seen_ids, job$id)
+          expect_equal(res$a, job$pars$a)
+          list(a = aggr$a + res$a)
+        },
+        ids = 1:3,
+        reg = reg
+      ),
       list(a = 6L)
     )
     expect_equal(seen_ids, 2:3)
 
     seen_ids_rev = integer(0)
     expect_equal(
-      reduceResults(fun = function(aggr, res, job) {
-        seen_ids_rev <<- c(seen_ids_rev, job$id)
-        expect_equal(res$a, job$pars$a)
-        list(a = aggr$a + res$a)
-      }, ids = 3:1, reg = reg),
+      reduceResults(
+        fun = function(aggr, res, job) {
+          seen_ids_rev <<- c(seen_ids_rev, job$id)
+          expect_equal(res$a, job$pars$a)
+          list(a = aggr$a + res$a)
+        },
+        ids = 3:1,
+        reg = reg
+      ),
       list(a = 6L)
     )
     expect_equal(seen_ids_rev, 2:1)
@@ -56,8 +85,10 @@ test_that("reduceResults", {
       reduceResults(fun = function(aggr, res, ...) c(aggr, res$a), ids = 3:1, init = integer(0), reg = reg),
       rev(reduceResults(fun = function(aggr, res, ...) c(aggr, res$a), ids = 1:3, init = integer(0), reg = reg))
     )
-    expect_error(reduceResults(fun = function(aggr, res, ...) c(aggr, res$a), ids = 1:4, init = integer(0), reg = reg),
-      "successfully computed")
+    expect_error(
+      reduceResults(fun = function(aggr, res, ...) c(aggr, res$a), ids = 1:4, init = integer(0), reg = reg),
+      "successfully computed"
+    )
   })
 })
 
@@ -121,8 +152,15 @@ suppressMessages({
 test_that("reduceResults/BatchExperiments", {
   silent({
     expect_equal(reduceResults(fun = function(aggr, res, ...) c(aggr, res), init = integer(0), reg = reg), 2^(1:3))
-    expect_equal(reduceResults(ids = 2:3, fun = function(aggr, job, res, ...) c(aggr, job$id), init = integer(0), reg = reg), 2:3)
-    expect_list(reduceResults(fun = function(job, aggr, res) c(aggr, list(job)), init = list(), ids = 2:3, reg = reg), types = "Experiment", len = 2)
+    expect_equal(
+      reduceResults(ids = 2:3, fun = function(aggr, job, res, ...) c(aggr, job$id), init = integer(0), reg = reg),
+      2:3
+    )
+    expect_list(
+      reduceResults(fun = function(job, aggr, res) c(aggr, list(job)), init = list(), ids = 2:3, reg = reg),
+      types = "Experiment",
+      len = 2
+    )
   })
 })
 
@@ -164,7 +202,7 @@ test_that("reduceResultsList/NULL", {
 test_that("reduceResultsDataTable/multiRowResults", {
   silent({
     reg = makeTestRegistry()
-    fun = function(a) data.frame(y1 = rep(a, 3), y2 = rep(a/2, 3))
+    fun = function(a) data.frame(y1 = rep(a, 3), y2 = rep(a / 2, 3))
     ids = batchMap(fun, a = c(10, 100), reg = reg)
     submitAndWait(reg, ids)
     res = reduceResultsDataTable(reg = reg)

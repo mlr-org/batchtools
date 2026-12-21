@@ -29,7 +29,11 @@ test_that("example templates stop if a required resource is missing", {
   for (template in names(required)) {
     for (r in required[[template]]) {
       res = resources[setdiff(names(resources), r)]
-      expect_error(brewTemplate(template, res, reg), sprintf("Resource '%s' is not set", r), info = sprintf("%s: %s", template, r))
+      expect_error(
+        brewTemplate(template, res, reg),
+        sprintf("Resource '%s' is not set", r),
+        info = sprintf("%s: %s", template, r)
+      )
     }
   }
 })
@@ -40,7 +44,10 @@ test_that("example templates keep thread exports and Rscript on separate lines",
 
   for (template in names(required)) {
     lines = readLines(brewTemplate(template, c(resources, list(omp.threads = 2L, blas.threads = 3L)), reg))
-    expect_true(all(c("export OMP_NUM_THREADS=2", "export OPENBLAS_NUM_THREADS=3", "export MKL_NUM_THREADS=3") %in% lines), info = template)
+    expect_true(
+      all(c("export OMP_NUM_THREADS=2", "export OPENBLAS_NUM_THREADS=3", "export MKL_NUM_THREADS=3") %in% lines),
+      info = template
+    )
     expect_true(any(startsWith(lines, "Rscript")), info = template)
   }
 })

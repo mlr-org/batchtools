@@ -39,9 +39,14 @@ doJobCollection.character = function(jc, output = NULL) {
 doJobCollection.JobCollection = function(jc, output = NULL) {
   error = function(msg, ...) {
     now = ustamp()
-    updates = data.table(job.id = jc$jobs$job.id, started = now, done = now,
+    updates = data.table(
+      job.id = jc$jobs$job.id,
+      started = now,
+      done = now,
       error = stri_trunc(stri_trim_both(sprintf(msg, ...)), 500L, " [truncated]"),
-      mem.used = NA_real_, key = "job.id")
+      mem.used = NA_real_,
+      key = "job.id"
+    )
     writeRDS(updates, file = fs::path(jc$file.dir, "updates", sprintf("%s.rds", jc$job.hash)), compress = jc$compress)
     invisible(NULL)
   }
@@ -53,19 +58,28 @@ doJobCollection.JobCollection = function(jc, output = NULL) {
 
   # setup output connection
   if (!is.null(output)) {
-    if (!testPathForOutput(output, overwrite = TRUE))
+    if (!testPathForOutput(output, overwrite = TRUE)) {
       return(error("Cannot create output file for logging"))
+    }
     fp = file(output, open = "wt")
     sink(file = fp)
     sink(file = fp, type = "message")
-    on.exit({ sink(type = "message"); sink(type = "output"); close(fp) }, add = TRUE)
+    on.exit(
+      {
+        sink(type = "message")
+        sink(type = "output")
+        close(fp)
+      },
+      add = TRUE
+    )
   }
 
   # subset array jobs
   if (jc$array.jobs) {
     i = as.integer(Sys.getenv(jc$array.var))
-    if (!testInteger(i, any.missing = FALSE, lower = 1L, upper = nrow(jc$jobs)))
+    if (!testInteger(i, any.missing = FALSE, lower = 1L, upper = nrow(jc$jobs))) {
       return(error("Failed to subset JobCollection using array environment variable '%s' [='%s']", jc$array.var, i))
+    }
     jc$jobs = jc$jobs[i]
   }
 
@@ -77,43 +91,58 @@ doJobCollection.JobCollection = function(jc, output = NULL) {
   catf("### [bt%s]: Setting working directory to '%s'", s, jc$work.dir)
 
   # set work dir
-  if (!fs::dir_exists(jc$work.dir))
+  if (!fs::dir_exists(jc$work.dir)) {
     return(error("Work dir does not exist: '%s' (node: '%s')", jc$work.dir, Sys.info()[["nodename"]]))
+  }
   local_dir(jc$work.dir)
 
   # load registry dependencies: packages, source files, ...
   # note that this should happen _before_ parallelMap or foreach is initialized
   ok = try(loadRegistryDependencies(jc, must.work = TRUE), silent = TRUE)
-  if (is.error(ok))
+  if (is.error(ok)) {
     return(error("Error loading registry dependencies: %s", as.character(ok)))
+  }
 
   # setup inner parallelization with parallelMap
   if (hasName(jc$resources, "pm.backend")) {
-    if (!requireNamespace("parallelMap", quietly = TRUE))
+    if (!requireNamespace("parallelMap", quietly = TRUE)) {
       return(error("parallelMap not installed"))
-    pm.opts = filterNull(insert(list(mode = jc$resources$pm.backend, cpus = jc$resources$ncpus, show.info = FALSE), jc$resources$pm.opts))
+    }
+    pm.opts = filterNull(insert(
+      list(mode = jc$resources$pm.backend, cpus = jc$resources$ncpus, show.info = FALSE),
+      jc$resources$pm.opts
+    ))
     do.call(parallelMap::parallelStart, pm.opts)
     on.exit(parallelMap::parallelStop(), add = TRUE)
     pm.opts = parallelMap::parallelGetOptions()$settings
-    catf("### [bt%s]: Using %i CPUs for parallelMap/%s on level '%s'", s, pm.opts$cpus, pm.opts$mode, if (is.na(pm.opts$level)) "default" else pm.opts$level)
+    catf(
+      "### [bt%s]: Using %i CPUs for parallelMap/%s on level '%s'",
+      s,
+      pm.opts$cpus,
+      pm.opts$mode,
+      if (is.na(pm.opts$level)) "default" else pm.opts$level
+    )
   }
 
   # setup inner parallelization with foreach
   if (hasName(jc$resources, "foreach.backend")) {
-    if (!requireNamespace("foreach", quietly = TRUE))
+    if (!requireNamespace("foreach", quietly = TRUE)) {
       return(error("Package 'foreach' is not installed"))
+    }
     backend = jc$resources$foreach.backend
     ncpus = jc$resources$ncpus
 
     if (backend == "seq") {
       foreach::registerDoSEQ()
     } else if (backend == "parallel") {
-      if (!requireNamespace("doParallel", quietly = TRUE))
+      if (!requireNamespace("doParallel", quietly = TRUE)) {
         return(error("Package 'doParallel' is not installed"))
+      }
       doParallel::registerDoParallel(cores = ncpus)
     } else if (backend == "mpi") {
-      if (!requireNamespace("doMPI", quietly = TRUE))
+      if (!requireNamespace("doMPI", quietly = TRUE)) {
         return(error("Package 'doMPI' is not installed"))
+      }
       cl = doMPI::startMPIcluster(count = ncpus)
       doMPI::registerDoMPI(cl)
       on.exit(doMPI::closeCluster(cl), add = TRUE)
@@ -170,13 +199,22 @@ doJobCollection.JobCollection = function(jc, output = NULL) {
 }
 
 
-UpdateBuffer = R6Class("UpdateBuffer",
+UpdateBuffer = R6Class(
+  "UpdateBuffer",
   cloneable = FALSE,
   public = list(
     updates = NULL,
     next.update = NA_real_,
     initialize = function(ids) {
-      self$updates = data.table(job.id = ids, started = NA_real_, done = NA_real_, error = NA_character_, mem.used = NA_real_, written = FALSE, key = "job.id")
+      self$updates = data.table(
+        job.id = ids,
+        started = NA_real_,
+        done = NA_real_,
+        error = NA_character_,
+        mem.used = NA_real_,
+        written = FALSE,
+        key = "job.id"
+      )
       self$next.update = Sys.time() + runif(1L, 60, 300)
     },
 
@@ -188,7 +226,11 @@ UpdateBuffer = R6Class("UpdateBuffer",
       i = self$updates[!is.na(started) & (!written), which = TRUE]
       if (length(i) > 0L) {
         first.id = self$updates$job.id[i[1L]]
-        writeRDS(self$updates[i, !"written"], file = fs::path(jc$file.dir, "updates", sprintf("%s-%i.rds", jc$job.hash, first.id)), compress = jc$compress)
+        writeRDS(
+          self$updates[i, !"written"],
+          file = fs::path(jc$file.dir, "updates", sprintf("%s-%i.rds", jc$job.hash, first.id)),
+          compress = jc$compress
+        )
         set(self$updates, i, "written", TRUE)
       }
     },
@@ -200,6 +242,5 @@ UpdateBuffer = R6Class("UpdateBuffer",
         self$next.update = now + runif(1L, 60, 300)
       }
     }
-
   )
 )

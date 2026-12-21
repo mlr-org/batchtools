@@ -12,7 +12,6 @@ test_that("cf multicore", {
   expect_data_table(findOnSystem(reg = reg), nrows = 0)
   expect_equal(findDone(reg = reg), findJobs(reg = reg))
 
-
   # check that max.concurrent.jobs works
   reg = makeTestRegistry()
   reg$cluster.functions = makeClusterFunctionsMulticore(2)

@@ -8,7 +8,10 @@ test_that("cf ssh", {
     workers = list(Worker$new("localhost", ncpus = 2, max.load = 9999))
     reg$cluster.functions = makeClusterFunctionsSSH(workers)
     saveRegistry(reg)
-    fun = function(x) { Sys.sleep(x); is(x, "numeric") }
+    fun = function(x) {
+      Sys.sleep(x)
+      is(x, "numeric")
+    }
     ids = batchMap(fun, x = c(5, 5), reg = reg)
     silent({
       submitJobs(1:2, reg = reg)
@@ -34,7 +37,10 @@ if (FALSE) {
   expect_string(workers[[2L]]$script)
   expect_equal(workers[[1L]]$ncpus, 4L)
   expect_equal(workers[[2L]]$ncpus, 1L)
-  fun = function(x) { Sys.sleep(x); is(x, "numeric") }
+  fun = function(x) {
+    Sys.sleep(x)
+    is(x, "numeric")
+  }
   ids = batchMap(fun, x = 20 * c(1, 1), reg = reg)
   submitJobs(1:2, reg = reg)
   expect_equal(findOnSystem(reg = reg), findJobs(reg = reg))

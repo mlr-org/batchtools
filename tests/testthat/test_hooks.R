@@ -1,11 +1,15 @@
 test_that("hooks", {
   reg = makeTestRegistry()
-  if (!is.null(reg$cluster.functions$hooks$pre.do.collection) || !is.null(reg$cluster.functions$hooks$post.sync))
+  if (!is.null(reg$cluster.functions$hooks$pre.do.collection) || !is.null(reg$cluster.functions$hooks$post.sync)) {
     skip("Hooks already defined by Cluster Functions")
-  reg$cluster.functions$hooks = insert(reg$cluster.functions$hooks, list(
-    "pre.do.collection" = function(jc, ...) cat(jc$job.hash, "\n", sep = ""),
-    "post.sync" = function(reg, ...) cat("post.syn", file = fs::path(reg$file.dir, "post.sync.txt"))
-  ))
+  }
+  reg$cluster.functions$hooks = insert(
+    reg$cluster.functions$hooks,
+    list(
+      "pre.do.collection" = function(jc, ...) cat(jc$job.hash, "\n", sep = ""),
+      "post.sync" = function(reg, ...) cat("post.syn", file = fs::path(reg$file.dir, "post.sync.txt"))
+    )
+  )
 
   jc = makeJobCollection(1, reg = reg)
   expect_function(jc$hooks$pre.do.collection, args = "jc")

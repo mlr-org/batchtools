@@ -35,7 +35,16 @@ batchtools = new.env(parent = emptyenv())
 batchtools$debug = FALSE
 batchtools$hooks = list(
   remote = c("pre.do.collection", "post.do.collection"),
-  local  = c("pre.sync", "post.sync", "pre.submit.job", "post.submit.job", "pre.submit", "post.submit", "pre.kill", "post.kill")
+  local = c(
+    "pre.sync",
+    "post.sync",
+    "pre.submit.job",
+    "post.submit.job",
+    "pre.submit",
+    "post.submit",
+    "pre.kill",
+    "post.kill"
+  )
 )
 
 batchtools$resources = list(
@@ -43,8 +52,12 @@ batchtools$resources = list(
   per.chunk = c("measure.memory", "chunks.as.arrayjobs", "pm.backend", "foreach.backend")
 )
 
-.onLoad = function(libname, pkgname) { # nocov start
-  if (requireNamespace("debugme", quietly = TRUE) && "batchtools" %in% strsplit(Sys.getenv("DEBUGME"), ",", fixed = TRUE)[[1L]]) {
+.onLoad = function(libname, pkgname) {
+  # nocov start
+  if (
+    requireNamespace("debugme", quietly = TRUE) &&
+      "batchtools" %in% strsplit(Sys.getenv("DEBUGME"), ",", fixed = TRUE)[[1L]]
+  ) {
     debugme::debugme()
     batchtools$debug = TRUE
   }
@@ -52,6 +65,7 @@ batchtools$resources = list(
   backports::import(pkgname, "hasName", force = TRUE)
 } # nocov end
 
-.onUnload = function (libpath) { # nocov start
+.onUnload = function(libpath) {
+  # nocov start
   library.dynam.unload("batchtools", libpath)
 } # nocov end

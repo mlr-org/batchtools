@@ -18,14 +18,16 @@ killJobs = function(ids = NULL, reg = getDefaultRegistry()) {
   assertRegistry(reg, writeable = TRUE, sync = TRUE)
 
   kill = reg$cluster.functions$killJob
-  if (is.null(kill))
+  if (is.null(kill)) {
     stop("ClusterFunctions implementation does not support the killing of jobs")
+  }
 
   ids = convertIds(reg, ids, default = .findSubmitted(reg = reg))
   tab = reg$status[.findOnSystem(ids = ids, reg = reg), c("job.id", "started", "batch.id")]
 
-  if (nrow(tab) == 0L)
+  if (nrow(tab) == 0L) {
     return(data.table(job.id = integer(0L), batch.id = character(0L), killed = logical(0L)))
+  }
 
   runHook(reg, "pre.kill", tab)
   info("Trying to kill %i jobs ...", nrow(tab))
@@ -39,18 +41,33 @@ killJobs = function(ids = NULL, reg = getDefaultRegistry()) {
 
   for (i in seq_len(3L)) {
     tab[!tab$killed, "killed" := !is.error(try(kill(reg, .BY$batch.id), silent = TRUE)), by = "batch.id"]
-    if (all(tab$killed))
+    if (all(tab$killed)) {
       break
+    }
     Sys.sleep(2)
   }
 
-  if (!all(tab$killed))
+  if (!all(tab$killed)) {
     warningf("Could not kill %i jobs", sum(!tab$killed))
+  }
 
   # reset killed jobs
   merged = sync(reg = reg)
   cols = c("submitted", "started", "done", "error", "mem.used", "resource.id", "batch.id", "log.file", "job.hash")
-  reg$status[tab[tab$killed], (cols) := list(NA_real_, NA_real_, NA_real_, NA_character_, NA_real_, NA_integer_, NA_character_, NA_character_, NA_character_)]
+  reg$status[
+    tab[tab$killed],
+    (cols) := list(
+      NA_real_,
+      NA_real_,
+      NA_real_,
+      NA_character_,
+      NA_real_,
+      NA_integer_,
+      NA_character_,
+      NA_character_,
+      NA_character_
+    )
+  ]
   saveRegistry(reg)
   file_remove(merged)
 

@@ -9,17 +9,23 @@ test_that("sweepRegistry", {
 
   expect_data_table(reg$resources, nrows = 2)
   expect_character(list.files(dir(reg, "logs")), len = 2L)
-  expect_character(list.files(fs::path(reg$file.dir, "jobs"), pattern = "\\.rds$"), len = 1L + reg$cluster.functions$store.job.collection * 2L)
-  expect_character(list.files(fs::path(reg$file.dir, "jobs"), pattern = "\\.job$"), len = (batchtools$debug && array.jobs) * 2L)
+  expect_character(
+    list.files(fs::path(reg$file.dir, "jobs"), pattern = "\\.rds$"),
+    len = 1L + reg$cluster.functions$store.job.collection * 2L
+  )
+  expect_character(
+    list.files(fs::path(reg$file.dir, "jobs"), pattern = "\\.job$"),
+    len = (batchtools$debug && array.jobs) * 2L
+  )
 
   expect_true(sweepRegistry(reg))
 
   expect_data_table(reg$resources, nrows = 1)
   expect_character(list.files(dir(reg, "logs")), len = 1L)
-  if (reg$cluster.functions$store.job.collection)
+  if (reg$cluster.functions$store.job.collection) {
     expect_character(list.files(fs::path(reg$file.dir, "jobs")), len = 0L)
+  }
   checkTables(reg)
-
 
   reg = makeTestExperimentRegistry()
   prob = addProblem(reg = reg, "p1", data = iris, fun = function(job, data, ...) nrow(data))
@@ -47,8 +53,12 @@ test_that("relative paths work (#113)", {
   })
   names(pdes) = problems
 
-  algo.rep1 = function(job, data, instance, x) { rep(paste(data, x), instance$fold) }
-  algo.rep2 = function(job, data, instance, x) { rep(paste(data, x), instance$fold) }
+  algo.rep1 = function(job, data, instance, x) {
+    rep(paste(data, x), instance$fold)
+  }
+  algo.rep2 = function(job, data, instance, x) {
+    rep(paste(data, x), instance$fold)
+  }
   addAlgorithm(name = "rep1", fun = algo.rep1, reg = reg)
   addAlgorithm(name = "rep2", fun = algo.rep2, reg = reg)
 

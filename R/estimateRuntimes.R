@@ -86,13 +86,15 @@ estimateRuntimes = function(tab, ..., reg = getDefaultRegistry()) {
   assertRegistry(reg, sync = TRUE)
   data = copy(convertIds(reg, tab, keep.extra = names(tab)))
 
-  if (!requireNamespace("ranger", quietly = TRUE))
+  if (!requireNamespace("ranger", quietly = TRUE)) {
     stop("Please install package 'ranger' for runtime estimation")
+  }
 
   data[, "runtime" := as.numeric(getJobStatus(tab, reg)$time.running)]
   i = is.na(data$runtime)
-  if (all(i))
+  if (all(i)) {
     stop("No training data available. Some jobs must be finished before estimating runtimes.")
+  }
 
   rf = ranger::ranger(runtime ~ ., data = data[!i, !"job.id"], ...)
   data[i, "runtime" := predict(rf, .SD)$predictions, .SDcols = chsetdiff(names(data), c("job.id", "runtime"))]
@@ -109,12 +111,13 @@ estimateRuntimes = function(tab, ..., reg = getDefaultRegistry()) {
 #' @export
 print.RuntimeEstimate = function(x, n = 1L, ...) {
   ps = function(x, nc = 2L) {
-    sprintf(paste0("%0", nc, "id %02ih %02im %.1fs"),
+    sprintf(
+      paste0("%0", nc, "id %02ih %02im %.1fs"),
       floor(x / 86400),
       floor((x / 3600) %% 24L),
       floor((x / 60) %% 60L),
       x %% 60L
-      )
+    )
   }
 
   assertCount(n, positive = TRUE)

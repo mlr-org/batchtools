@@ -29,8 +29,9 @@ castIds = function(ids, setkey = TRUE) {
     "!DEBUG [castIds]: Casting ids from data.frame to data.table"
     ids$job.id = asInteger(ids$job.id, .var.name = "column 'job.id'")
     ids = as.data.table(ids)
-    if (setkey)
+    if (setkey) {
       setkeyv(ids, "job.id")
+    }
     return(ids)
   }
 
@@ -43,12 +44,14 @@ castIds = function(ids, setkey = TRUE) {
 }
 
 convertIds = function(reg, ids, default = NULL, keep.extra = character(0L), keep.order = FALSE) {
-  if (is.null(ids))
+  if (is.null(ids)) {
     return(default)
+  }
 
   ids = castIds(ids, setkey = !keep.order)
-  if (anyDuplicated(ids, by = "job.id"))
+  if (anyDuplicated(ids, by = "job.id")) {
     stop("Duplicated ids provided")
+  }
 
   invalid = ids[!reg$status, on = "job.id", which = TRUE]
   if (length(invalid) > 0L) {
@@ -62,15 +65,17 @@ convertIds = function(reg, ids, default = NULL, keep.extra = character(0L), keep
 
 convertId = function(reg, id) {
   id = convertIds(reg, id)
-  if (nrow(id) != 1L)
+  if (nrow(id) != 1L) {
     stopf("You must provide exactly one valid id (%i provided)", nrow(id))
+  }
   return(id)
 }
 
 filter = function(x, y, cols) {
   if (is.null(y)) {
-    if (missing(cols))
+    if (missing(cols)) {
       return(x)
+    }
     return(x[, cols, with = FALSE])
   }
   return(x[y, cols, on = key(x), nomatch = 0L, with = missing(cols)])

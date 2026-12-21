@@ -199,24 +199,40 @@ submitJobs = function(ids = NULL, resources = list(), sleep = NULL, reg = getDef
   assertRegistry(reg, writeable = TRUE, sync = TRUE)
   assertList(resources, names = "strict")
   resources = insert(reg$default.resources, resources)
-  if (hasName(resources, "pm.backend"))
+  if (hasName(resources, "pm.backend")) {
     assertChoice(resources$pm.backend, c("local", "multicore", "socket", "mpi"))
-  if (hasName(resources, "foreach.backend"))
+  }
+  if (hasName(resources, "foreach.backend")) {
     assertChoice(resources$foreach.backend, c("seq", "parallel", "mpi"))
-  if (hasName(resources, "pm.opts"))
+  }
+  if (hasName(resources, "pm.opts")) {
     assertList(resources$pm.opts, names = "unique")
-  if (hasName(resources, "ncpus"))
+  }
+  if (hasName(resources, "ncpus")) {
     assertCount(resources$ncpus, positive = TRUE)
-  if (hasName(resources, "measure.memory"))
+  }
+  if (hasName(resources, "measure.memory")) {
     assertFlag(resources$measure.memory)
+  }
   sleep = getSleepFunction(reg, sleep)
 
-  ids = convertIds(reg, ids, default = .findNotSubmitted(reg = reg), keep.extra = c("chunk", batchtools$resources$per.job))
-  if (nrow(ids) == 0L)
+  ids = convertIds(
+    reg,
+    ids,
+    default = .findNotSubmitted(reg = reg),
+    keep.extra = c("chunk", batchtools$resources$per.job)
+  )
+  if (nrow(ids) == 0L) {
     return(noIds())
+  }
 
-  if (isTempRegistryOnScheduler(reg))
-    warningf("Registry '%s' is in tempdir(), which the compute nodes of '%s' usually cannot access, so jobs will likely expire. Use a 'file.dir' on a file system shared with the nodes.", reg$file.dir, reg$cluster.functions$name)
+  if (isTempRegistryOnScheduler(reg)) {
+    warningf(
+      "Registry '%s' is in tempdir(), which the compute nodes of '%s' usually cannot access, so jobs will likely expire. Use a 'file.dir' on a file system shared with the nodes.",
+      reg$file.dir,
+      reg$cluster.functions$name
+    )
+  }
 
   # handle chunks
   use.chunking = hasName(ids, "chunk") && anyDuplicated(ids, by = "chunk") > 0L
@@ -230,12 +246,14 @@ submitJobs = function(ids = NULL, resources = list(), sleep = NULL, reg = getDef
   # check for jobs already on system
   on.sys = .findOnSystem(reg = reg, cols = c("job.id", "batch.id"))
   ids.on.sys = on.sys[ids, nomatch = 0L, on = "job.id"]
-  if (nrow(ids.on.sys) > 0L)
+  if (nrow(ids.on.sys) > 0L) {
     stopf("Some jobs are already on the system, e.g. %i", ids.on.sys[1L, ]$job.id)
+  }
 
   # handle max.concurrent.jobs
   max.concurrent.jobs = assertCount(resources$max.concurrent.jobs, null.ok = TRUE) %??%
-    assertCount(reg$max.concurrent.jobs, null.ok = TRUE) %??% NA_integer_
+    assertCount(reg$max.concurrent.jobs, null.ok = TRUE) %??%
+    NA_integer_
 
   # handle chunks.as.arrayjobs
   chunks.as.arrayjobs = FALSE
@@ -243,7 +261,10 @@ submitJobs = function(ids = NULL, resources = list(), sleep = NULL, reg = getDef
     assertFlag(resources$chunks.as.arrayjobs)
     if (resources$chunks.as.arrayjobs) {
       if (is.na(reg$cluster.functions$array.var)) {
-        info("Ignoring resource 'chunks.as.arrayjobs', not supported by cluster functions '%s'", reg$cluster.functions$name)
+        info(
+          "Ignoring resource 'chunks.as.arrayjobs', not supported by cluster functions '%s'",
+          reg$cluster.functions$name
+        )
       } else {
         chunks.as.arrayjobs = TRUE
       }
@@ -251,7 +272,10 @@ submitJobs = function(ids = NULL, resources = list(), sleep = NULL, reg = getDef
   }
 
   if (!is.na(max.concurrent.jobs)) {
-    if (uniqueN(on.sys, by = "batch.id") + (!chunks.as.arrayjobs) * length(chunks) + chunks.as.arrayjobs * nrow(ids) > max.concurrent.jobs) {
+    if (
+      uniqueN(on.sys, by = "batch.id") + (!chunks.as.arrayjobs) * length(chunks) + chunks.as.arrayjobs * nrow(ids) >
+        max.concurrent.jobs
+    ) {
       "!DEBUG [submitJobs]: Limiting the number of concurrent jobs to `max.concurrent.jobs`"
     } else {
       max.concurrent.jobs = NA_integer_
@@ -261,15 +285,24 @@ submitJobs = function(ids = NULL, resources = list(), sleep = NULL, reg = getDef
   # handle job resources
   per.job.resources = chintersect(names(ids), batchtools$resources$per.job)
   if (length(per.job.resources) > 0L) {
-    if (use.chunking)
+    if (use.chunking) {
       stopf("Combining per-job resources with chunking is not supported")
-    ids$resource.id = addResources(reg, .mapply(function(...) insert(resources, list(...)), ids[, per.job.resources, with = FALSE], MoreArgs = list()))
+    }
+    ids$resource.id = addResources(
+      reg,
+      .mapply(function(...) insert(resources, list(...)), ids[, per.job.resources, with = FALSE], MoreArgs = list())
+    )
     ids[, (per.job.resources) := NULL]
   } else {
     ids$resource.id = addResources(reg, list(resources))
   }
 
-  info("Submitting %i jobs in %i chunks using cluster functions '%s' ...", nrow(ids), length(chunks), reg$cluster.functions$name)
+  info(
+    "Submitting %i jobs in %i chunks using cluster functions '%s' ...",
+    nrow(ids),
+    length(chunks),
+    reg$cluster.functions$name
+  )
   on.exit(saveRegistry(reg))
 
   chunk = NULL
@@ -280,9 +313,14 @@ submitJobs = function(ids = NULL, resources = list(), sleep = NULL, reg = getDef
 
   for (ch in chunks) {
     ids.chunk = ids[chunk == ch, c("job.id", "resource.id")]
-    jc = makeJobCollection(ids.chunk, resources = reg$resources[ids.chunk, on = "resource.id"]$resources[[1L]], reg = reg)
-    if (reg$cluster.functions$store.job.collection)
+    jc = makeJobCollection(
+      ids.chunk,
+      resources = reg$resources[ids.chunk, on = "resource.id"]$resources[[1L]],
+      reg = reg
+    )
+    if (reg$cluster.functions$store.job.collection) {
       writeRDS(jc, file = jc$uri, compress = jc$compress)
+    }
 
     # do we have to wait for jobs to get terminated before proceeding?
     if (!is.na(max.concurrent.jobs)) {
@@ -292,8 +330,9 @@ submitJobs = function(ids = NULL, resources = list(), sleep = NULL, reg = getDef
         n.on.sys = uniqueN(getBatchIds(reg), by = "batch.id")
         "!DEBUG [submitJobs]: Detected `n.on.sys` batch jobs on system (`max.concurrent.jobs` allowed concurrently)"
 
-        if (n.on.sys < max.concurrent.jobs)
+        if (n.on.sys < max.concurrent.jobs) {
           break
+        }
         pb$tick(0, tokens = list(status = "Waiting   "))
         sleep(i)
         i = i + 1L
@@ -312,11 +351,35 @@ submitJobs = function(ids = NULL, resources = list(), sleep = NULL, reg = getDef
 
       if (submit$status == 0L) {
         if (!testCharacter(submit$batch.id, any.missing = FALSE, min.len = 1L)) {
-          stopf("Cluster function did not return valid batch ids:\n%s", stri_flatten(capture.output(str(submit$batch.id)), "\n"))
+          stopf(
+            "Cluster function did not return valid batch ids:\n%s",
+            stri_flatten(capture.output(str(submit$batch.id)), "\n")
+          )
         }
-        reg$status[ids.chunk,
-          c("submitted", "started", "done",   "error",       "mem.used", "resource.id",         "batch.id",      "log.file",      "job.hash") :=
-          list(now,      NA_real_,  NA_real_, NA_character_, NA_real_,   ids.chunk$resource.id, submit$batch.id, submit$log.file, jc$job.hash)]
+        reg$status[
+          ids.chunk,
+          c(
+            "submitted",
+            "started",
+            "done",
+            "error",
+            "mem.used",
+            "resource.id",
+            "batch.id",
+            "log.file",
+            "job.hash"
+          ) := list(
+            now,
+            NA_real_,
+            NA_real_,
+            NA_character_,
+            NA_real_,
+            ids.chunk$resource.id,
+            submit$batch.id,
+            submit$log.file,
+            jc$job.hash
+          )
+        ]
         runHook(reg, "post.submit.job")
         break
       } else if (submit$status > 0L && submit$status < 100L) {
@@ -340,12 +403,14 @@ submitJobs = function(ids = NULL, resources = list(), sleep = NULL, reg = getDef
 }
 
 addResources = function(reg, resources) {
-  ai = function(tab, col) { # auto increment by reference
+  ai = function(tab, col) {
+    # auto increment by reference
     i = tab[is.na(get(col)), which = TRUE]
     if (length(i) > 0L) {
       ids = seq_along(i)
-      if (length(i) < nrow(tab))
+      if (length(i) < nrow(tab)) {
         ids = ids + max(tab[, max(col, na.rm = TRUE), with = FALSE][[1L]], na.rm = TRUE)
+      }
       tab[i, (col) := ids]
       setkeyv(tab, col)[]
     }
@@ -362,8 +427,9 @@ addResources = function(reg, resources) {
 
 # compute nodes of these schedulers usually cannot see the master's tempdir()
 isTempRegistryOnScheduler = function(reg) {
-  if (reg$cluster.functions$name %chnin% c("LSF", "OpenLava", "SGE", "Slurm", "TORQUE"))
+  if (reg$cluster.functions$name %chnin% c("LSF", "OpenLava", "SGE", "Slurm", "TORQUE")) {
     return(FALSE)
+  }
   tmp = fs::path_real(tempdir())
   dir = fs::path_real(reg$file.dir)
   dir == tmp || stri_startswith_fixed(dir, paste0(tmp, "/"))

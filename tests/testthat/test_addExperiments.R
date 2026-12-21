@@ -1,7 +1,17 @@
 test_that("addExperiments handles parameters correctly", {
   reg = makeTestExperimentRegistry()
-  prob = addProblem(reg = reg, "p1", data = iris, fun = function(job, data, x, y, ...) stopifnot(is.numeric(x) && is.character(y)), seed = 42)
-  algo = addAlgorithm(reg = reg, "a1", fun = function(job, data, instance, a, b, ...) { print(str(a)); checkmate::assertList(a, len = 1, names = "named"); checkmate::assertDataFrame(b); } )
+  prob = addProblem(
+    reg = reg,
+    "p1",
+    data = iris,
+    fun = function(job, data, x, y, ...) stopifnot(is.numeric(x) && is.character(y)),
+    seed = 42
+  )
+  algo = addAlgorithm(reg = reg, "a1", fun = function(job, data, instance, a, b, ...) {
+    print(str(a))
+    checkmate::assertList(a, len = 1, names = "named")
+    checkmate::assertDataFrame(b)
+  })
   prob.designs = list(p1 = data.table(x = 1:2, y = letters[1:2]))
   algo.designs = list(a1 = data.table(a = list(list(x = 1)), b = list(iris)))
   repls = 2
@@ -46,7 +56,10 @@ test_that("addExperiments / user provided designs", {
   expect_equal(pars$b, rep(2:4, 3))
   expect_equal(pars$c, c(3:8, rep(NA, 3)))
   expect_error(addExperiments(reg = reg, prob.designs = list(p1 = data.table(job = 2))), "reserved keyword 'job'")
-  expect_error(addExperiments(reg = reg, algo.designs = list(a2 = data.table(instance = "foo"))), "reserved keyword 'instance'")
+  expect_error(
+    addExperiments(reg = reg, algo.designs = list(a2 = data.table(instance = "foo"))),
+    "reserved keyword 'instance'"
+  )
 
   prob.designs = c(prob.designs, list(p2 = data.table()))
   ids = addExperiments(reg = reg, prob.designs = prob.designs, algo.designs = algo.designs, combine = "bind")

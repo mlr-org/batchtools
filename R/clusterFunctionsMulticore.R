@@ -5,11 +5,17 @@ if (getRversion() < "3.3.2" && .Platform$OS.type != "windows") {
   readChild = getFromNamespace("readChild", "parallel")
 
   mccollect = function(pids, timeout = 0) {
-    if (!length(pids)) return (NULL)
-    if (!is.integer(pids)) stop("invalid 'jobs' argument")
+    if (!length(pids)) {
+      return(NULL)
+    }
+    if (!is.integer(pids)) {
+      stop("invalid 'jobs' argument")
+    }
 
     s = selectChildren(pids, timeout)
-    if (is.logical(s) || !length(s)) return(NULL)
+    if (is.logical(s) || !length(s)) {
+      return(NULL)
+    }
     res = lapply(s, function(x) {
       r = readChild(x)
       if (is.raw(r)) unserialize(r) else NULL
@@ -23,7 +29,8 @@ if (getRversion() < "3.3.2" && .Platform$OS.type != "windows") {
   }
 }
 
-Multicore = R6Class("Multicore",
+Multicore = R6Class(
+  "Multicore",
   cloneable = FALSE,
   public = list(
     jobs = NULL,
@@ -39,8 +46,9 @@ Multicore = R6Class("Multicore",
       force(jc)
       repeat {
         self$collect(0)
-        if (nrow(self$jobs) < self$ncpus)
+        if (nrow(self$jobs) < self$ncpus) {
           break
+        }
         Sys.sleep(1)
       }
       pid = parallel::mcparallel(doJobCollection(jc, output = jc$log.file), mc.set.seed = FALSE)$pid
@@ -56,8 +64,9 @@ Multicore = R6Class("Multicore",
     collect = function(timeout) {
       repeat {
         res = mccollect(self$jobs$pid, timeout = timeout)
-        if (is.null(res))
+        if (is.null(res)) {
           break
+        }
         pids = as.integer(names(res))
         self$jobs[pid %in% pids, count := count + 1L]
         self$jobs = self$jobs[count < 1L]
@@ -79,8 +88,9 @@ Multicore = R6Class("Multicore",
 #' @template cf-session
 #' @export
 makeClusterFunctionsMulticore = function(ncpus = NA_integer_, fs.latency = 0) {
-  if (testOS("windows"))
+  if (testOS("windows")) {
     stop("ClusterFunctionsMulticore do not support Windows. Use makeClusterFunctionsSocket instead.")
+  }
   if (is.na(ncpus)) {
     ncpus = max(as.numeric(getOption("mc.cores")), parallel::detectCores(), 1L, na.rm = TRUE)
     info("Auto-detected %i CPUs", ncpus)
@@ -99,6 +109,12 @@ makeClusterFunctionsMulticore = function(ncpus = NA_integer_, fs.latency = 0) {
     p$list()
   }
 
-  makeClusterFunctions(name = "Multicore", submitJob = submitJob, listJobsRunning = listJobsRunning,
-    store.job.collection = FALSE, fs.latency = fs.latency, hooks = list(pre.sync = function(reg, fns) p$collect(1)))
+  makeClusterFunctions(
+    name = "Multicore",
+    submitJob = submitJob,
+    listJobsRunning = listJobsRunning,
+    store.job.collection = FALSE,
+    fs.latency = fs.latency,
+    hooks = list(pre.sync = function(reg, fns) p$collect(1))
+  )
 }

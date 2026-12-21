@@ -26,7 +26,10 @@ test_that("clusterFunctionsHyperQueue: killJob", {
   reg = makeTestRegistry()
   reg$cluster.functions = makeClusterFunctionsHyperQueue()
   saveRegistry(reg)
-  fun = function(x) { Sys.sleep(5); TRUE }
+  fun = function(x) {
+    Sys.sleep(5)
+    TRUE
+  }
   ids = batchMap(fun, x = c(5, 5), reg = reg)
   submitJobs(1:2, reg = reg)
   Sys.sleep(1)

@@ -53,13 +53,24 @@
 #' @aliases ClusterFunctions
 #' @family ClusterFunctions
 #' @family ClusterFunctionsHelper
-makeClusterFunctions = function(name, submitJob, killJob = NULL, listJobsQueued = NULL, listJobsRunning = NULL,
-  array.var = NA_character_, store.job.collection = FALSE, store.job.files = FALSE, scheduler.latency = 0,
-  fs.latency = 0, hooks = list()) {
+makeClusterFunctions = function(
+  name,
+  submitJob,
+  killJob = NULL,
+  listJobsQueued = NULL,
+  listJobsRunning = NULL,
+  array.var = NA_character_,
+  store.job.collection = FALSE,
+  store.job.files = FALSE,
+  scheduler.latency = 0,
+  fs.latency = 0,
+  hooks = list()
+) {
   assertList(hooks, types = "function", names = "unique")
   assertSubset(names(hooks), unlist(batchtools$hooks, use.names = FALSE))
 
-  setClasses(list(
+  setClasses(
+    list(
       name = assertString(name, min.chars = 1L),
       submitJob = assertFunction(submitJob, c("reg", "jc"), null.ok = TRUE),
       killJob = assertFunction(killJob, c("reg", "batch.id"), null.ok = TRUE),
@@ -70,8 +81,10 @@ makeClusterFunctions = function(name, submitJob, killJob = NULL, listJobsQueued 
       store.job.files = assertFlag(store.job.files),
       scheduler.latency = assertNumber(scheduler.latency, lower = 0),
       fs.latency = assertNumber(fs.latency, lower = 0),
-      hooks = hooks),
-    "ClusterFunctions")
+      hooks = hooks
+    ),
+    "ClusterFunctions"
+  )
 }
 
 #' @export
@@ -112,12 +125,13 @@ print.ClusterFunctions = function(x, ...) {
 makeSubmitJobResult = function(status, batch.id, log.file = NA_character_, msg = NA_character_) {
   status = asInt(status)
   if (is.na(msg)) {
-    msg = if (status == 0L)
+    msg = if (status == 0L) {
       "OK"
-    else if (status <= 100L)
+    } else if (status <= 100L) {
       "TEMPERROR"
-    else
+    } else {
       "ERROR"
+    }
   }
   "!DEBUG [makeSubmitJobResult]: Result for batch.id '`paste0(batch.id, sep = ',')`': `status` (`msg`)"
 
@@ -151,10 +165,12 @@ cfReadBrewTemplate = function(template, comment.string = NA_character_) {
   lines = stri_trim_both(readLines(template))
 
   lines = lines[!stri_isempty(lines)]
-  if (!is.na(comment.string))
+  if (!is.na(comment.string)) {
     lines = lines[!stri_startswith_fixed(lines, comment.string)]
-  if (length(lines) == 0L)
+  }
+  if (length(lines) == 0L) {
     stopf("Error reading template '%s' or empty template", template)
+  }
   return(stri_flatten(lines, "\n"))
 }
 
@@ -185,16 +201,21 @@ cfBrewTemplate = function(reg, text, jc) {
   "!DEBUG [cfBrewTemplate]: Brewing template to file '`outfile`'"
 
   # brew's internal try() would print the error a second time
-  z = with_options(list(show.error.messages = FALSE),
-    try(brew(text = text, output = outfile, envir = jc), silent = TRUE))
+  z = with_options(
+    list(show.error.messages = FALSE),
+    try(brew(text = text, output = outfile, envir = jc), silent = TRUE)
+  )
   if (is.error(z)) {
     cond = attr(z, "condition")
     stopf("Error brewing template: %s", if (inherits(cond, "condition")) conditionMessage(cond) else as.character(z))
   }
   waitForFile(outfile, reg$cluster.functions$fs.latency)
   # brew evaluates in a child of globalenv(), so a user object like `eval` silently empties the output (#275)
-  if (fs::file_size(outfile) == 0)
-    stopf("Brewing the template produced an empty job file. An object in the global environment named like a base function, e.g. 'eval', can cause this (see https://github.com/mlr-org/batchtools/issues/275). Rename or remove it.")
+  if (fs::file_size(outfile) == 0) {
+    stopf(
+      "Brewing the template produced an empty job file. An object in the global environment named like a base function, e.g. 'eval', can cause this (see https://github.com/mlr-org/batchtools/issues/275). Rename or remove it."
+    )
+  }
   return(outfile)
 }
 
@@ -253,13 +274,18 @@ cfKillJob = function(reg, cmd, args = character(0L), max.tries = 3L, nodename = 
 
   for (i in seq_len(max.tries)) {
     res = runOSCommand(cmd, args, nodename = nodename)
-    if (res$exit.code == 0L)
+    if (res$exit.code == 0L) {
       return(TRUE)
+    }
     Sys.sleep(1)
   }
 
-  stopf("Really tried to kill job, but failed %i times with '%s'.\nMessage: %s",
-    max.tries, stri_flatten(c(cmd, args), " "), stri_flatten(res$output, "\n"))
+  stopf(
+    "Really tried to kill job, but failed %i times with '%s'.\nMessage: %s",
+    max.tries,
+    stri_flatten(c(cmd, args), " "),
+    stri_flatten(res$output, "\n")
+  )
 }
 
 getBatchIds = function(reg, status = "all") {
@@ -270,15 +296,17 @@ getBatchIds = function(reg, status = "all") {
   if (status %chin% c("all", "running") && !is.null(cf$listJobsRunning)) {
     "!DEBUG [getBatchIds]: Getting running Jobs"
     x = unique(cf$listJobsRunning(reg))
-    if (length(x) > 0L)
+    if (length(x) > 0L) {
       tab = rbind(tab, data.table(batch.id = x, status = "running"))
+    }
   }
 
   if (status %chin% c("all", "queued") && !is.null(cf$listJobsQueued)) {
     "!DEBUG [getBatchIds]: Getting queued Jobs"
     x = chsetdiff(cf$listJobsQueued(reg), tab$batch.id)
-    if (length(x) > 0L)
+    if (length(x) > 0L) {
       tab = rbind(tab, data.table(batch.id = unique(x), status = "queued"))
+    }
   }
 
   submitted = done = batch.id = NULL
@@ -306,29 +334,35 @@ findTemplateFile = function(template) {
   x = Sys.getenv("R_BATCHTOOLS_SEARCH_PATH")
   if (nzchar(x)) {
     x = fs::path(x, sprintf("batchtools.%s.tmpl", template))
-    if (fs::file_access(x, "read"))
+    if (fs::file_access(x, "read")) {
       return(fs::path_abs(x))
+    }
   }
 
   x = sprintf("batchtools.%s.tmpl", template)
-  if (fs::file_access(x, "read"))
+  if (fs::file_access(x, "read")) {
     return(fs::path_abs(x))
+  }
 
   x = fs::path(user_config_dir("batchtools", expand = FALSE), sprintf("%s.tmpl", template))
-  if (fs::file_access(x, "read"))
+  if (fs::file_access(x, "read")) {
     return(x)
+  }
 
   x = fs::path("~", sprintf(".batchtools.%s.tmpl", template))
-  if (fs::file_access(x, "read"))
+  if (fs::file_access(x, "read")) {
     return(fs::path_abs(x))
+  }
 
   x = fs::path(site_config_dir("batchtools"), sprintf("%s.tmpl", template))
-  if (fs::file_access(x, "read"))
+  if (fs::file_access(x, "read")) {
     return(x)
+  }
 
   x = system.file("templates", sprintf("%s.tmpl", template), package = "batchtools")
-  if (fs::file_access(x, "read"))
+  if (fs::file_access(x, "read")) {
     return(x)
+  }
 
   return(NA_character_)
 }

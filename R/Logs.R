@@ -3,9 +3,13 @@ readLog = function(id, missing.as.empty = FALSE, reg = getDefaultRegistry()) {
   log.file = getLogFiles(reg, id)
   # waitForFile() returns TRUE without checking if fs.latency is 0
   fs.latency = reg$cluster.functions$fs.latency
-  if (is.na(log.file) || !(fs::file_exists(log.file) || (fs.latency > 0 && waitForFile(log.file, timeout = fs.latency, must.work = FALSE)))) {
-    if (missing.as.empty)
+  if (
+    is.na(log.file) ||
+      !(fs::file_exists(log.file) || (fs.latency > 0 && waitForFile(log.file, timeout = fs.latency, must.work = FALSE)))
+  ) {
+    if (missing.as.empty) {
       return(data.table(job.id = integer(0L), lines = character(0L)))
+    }
     stopf("Log file '%s' for job with id %i not available", log.file, id$job.id)
   }
 
@@ -52,8 +56,9 @@ grepLogs = function(ids = NULL, pattern, ignore.case = FALSE, fixed = FALSE, reg
 
   ids = convertIds(reg, ids, default = .findStarted(reg = reg))
   tab = filter(reg$status[!is.na(job.hash)], ids)[, list(job.id = job.id, hash = sprintf("%s-%s", job.hash, log.file))]
-  if (nrow(tab) == 0L)
+  if (nrow(tab) == 0L) {
     return(data.table(job.id = integer(0L), matches = character(0L)))
+  }
 
   setorderv(tab, "hash")
   res = data.table(job.id = tab$job.id, matches = NA_character_)
@@ -69,8 +74,9 @@ grepLogs = function(ids = NULL, pattern, ignore.case = FALSE, fixed = FALSE, reg
     if (nrow(log) > 0L) {
       lines = extractLog(log, tab[i])
       m = matcher(lines, pattern, case_insensitive = ignore.case)
-      if (any(m))
+      if (any(m)) {
         set(res, i, "matches", stri_flatten(lines[m], "\n"))
+      }
     }
   }
 

@@ -13,7 +13,7 @@ test_that("estimateRuntimes", {
 
   # "simulate" runtimes
   runtime = function(algorithm, x, y) {
-   ifelse(algorithm == "nrow", 100L, 500L) + 100000L * (y %in% letters[1:2])
+    ifelse(algorithm == "nrow", 100L, 500L) + 100000L * (y %in% letters[1:2])
   }
   reg$status[ids, done := done + tab[ids, runtime(algorithm, x, y), on = "job.id"], on = "job.id"]
 

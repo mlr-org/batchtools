@@ -32,7 +32,14 @@
 #' runOSCommand("ls", "-al")
 #' runOSCommand("notfound")
 #' }
-runOSCommand = function(sys.cmd, sys.args = character(0L), stdin = "", stdout = TRUE, stderr = TRUE, nodename = "localhost") {
+runOSCommand = function(
+  sys.cmd,
+  sys.args = character(0L),
+  stdin = "",
+  stdout = TRUE,
+  stderr = TRUE,
+  nodename = "localhost"
+) {
   assertCharacter(sys.cmd, any.missing = FALSE, len = 1L)
   assertCharacter(sys.args, any.missing = FALSE)
   assert(checkFlag(stdout), checkString(stdout))
@@ -57,11 +64,19 @@ runOSCommand = function(sys.cmd, sys.args = character(0L), stdin = "", stdout = 
       stderr = fs::file_temp()
       on.exit(fs::file_delete(stderr[fs::file_exists(stderr)]))
     }
-    res = suppressWarnings(system2(command = sys.cmd, args = sys.args, stdin = stdin, stdout = stdout, stderr = stderr, wait = TRUE))
+    res = suppressWarnings(system2(
+      command = sys.cmd,
+      args = sys.args,
+      stdin = stdin,
+      stdout = stdout,
+      stderr = stderr,
+      wait = TRUE
+    ))
     output = as.character(res)
     exit.code = attr(res, "status") %??% 0L
-    if (capture.stderr)
+    if (capture.stderr) {
       output.stderr = if (fs::file_exists(stderr)) readLines(stderr, warn = FALSE) else character(0L)
+    }
   } else {
     output = "command not found"
     exit.code = 127L

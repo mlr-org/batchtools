@@ -2,7 +2,11 @@
 
 makeSlurmTestRegistry = function() {
   reg = makeTestRegistry(file.dir = fs::file_temp(tmp_dir = "/home/tester"), conf.file = NA)
-  reg$cluster.functions = makeClusterFunctionsSlurm(template = system.file("templates", "slurm-simple.tmpl", package = "batchtools"), scheduler.latency = 1, fs.latency = 0)
+  reg$cluster.functions = makeClusterFunctionsSlurm(
+    template = system.file("templates", "slurm-simple.tmpl", package = "batchtools"),
+    scheduler.latency = 1,
+    fs.latency = 0
+  )
   reg$default.resources = list(walltime = 60, memory = 100, ncpus = 1)
   saveRegistry(reg)
   reg
@@ -10,8 +14,9 @@ makeSlurmTestRegistry = function() {
 
 waitUntil = function(cond, timeout = 60) {
   for (i in seq_len(timeout)) {
-    if (cond())
+    if (cond()) {
       return(TRUE)
+    }
     Sys.sleep(1)
   }
   FALSE
