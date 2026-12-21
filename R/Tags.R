@@ -44,14 +44,20 @@ addJobTags = function(ids = NULL, tags, reg = getDefaultRegistry()) {
   ids = convertIds(reg, ids, default = allIds(reg))
   assertCharacter(tags, any.missing = FALSE, pattern = "^[[:alnum:]_.]+$", min.len = 1L)
 
+  insertJobTags(reg, ids, tags)
+  saveRegistry(reg)
+  invisible(ids[, "job.id"])
+}
+
+# Tags the jobs without saving, so that batchMap() and addExperiments() write the registry once
+insertJobTags = function(reg, ids, tags) {
+  ids = copy(ids[, "job.id"])
   for (cur in tags) {
     ids[, ("tag") := cur]
     reg$tags = rbind(reg$tags, ids)
   }
   reg$tags = setkeyv(unique(reg$tags, by = NULL), "job.id")
-
-  saveRegistry(reg)
-  invisible(ids[, "job.id"])
+  invisible(reg)
 }
 
 #' @export
