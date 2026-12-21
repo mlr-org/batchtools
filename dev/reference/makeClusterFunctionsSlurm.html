@@ -17,7 +17,12 @@ as well as all variables stored in the JobCollection.
 It is the template file's job to choose a queue for the job and handle the desired resource
 allocations.
 Note that you might have to specify the cluster name here if you do not want to use the default,
-otherwise the commands for listing and killing jobs will not work."><meta property="og:description" content="Cluster functions for Slurm (https://slurm.schedmd.com/).
+otherwise the commands for listing and killing jobs will not work.
+The job state codes passed to squeue --states differ between Slurm releases.
+If listing jobs fails with &amp;#8220;Invalid job state specified&amp;#8221;, your Slurm version does not know one of the default codes.
+Remove the offending code via states, e.g. in your configuration file (see makeRegistry()):cluster.functions = makeClusterFunctionsSlurm(&quot;slurm-simple&quot;, states = list(
+  running = c(&quot;R&quot;, &quot;S&quot;, &quot;CG&quot;, &quot;RS&quot;, &quot;SO&quot;, &quot;ST&quot;)
+))The codes your site accepts are listed in that error message and in man squeue."><meta property="og:description" content="Cluster functions for Slurm (https://slurm.schedmd.com/).
 Job files are created based on the brew template template. This
 file is processed with brew and then submitted to the queue using the
 sbatch command. Jobs are killed using the scancel command and
@@ -29,7 +34,12 @@ as well as all variables stored in the JobCollection.
 It is the template file's job to choose a queue for the job and handle the desired resource
 allocations.
 Note that you might have to specify the cluster name here if you do not want to use the default,
-otherwise the commands for listing and killing jobs will not work."><meta name="robots" content="noindex"></head><body>
+otherwise the commands for listing and killing jobs will not work.
+The job state codes passed to squeue --states differ between Slurm releases.
+If listing jobs fails with &amp;#8220;Invalid job state specified&amp;#8221;, your Slurm version does not know one of the default codes.
+Remove the offending code via states, e.g. in your configuration file (see makeRegistry()):cluster.functions = makeClusterFunctionsSlurm(&quot;slurm-simple&quot;, states = list(
+  running = c(&quot;R&quot;, &quot;S&quot;, &quot;CG&quot;, &quot;RS&quot;, &quot;SO&quot;, &quot;ST&quot;)
+))The codes your site accepts are listed in that error message and in man squeue."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -88,6 +98,11 @@ It is the template file's job to choose a queue for the job and handle the desir
 allocations.</p>
 <p>Note that you might have to specify the cluster name here if you do not want to use the default,
 otherwise the commands for listing and killing jobs will not work.</p>
+<p>The job state codes passed to <code>squeue --states</code> differ between Slurm releases.
+If listing jobs fails with “Invalid job state specified”, your Slurm version does not know one of the default codes.
+Remove the offending code via <code>states</code>, e.g. in your configuration file (see <code><a href="makeRegistry.html">makeRegistry()</a></code>):</p><div class="sourceCode"><pre><code><span><span class="va">cluster.functions</span> <span class="op">=</span> <span class="fu"><a href="../reference/makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm</a></span><span class="op">(</span><span class="st">"slurm-simple"</span>, states <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  running <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"R"</span>, <span class="st">"S"</span>, <span class="st">"CG"</span>, <span class="st">"RS"</span>, <span class="st">"SO"</span>, <span class="st">"ST"</span><span class="op">)</span></span>
+<span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p>The codes your site accepts are listed in that error message and in <code>man squeue</code>.</p>
     </div>
 
     <div class="section level2">
@@ -97,7 +112,9 @@ otherwise the commands for listing and killing jobs will not work.</p>
 <span>  array.jobs <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  nodename <span class="op">=</span> <span class="st">"localhost"</span>,</span>
 <span>  scheduler.latency <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  fs.latency <span class="op">=</span> <span class="fl">65</span></span>
+<span>  fs.latency <span class="op">=</span> <span class="fl">65</span>,</span>
+<span>  states <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>queued <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PD"</span>, <span class="st">"CF"</span>, <span class="st">"RF"</span>, <span class="st">"RH"</span>, <span class="st">"RQ"</span>, <span class="st">"SE"</span><span class="op">)</span>, running <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"R"</span>, <span class="st">"S"</span>,</span>
+<span>    <span class="st">"CG"</span>, <span class="st">"RS"</span>, <span class="st">"SI"</span>, <span class="st">"SO"</span>, <span class="st">"ST"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -145,6 +162,14 @@ Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
 Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are working on a local file system.</p></dd>
+
+
+<dt id="arg-states">states<a class="anchor" aria-label="anchor" href="#arg-states"></a></dt>
+<dd><p>(<code>list</code>)<br>
+Named list with elements “queued” and “running”, each a character vector of Slurm job state codes.
+Jobs in these states are reported as queued or running, respectively.
+An element you leave out keeps its default.
+The defaults work with current Slurm releases, see the description above for older ones.</p></dd>
 
 </dl></div>
     <div class="section level2">
