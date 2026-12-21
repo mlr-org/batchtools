@@ -22,6 +22,24 @@ test_that("makeRegistry", {
   expect_output(print(reg), "Registry")
 })
 
+test_that("conf.file is recorded, but not saved", {
+  fn = fs::file_temp(ext = "R")
+  writeLines("default.resources = list(walltime = 42)", fn)
+  reg = makeTestRegistry(conf.file = fn)
+  expect_equal(as.character(reg$conf.file), as.character(fs::path_abs(fn)))
+  expect_output(print(reg), fs::path_file(fn), fixed = TRUE)
+  expect_null(readRDS(fs::path(reg$file.dir, "registry.rds"))$conf.file)
+
+  loaded = loadRegistry(reg$file.dir, conf.file = NA_character_, make.default = FALSE)
+  expect_identical(loaded$conf.file, NA_character_)
+  expect_null(loaded$default.resources$walltime)
+  rm("conf.file", envir = loaded) # object from an older version
+  expect_output(print(loaded), "Job Registry")
+
+  reg = makeTestExperimentRegistry(conf.file = fn)
+  expect_output(print(reg), fs::path_file(fn), fixed = TRUE)
+})
+
 test_that("reading conf file", {
   fn = fs::file_temp("conf")
   writeLines(con = fn, "default.resources = list(walltime = 42)")

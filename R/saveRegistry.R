@@ -21,7 +21,7 @@ saveRegistry = function(reg = getDefaultRegistry()) {
   reg$hash = rnd_hash()
   fn = fs::path(reg$file.dir, c("registry.new.rds", "registry.rds"))
   ee = new.env(parent = asNamespace("batchtools"))
-  exclude = c("cluster.functions", "default.resources", "temp.dir", "mtime", "writeable")
+  exclude = c("cluster.functions", "conf.file", "default.resources", "temp.dir", "mtime", "writeable")
   list2env(mget(chsetdiff(ls(reg), exclude), reg), ee)
   class(ee) = class(reg)
   writeRDS(ee, file = fn[1L], compress = reg$compress)

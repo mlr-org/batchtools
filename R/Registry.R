@@ -106,6 +106,9 @@
 #'     \item{`namespaces` (`character()`):}{Namespaces to load on the slaves.}
 #'     \item{`seed` (`integer(1)`):}{Registry seed. Before each job is executed, the seed `seed + job.id` is set.}
 #'     \item{`cluster.functions` (`cluster.functions`):}{Usually set in your `conf.file`. Set via a call to [makeClusterFunctions()]. See example.}
+#'     \item{`conf.file` (`character(1)`):}{Configuration file sourced when the registry was created or loaded, `NA` if there was none.
+#'       This is only a record for printing and debugging: changing it has no effect, and it is not stored on the file system.
+#'       [loadRegistry()] looks for a configuration file again and records the one it finds.}
 #'     \item{`default.resources` (`named list()`):}{Usually set in your `conf.file`. Named list of default resources.}
 #'     \item{`max.concurrent.jobs` (`integer(1)`):}{Usually set in your `conf.file`. Maximum number of concurrent jobs for a single user and current registry on the system.
 #'       [submitJobs()] will try to respect this setting. The resource \dQuote{max.concurrent.jobs} has higher precedence.}
@@ -229,6 +232,7 @@ makeRegistry = function(
 print.Registry = function(x, ...) {
   cat("Job Registry\n")
   catf("  Backend  : %s", x$cluster.functions$name)
+  catf("  Config   : %s", pathOrDash(x$conf.file))
   catf("  File dir : %s", x$file.dir)
   catf("  Work dir : %s", x$work.dir)
   catf("  Jobs     : %i", nrow(x$status))

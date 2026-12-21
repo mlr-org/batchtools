@@ -30,6 +30,7 @@ makeClusterFunctionsOpenLava = function(template = "openlava", scheduler.latency
   if (testScalarNA(template)) {
     stopf("Argument 'template' (=\"%s\") must point to a readable template file", template)
   }
+  template.file = template
   template = cfReadBrewTemplate(template)
 
   # When LSB_BJOBS_CONSISTENT_EXIT_CODE = Y, the bjobs command exits with 0 only
@@ -85,6 +86,7 @@ makeClusterFunctionsOpenLava = function(template = "openlava", scheduler.latency
     listJobsRunning = listJobsRunning,
     store.job.collection = TRUE,
     scheduler.latency = scheduler.latency,
-    fs.latency = fs.latency
+    fs.latency = fs.latency,
+    template = template.file
   )
 } # nocov end

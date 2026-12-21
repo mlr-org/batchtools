@@ -49,6 +49,10 @@
 #' @param hooks (`list`)\cr
 #'   Named list of functions which will be called on certain events like \dQuote{pre.submit} or \dQuote{post.sync}.
 #'   See [Hooks].
+#' @param template (`character(1)`)\cr
+#'   Path to the template file the cluster functions were created from, or `NA` if there is none.
+#'   This is only a record for printing and debugging.
+#'   Changing it has no effect, create new cluster functions to use another template.
 #' @export
 #' @aliases ClusterFunctions
 #' @family ClusterFunctions
@@ -64,8 +68,10 @@ makeClusterFunctions = function(
   store.job.files = FALSE,
   scheduler.latency = 0,
   fs.latency = 0,
-  hooks = list()
+  hooks = list(),
+  template = NA_character_
 ) {
+  assertString(template, na.ok = TRUE)
   assertList(hooks, types = "function", names = "unique")
   assertSubset(names(hooks), unlist(batchtools$hooks, use.names = FALSE))
 
@@ -81,7 +87,8 @@ makeClusterFunctions = function(
       store.job.files = assertFlag(store.job.files),
       scheduler.latency = assertNumber(scheduler.latency, lower = 0),
       fs.latency = assertNumber(fs.latency, lower = 0),
-      hooks = hooks
+      hooks = hooks,
+      template = if (is.na(template)) NA_character_ else as.character(fs::path_abs(template))
     ),
     "ClusterFunctions"
   )
@@ -94,6 +101,7 @@ print.ClusterFunctions = function(x, ...) {
   catf("  List running Jobs: %s", !is.null(x$listJobsRunning))
   catf("  Kill Jobs        : %s", !is.null(x$killJob))
   catf("  Hooks            : %s", if (length(x$hooks)) stri_flatten(names(x$hooks), ",") else "-")
+  catf("  Template         : %s", pathOrDash(x$template))
 }
 
 #' @title Create a SubmitJobResult
