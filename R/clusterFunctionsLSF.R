@@ -26,15 +26,14 @@
 #' @export
 makeClusterFunctionsLSF = function(template = "lsf", scheduler.latency = 1, fs.latency = 65) {
   # nocov start
-  template = findTemplateFile(template)
-  if (testScalarNA(template)) {
+  template.file = findTemplateFile(template)
+  if (testScalarNA(template.file)) {
     stopf(
       "Argument 'template' (=\"%s\") must point to a readable template file or contain the template itself as string (containing at least one newline)",
       template
     )
   }
-  template.file = template
-  template = cfReadBrewTemplate(template)
+  template = cfReadBrewTemplate(template.file)
 
   # When LSB_BJOBS_CONSISTENT_EXIT_CODE = Y, the bjobs command exits with 0 only
   # when unfinished jobs are found, and 255 when no jobs are found,

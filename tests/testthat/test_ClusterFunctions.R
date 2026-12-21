@@ -34,6 +34,7 @@ test_that("clusterFunctions constructor", {
   check(makeClusterFunctionsSlurm("slurm-dortmund"))
   check(makeClusterFunctionsDocker("image"))
   expect_error(makeClusterFunctionsLSF(), "point to a readable template file")
+  expect_error(makeClusterFunctionsSlurm("nope"), "\"nope\"", fixed = TRUE)
 
   skip_on_os(c("windows", "solaris")) # system2 is broken on solaris
   check(makeClusterFunctionsSSH(workers = list(Worker$new(nodename = "localhost", ncpus = 1L))))
