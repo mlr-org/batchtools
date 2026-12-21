@@ -51,7 +51,7 @@ Set to a positive number for network file systems like NFS which enables more ro
 access files and directories.
 Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.}
 
-\item{sacct}{[\code{logical(1)}]\cr
+\item{sacct}{(\code{logical(1)})\cr
 Cross-check jobs missing from \code{squeue} with \code{sacct}, see Details.
 Default is \code{FALSE}.}
 }

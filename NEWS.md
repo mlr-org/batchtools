@@ -1,5 +1,8 @@
 # batchtools (development version)
 
+* `makeClusterFunctionsSlurm()` gains argument `sacct` to look up jobs missing from `squeue` in the Slurm accounting database, so they are not reported as expired while they are still queued or running (#331).
+  The default is `FALSE`.
+
 # batchtools 0.10.0
 
 ## Changes in behavior
