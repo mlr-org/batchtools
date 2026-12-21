@@ -1,0 +1,3 @@
+# https://github.com/sims1253/ry/blob/main/docs/configuration.md
+# From import(stringi), which ry cannot resolve in CI where stringi is not installed
+globals = ["stri_detect_fixed", "stri_detect_regex"]
