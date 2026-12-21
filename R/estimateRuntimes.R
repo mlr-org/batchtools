@@ -2,28 +2,28 @@
 #'
 #' @description
 #' Estimates the runtimes of jobs using the random forest implemented in \pkg{ranger}.
-#' Observed runtimes are retrieved from the \code{\link{Registry}} and runtimes are
+#' Observed runtimes are retrieved from the [Registry] and runtimes are
 #' predicted for unfinished jobs.
 #'
-#' The estimated remaining time is calculated in the \code{print} method.
-#' You may also pass \code{n} here to determine the number of parallel jobs which is then used
+#' The estimated remaining time is calculated in the `print` method.
+#' You may also pass `n` here to determine the number of parallel jobs which is then used
 #' in a simple Longest Processing Time (LPT) algorithm to give an estimate for the parallel runtime.
 #'
-#' @param tab [\code{\link[data.table]{data.table}}]\cr
+#' @param tab ([data.table::data.table()])\cr
 #'   Table with column \dQuote{job.id} and additional columns to predict the runtime.
 #'   Observed runtimes will be looked up in the registry and serve as dependent variable.
-#'   All columns in \code{tab} except \dQuote{job.id} will be passed to \code{\link[ranger]{ranger}} as
+#'   All columns in `tab` except \dQuote{job.id} will be passed to [ranger::ranger()] as
 #'   independent variables to fit the model.
-#' @param ... [ANY]\cr
-#'   Additional parameters passed to \code{\link[ranger]{ranger}}. Ignored for the \code{print} method.
+#' @param ... (ANY)\cr
+#'   Additional parameters passed to [ranger::ranger()]. Ignored for the `print` method.
 #' @template reg
-#' @return [\code{RuntimeEstimate}] which is a \code{list} with two named elements:
-#'  \dQuote{runtimes} is a \code{\link[data.table]{data.table}} with columns \dQuote{job.id},
+#' @return (`RuntimeEstimate`) which is a `list` with two named elements:
+#'  \dQuote{runtimes} is a [data.table::data.table()] with columns \dQuote{job.id},
 #'  \dQuote{runtime} (in seconds) and \dQuote{type} (\dQuote{estimated} if runtime is estimated,
 #'  \dQuote{observed} if runtime was observed).
 #'  The other element of the list named \dQuote{model} contains the fitted random forest object.
 #' @export
-#' @seealso \code{\link{binpack}} and \code{\link{lpt}} to chunk jobs according to their estimated runtimes.
+#' @seealso [binpack()] and [lpt()] to chunk jobs according to their estimated runtimes.
 #' @examples
 #' \dontshow{ batchtools:::example_push_temp(1) }
 #' # Create a simple toy registry
@@ -104,9 +104,9 @@ estimateRuntimes = function(tab, ..., reg = getDefaultRegistry()) {
 
 
 #' @rdname estimateRuntimes
-#' @param x [\code{RuntimeEstimate}]\cr
+#' @param x (`RuntimeEstimate`)\cr
 #'   Object to print.
-#' @param n [\code{integer(1)}]\cr
+#' @param n (`integer(1)`)\cr
 #'   Number of parallel jobs to assume for runtime estimation.
 #' @export
 print.RuntimeEstimate = function(x, n = 1L, ...) {

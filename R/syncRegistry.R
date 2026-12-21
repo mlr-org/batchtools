@@ -5,7 +5,7 @@
 #' internal data base.
 #'
 #' @template reg
-#' @return [\code{logical(1)}]: \code{TRUE} if the state has changed, \code{FALSE} otherwise.
+#' @return (`logical(1)`): `TRUE` if the state has changed, `FALSE` otherwise.
 #' @family Registry
 #' @export
 syncRegistry = function(reg = getDefaultRegistry()) {

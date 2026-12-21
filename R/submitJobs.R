@@ -3,63 +3,63 @@
 #' @description
 #' Submits defined jobs to the batch system.
 #'
-#' After submitting the jobs, you can use \code{\link{waitForJobs}} to wait for the
-#' termination of jobs or call \code{\link{reduceResultsList}}/\code{\link{reduceResults}}
+#' After submitting the jobs, you can use [waitForJobs()] to wait for the
+#' termination of jobs or call [reduceResultsList()]/[reduceResults()]
 #' to collect partial results.
-#' The progress can be monitored with \code{\link{getStatus}}.
+#' The progress can be monitored with [getStatus()].
 #'
 #' @section Resources:
-#' You can pass arbitrary resources to \code{submitJobs()} which then are available in the cluster function template.
+#' You can pass arbitrary resources to `submitJobs()` which then are available in the cluster function template.
 #' Some resources' names are standardized and it is good practice to stick to the following nomenclature to avoid confusion:
 #' \describe{
-#'  \item{walltime:}{Upper time limit in seconds for jobs before they get killed by the scheduler. Can be passed as additional column as part of \code{ids} to set per-job resources.}
-#'  \item{memory:}{Memory limit in Mb. If jobs exceed this limit, they are usually killed by the scheduler. Can be passed as additional column as part of \code{ids} to set per-job resources.}
-#'  \item{ncpus:}{Number of (physical) CPUs to use on the slave. Can be passed as additional column as part of \code{ids} to set per-job resources.}
-#'  \item{omp.threads:}{Number of threads to use via OpenMP. Used to set environment variable \dQuote{OMP_NUM_THREADS}. Can be passed as additional column as part of \code{ids} to set per-job resources.}
-#'  \item{pp.size:}{Maximum size of the pointer protection stack, see \code{\link[base]{Memory}}.}
-#'  \item{blas.threads:}{Number of threads to use for the BLAS backend. Used to set environment variables \dQuote{MKL_NUM_THREADS} and \dQuote{OPENBLAS_NUM_THREADS}. Can be passed as additional column as part of \code{ids} to set per-job resources.}
+#'  \item{walltime:}{Upper time limit in seconds for jobs before they get killed by the scheduler. Can be passed as additional column as part of `ids` to set per-job resources.}
+#'  \item{memory:}{Memory limit in Mb. If jobs exceed this limit, they are usually killed by the scheduler. Can be passed as additional column as part of `ids` to set per-job resources.}
+#'  \item{ncpus:}{Number of (physical) CPUs to use on the slave. Can be passed as additional column as part of `ids` to set per-job resources.}
+#'  \item{omp.threads:}{Number of threads to use via OpenMP. Used to set environment variable \dQuote{OMP_NUM_THREADS}. Can be passed as additional column as part of `ids` to set per-job resources.}
+#'  \item{pp.size:}{Maximum size of the pointer protection stack, see [base::Memory].}
+#'  \item{blas.threads:}{Number of threads to use for the BLAS backend. Used to set environment variables \dQuote{MKL_NUM_THREADS} and \dQuote{OPENBLAS_NUM_THREADS}. Can be passed as additional column as part of `ids` to set per-job resources.}
 #'  \item{measure.memory:}{Enable memory measurement for jobs. Comes with a small runtime overhead.}
 #'  \item{chunks.as.arrayjobs:}{Execute chunks as array jobs.}
 #'  \item{pm.backend:}{Start a \pkg{parallelMap} backend on the slave.}
 #'  \item{foreach.backend:}{Start a \pkg{foreach} backend on the slave.}
-#'  \item{cluster:}{Resource used for Slurm to select the set of clusters to run \code{sbatch}/\code{squeue}/\code{scancel} on.}
+#'  \item{cluster:}{Resource used for Slurm to select the set of clusters to run `sbatch`/`squeue`/`scancel` on.}
 #' }
 #'
 #' @section Chunking of Jobs:
 #' Multiple jobs can be grouped (chunked) together to be executed sequentially on the batch system as a single batch job.
 #' This is especially useful to avoid overburdening the scheduler by submitting thousands of jobs simultaneously.
-#' To chunk jobs together, job ids must be provided as \code{data.frame} with columns \dQuote{job.id} and \dQuote{chunk} (integer).
+#' To chunk jobs together, job ids must be provided as `data.frame` with columns \dQuote{job.id} and \dQuote{chunk} (integer).
 #' All jobs with the same chunk number will be executed sequentially inside the same batch job.
-#' The utility functions \code{\link{chunk}}, \code{\link{binpack}} and \code{\link{lpt}}
+#' The utility functions [chunk()], [binpack()] and [lpt()]
 #' can assist in grouping jobs.
 #'
 #' @section Array Jobs:
-#' If your cluster supports array jobs, you can set the resource \code{chunks.as.arrayjobs} to \code{TRUE} in order
+#' If your cluster supports array jobs, you can set the resource `chunks.as.arrayjobs` to `TRUE` in order
 #' to execute chunks as job arrays on the cluster.
-#' For each chunk of size \code{n}, \pkg{batchtools} creates a \code{\link{JobCollection}} of (possibly heterogeneous) jobs which is
-#' submitted to the scheduler as a single array job with \code{n} repetitions.
-#' For each repetition, the \code{JobCollection} is first read from the file system, then subsetted to the \code{i}-th job using
-#' the environment variable \code{reg$cluster.functions$array.var} (depending on the cluster backend, defined automatically) and finally
+#' For each chunk of size `n`, \pkg{batchtools} creates a [JobCollection] of (possibly heterogeneous) jobs which is
+#' submitted to the scheduler as a single array job with `n` repetitions.
+#' For each repetition, the `JobCollection` is first read from the file system, then subsetted to the `i`-th job using
+#' the environment variable `reg$cluster.functions$array.var` (depending on the cluster backend, defined automatically) and finally
 #' executed.
 #'
 #' @section Order of Submission:
 #' Jobs are submitted in the order of chunks, i.e. jobs which have chunk number
-#' \code{sort(unique(ids$chunk))[1]} first, then jobs with chunk number \code{sort(unique(ids$chunk))[2]}
-#' and so on. If no chunks are provided, jobs are submitted in the order of \code{ids$job.id}.
-#' Within a chunk, jobs are executed in ascending order of their job id, regardless of the order in \code{ids}.
+#' `sort(unique(ids$chunk))[1]` first, then jobs with chunk number `sort(unique(ids$chunk))[2]`
+#' and so on. If no chunks are provided, jobs are submitted in the order of `ids$job.id`.
+#' Within a chunk, jobs are executed in ascending order of their job id, regardless of the order in `ids`.
 #'
 #' @section Limiting the Number of Jobs:
-#' If requested, \code{submitJobs} tries to limit the number of concurrent jobs of the user by waiting until jobs terminate
+#' If requested, `submitJobs` tries to limit the number of concurrent jobs of the user by waiting until jobs terminate
 #' before submitting new ones.
-#' This can be controlled by setting \dQuote{max.concurrent.jobs} in the configuration file (see \code{\link{Registry}})
+#' This can be controlled by setting \dQuote{max.concurrent.jobs} in the configuration file (see [Registry])
 #' or by setting the resource \dQuote{max.concurrent.jobs} to the maximum number of jobs to run simultaneously.
 #' If both are set, the setting via the resource takes precedence over the setting in the configuration.
-#' A chunk submitted as an array job (resource \code{chunks.as.arrayjobs}) is submitted as a whole, so this does not limit how many tasks of a single array job run at once.
-#' See the FAQ in \code{vignette("batchtools")} for how to throttle a Slurm array job.
+#' A chunk submitted as an array job (resource `chunks.as.arrayjobs`) is submitted as a whole, so this does not limit how many tasks of a single array job run at once.
+#' See the FAQ in `vignette("batchtools")` for how to throttle a Slurm array job.
 #'
 #' @section Measuring Memory:
-#' Setting the resource \code{measure.memory} to \code{TRUE} turns on memory measurement:
-#' \code{\link[base]{gc}} is called  directly before and after the job and the difference is
+#' Setting the resource `measure.memory` to `TRUE` turns on memory measurement:
+#' [base::gc()] is called  directly before and after the job and the difference is
 #' stored in the internal database. Note that this is just a rough estimate and does
 #' neither work reliably for external code like C/C++ nor in combination with threading.
 #'
@@ -69,46 +69,46 @@
 #'
 #' The first package is \pkg{parallelMap}.
 #' If you set the resource \dQuote{pm.backend} to \dQuote{multicore}, \dQuote{socket} or \dQuote{mpi},
-#' \code{\link[parallelMap]{parallelStart}} is called on the slave before the first job in the chunk is started
-#' and \code{\link[parallelMap]{parallelStop}} is called after the last job terminated.
+#' [parallelMap::parallelStart()] is called on the slave before the first job in the chunk is started
+#' and [parallelMap::parallelStop()] is called after the last job terminated.
 #' This way, the resources for inner parallelization can be set and get automatically stored just like other computational resources.
-#' The function provided by the user just has to call \code{\link[parallelMap]{parallelMap}} to start parallelization using the preconfigured backend.
+#' The function provided by the user just has to call [parallelMap::parallelMap()] to start parallelization using the preconfigured backend.
 #'
-#' To control the number of CPUs, you have to set the resource \code{ncpus}.
-#' Otherwise \code{ncpus} defaults to the number of available CPUs (as reported by \code{\link[parallel]{detectCores}})
-#' on the executing machine for multicore and socket mode and defaults to the return value of \code{\link[Rmpi]{mpi.universe.size}-1} for MPI.
-#' Your template must be set up to handle the parallelization, e.g. request the right number of CPUs or start R with \code{mpirun}.
-#' You may pass further options like \code{level} to \code{\link[parallelMap]{parallelStart}} via the named list \dQuote{pm.opts}.
+#' To control the number of CPUs, you have to set the resource `ncpus`.
+#' Otherwise `ncpus` defaults to the number of available CPUs (as reported by [parallel::detectCores()])
+#' on the executing machine for multicore and socket mode and defaults to the return value of [Rmpi::mpi.universe.size()]` - 1` for MPI.
+#' Your template must be set up to handle the parallelization, e.g. request the right number of CPUs or start R with `mpirun`.
+#' You may pass further options like `level` to [parallelMap::parallelStart()] via the named list \dQuote{pm.opts}.
 #'
 #' The second supported parallelization backend is \pkg{foreach}.
 #' If you set the resource \dQuote{foreach.backend} to \dQuote{seq} (sequential mode), \dQuote{parallel} (\pkg{doParallel}) or
 #' \dQuote{mpi} (\pkg{doMPI}), the requested \pkg{foreach} backend is automatically registered on the slave.
-#' Again, the resource \code{ncpus} is used to determine the number of CPUs.
+#' Again, the resource `ncpus` is used to determine the number of CPUs.
 #'
 #' Neither the namespace of \pkg{parallelMap} nor the namespace of \pkg{foreach} is attached.
-#' You have to do this manually via \code{\link[base]{library}} or let the registry load the packages for you.
+#' You have to do this manually via [base::library()] or let the registry load the packages for you.
 #'
 #' @note
-#' If you have a large number of jobs, disabling the progress bar (\code{options(batchtools.progress = FALSE)})
-#' can significantly increase the performance of \code{submitJobs}.
+#' If you have a large number of jobs, disabling the progress bar (`options(batchtools.progress = FALSE)`)
+#' can significantly increase the performance of `submitJobs`.
 #'
 #' @templateVar ids.default findNotSubmitted
 #' @template ids
-#' @param resources [\code{named list}]\cr
+#' @param resources (`named list`)\cr
 #'   Computational  resources for the jobs to submit. The actual elements of this list
 #'   (e.g. something like \dQuote{walltime} or \dQuote{nodes}) depend on your template file, exceptions are outlined in the section 'Resources'.
-#'   Default settings for a system can be set in the configuration file by defining the named list \code{default.resources}.
-#'   Note that these settings are merged by name, e.g. merging \code{list(walltime = 300)} into \code{list(walltime = 400, memory = 512)}
-#'   will result in \code{list(walltime = 300, memory = 512)}.
-#'   Same holds for individual job resources passed as additional column of \code{ids} (c.f. section 'Resources').
-#' @param sleep [\code{function(i)} | \code{numeric(1)}]\cr
+#'   Default settings for a system can be set in the configuration file by defining the named list `default.resources`.
+#'   Note that these settings are merged by name, e.g. merging `list(walltime = 300)` into `list(walltime = 400, memory = 512)`
+#'   will result in `list(walltime = 300, memory = 512)`.
+#'   Same holds for individual job resources passed as additional column of `ids` (c.f. section 'Resources').
+#' @param sleep (`function(i)` | `numeric(1)`)\cr
 #'   Parameter to control the duration to sleep between temporary errors.
-#'   You can pass an absolute numeric value in seconds or a \code{function(i)} which returns the number of seconds to sleep in the \code{i}-th
+#'   You can pass an absolute numeric value in seconds or a `function(i)` which returns the number of seconds to sleep in the `i`-th
 #'   iteration between temporary errors.
-#'   If not provided (\code{NULL}), tries to read the value (number/function) from the configuration file (stored in \code{reg$sleep}) or defaults to
+#'   If not provided (`NULL`), tries to read the value (number/function) from the configuration file (stored in `reg$sleep`) or defaults to
 #'   a function with exponential backoff between 5 and 120 seconds.
 #' @template reg
-#' @return [\code{\link[data.table]{data.table}}] with columns \dQuote{job.id} and \dQuote{chunk}.
+#' @return ([data.table::data.table()]) with columns \dQuote{job.id} and \dQuote{chunk}.
 #' @export
 #' @examples
 #' \dontshow{ batchtools:::example_push_temp(3) }

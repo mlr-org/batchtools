@@ -4,8 +4,8 @@
 #' This function gives an encompassing overview over the computational status on your system.
 #' The status can be one or many of the following:
 #' \itemize{
-#'  \item \dQuote{defined}: Jobs which are defined via \code{\link{batchMap}} or \code{\link{addExperiments}}, but are not yet submitted.
-#'  \item \dQuote{submitted}: Jobs which are submitted to the batch system via \code{\link{submitJobs}}, scheduled for execution.
+#'  \item \dQuote{defined}: Jobs which are defined via [batchMap()] or [addExperiments()], but are not yet submitted.
+#'  \item \dQuote{submitted}: Jobs which are submitted to the batch system via [submitJobs()], scheduled for execution.
 #'  \item \dQuote{started}: Jobs which have been started.
 #'  \item \dQuote{done}: Jobs which terminated successfully.
 #'  \item \dQuote{error}: Jobs which terminated with an exception.
@@ -15,13 +15,13 @@
 #'  \item \dQuote{expired}: Jobs which have been submitted, but vanished from the live system. Note that this is determined heuristically and may include some false positives.
 #' }
 #' Here, a job which terminated successfully counts towards the jobs which are submitted, started and done.
-#' To retrieve the corresponding job ids, see \code{\link{findJobs}}.
+#' To retrieve the corresponding job ids, see [findJobs()].
 #'
 #' @templateVar ids.default all
 #' @template ids
 #' @template reg
-#' @return [\code{\link[data.table]{data.table}}] (with class \dQuote{Status} for printing).
-#' @seealso \code{\link{findJobs}}
+#' @return ([data.table::data.table()]) (with class \dQuote{Status} for printing).
+#' @seealso [findJobs()]
 #' @export
 #' @family debug
 #' @examples

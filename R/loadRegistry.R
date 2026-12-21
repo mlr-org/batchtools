@@ -1,23 +1,23 @@
 #' @title Load a Registry from the File System
 #'
 #' @description
-#' Loads a registry from its \code{file.dir}.
+#' Loads a registry from its `file.dir`.
 #'
-#' Objects previously exported with \code{\link{batchExport}} are automatically
+#' Objects previously exported with [batchExport()] are automatically
 #' loaded into the global environment when the registry is loaded. Existing
 #' objects with the same names may be overwritten.
 #'
-#' The configuration file specified by \code{conf.file} is sourced each time
+#' The configuration file specified by `conf.file` is sourced each time
 #' the registry is loaded. This also reloads the cluster functions configured
 #' there, so changes to the configuration or to a referenced scheduler template
-#' can be applied by calling \code{loadRegistry()} again instead of recreating
+#' can be applied by calling `loadRegistry()` again instead of recreating
 #' the registry.
 #'
-#' Only jobs submitted with \code{\link{submitJobs}} after reloading the registry
+#' Only jobs submitted with [submitJobs()] after reloading the registry
 #' use the updated configuration. Jobs that have already been submitted or
 #' queued are not affected.
 #' Multiple R sessions accessing the same registry simultaneously can lead to database inconsistencies.
-#' This is especially dangerous if the same \code{file.dir} is accessed from multiple machines, e.g. via a mount.
+#' This is especially dangerous if the same `file.dir` is accessed from multiple machines, e.g. via a mount.
 #'
 #' If you just need to check on the status or peek into some preliminary results while another process is still submitting or waiting
 #' for pending results, you can load the registry in a read-only mode.
@@ -26,15 +26,15 @@
 #'
 #' A heuristic tries to detect if the registry has been altered in the background by another process and in this case automatically restricts the current registry to read-only mode.
 #' However, you should not rely on this heuristic to work flawlessly.
-#' Thus, set \code{writeable} to \code{TRUE} if and only if you are absolutely sure that other state-changing processes are terminated.
+#' Thus, set `writeable` to `TRUE` if and only if you are absolutely sure that other state-changing processes are terminated.
 #'
-#' If you need write access, load the registry with \code{writeable} set to \code{TRUE}.
+#' If you need write access, load the registry with `writeable` set to `TRUE`.
 #'
-#' @param writeable [\code{logical(1)}]\cr
-#'   Loads the registry in read-write mode. Default is \code{FALSE}.
+#' @param writeable (`logical(1)`)\cr
+#'   Loads the registry in read-write mode. Default is `FALSE`.
 #' @inheritParams makeRegistry
 #' @family Registry
-#' @return [\code{\link{Registry}}].
+#' @return ([Registry]).
 #' @export
 loadRegistry = function(file.dir, work.dir = NULL, conf.file = findConfFile(), make.default = TRUE, writeable = FALSE) {
   assertString(file.dir)

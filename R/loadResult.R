@@ -5,7 +5,7 @@
 #'
 #' @template id
 #' @template reg
-#' @return [\code{ANY}]. The stored result.
+#' @return (`ANY`). The stored result.
 #' @family Results
 #' @export
 loadResult = function(id, reg = getDefaultRegistry()) {

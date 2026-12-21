@@ -1,16 +1,16 @@
 #' @title ExperimentRegistry Constructor
 #'
 #' @description
-#' \code{makeExperimentRegistry} constructs a special \code{\link{Registry}} which
+#' `makeExperimentRegistry` constructs a special [Registry] which
 #' is suitable for the definition of large scale computer experiments.
 #'
-#' Each experiment consists of a \code{\link{Problem}} and an \code{\link{Algorithm}}.
-#' These can be parametrized with \code{\link{addExperiments}} to actually define computational
+#' Each experiment consists of a [Problem] and an [Algorithm].
+#' These can be parametrized with [addExperiments()] to actually define computational
 #' jobs.
 #'
 #' @inheritParams makeRegistry
 #' @aliases ExperimentRegistry
-#' @return [\code{ExperimentRegistry}].
+#' @return (`ExperimentRegistry`).
 #' @export
 #' @family Registry Experiment
 #' @examples

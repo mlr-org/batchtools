@@ -5,15 +5,15 @@
 #' Set custom names for jobs. These are passed to the template as \sQuote{job.name}.
 #' If no custom name is set (or any of the job names of the chunk is missing),
 #' the job hash is used as job name.
-#' Individual job names can be accessed via \code{jobs$job.name}.
+#' Individual job names can be accessed via `jobs$job.name`.
 #'
 #' @templateVar ids.default all
 #' @template ids
-#' @param names [\code{character}]\cr
+#' @param names (`character`)\cr
 #'  Character vector of the same length as provided ids.
 #' @template reg
-#' @return \code{setJobNames} returns \code{NULL} invisibly, \code{getJobNames}
-#'  returns a \code{data.table} with columns \code{job.id} and \code{job.name}.
+#' @return `setJobNames` returns `NULL` invisibly, `getJobNames`
+#'  returns a `data.table` with columns `job.id` and `job.name`.
 #' @export
 #' @examples
 #' \dontshow{ batchtools:::example_push_temp(1) }

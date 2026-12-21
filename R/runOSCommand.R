@@ -2,28 +2,28 @@
 #'
 #' @description
 #' This is a helper function to run arbitrary OS commands on local or remote machines.
-#' The interface is similar to \code{\link[base]{system2}}, but it always returns the exit status
-#' \emph{and} the output.
+#' The interface is similar to [base::system2()], but it always returns the exit status
+#' *and* the output.
 #'
-#' @param sys.cmd [\code{character(1)}]\cr
+#' @param sys.cmd (`character(1)`)\cr
 #'   Command to run.
-#' @param sys.args [\code{character}]\cr
-#'   Arguments for \code{sys.cmd}.
-#' @param stdin [\code{character(1)}]\cr
-#'   Argument passed to \code{\link[base]{system2}}.
-#' @param stdout [\code{logical(1)} | \code{character(1)}]\cr
-#'   Argument passed to \code{\link[base]{system2}}.
-#'   The default \code{TRUE} captures standard output in \dQuote{output}.
-#' @param stderr [\code{logical(1)} | \code{character(1)}]\cr
-#'   Argument passed to \code{\link[base]{system2}}.
-#'   The default \code{TRUE} merges standard error into \dQuote{output}.
-#'   Set to \code{NA} to capture standard error separately in \dQuote{stderr}, so that
+#' @param sys.args (`character`)\cr
+#'   Arguments for `sys.cmd`.
+#' @param stdin (`character(1)`)\cr
+#'   Argument passed to [base::system2()].
+#' @param stdout (`logical(1)` | `character(1)`)\cr
+#'   Argument passed to [base::system2()].
+#'   The default `TRUE` captures standard output in \dQuote{output}.
+#' @param stderr (`logical(1)` | `character(1)`)\cr
+#'   Argument passed to [base::system2()].
+#'   The default `TRUE` merges standard error into \dQuote{output}.
+#'   Set to `NA` to capture standard error separately in \dQuote{stderr}, so that
 #'   informational messages of the scheduler do not end up in the output to parse.
-#' @param nodename [\code{character(1)}]\cr
+#' @param nodename (`character(1)`)\cr
 #'   Name of the SSH node to run the command on. If set to \dQuote{localhost} (default), the command
 #'   is not piped through SSH.
-#' @return [\code{named list}] with \dQuote{sys.cmd}, \dQuote{sys.args}, \dQuote{exit.code} (integer), \dQuote{output} (character)
-#'   and \dQuote{stderr} (character, \code{NULL} unless \code{stderr = NA}).
+#' @return (`named list`) with \dQuote{sys.cmd}, \dQuote{sys.args}, \dQuote{exit.code} (integer), \dQuote{output} (character)
+#'   and \dQuote{stderr} (character, `NULL` unless `stderr = NA`).
 #' @export
 #' @family ClusterFunctionsHelper
 #' @examples

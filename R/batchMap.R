@@ -1,34 +1,34 @@
 #' @title Map Operation for Batch Systems
 #'
 #' @description
-#' A parallel and asynchronous \code{\link[base]{Map}}/\code{\link[base]{mapply}} for batch systems.
+#' A parallel and asynchronous [base::Map()]/[base::mapply()] for batch systems.
 #' Note that this function only defines the computational jobs.
-#' The actual computation is started with \code{\link{submitJobs}}.
-#' Results and partial results can be collected with \code{\link{reduceResultsList}}, \code{\link{reduceResults}} or
-#' \code{\link{loadResult}}.
+#' The actual computation is started with [submitJobs()].
+#' Results and partial results can be collected with [reduceResultsList()], [reduceResults()] or
+#' [loadResult()].
 #'
-#' For a synchronous \code{\link[base]{Map}}-like execution, see \code{\link{btmapply}}.
+#' For a synchronous [base::Map()]-like execution, see [btmapply()].
 #'
-#' @param fun [\code{function}]\cr
-#'   Function to map over arguments provided via \code{...}.
-#'   Parameters given via \code{args} or \code{...} are passed as-is, in the respective order and possibly named.
-#'   If the function has the named formal argument \dQuote{.job}, the \code{\link{Job}} is passed to the function
+#' @param fun (`function`)\cr
+#'   Function to map over arguments provided via `...`.
+#'   Parameters given via `args` or `...` are passed as-is, in the respective order and possibly named.
+#'   If the function has the named formal argument \dQuote{.job}, the [Job] is passed to the function
 #'   on the slave.
-#' @param ... [ANY]\cr
+#' @param ... (ANY)\cr
 #'   Arguments to vectorize over (list or vector).
 #'   Shorter vectors will be recycled (possibly with a warning if any length is not a multiple of the longest length).
-#'   Mutually exclusive with \code{args}.
+#'   Mutually exclusive with `args`.
 #'   Note that although it is possible to iterate over large objects (e.g., lists of data frames or matrices), this usually
 #'   hurts the overall performance and thus is discouraged.
-#' @param args [\code{list} | \code{data.frame}]\cr
+#' @param args (`list` | `data.frame`)\cr
 #'   Arguments to vectorize over as (named) list or data frame.
 #'   Shorter vectors will be recycled (possibly with a warning if any length is not a multiple of the longest length).
-#'   Mutually exclusive with \code{...}.
+#'   Mutually exclusive with `...`.
 #' @template more.args
 #' @template reg
-#' @return [\code{\link[data.table]{data.table}}] with ids of added jobs stored in column \dQuote{job.id}.
+#' @return ([data.table::data.table()]) with ids of added jobs stored in column \dQuote{job.id}.
 #' @export
-#' @seealso \code{\link{batchReduce}}
+#' @seealso [batchReduce()]
 #' @examples
 #' \dontshow{ batchtools:::example_push_temp(3) }
 #' # example using "..." and more.args

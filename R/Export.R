@@ -2,16 +2,16 @@
 #'
 #' @description
 #' Objects are saved in subdirectory \dQuote{exports} of the
-#' \dQuote{file.dir} of \code{reg}.
+#' \dQuote{file.dir} of `reg`.
 #' They are automatically loaded and placed in the global environment
 #' each time the registry is loaded or a job collection is executed.
 #'
-#' @param export [\code{list}]\cr
+#' @param export (`list`)\cr
 #'  Named list of objects to export.
-#' @param unexport [\code{character}]\cr
+#' @param unexport (`character`)\cr
 #'  Vector of object names to unexport.
 #' @template reg
-#' @return [\code{data.table}] with name and uri to the exported objects.
+#' @return (`data.table`) with name and uri to the exported objects.
 #' @export
 #' @examples
 #' \dontshow{ batchtools:::example_push_temp(1) }

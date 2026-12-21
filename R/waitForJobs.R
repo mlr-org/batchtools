@@ -5,37 +5,37 @@
 #'
 #' @templateVar ids.default findSubmitted
 #' @template ids
-#' @param sleep [\code{function(i)} | \code{numeric(1)}]\cr
+#' @param sleep (`function(i)` | `numeric(1)`)\cr
 #'   Parameter to control the duration to sleep between queries.
-#'   You can pass an absolute numeric value in seconds or a \code{function(i)} which returns
-#'   the number of seconds to sleep in the \code{i}-th iteration.
-#'   If not provided (\code{NULL}), tries to read the value (number/function) from the configuration file
-#'   (stored in \code{reg$sleep}) or defaults to a function with exponential backoff between
+#'   You can pass an absolute numeric value in seconds or a `function(i)` which returns
+#'   the number of seconds to sleep in the `i`-th iteration.
+#'   If not provided (`NULL`), tries to read the value (number/function) from the configuration file
+#'   (stored in `reg$sleep`) or defaults to a function with exponential backoff between
 #'   5 and 120 seconds.
-#' @param timeout [\code{numeric(1)}]\cr
-#'   After waiting \code{timeout} seconds, show a message and return
-#'   \code{FALSE}. This argument may be required on some systems where, e.g.,
+#' @param timeout (`numeric(1)`)\cr
+#'   After waiting `timeout` seconds, show a message and return
+#'   `FALSE`. This argument may be required on some systems where, e.g.,
 #'   expired jobs or jobs on hold are problematic to detect. If you don't want
-#'   a timeout, set this to \code{Inf}. Default is \code{604800} (one week).
-#' @param expire.after [\code{integer(1)}]\cr
+#'   a timeout, set this to `Inf`. Default is `604800` (one week).
+#' @param expire.after (`integer(1)`)\cr
 #'   Jobs count as \dQuote{expired} if they are not found on the system but have not communicated back
 #'   their results (or error message). This frequently happens on managed systems if the scheduler kills
 #'   a job because the job has hit the walltime or requested more memory than reserved.
 #'   On the other hand, network file systems often require several seconds for new files to be found,
 #'   which can lead to false positives in the detection heuristic.
-#'   \code{waitForJobs} treats such jobs as expired after they have not been detected on the system
-#'   for \code{expire.after} iterations.
-#'   If not provided (\code{NULL}), tries to read the value from the configuration file (stored in \code{reg$expire.after}),
-#'   and finally defaults to \code{3}.
-#' @param stop.on.error [\code{logical(1)}]\cr
+#'   `waitForJobs` treats such jobs as expired after they have not been detected on the system
+#'   for `expire.after` iterations.
+#'   If not provided (`NULL`), tries to read the value from the configuration file (stored in `reg$expire.after`),
+#'   and finally defaults to `3`.
+#' @param stop.on.error (`logical(1)`)\cr
 #'   Immediately cancel if a job terminates with an error? Default is
-#'   \code{FALSE}.
-#' @param stop.on.expire [\code{logical(1)}]\cr
-#'   Immediately cancel if jobs are detected to be expired? Default is \code{FALSE}.
-#'   Expired jobs will then be ignored for the remainder of \code{waitForJobs()}.
+#'   `FALSE`.
+#' @param stop.on.expire (`logical(1)`)\cr
+#'   Immediately cancel if jobs are detected to be expired? Default is `FALSE`.
+#'   Expired jobs will then be ignored for the remainder of `waitForJobs()`.
 #' @template reg
-#' @return [\code{logical(1)}]. Returns \code{TRUE} if all jobs terminated
-#'   successfully and \code{FALSE} if either the timeout is reached or at least
+#' @return (`logical(1)`). Returns `TRUE` if all jobs terminated
+#'   successfully and `FALSE` if either the timeout is reached or at least
 #'   one job terminated with an exception or expired.
 #' @export
 waitForJobs = function(

@@ -1,26 +1,26 @@
 #' @title Define Algorithms for Experiments
 #'
 #' @description
-#' Algorithms are functions which get the \code{data} part as well as the problem instance (the return value of the
-#' function defined in \code{\link{Problem}}) and return an arbitrary R object.
+#' Algorithms are functions which get the `data` part as well as the problem instance (the return value of the
+#' function defined in [Problem]) and return an arbitrary R object.
 #'
-#' This function serializes all components to the file system and registers the algorithm in the \code{\link{ExperimentRegistry}}.
+#' This function serializes all components to the file system and registers the algorithm in the [ExperimentRegistry].
 #'
-#' \code{removeAlgorithm} removes all jobs from the registry which depend on the specific algorithm.
-#' \code{reg$algorithms} holds the IDs of already defined algorithms.
+#' `removeAlgorithm` removes all jobs from the registry which depend on the specific algorithm.
+#' `reg$algorithms` holds the IDs of already defined algorithms.
 #'
-#' @param name [\code{character(1)}]\cr
+#' @param name (`character(1)`)\cr
 #'   Unique identifier for the algorithm.
-#' @param fun [\code{function}]\cr
+#' @param fun (`function`)\cr
 #'   The algorithm function. The static problem part is passed as \dQuote{data}, the generated
-#'   problem instance is passed as \dQuote{instance} and the \code{\link{Job}}/\code{\link{Experiment}} as \dQuote{job}.
-#'   Therefore, your function must have the formal arguments \dQuote{job}, \dQuote{data} and \dQuote{instance} (or dots \code{...}).
+#'   problem instance is passed as \dQuote{instance} and the [Job]/[Experiment] as \dQuote{job}.
+#'   Therefore, your function must have the formal arguments \dQuote{job}, \dQuote{data} and \dQuote{instance} (or dots `...`).
 #'
 #'   If you do not provide a function, it defaults to a function which just returns the instance.
 #' @template expreg
-#' @return [\code{Algorithm}]. Object of class \dQuote{Algorithm}.
+#' @return (`Algorithm`). Object of class \dQuote{Algorithm}.
 #' @aliases Algorithm
-#' @seealso \code{\link{Problem}}, \code{\link{addExperiments}}
+#' @seealso [Problem], [addExperiments()]
 #' @export
 addAlgorithm = function(name, fun = NULL, reg = getDefaultRegistry()) {
   assertRegistry(reg, class = "ExperimentRegistry", writeable = TRUE)

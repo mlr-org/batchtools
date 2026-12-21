@@ -1,17 +1,17 @@
 #' @title ClusterFunctions for Slurm Systems
 #'
 #' @description
-#' Cluster functions for Slurm (\url{https://slurm.schedmd.com/}).
+#' Cluster functions for Slurm (<https://slurm.schedmd.com/>).
 #'
-#' Job files are created based on the brew template \code{template}. This
+#' Job files are created based on the brew template `template`. This
 #' file is processed with brew and then submitted to the queue using the
-#' \code{sbatch} command. Jobs are killed using the \code{scancel} command and
-#' the list of running jobs is retrieved using \code{squeue}. The user must
+#' `sbatch` command. Jobs are killed using the `scancel` command and
+#' the list of running jobs is retrieved using `squeue`. The user must
 #' have the appropriate privileges to submit, delete and list jobs on the
 #' cluster (this is usually the case).
 #'
-#' The template file can access all resources passed to \code{\link{submitJobs}}
-#' as well as all variables stored in the \code{\link{JobCollection}}.
+#' The template file can access all resources passed to [submitJobs()]
+#' as well as all variables stored in the [JobCollection].
 #' It is the template file's job to choose a queue for the job and handle the desired resource
 #' allocations.
 #'
@@ -19,11 +19,11 @@
 #' otherwise the commands for listing and killing jobs will not work.
 #'
 #' @template template
-#' @param array.jobs [\code{logical(1)}]\cr
-#'  If array jobs are disabled on the computing site, set to \code{FALSE}.
+#' @param array.jobs (`logical(1)`)\cr
+#'  If array jobs are disabled on the computing site, set to `FALSE`.
 #' @template nodename
 #' @inheritParams makeClusterFunctions
-#' @return [\code{\link{ClusterFunctions}}].
+#' @return ([ClusterFunctions]).
 #' @family ClusterFunctions
 #' @template cf-scheduler
 #' @export

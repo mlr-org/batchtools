@@ -1,28 +1,28 @@
 #' @title Unwrap Nested Data Frames
 #'
 #' @description
-#' Some functions (e.g., \code{\link{getJobPars}}, \code{\link{getJobResources}} or \code{\link{reduceResultsDataTable}})
-#' return a \code{data.table} with columns of type \code{list}.
+#' Some functions (e.g., [getJobPars()], [getJobResources()] or [reduceResultsDataTable()])
+#' return a `data.table` with columns of type `list`.
 #' These columns can be unnested/unwrapped with this function.
-#' The contents of these columns  will be transformed to a \code{data.table} and \code{\link[base]{cbind}}-ed
-#' to the input data.frame \code{x}, replacing the original nested column.
+#' The contents of these columns  will be transformed to a `data.table` and [base::cbind()]-ed
+#' to the input data.frame `x`, replacing the original nested column.
 #'
 #' @note
-#' There is a name clash with function \code{flatten} in package \pkg{purrr}.
-#' The function \code{flatten} is discouraged to use for this reason in favor of \code{unwrap}.
+#' There is a name clash with function `flatten` in package \pkg{purrr}.
+#' The function `flatten` is discouraged to use for this reason in favor of `unwrap`.
 #'
-#' @param x [\code{\link{data.frame}} | \code{\link[data.table]{data.table}}]\cr
+#' @param x ([data.frame()] | [data.table::data.table()])\cr
 #'   Data frame to flatten.
-#' @param cols [\code{character}]\cr
-#'   Columns to consider for this operation. If set to \code{NULL} (default),
+#' @param cols (`character`)\cr
+#'   Columns to consider for this operation. If set to `NULL` (default),
 #'   will operate on all columns of type \dQuote{list}.
-#' @param sep [\code{character(1)}]\cr
-#'   If \code{NULL} (default), the column names of the additional columns will re-use the names
-#'   of the nested \code{list}/\code{data.frame}.
+#' @param sep (`character(1)`)\cr
+#'   If `NULL` (default), the column names of the additional columns will re-use the names
+#'   of the nested `list`/`data.frame`.
 #'   This may lead to name clashes.
-#'   If you provide \code{sep}, the variable column name will be constructed as
+#'   If you provide `sep`, the variable column name will be constructed as
 #'   \dQuote{[column name of x][sep][inner name]}.
-#' @return [\code{\link[data.table]{data.table}}].
+#' @return ([data.table::data.table()]).
 #' @export
 #' @examples
 #' x = data.table::data.table(

@@ -1,7 +1,7 @@
 #' @title Get and Set the Default Registry
 #' @description
-#' \code{getDefaultRegistry} returns the registry currently set as default (or
-#' stops with an exception if none is set). \code{setDefaultRegistry} sets
+#' `getDefaultRegistry` returns the registry currently set as default (or
+#' stops with an exception if none is set). `setDefaultRegistry` sets
 #' a registry as default.
 #'
 #' @template reg

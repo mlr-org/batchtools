@@ -32,21 +32,21 @@ extractLog = function(log, id) {
 #' @title Grep Log Files for a Pattern
 #'
 #' @description
-#' Crawls through log files and reports jobs with lines matching the \code{pattern}.
-#' See \code{\link{showLog}} for an example.
+#' Crawls through log files and reports jobs with lines matching the `pattern`.
+#' See [showLog()] for an example.
 #'
 #' @templateVar ids.default findStarted
 #' @template ids
-#' @param pattern [\code{character(1L)}]\cr
-#'  Regular expression or string (see \code{fixed}).
-#' @param ignore.case [\code{logical(1L)}]\cr
-#'  If \code{TRUE} the match will be performed case insensitively.
-#' @param fixed [\code{logical(1L)}]\cr
-#'  If \code{FALSE} (default), \code{pattern} is a regular expression and a fixed string otherwise.
+#' @param pattern (`character(1L)`)\cr
+#'  Regular expression or string (see `fixed`).
+#' @param ignore.case (`logical(1L)`)\cr
+#'  If `TRUE` the match will be performed case insensitively.
+#' @param fixed (`logical(1L)`)\cr
+#'  If `FALSE` (default), `pattern` is a regular expression and a fixed string otherwise.
 #' @template reg
 #' @export
 #' @family debug
-#' @return [\code{\link[data.table]{data.table}}] with columns \dQuote{job.id} and \dQuote{message}.
+#' @return ([data.table::data.table()]) with columns \dQuote{job.id} and \dQuote{message}.
 grepLogs = function(ids = NULL, pattern, ignore.case = FALSE, fixed = FALSE, reg = getDefaultRegistry()) {
   assertRegistry(reg, sync = TRUE)
   assertString(pattern, min.chars = 1L)
@@ -86,17 +86,17 @@ grepLogs = function(ids = NULL, pattern, ignore.case = FALSE, fixed = FALSE, reg
 #' @title Inspect Log Files
 #'
 #' @description
-#' \code{showLog} opens the log in the pager. For customization, see \code{\link[base]{file.show}}.
-#' \code{getLog} returns the log as character vector.
+#' `showLog` opens the log in the pager. For customization, see [base::file.show()].
+#' `getLog` returns the log as character vector.
 #' @template id
 #' @template reg
-#' @param missing.as.empty [\code{logical(1)}]\cr
-#'   Only used by \code{getLog}.
-#'   If \code{TRUE}, return an empty character vector if the log file does not exist (yet).
-#'   Default is \code{FALSE}, which throws an error.
+#' @param missing.as.empty (`logical(1)`)\cr
+#'   Only used by `getLog`.
+#'   If `TRUE`, return an empty character vector if the log file does not exist (yet).
+#'   Default is `FALSE`, which throws an error.
 #' @export
 #' @family debug
-#' @return \code{showLog} returns nothing, \code{getLog} a character vector of log lines.
+#' @return `showLog` returns nothing, `getLog` a character vector of log lines.
 #' @examples
 #' \dontshow{ batchtools:::example_push_temp(1) }
 #' tmp = makeRegistry(file.dir = NA, make.default = FALSE)

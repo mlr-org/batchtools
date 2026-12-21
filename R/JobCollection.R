@@ -1,34 +1,34 @@
 #' @title JobCollection Constructor
 #'
 #' @description
-#' \code{makeJobCollection} takes multiple job ids and creates an object of class \dQuote{JobCollection} which holds all
-#' necessary information for the calculation with \code{\link{doJobCollection}}. It is implemented as an environment
+#' `makeJobCollection` takes multiple job ids and creates an object of class \dQuote{JobCollection} which holds all
+#' necessary information for the calculation with [doJobCollection()]. It is implemented as an environment
 #' with the following variables:
 #' \describe{
-#'  \item{file.dir}{\code{file.dir} of the \link{Registry}.}
-#'  \item{work.dir}{\code{work.dir} of the \link{Registry}.}
+#'  \item{file.dir}{`file.dir` of the [Registry].}
+#'  \item{work.dir}{`work.dir` of the [Registry].}
 #'  \item{job.hash}{Unique identifier of the job. Used to create names on the file system.}
-#'  \item{jobs}{\code{\link[data.table]{data.table}} holding individual job information. See examples.}
+#'  \item{jobs}{[data.table::data.table()] holding individual job information. See examples.}
 #'  \item{log.file}{Location of the designated log file for this job.}
 #'  \item{resources}{Named list of specified computational resources.}
-#'  \item{uri}{Location of the job description file (saved with \code{\link[base]{saveRDS}} on the file system).}
-#'  \item{seed}{\code{integer(1)} Seed of the \link{Registry}.}
-#'  \item{packages}{\code{character} with required packages to load via \code{\link[base]{require}}.}
-#'  \item{namespaces}{\code{character} with required packages to load via \code{\link[base]{requireNamespace}}.}
-#'  \item{source}{\code{character} with list of files to source before execution.}
-#'  \item{load}{\code{character} with list of files to load before execution.}
-#'  \item{array.var}{\code{character(1)} of the array environment variable specified by the cluster functions.}
-#'  \item{array.jobs}{\code{logical(1)} signaling if jobs were submitted using \code{chunks.as.arrayjobs}.}
+#'  \item{uri}{Location of the job description file (saved with [base::saveRDS()] on the file system).}
+#'  \item{seed}{`integer(1)` Seed of the [Registry].}
+#'  \item{packages}{`character` with required packages to load via [base::require()].}
+#'  \item{namespaces}{`character` with required packages to load via [base::requireNamespace()].}
+#'  \item{source}{`character` with list of files to source before execution.}
+#'  \item{load}{`character` with list of files to load before execution.}
+#'  \item{array.var}{`character(1)` of the array environment variable specified by the cluster functions.}
+#'  \item{array.jobs}{`logical(1)` signaling if jobs were submitted using `chunks.as.arrayjobs`.}
 #' }
-#' If your \link{ClusterFunctions} uses a template, \code{\link[brew]{brew}} will be executed in the environment of such
+#' If your [ClusterFunctions] uses a template, [brew::brew()] will be executed in the environment of such
 #' a collection. Thus all variables available inside the job can be used in the template.
 #'
 #' @templateVar ids.default all
 #' @template ids
-#' @param resources [\code{list}]\cr
-#'   Named list of resources. Default is \code{list()}.
+#' @param resources (`list`)\cr
+#'   Named list of resources. Default is `list()`.
 #' @template reg
-#' @return [\code{JobCollection}].
+#' @return (`JobCollection`).
 #' @family JobCollection
 #' @aliases JobCollection
 #' @rdname JobCollection

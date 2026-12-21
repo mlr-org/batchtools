@@ -2,14 +2,14 @@
 #'
 #' @description
 #' Returns a frequency table of defined experiments.
-#' See \code{\link{ExperimentRegistry}} for an example.
+#' See [ExperimentRegistry] for an example.
 #'
 #' @templateVar ids.default all
 #' @template ids
-#' @param by [\code{character}]\cr
-#'   Split the resulting table by columns of \code{\link{getJobPars}}.
+#' @param by (`character`)\cr
+#'   Split the resulting table by columns of [getJobPars()].
 #' @template expreg
-#' @return [\code{\link[data.table]{data.table}}] of frequencies.
+#' @return ([data.table::data.table()]) of frequencies.
 #' @export
 #' @family Experiment
 summarizeExperiments = function(ids = NULL, by = c("problem", "algorithm"), reg = getDefaultRegistry()) {

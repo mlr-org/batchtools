@@ -3,40 +3,40 @@
 #' @description
 #' Jobs can be partitioned into \dQuote{chunks} to be executed sequentially on the computational nodes.
 #' Chunks are defined by providing a data frame with columns \dQuote{job.id} and \dQuote{chunk} (integer)
-#' to \code{\link{submitJobs}}.
+#' to [submitJobs()].
 #' All jobs with the same chunk number will be grouped together on one node to form a single
 #' computational job.
 #'
-#' The function \code{chunk} simply splits \code{x} into either a fixed number of groups, or
+#' The function `chunk` simply splits `x` into either a fixed number of groups, or
 #' into a variable number of groups with a fixed number of maximum elements.
 #'
-#' The function \code{lpt} also groups \code{x} into a fixed number of chunks,
-#' but uses the actual values of \code{x} in a greedy \dQuote{Longest Processing Time} algorithm.
+#' The function `lpt` also groups `x` into a fixed number of chunks,
+#' but uses the actual values of `x` in a greedy \dQuote{Longest Processing Time} algorithm.
 #' As a result, the maximum sum of elements is minimized.
 #'
-#' \code{binpack} splits \code{x} into a variable number of groups whose sum of elements does
-#' not exceed the upper limit provided by \code{chunk.size}.
+#' `binpack` splits `x` into a variable number of groups whose sum of elements does
+#' not exceed the upper limit provided by `chunk.size`.
 #'
-#' See examples of \code{\link{estimateRuntimes}} for an application of \code{binpack} and \code{lpt}.
+#' See examples of [estimateRuntimes()] for an application of `binpack` and `lpt`.
 #'
-#' @param x [\code{numeric}]\cr
-#'   For \code{chunk} an atomic vector (usually the \code{job.id}).
-#'   For \code{binpack} and \code{lpt}, the weights to group.
-#' @param chunk.size [\code{integer(1)}]\cr
+#' @param x (`numeric`)\cr
+#'   For `chunk` an atomic vector (usually the `job.id`).
+#'   For `binpack` and `lpt`, the weights to group.
+#' @param chunk.size (`integer(1)`)\cr
 #'   Requested chunk size for each single chunk.
-#'   For \code{chunk} this is the number of elements in \code{x}, for \code{binpack} the size
-#'   is determined by the sum of values in \code{x}.
-#'   Mutually exclusive with \code{n.chunks}.
-#' @param n.chunks [\code{integer(1)}]\cr
+#'   For `chunk` this is the number of elements in `x`, for `binpack` the size
+#'   is determined by the sum of values in `x`.
+#'   Mutually exclusive with `n.chunks`.
+#' @param n.chunks (`integer(1)`)\cr
 #'   Requested number of chunks.
-#'   The function \code{chunk} distributes the number of elements in \code{x} evenly while
-#'   \code{lpt} tries to even out the sum of elements in each chunk.
+#'   The function `chunk` distributes the number of elements in `x` evenly while
+#'   `lpt` tries to even out the sum of elements in each chunk.
 #'   If more chunks than necessary are requested, empty chunks are ignored.
-#'   Mutually exclusive with \code{chunk.size}.
-#' @param shuffle [\code{logical(1)}]\cr
-#'   Shuffles the groups. Default is \code{TRUE}.
-#' @return [\code{integer}] giving the chunk number for each element of \code{x}.
-#' @seealso \code{\link{estimateRuntimes}}
+#'   Mutually exclusive with `chunk.size`.
+#' @param shuffle (`logical(1)`)\cr
+#'   Shuffles the groups. Default is `TRUE`.
+#' @return (`integer`) giving the chunk number for each element of `x`.
+#' @seealso [estimateRuntimes()]
 #' @export
 #' @examples
 #' \dontshow{ batchtools:::example_push_temp(2) }
