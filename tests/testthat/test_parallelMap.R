@@ -20,6 +20,8 @@ test_that("pm/multicore", {
 })
 
 test_that("pm/socket", {
+  # snow calls seq(along = ), also when loaded
+  withr::local_options(warnPartialMatchArgs = FALSE)
   skip_if_not_installed("parallelMap")
   skip_if_not_installed("snow")
   skip_on_ci()
