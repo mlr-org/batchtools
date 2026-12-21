@@ -1,7 +1,8 @@
 test_that("killJobs", {
   reg = makeTestRegistry()
-  if (is.null(reg$cluster.functions$killJob))
+  if (is.null(reg$cluster.functions$killJob)) {
     skip("Test requires killJobs")
+  }
 
   ids = batchMap(Sys.sleep, time = 60, reg = reg)
   silent(submitJobs(1, reg = reg))

@@ -36,5 +36,10 @@ makeClusterFunctionsInteractive = function(external = FALSE, write.logs = TRUE, 
     makeSubmitJobResult(status = 0L, batch.id = "cfInteractive")
   }
 
-  makeClusterFunctions(name = "Interactive", submitJob = submitJob, store.job.collection = external, fs.latency = fs.latency)
+  makeClusterFunctions(
+    name = "Interactive",
+    submitJob = submitJob,
+    store.job.collection = external,
+    fs.latency = fs.latency
+  )
 }

@@ -44,18 +44,21 @@ batchExport = function(export = list(), unexport = character(0L), reg = getDefau
     nn = names(export)
     fn = fs::path(path, mangle(nn))
     found = fs::file_exists(fn)
-    if (any(!found))
+    if (any(!found)) {
       info("Exporting new objects: '%s' ...", stri_flatten(nn[!found], "','"))
-    if (any(found))
+    }
+    if (any(found)) {
       info("Overwriting previously exported object: '%s'", stri_flatten(nn[found], "','"))
+    }
     Map(writeRDS, object = export, file = fn, compress = reg$compress)
   }
 
   if (length(unexport) > 0L) {
     fn = fs::path(path, mangle(unexport))
     found = fs::file_exists(fn)
-    if (any(found))
+    if (any(found)) {
       info("Un-exporting exported objects: '%s' ...", stri_flatten(unexport[found], "','"))
+    }
     file_remove(fn[found])
   }
 

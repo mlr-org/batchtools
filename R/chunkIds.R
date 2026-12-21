@@ -90,22 +90,26 @@
 chunk = function(x, n.chunks = NULL, chunk.size = NULL, shuffle = TRUE) {
   assertAtomicVector(x)
 
-  if (!xor(is.null(n.chunks), is.null(chunk.size)))
+  if (!xor(is.null(n.chunks), is.null(chunk.size))) {
     stop("You must provide either 'n.chunks' (x)or 'chunk.size'")
+  }
   assertCount(n.chunks, positive = TRUE, null.ok = TRUE)
   assertCount(chunk.size, positive = TRUE, null.ok = TRUE)
   assertFlag(shuffle)
 
   n = length(x)
-  if (n == 0L)
+  if (n == 0L) {
     return(integer(0L))
-  if (is.null(n.chunks))
+  }
+  if (is.null(n.chunks)) {
     n.chunks = (n %/% chunk.size + (n %% chunk.size > 0L))
+  }
   chunks = as.integer((seq.int(0L, n - 1L) %% min(n.chunks, n))) + 1L
-  if (shuffle)
+  if (shuffle) {
     chunks = sample(chunks)
-  else
+  } else {
     chunks = sort(chunks)
+  }
   return(chunks)
 }
 
@@ -129,8 +133,9 @@ lpt = function(x, n.chunks = 1L) {
 binpack = function(x, chunk.size = max(x)) {
   assertNumeric(x, lower = 0, any.missing = FALSE, finite = TRUE)
   assertNumber(chunk.size, lower = 0)
-  if (length(x) == 0L)
+  if (length(x) == 0L) {
     return(integer(0L))
+  }
 
   x = as.double(x)
   ord = order(x, decreasing = TRUE)

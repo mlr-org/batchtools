@@ -1,15 +1,17 @@
-BaseJob = R6Class("BaseJob", cloneable = FALSE,
+BaseJob = R6Class(
+  "BaseJob",
+  cloneable = FALSE,
   public = list(
-    file.dir   = NULL,
-    id         = NULL,
-    seed       = NULL,
-    resources  = NULL,
-    reader     = NULL,
+    file.dir = NULL,
+    id = NULL,
+    seed = NULL,
+    resources = NULL,
+    reader = NULL,
     initialize = function(file.dir, reader, id, seed, resources) {
-      self$file.dir  = file.dir
-      self$reader    = reader
-      self$id        = id
-      self$seed      = seed
+      self$file.dir = file.dir
+      self$reader = reader
+      self$id = id
+      self$seed = seed
       self$resources = resources
     }
   ),
@@ -26,7 +28,10 @@ BaseJob = R6Class("BaseJob", cloneable = FALSE,
   )
 )
 
-Job = R6Class("Job", cloneable = FALSE, inherit = BaseJob,
+Job = R6Class(
+  "Job",
+  cloneable = FALSE,
+  inherit = BaseJob,
   public = list(
     job.pars = NULL,
     initialize = function(file.dir, reader, id, job.pars, seed, resources) {
@@ -45,7 +50,10 @@ Job = R6Class("Job", cloneable = FALSE, inherit = BaseJob,
 )
 
 
-Experiment = R6Class("Experiment", cloneable = FALSE, inherit = BaseJob,
+Experiment = R6Class(
+  "Experiment",
+  cloneable = FALSE,
+  inherit = BaseJob,
   public = list(
     repl = NA_integer_,
     prob.name = NULL,
@@ -54,18 +62,30 @@ Experiment = R6Class("Experiment", cloneable = FALSE, inherit = BaseJob,
     algo.pars = NULL,
     compress = NULL,
     allow.access.to.instance = TRUE,
-    initialize = function(file.dir, reader, id, prob.pars, algo.pars, repl, seed, resources, prob.name, algo.name, compress = "gzip") {
-      super$initialize(file.dir, reader, id,seed, resources)
+    initialize = function(
+      file.dir,
+      reader,
+      id,
+      prob.pars,
+      algo.pars,
+      repl,
+      seed,
+      resources,
+      prob.name,
+      algo.name,
+      compress = "gzip"
+    ) {
+      super$initialize(file.dir, reader, id, seed, resources)
       self$repl = repl
       self$prob.name = as.character(prob.name)
       self$prob.pars = prob.pars
       self$algo.name = as.character(algo.name)
       self$algo.pars = algo.pars
-      self$compress  = compress
+      self$compress = compress
     }
   ),
   active = list(
-    problem = function()  {
+    problem = function() {
       self$reader$get(getProblemURI(self, self$prob.name), slot = "..problem..")
     },
     algorithm = function() {
@@ -75,22 +95,25 @@ Experiment = R6Class("Experiment", cloneable = FALSE, inherit = BaseJob,
       list(prob.pars = self$prob.pars, algo.pars = self$algo.pars)
     },
     instance = function() {
-      if (!self$allow.access.to.instance)
+      if (!self$allow.access.to.instance) {
         stop("You cannot access 'job$instance' in the problem generation or algorithm function")
+      }
       p = self$problem
       if (p$cache) {
         cache.file = getProblemCacheURI(self)
         if (fs::file_exists(cache.file)) {
           result = try(readRDS(cache.file))
-          if (!inherits(result, "try-error"))
+          if (!inherits(result, "try-error")) {
             return(result)
+          }
         }
       }
       seed = if (is.null(p$seed)) self$seed else getSeed(p$seed, self$repl - 1L)
       wrapper = function(...) p$fun(job = self, data = p$data, ...)
       result = with_seed(seed, do.call(wrapper, self$prob.pars, envir = .GlobalEnv))
-      if (p$cache)
+      if (p$cache) {
         writeRDS(result, file = cache.file, compress = self$compress)
+      }
       return(result)
     }
   )
@@ -167,16 +190,36 @@ makeJob = function(id, reader = NULL, reg = getDefaultRegistry()) {
 makeJob.Registry = function(id, reader = NULL, reg = getDefaultRegistry()) {
   row = mergedJobs(reg, convertId(reg, id), c("job.id", "job.pars", "resource.id"))
   resources = reg$resources[row, "resources", on = "resource.id", nomatch = NA]$resources[[1L]] %??% list()
-  Job$new(file.dir = reg$file.dir, reader %??% RDSReader$new(FALSE), id = row$job.id, job.pars = row$job.pars[[1L]], seed = getSeed(reg$seed, row$job.id),
-    resources = resources)
+  Job$new(
+    file.dir = reg$file.dir,
+    reader %??% RDSReader$new(FALSE),
+    id = row$job.id,
+    job.pars = row$job.pars[[1L]],
+    seed = getSeed(reg$seed, row$job.id),
+    resources = resources
+  )
 }
 
 #' @export
 makeJob.ExperimentRegistry = function(id, reader = NULL, reg = getDefaultRegistry()) {
-  row = mergedJobs(reg, convertId(reg, id), c("job.id", "problem", "prob.pars", "algorithm", "algo.pars", "repl", "resource.id"))
+  row = mergedJobs(
+    reg,
+    convertId(reg, id),
+    c("job.id", "problem", "prob.pars", "algorithm", "algo.pars", "repl", "resource.id")
+  )
   resources = reg$resources[row, "resources", on = "resource.id", nomatch = NA]$resources[[1L]] %??% list()
-  Experiment$new(file.dir = reg$file.dir, reader %??% RDSReader$new(FALSE), id = row$job.id, prob.pars = row$prob.pars[[1L]], algo.pars = row$algo.pars[[1L]], seed = getSeed(reg$seed, row$job.id),
-    repl = row$repl, resources = resources, prob.name = row$problem, algo.name = row$algorithm)
+  Experiment$new(
+    file.dir = reg$file.dir,
+    reader %??% RDSReader$new(FALSE),
+    id = row$job.id,
+    prob.pars = row$prob.pars[[1L]],
+    algo.pars = row$algo.pars[[1L]],
+    seed = getSeed(reg$seed, row$job.id),
+    repl = row$repl,
+    resources = resources,
+    prob.name = row$problem,
+    algo.name = row$algorithm
+  )
 }
 
 getJob = function(jc, i, reader = NULL) {
@@ -186,13 +229,30 @@ getJob = function(jc, i, reader = NULL) {
 #' @export
 getJob.JobCollection = function(jc, i, reader = RDSReader$new(FALSE)) {
   row = jc$jobs[i]
-  Job$new(file.dir = jc$file.dir, reader = reader, id = row$job.id, job.pars = row$job.pars[[1L]], seed = getSeed(jc$seed, row$job.id), resources = jc$resources)
+  Job$new(
+    file.dir = jc$file.dir,
+    reader = reader,
+    id = row$job.id,
+    job.pars = row$job.pars[[1L]],
+    seed = getSeed(jc$seed, row$job.id),
+    resources = jc$resources
+  )
 }
 
 #' @export
 getJob.ExperimentCollection = function(jc, i, reader = RDSReader$new(FALSE)) {
   row = jc$jobs[i]
-  Experiment$new(file.dir = jc$file.dir, reader = reader, id = row$job.id, prob.pars = row$prob.pars[[1L]],
-    algo.pars = row$algo.pars[[1L]], seed = getSeed(jc$seed, row$job.id), repl = row$repl,
-    resources = jc$resources, prob.name = row$problem, algo.name = row$algorithm, compress = jc$compress)
+  Experiment$new(
+    file.dir = jc$file.dir,
+    reader = reader,
+    id = row$job.id,
+    prob.pars = row$prob.pars[[1L]],
+    algo.pars = row$algo.pars[[1L]],
+    seed = getSeed(jc$seed, row$job.id),
+    repl = row$repl,
+    resources = jc$resources,
+    prob.name = row$problem,
+    algo.name = row$algorithm,
+    compress = jc$compress
+  )
 }

@@ -12,8 +12,9 @@ test_that("submitJobs", {
   expect_true(is.na(reg$status[3, submitted]))
   x = reg$resources[1, resources][[1L]]
   y = insert(reg$default.resources, list(foo = "bar"))
-  if (isTRUE(y$chunks.as.arrayjobs) && is.na(reg$cluster.functions$array.var))
+  if (isTRUE(y$chunks.as.arrayjobs) && is.na(reg$cluster.functions$array.var)) {
     y$chunks.as.arrayjobs = NULL
+  }
   expect_equal(x[order(names2(x))], y[order(names2(y))])
 
   submitAndWait(reg, 3, resources = list(walltime = 100, memory = 500))
@@ -51,8 +52,9 @@ test_that("isTempRegistryOnScheduler", {
   expect_true(isTempRegistryOnScheduler(fake("Slurm", in.tmp)))
   expect_true(isTempRegistryOnScheduler(fake("SGE", tempdir())))
   expect_false(isTempRegistryOnScheduler(fake("Slurm", R.home())))
-  for (name in c("Interactive", "Multicore", "Socket", "SSH", "Docker", "HyperQueue"))
+  for (name in c("Interactive", "Multicore", "Socket", "SSH", "Docker", "HyperQueue")) {
     expect_false(isTempRegistryOnScheduler(fake(name, in.tmp)))
+  }
 })
 
 test_that("submitJobs warns about temporary registry on a scheduler", {

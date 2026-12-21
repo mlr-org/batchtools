@@ -39,8 +39,9 @@ runHook = function(obj, hook, ...) {
 #' @export
 runHook.Registry = function(obj, hook, ...) {
   f = obj$cluster.functions$hooks[[hook]]
-  if (is.null(f))
+  if (is.null(f)) {
     return(NULL)
+  }
   "!DEBUG [runHook]: Running hook '`hook`'"
   f(obj, ...)
 }
@@ -48,8 +49,9 @@ runHook.Registry = function(obj, hook, ...) {
 #' @export
 runHook.JobCollection = function(obj, hook, ...) {
   f = obj$hooks[[hook]]
-  if (is.null(f))
+  if (is.null(f)) {
     return(NULL)
+  }
   "!DEBUG [runHook]: Running hook '`hook`'"
   f(obj, ...)
 }

@@ -129,11 +129,21 @@
 #' # Change packages to load
 #' tmp$packages = c("MASS")
 #' saveRegistry(reg = tmp)
-makeRegistry = function(file.dir = "registry", work.dir = getwd(), conf.file = findConfFile(), packages = character(0L), namespaces = character(0L),
-  source = character(0L), load = character(0L), seed = NULL, make.default = TRUE) {
+makeRegistry = function(
+  file.dir = "registry",
+  work.dir = getwd(),
+  conf.file = findConfFile(),
+  packages = character(0L),
+  namespaces = character(0L),
+  source = character(0L),
+  load = character(0L),
+  seed = NULL,
+  make.default = TRUE
+) {
   assertString(file.dir, na.ok = TRUE)
-  if (!is.na(file.dir))
+  if (!is.na(file.dir)) {
     assertPathForOutput(file.dir, overwrite = FALSE)
+  }
   assertString(work.dir)
   assertDirectoryExists(work.dir, access = "r")
   assertString(conf.file, na.ok = TRUE)
@@ -156,40 +166,45 @@ makeRegistry = function(file.dir = "registry", work.dir = getwd(), conf.file = f
   reg$version = packageVersion("batchtools")
 
   reg$defs = data.table(
-    def.id    = integer(0L),
-    job.pars  = list(),
-    key       = "def.id")
+    def.id = integer(0L),
+    job.pars = list(),
+    key = "def.id"
+  )
 
   reg$status = data.table(
-    job.id      = integer(0L),
-    def.id      = integer(0L),
-    submitted   = double(0L),
-    started     = double(0L),
-    done        = double(0L),
-    error       = character(0L),
-    mem.used    = double(0L),
+    job.id = integer(0L),
+    def.id = integer(0L),
+    submitted = double(0L),
+    started = double(0L),
+    done = double(0L),
+    error = character(0L),
+    mem.used = double(0L),
     resource.id = integer(0L),
-    batch.id    = character(0L),
-    log.file    = character(0L),
-    job.hash    = character(0L),
-    job.name    = character(0L),
-    key         = "job.id")
+    batch.id = character(0L),
+    log.file = character(0L),
+    job.hash = character(0L),
+    job.name = character(0L),
+    key = "job.id"
+  )
 
   reg$resources = data.table(
-    resource.id   = integer(0L),
+    resource.id = integer(0L),
     resource.hash = character(0L),
-    resources     = list(),
-    key           = "resource.id")
+    resources = list(),
+    key = "resource.id"
+  )
 
   reg$tags = data.table(
     job.id = integer(0L),
-    tag    = character(0L),
-    key    = "job.id")
+    tag = character(0L),
+    key = "job.id"
+  )
 
   setSystemConf(reg, conf.file)
 
-  if (is.na(file.dir))
+  if (is.na(file.dir)) {
     reg$file.dir = fs::file_temp("registry", tmp_dir = reg$temp.dir)
+  }
   "!DEBUG [makeRegistry]: Creating directories in '`reg$file.dir`'"
 
   fs::dir_create(c(reg$file.dir, reg$work.dir))
@@ -204,8 +219,9 @@ makeRegistry = function(file.dir = "registry", work.dir = getwd(), conf.file = f
   reg$mtime = file_mtime(fs::path(reg$file.dir, "registry.rds"))
   reg$hash = rnd_hash()
   info("Created registry in '%s' using cluster functions '%s'", reg$file.dir, reg$cluster.functions$name)
-  if (make.default)
+  if (make.default) {
     batchtools$default.registry = reg
+  }
   return(reg)
 }
 
@@ -244,12 +260,15 @@ print.Registry = function(x, ...) {
 #' @export
 assertRegistry = function(reg, class = NULL, writeable = FALSE, sync = FALSE, running.ok = TRUE) {
   if (batchtools$debug) {
-    if (!identical(key(reg$status), "job.id"))
+    if (!identical(key(reg$status), "job.id")) {
       stop("Key of reg$job.id lost")
-    if (!identical(key(reg$defs), "def.id"))
+    }
+    if (!identical(key(reg$defs), "def.id")) {
       stop("Key of reg$defs lost")
-    if (!identical(key(reg$resources), "resource.id"))
+    }
+    if (!identical(key(reg$resources), "resource.id")) {
       stop("Key of reg$resources lost")
+    }
   }
 
   if (is.null(class)) {
@@ -263,15 +282,19 @@ assertRegistry = function(reg, class = NULL, writeable = FALSE, sync = FALSE, ru
   assertFlag(running.ok)
 
   if (reg$writeable && file_mtime(fs::path(reg$file.dir, "registry.rds")) > reg$mtime + 1) {
-    warning("Registry has been altered since last read. Switching to read-only mode in this session. See ?loadRegistry.")
+    warning(
+      "Registry has been altered since last read. Switching to read-only mode in this session. See ?loadRegistry."
+    )
     reg$writeable = FALSE
   }
 
-  if (writeable && !reg$writeable)
+  if (writeable && !reg$writeable) {
     stop("Registry must be writeable. See ?loadRegistry.")
+  }
 
-  if (!running.ok && nrow(.findOnSystem(reg = reg)) > 0L)
+  if (!running.ok && nrow(.findOnSystem(reg = reg)) > 0L) {
     stop("This operation is not allowed while jobs are running on the system")
+  }
 
   if (sync) {
     merged = sync(reg)
@@ -289,26 +312,30 @@ loadRegistryDependencies = function(x, must.work = FALSE) {
   pkgs = union(x$packages, "methods")
   handler = if (must.work) stopf else warningf
   ok = vlapply(pkgs, require, character.only = TRUE)
-  if (!all(ok))
+  if (!all(ok)) {
     handler("Failed to load packages: %s", stri_flatten(pkgs[!ok], ", "))
+  }
 
   ok = vlapply(x$namespaces, requireNamespace)
-  if (!all(ok))
+  if (!all(ok)) {
     handler("Failed to load namespaces: %s", stri_flatten(x$namespaces[!ok], ", "))
+  }
 
   if (length(x$source) > 0L) {
     for (fn in x$source) {
       ok = try(sys.source(fn, envir = .GlobalEnv), silent = TRUE)
-      if (is.error(ok))
+      if (is.error(ok)) {
         handler("Failed to source file '%s': %s", fn, as.character(ok))
+      }
     }
   }
 
   if (length(x$load) > 0L) {
     for (fn in x$load) {
       ok = try(load(fn, envir = .GlobalEnv), silent = TRUE)
-      if (is.error(ok))
+      if (is.error(ok)) {
         handler("Failed to load file '%s': %s", fn, as.character(ok))
+      }
     }
   }
 
@@ -316,9 +343,13 @@ loadRegistryDependencies = function(x, must.work = FALSE) {
   fns = list.files(path, pattern = "\\.rds$")
   if (length(fns) > 0L) {
     ee = .GlobalEnv
-    Map(function(name, fn) {
-      delayedAssign(x = name, value = readRDS(fn), assign.env = ee)
-    }, name = unmangle(fns), fn = fs::path(path, fns))
+    Map(
+      function(name, fn) {
+        delayedAssign(x = name, value = readRDS(fn), assign.env = ee)
+      },
+      name = unmangle(fns),
+      fn = fs::path(path, fns)
+    )
   }
 
   invisible(TRUE)

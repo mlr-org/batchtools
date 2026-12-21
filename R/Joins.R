@@ -88,10 +88,11 @@ ojoin = function(x, y, by = NULL) {
   y = as.data.table(y)
   by = guessBy(x, y, by)
 
-  res = if (is.null(names(by)))
+  res = if (is.null(names(by))) {
     merge(x, y, all = TRUE, by = by)
-  else
+  } else {
     merge(x, y, all = TRUE, by.x = names(by), by.y = by)
+  }
 
   setKey(res, by)
 }
@@ -128,10 +129,12 @@ ujoin = function(x, y, all.y = FALSE, by = NULL) {
   by = guessBy(x, y, by)
 
   cn = chsetdiff(names(y), by)
-  if (!all.y)
+  if (!all.y) {
     cn = chintersect(names(x), cn)
-  if (length(cn) == 0L)
+  }
+  if (length(cn) == 0L) {
     return(x)
+  }
 
   expr = parse(text = stri_join("`:=`(", stri_flatten(sprintf("%1$s=i.%1$s", cn), ","), ")"))
   setKey(x[y, eval(expr), on = by], by)
@@ -143,12 +146,14 @@ guessBy = function(x, y, by = NULL) {
 
   if (is.null(by)) {
     res = key(x)
-    if (!is.null(res) && all(res %chin% names(y)))
+    if (!is.null(res) && all(res %chin% names(y))) {
       return(res)
+    }
 
     res = chintersect(names(x), names(y))
-    if (length(res) > 0L)
+    if (length(res) > 0L) {
       return(res)
+    }
     stop("Unable to guess columns to match on. Please specify them explicitly or set keys beforehand.")
   } else {
     if (is.null(names(by))) {
@@ -163,7 +168,8 @@ guessBy = function(x, y, by = NULL) {
 
 setKey = function(res, by) {
   by = names(by) %??% unname(by)
-  if (!identical(key(res), by))
+  if (!identical(key(res), by)) {
     setkeyv(res, by)
+  }
   res[]
 }

@@ -22,8 +22,9 @@ syncRegistry = function(reg = getDefaultRegistry()) {
 sync = function(reg) {
   "!DEBUG [syncRegistry]: Triggered syncRegistry"
   fns = list.files(dir(reg, "updates"), pattern = "\\.rds$", full.names = TRUE)
-  if (length(fns) == 0L)
+  if (length(fns) == 0L) {
     return(character())
+  }
 
   runHook(reg, "pre.sync", fns = fns)
 

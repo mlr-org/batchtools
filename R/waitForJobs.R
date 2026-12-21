@@ -38,7 +38,15 @@
 #'   successfully and \code{FALSE} if either the timeout is reached or at least
 #'   one job terminated with an exception or expired.
 #' @export
-waitForJobs = function(ids = NULL, sleep = NULL, timeout = 604800, expire.after = NULL, stop.on.error = FALSE, stop.on.expire = FALSE, reg = getDefaultRegistry()) {
+waitForJobs = function(
+  ids = NULL,
+  sleep = NULL,
+  timeout = 604800,
+  expire.after = NULL,
+  stop.on.error = FALSE,
+  stop.on.expire = FALSE,
+  reg = getDefaultRegistry()
+) {
   waitForResults = function(ids) {
     waitForFiles(
       fs::path(reg$file.dir, "results"),
@@ -70,7 +78,10 @@ waitForJobs = function(ids = NULL, sleep = NULL, timeout = 604800, expire.after 
   ids$expire.counter = 0L
 
   timeout = Sys.time() + timeout
-  pb = makeProgressBar(total = nrow(ids), format = "Waiting (Q::queued R::running D::done E::error ?::expired) [:bar] :percent eta: :eta")
+  pb = makeProgressBar(
+    total = nrow(ids),
+    format = "Waiting (Q::queued R::running D::done E::error ?::expired) [:bar] :percent eta: :eta"
+  )
   i = 0L
 
   repeat {

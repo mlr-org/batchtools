@@ -42,7 +42,14 @@ test_that("addProblem / removeProblem", {
 
 test_that("instance caching", {
   reg = makeTestExperimentRegistry()
-  addProblem(reg = reg, "p1", data = iris, fun = function(job, data, param) param * 10 + runif(1), seed = 1, cache = TRUE)
+  addProblem(
+    reg = reg,
+    "p1",
+    data = iris,
+    fun = function(job, data, param) param * 10 + runif(1),
+    seed = 1,
+    cache = TRUE
+  )
   addAlgorithm(reg = reg, "a1", fun = function(job, data, instance, ...) list(result = instance))
   addAlgorithm(reg = reg, "a2", fun = function(job, data, instance, ...) list(result = instance))
   ids = addExperiments(prob.designs = list(p1 = data.table(param = 1:2)), repls = 2, reg = reg)
@@ -52,6 +59,9 @@ test_that("instance caching", {
   expect_file_exists(getProblemCacheURI(j))
 
   submitAndWait(reg = reg)
-  tab = unwrap(ljoin(getJobTable(reg = reg)[, c("job.id", "repl", "problem", "prob.pars", "algorithm")], reduceResultsDataTable(reg = reg)))
+  tab = unwrap(ljoin(
+    getJobTable(reg = reg)[, c("job.id", "repl", "problem", "prob.pars", "algorithm")],
+    reduceResultsDataTable(reg = reg)
+  ))
   expect_equal(tab[, list(v = var(result)), by = c("param", "problem", "repl")]$v, rep(0, 4))
 })

@@ -34,7 +34,14 @@
 #' @family ClusterFunctions
 #' @template cf-background
 #' @export
-makeClusterFunctionsDocker = function(image, docker.args = character(0L), image.args = character(0L), scheduler.latency = 1, fs.latency = 65) { # nocov start
+makeClusterFunctionsDocker = function(
+  image,
+  docker.args = character(0L),
+  image.args = character(0L),
+  scheduler.latency = 1,
+  fs.latency = 65
+) {
+  # nocov start
   assertString(image)
   assertCharacter(docker.args, any.missing = FALSE)
   assertCharacter(image.args, any.missing = FALSE)
@@ -45,9 +52,18 @@ makeClusterFunctionsDocker = function(image, docker.args = character(0L), image.
     assertClass(jc, "JobCollection")
     assertIntegerish(jc$resources$ncpus, lower = 1L, any.missing = FALSE, .var.name = "resources$ncpus")
     assertIntegerish(jc$resources$memory, lower = 1L, any.missing = FALSE, .var.name = "resources$memory")
-    timeout = if (is.null(jc$resources$walltime)) character(0L) else sprintf("timeout %i", asInt(jc$resources$walltime, lower = 0L))
+    timeout = if (is.null(jc$resources$walltime)) {
+      character(0L)
+    } else {
+      sprintf("timeout %i", asInt(jc$resources$walltime, lower = 0L))
+    }
 
-    cmd = c("docker", docker.args, "run", "--detach=true", image.args,
+    cmd = c(
+      "docker",
+      docker.args,
+      "run",
+      "--detach=true",
+      image.args,
       sprintf("-e DEBUGME='%s'", Sys.getenv("DEBUGME")),
       sprintf("-e OMP_NUM_THREADS=%i", jc$resources$omp.threads %??% jc$resources$threads),
       sprintf("-e OPENBLAS_NUM_THREADS=%i", jc$resources$blas.threads %??% jc$resources$threads),
@@ -58,20 +74,26 @@ makeClusterFunctionsDocker = function(image, docker.args = character(0L), image.
       sprintf("--label batchtools=%s", jc$job.hash),
       sprintf("--label user=%s", user),
       sprintf("--name=%s_bt_%s", user, jc$job.hash),
-      image, timeout, "Rscript", stri_join("-e", shQuote(sprintf("batchtools::doJobCollection('%s', '%s')", jc$uri, jc$log.file)), sep = " "))
+      image,
+      timeout,
+      "Rscript",
+      stri_join("-e", shQuote(sprintf("batchtools::doJobCollection('%s', '%s')", jc$uri, jc$log.file)), sep = " ")
+    )
     res = runOSCommand(cmd[1L], cmd[-1L])
 
     if (res$exit.code > 0L) {
       housekeeping(reg)
       no.res.msg = "no resources available"
-      if (res$exit.code == 1L && any(stri_detect_fixed(res$output, no.res.msg)))
+      if (res$exit.code == 1L && any(stri_detect_fixed(res$output, no.res.msg))) {
         return(makeSubmitJobResult(status = 1L, batch.id = NA_character_, msg = no.res.msg))
+      }
       return(cfHandleUnknownSubmitError(stri_flatten(cmd, " "), res$exit.code, res$output))
     } else {
       if (length(res$output) != 1L) {
         matches = which(stri_detect_regex(res$output, "^[[:alnum:]]{64}$"))
-        if (length(matches) != 1L)
+        if (length(matches) != 1L) {
           stopf("Command '%s' did not return a long UUID identitfier", stri_flatten(cmd, " "))
+        }
         res$output = res$output[matches]
       }
       return(makeSubmitJobResult(status = 0L, batch.id = stri_sub(res$output, 1L, 12L)))
@@ -84,17 +106,20 @@ makeClusterFunctionsDocker = function(image, docker.args = character(0L), image.
     # docker inspect reports the status correctly
     args = c(docker.args, "ps", "--format={{.ID}}", "--filter 'label=batchtools'", filter)
     res = runOSCommand("docker", args)
-    if (res$exit.code > 0L)
+    if (res$exit.code > 0L) {
       OSError("Listing of jobs failed", res)
-    if (length(res$output) == 0L || !nzchar(res$output))
+    }
+    if (length(res$output) == 0L || !nzchar(res$output)) {
       return(character(0L))
+    }
     res$output
   }
 
   housekeeping = function(reg, ...) {
     batch.ids = chintersect(listJobs(reg, "--filter 'status=exited'"), reg$status$batch.id)
-    if (length(batch.ids) > 0L)
+    if (length(batch.ids) > 0L) {
       runOSCommand("docker", c(docker.args, "rm", batch.ids))
+    }
     invisible(TRUE)
   }
 
@@ -109,7 +134,14 @@ makeClusterFunctionsDocker = function(image, docker.args = character(0L), image.
     listJobs(reg, sprintf("--filter 'user=%s'", user))
   }
 
-  makeClusterFunctions(name = "Docker", submitJob = submitJob, killJob = killJob, listJobsRunning = listJobsRunning,
-    store.job.collection = TRUE, scheduler.latency = scheduler.latency, fs.latency = fs.latency,
-    hooks = list(post.submit = housekeeping, post.sync = housekeeping))
+  makeClusterFunctions(
+    name = "Docker",
+    submitJob = submitJob,
+    killJob = killJob,
+    listJobsRunning = listJobsRunning,
+    store.job.collection = TRUE,
+    scheduler.latency = scheduler.latency,
+    fs.latency = fs.latency,
+    hooks = list(post.submit = housekeeping, post.sync = housekeeping)
+  )
 } # nocov end

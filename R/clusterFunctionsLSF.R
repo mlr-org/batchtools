@@ -24,10 +24,15 @@
 #' @family ClusterFunctions
 #' @template cf-scheduler
 #' @export
-makeClusterFunctionsLSF = function(template = "lsf", scheduler.latency = 1, fs.latency = 65) { # nocov start
+makeClusterFunctionsLSF = function(template = "lsf", scheduler.latency = 1, fs.latency = 65) {
+  # nocov start
   template = findTemplateFile(template)
-  if (testScalarNA(template))
-    stopf("Argument 'template' (=\"%s\") must point to a readable template file or contain the template itself as string (containing at least one newline)", template)
+  if (testScalarNA(template)) {
+    stopf(
+      "Argument 'template' (=\"%s\") must point to a readable template file or contain the template itself as string (containing at least one newline)",
+      template
+    )
+  }
   template = cfReadBrewTemplate(template)
 
   # When LSB_BJOBS_CONSISTENT_EXIT_CODE = Y, the bjobs command exits with 0 only
@@ -53,8 +58,9 @@ makeClusterFunctionsLSF = function(template = "lsf", scheduler.latency = 1, fs.l
     assertRegistry(reg, writeable = FALSE)
     res = runOSCommand("bjobs", args)
     if (res$exit.code > 0L) {
-      if (res$exit.code == 255L || any(stri_detect_regex(res$output, "No (unfinished|pending|running) job found")))
+      if (res$exit.code == 255L || any(stri_detect_regex(res$output, "No (unfinished|pending|running) job found"))) {
         return(character(0L))
+      }
       OSError("Listing of jobs failed", res)
     }
     stri_extract_first_regex(tail(res$output, -1L), "\\d+")
@@ -74,8 +80,16 @@ makeClusterFunctionsLSF = function(template = "lsf", scheduler.latency = 1, fs.l
     cfKillJob(reg, "bkill", batch.id)
   }
 
-  makeClusterFunctions(name = "LSF", submitJob = submitJob, killJob = killJob, listJobsQueued = listJobsQueued,
-    listJobsRunning = listJobsRunning, store.job.collection = TRUE, scheduler.latency = scheduler.latency, fs.latency = fs.latency)
+  makeClusterFunctions(
+    name = "LSF",
+    submitJob = submitJob,
+    killJob = killJob,
+    listJobsQueued = listJobsQueued,
+    listJobsRunning = listJobsRunning,
+    store.job.collection = TRUE,
+    scheduler.latency = scheduler.latency,
+    fs.latency = fs.latency
+  )
 } # nocov end
 
 # `bsub` prints "Job <jobid> is submitted to queue <queue>."

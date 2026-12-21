@@ -22,11 +22,12 @@
 #' @aliases Algorithm
 #' @seealso \code{\link{Problem}}, \code{\link{addExperiments}}
 #' @export
-addAlgorithm = function(name, fun = NULL, reg = getDefaultRegistry())  {
+addAlgorithm = function(name, fun = NULL, reg = getDefaultRegistry()) {
   assertRegistry(reg, class = "ExperimentRegistry", writeable = TRUE)
   assertString(name, min.chars = 1L)
-  if (!stri_detect_regex(name, "^[[:alnum:]_.-]+$"))
+  if (!stri_detect_regex(name, "^[[:alnum:]_.-]+$")) {
     stopf("Illegal characters in problem name: %s", name)
+  }
   if (is.null(fun)) {
     fun = function(job, data, instance, ...) instance
   } else {

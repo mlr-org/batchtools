@@ -8,7 +8,12 @@ test_that("addAlgorithm", {
 
   prob = addProblem(reg = reg, "p1", data = iris, fun = function(job, data) nrow(data))
   algo = addAlgorithm(reg = reg, "a2", fun = function(...) NULL)
-  ids = addExperiments(list(p1 = data.table()), algo.designs = list(a1 = data.table(), a2 = data.table()), repls = 2, reg = reg)
+  ids = addExperiments(
+    list(p1 = data.table()),
+    algo.designs = list(a1 = data.table(), a2 = data.table()),
+    repls = 2,
+    reg = reg
+  )
   expect_integer(ids$job.id, len = 4L)
 
   removeAlgorithms(reg = reg, "a1")

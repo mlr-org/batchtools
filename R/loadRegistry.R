@@ -45,15 +45,16 @@ loadRegistry = function(file.dir, work.dir = NULL, conf.file = findConfFile(), m
   assertFlag(writeable)
 
   # read registry
-  if (writeable)
+  if (writeable) {
     info("Reading registry in read-write mode")
-  else
+  } else {
     info(stri_paste(
-        "Reading registry in read-only mode.",
-        "You can inspect results and errors, but cannot add, remove, submit or alter jobs in any way.",
-        "If you need write-access, re-load the registry with `loadRegistry([...], writeable = TRUE)`.",
-        sep = " "
+      "Reading registry in read-only mode.",
+      "You can inspect results and errors, but cannot add, remove, submit or alter jobs in any way.",
+      "If you need write-access, re-load the registry with `loadRegistry([...], writeable = TRUE)`.",
+      sep = " "
     ))
+  }
   file.dir = fs::path_abs(file.dir)
   reg = readRegistry(file.dir)
 
@@ -65,8 +66,9 @@ loadRegistry = function(file.dir, work.dir = NULL, conf.file = findConfFile(), m
   alloc.col(reg$defs, ncol(reg$defs))
   alloc.col(reg$resources, ncol(reg$resources))
   alloc.col(reg$tags, ncol(reg$tags))
-  if (!is.null(work.dir))
+  if (!is.null(work.dir)) {
     reg$work.dir = fs::path_abs(work.dir)
+  }
   updated = updateRegistry(reg = reg)
 
   # try to load dependencies relative to work.dir
@@ -79,8 +81,9 @@ loadRegistry = function(file.dir, work.dir = NULL, conf.file = findConfFile(), m
 
   # source system config
   setSystemConf(reg, conf.file)
-  if (make.default)
+  if (make.default) {
     batchtools$default.registry = reg
+  }
 
   merged = sync(reg = reg)
   if (length(merged) || updated) {
@@ -106,8 +109,9 @@ readRegistry = function(file.dir) {
 
   if (fs::file_exists(fn.old)) {
     reg = try(readRDS(fn.old), silent = TRUE)
-    if (!is.error(reg))
+    if (!is.error(reg)) {
       return(reg)
+    }
     stop("Could not load the registry, files seem to be corrupt")
   }
 

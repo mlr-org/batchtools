@@ -11,8 +11,9 @@
 loadResult = function(id, reg = getDefaultRegistry()) {
   assertRegistry(reg, sync = TRUE)
   id = convertId(reg, id)
-  if (nrow(.findDone(reg, id)) == 0L)
+  if (nrow(.findDone(reg, id)) == 0L) {
     stopf("Job with id %i not terminated", id$job.id)
+  }
   fn = getResultFiles(reg, id)
   return(readRDS(fn))
 }

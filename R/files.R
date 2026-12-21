@@ -32,7 +32,7 @@ unmangle = function(x) {
 file_remove = function(x) {
   fs::file_delete(x[fs::file_exists(x)])
 
-  while(any(i <- fs::file_exists(x))) {
+  while (any(i <- fs::file_exists(x))) {
     Sys.sleep(0.5)
     fs::file_delete(x[i])
   }
@@ -46,10 +46,12 @@ writeRDS = function(object, file, compress = "gzip", wait = 300) {
   # write to a temporary file and rename, so readers never see a partially written file (#317)
   tmp = paste0(file, ".tmp")
   saveRDS(object, file = tmp, version = 2L, compress = compress)
-  if (wait > 0)
+  if (wait > 0) {
     waitForFile(tmp, timeout = wait)
+  }
   # file.rename() replaces an existing file in one step, removing it first would open a window without file
-  if (!file.rename(tmp, file))
+  if (!file.rename(tmp, file)) {
     stopf("Failed to rename '%s' to '%s'", tmp, file)
+  }
   invisible(TRUE)
 }

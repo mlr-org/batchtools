@@ -29,12 +29,18 @@ test_that("Problem and Algorithm seed", {
 
   submitAndWait(reg, ids)
 
-  set.seed(1); p1 = runif(1)
-  set.seed(2); p2 = runif(1)
-  set.seed(3); p3 = runif(1)
-  set.seed(43); a1 = runif(1)
-  set.seed(44); a2 = runif(1)
-  set.seed(45); a3 = runif(1)
+  set.seed(1)
+  p1 = runif(1)
+  set.seed(2)
+  p2 = runif(1)
+  set.seed(3)
+  p3 = runif(1)
+  set.seed(43)
+  a1 = runif(1)
+  set.seed(44)
+  a2 = runif(1)
+  set.seed(45)
+  a3 = runif(1)
   silent({
     ids = findExperiments(algo.name = "a1", prob.name = "p1", reg = reg)
     results = rbindlist(reduceResultsList(ids, reg = reg), use.names = TRUE)
@@ -67,7 +73,6 @@ test_that("Seed is correctly reported (#203)", {
   expect_true(any(stri_detect_fixed(getLog(1, reg = reg), "Setting seed to 2")))
   expect_true(any(stri_detect_fixed(getLog(2, reg = reg), "Setting seed to 3")))
   expect_true(any(stri_detect_fixed(getLog(3, reg = reg), "Setting seed to 4")))
-
 
   reg = makeTestExperimentRegistry(seed = 1)
   addProblem(reg = reg, "p1", fun = function(job, ...) job$seed, seed = 100L)

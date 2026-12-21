@@ -26,11 +26,13 @@
 #' @family ClusterFunctions
 #' @template cf-scheduler
 #' @export
-makeClusterFunctionsSGE = function(template = "sge", nodename = "localhost", scheduler.latency = 1, fs.latency = 65) { # nocov start
+makeClusterFunctionsSGE = function(template = "sge", nodename = "localhost", scheduler.latency = 1, fs.latency = 65) {
+  # nocov start
   assertString(nodename)
   template = findTemplateFile(template)
-  if (testScalarNA(template))
+  if (testScalarNA(template)) {
     stopf("Argument 'template' (=\"%s\") must point to a readable template file", template)
+  }
   template = cfReadBrewTemplate(template)
   quote = if (isLocalHost(nodename)) identity else shQuote
 
@@ -52,8 +54,9 @@ makeClusterFunctionsSGE = function(template = "sge", nodename = "localhost", sch
   listJobs = function(reg, args) {
     assertRegistry(reg, writeable = FALSE)
     res = runOSCommand("qstat", args, nodename = nodename)
-    if (res$exit.code > 0L)
+    if (res$exit.code > 0L) {
       OSError("Listing of jobs failed", res)
+    }
     stri_extract_first_regex(tail(res$output, -2L), "\\d+")
   }
 
@@ -71,6 +74,14 @@ makeClusterFunctionsSGE = function(template = "sge", nodename = "localhost", sch
     cfKillJob(reg, "qdel", batch.id, nodename = nodename)
   }
 
-  makeClusterFunctions(name = "SGE", submitJob = submitJob, killJob = killJob, listJobsQueued = listJobsQueued,
-    listJobsRunning = listJobsRunning, store.job.collection = TRUE, scheduler.latency = scheduler.latency, fs.latency = fs.latency)
+  makeClusterFunctions(
+    name = "SGE",
+    submitJob = submitJob,
+    killJob = killJob,
+    listJobsQueued = listJobsQueued,
+    listJobsRunning = listJobsRunning,
+    store.job.collection = TRUE,
+    scheduler.latency = scheduler.latency,
+    fs.latency = fs.latency
+  )
 } # nocov end

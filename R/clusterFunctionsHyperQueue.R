@@ -22,8 +22,9 @@ makeClusterFunctionsHyperQueue = function(scheduler.latency = 1, fs.latency = 65
     ncpus = if (!is.null(jc$resources$ncpus)) sprintf("--cpus=%i", jc$resources$ncpus)
     memory = if (!is.null(jc$resources$memory)) sprintf("--resource mem=%iMiB", jc$resources$memory)
     # time-limit is the maximum time the job can run, time-request is the minimum remaining lifetime a worker must have
-    walltime =  if (!is.null(jc$resources$walltime)) sprintf("--time-limit=%is --time-request=%is", jc$resources$walltime, jc$resources$walltime)
-
+    walltime = if (!is.null(jc$resources$walltime)) {
+      sprintf("--time-limit=%is --time-request=%is", jc$resources$walltime, jc$resources$walltime)
+    }
 
     args = c(
       "submit",
@@ -35,7 +36,8 @@ makeClusterFunctionsHyperQueue = function(scheduler.latency = 1, fs.latency = 65
       memory,
       walltime,
       "--",
-      "Rscript", "-e",
+      "Rscript",
+      "-e",
       shQuote(sprintf("batchtools::doJobCollection('%s', '%s')", jc$uri, jc$log.file))
     )
     res = runOSCommand("hq", args)
@@ -56,7 +58,6 @@ makeClusterFunctionsHyperQueue = function(scheduler.latency = 1, fs.latency = 65
     }
     makeSubmitJobResult(status = 0L, batch.id = batch.id)
   }
-
 
   listJobsQueued = function(reg) {
     requireNamespace("jsonlite")
@@ -90,5 +91,6 @@ makeClusterFunctionsHyperQueue = function(scheduler.latency = 1, fs.latency = 65
     listJobsQueued = listJobsQueued,
     store.job.collection = TRUE,
     scheduler.latency = scheduler.latency,
-    fs.latency = fs.latency)
+    fs.latency = fs.latency
+  )
 }

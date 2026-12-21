@@ -27,19 +27,28 @@
 #' @family ClusterFunctions
 #' @template cf-scheduler
 #' @export
-makeClusterFunctionsSlurm = function(template = "slurm", array.jobs = TRUE, nodename = "localhost", scheduler.latency = 1, fs.latency = 65) { # nocov start
+makeClusterFunctionsSlurm = function(
+  template = "slurm",
+  array.jobs = TRUE,
+  nodename = "localhost",
+  scheduler.latency = 1,
+  fs.latency = 65
+) {
+  # nocov start
   assertFlag(array.jobs)
   assertString(nodename)
   template = findTemplateFile(template)
-  if (testScalarNA(template))
+  if (testScalarNA(template)) {
     stopf("Argument 'template' (=\"%s\") must point to a readable template file", template)
+  }
   template = cfReadBrewTemplate(template, "##")
   quote = if (isLocalHost(nodename)) identity else shQuote
 
   getClusters = function(reg) {
     clusters = filterNull(lapply(reg$resources$resources, "[[", "cluster"))
-    if (length(clusters))
+    if (length(clusters)) {
       return(stri_flatten(unique(as.character(clusters)), ","))
+    }
     return(character(0L))
   }
 
@@ -60,19 +69,22 @@ makeClusterFunctionsSlurm = function(template = "slurm", array.jobs = TRUE, node
         "Batch job submission failed: Job violates accounting policy (job submit limit, user's size and/or time limits)",
         "Socket timed out on send/recv operation",
         "Submission rate too high, suggest using job arrays"
-        )
+      )
       i = wf(stri_detect_fixed(output, temp.errors))
-      if (length(i) == 1L)
+      if (length(i) == 1L) {
         return(makeSubmitJobResult(status = i, batch.id = NA_character_, msg = temp.errors[i]))
+      }
       return(cfHandleUnknownSubmitError("sbatch", res$exit.code, c(res$output, res$stderr)))
     }
 
     id = parseSlurmBatchId(res$output)
-    if (is.na(id))
+    if (is.na(id)) {
       return(cfHandleUnknownSubmitError("sbatch", res$exit.code, c(res$output, res$stderr)))
+    }
     if (jc$array.jobs) {
-      if (!array.jobs)
+      if (!array.jobs) {
         stop("Array jobs not supported by cluster function")
+      }
       makeSubmitJobResult(status = 0L, batch.id = sprintf("%s_%i", id, seq_row(jc$jobs)), log.file = logs)
     } else {
       makeSubmitJobResult(status = 0L, batch.id = id)
@@ -82,23 +94,24 @@ makeClusterFunctionsSlurm = function(template = "slurm", array.jobs = TRUE, node
   listJobs = function(reg, args) {
     assertRegistry(reg, writeable = FALSE)
     args = c(args, "--noheader", "--format=%i")
-    if (array.jobs)
+    if (array.jobs) {
       args = c(args, "-r")
+    }
     clusters = getClusters(reg)
-    if (length(clusters))
+    if (length(clusters)) {
       args = c(args, sprintf("--clusters=%s", clusters))
+    }
     res = runOSCommand("squeue", args, nodename = nodename)
-    if (res$exit.code > 0L)
+    if (res$exit.code > 0L) {
       OSError("Listing of jobs failed", res)
+    }
     if (length(clusters)) tail(res$output, -1L) else res$output
   }
-
 
   # Full List of Slurm job state codes:
   # https://slurm.schedmd.com/squeue.html
   # BF,CA,CD,CF,CG,DL,F,NF,OOM,PD,PR,R,RD,RF,RH,RS,RV,SI,SE,SO,ST,S,TO
   # Querying by RD (RESV_DEL_HOLD) status throwing error on slurm v20.11.4
-  
 
   listJobsQueued = function(reg) {
     args = c(quote("--user=$USER"), "--states=PD,CF,RF,RH,RQ,SE")
@@ -119,9 +132,18 @@ makeClusterFunctionsSlurm = function(template = "slurm", array.jobs = TRUE, node
     cfKillJob(reg, "scancel", c(sprintf("--clusters=%s", getClusters(reg)), batch.id), nodename = nodename)
   }
 
-  makeClusterFunctions(name = "Slurm", submitJob = submitJob, killJob = killJob, listJobsRunning = listJobsRunning,
-    listJobsQueued = listJobsQueued, array.var = "SLURM_ARRAY_TASK_ID", store.job.collection = TRUE,
-    store.job.files = !isLocalHost(nodename), scheduler.latency = scheduler.latency, fs.latency = fs.latency)
+  makeClusterFunctions(
+    name = "Slurm",
+    submitJob = submitJob,
+    killJob = killJob,
+    listJobsRunning = listJobsRunning,
+    listJobsQueued = listJobsQueued,
+    array.var = "SLURM_ARRAY_TASK_ID",
+    store.job.collection = TRUE,
+    store.job.files = !isLocalHost(nodename),
+    scheduler.latency = scheduler.latency,
+    fs.latency = fs.latency
+  )
 } # nocov end
 
 # `sbatch --parsable` prints "<jobid>" or "<jobid>;<cluster>" on stdout

@@ -2,7 +2,10 @@ test_that("foreach/seq", {
   skip_if_not_installed("foreach")
   reg = makeTestRegistry(packages = "foreach")
   fun = function(i) {
-    foreach(j = 1:i, .combine = c) %dopar% { j^2 }
+    foreach(j = 1:i, .combine = c) %dopar%
+      {
+        j^2
+      }
   }
   ids = batchMap(fun, i = 1:2, reg = reg)
   submitAndWait(reg, ids = ids, resources = list(foreach.backend = "seq", ncpus = 2))
@@ -14,11 +17,16 @@ test_that("foreach/multicore", {
   skip_if_not_installed("foreach")
   skip_if_not_installed("doParallel")
   reg = makeTestRegistry(packages = "foreach")
-  if (reg$cluster.functions$name %chin% c("Parallel", "Socket"))
+  if (reg$cluster.functions$name %chin% c("Parallel", "Socket")) {
     skip("Nested local parallelization not supported")
+  }
 
   fun = function(i) {
-    foreach(j = 1:2) %dopar% { Sys.sleep(3); i }
+    foreach(j = 1:2) %dopar%
+      {
+        Sys.sleep(3)
+        i
+      }
   }
   ids = batchMap(fun, i = 1, reg = reg)
 

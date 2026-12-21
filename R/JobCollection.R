@@ -47,27 +47,28 @@ makeJobCollection = function(ids = NULL, resources = list(), reg = getDefaultReg
 }
 
 createCollection = function(jobs, resources = list(), reg = getDefaultRegistry()) {
-  jc              = new.env(parent = emptyenv())
-  jc$jobs         = setkeyv(jobs, "job.id")
-  jc$job.hash     = rnd_hash("job")
-  jc$job.name     = if (anyMissing(jobs$job.name)) jc$job.hash else jobs$job.name[1L]
-  jc$file.dir     = reg$file.dir
-  jc$work.dir     = reg$work.dir
-  jc$seed         = reg$seed
-  jc$uri          = getJobFiles(reg, hash = jc$job.hash)
-  jc$log.file     = fs::path(reg$file.dir, "logs", sprintf("%s.log", jc$job.hash))
-  jc$packages     = reg$packages
-  jc$namespaces   = reg$namespaces
-  jc$source       = reg$source
-  jc$load         = reg$load
-  jc$resources    = resources
-  jc$array.var    = reg$cluster.functions$array.var
-  jc$array.jobs   = isTRUE(resources$chunks.as.arrayjobs)
-  jc$compress     = reg$compress
+  jc = new.env(parent = emptyenv())
+  jc$jobs = setkeyv(jobs, "job.id")
+  jc$job.hash = rnd_hash("job")
+  jc$job.name = if (anyMissing(jobs$job.name)) jc$job.hash else jobs$job.name[1L]
+  jc$file.dir = reg$file.dir
+  jc$work.dir = reg$work.dir
+  jc$seed = reg$seed
+  jc$uri = getJobFiles(reg, hash = jc$job.hash)
+  jc$log.file = fs::path(reg$file.dir, "logs", sprintf("%s.log", jc$job.hash))
+  jc$packages = reg$packages
+  jc$namespaces = reg$namespaces
+  jc$source = reg$source
+  jc$load = reg$load
+  jc$resources = resources
+  jc$array.var = reg$cluster.functions$array.var
+  jc$array.jobs = isTRUE(resources$chunks.as.arrayjobs)
+  jc$compress = reg$compress
 
   hooks = chintersect(names(reg$cluster.functions$hooks), batchtools$hooks$remote)
-  if (length(hooks) > 0L)
+  if (length(hooks) > 0L) {
     jc$hooks = reg$cluster.functions$hooks[hooks]
+  }
   return(jc)
 }
 
@@ -79,7 +80,15 @@ makeJobCollection.Registry = function(ids = NULL, resources = list(), reg = getD
 
 #' @export
 makeJobCollection.ExperimentRegistry = function(ids = NULL, resources = list(), reg = getDefaultRegistry()) {
-  jc = createCollection(mergedJobs(reg, convertIds(reg, ids), c("job.id", "job.name", "problem", "algorithm", "prob.pars", "algo.pars", "repl")), resources, reg)
+  jc = createCollection(
+    mergedJobs(
+      reg,
+      convertIds(reg, ids),
+      c("job.id", "job.name", "problem", "algorithm", "prob.pars", "algo.pars", "repl")
+    ),
+    resources,
+    reg
+  )
   setClasses(jc, c("ExperimentCollection", "JobCollection"))
 }
 

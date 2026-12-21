@@ -71,24 +71,42 @@
 #' # check what has been created
 #' summarizeExperiments(reg = tmp)
 #' unwrap(getJobPars(reg = tmp))
-addExperiments = function(prob.designs = NULL, algo.designs = NULL, repls = 1L, combine = "crossprod", reg = getDefaultRegistry()) {
+addExperiments = function(
+  prob.designs = NULL,
+  algo.designs = NULL,
+  repls = 1L,
+  combine = "crossprod",
+  reg = getDefaultRegistry()
+) {
   convertDesigns = function(type, designs, keywords) {
     check.factors = getRversion() < "4.0.0" && default.stringsAsFactors()
 
-    Map(function(id, design) {
-      if (check.factors && identical(class(design)[1L], "data.frame")) {
-        i = which(vlapply(design, is.factor))
-        if (length(i) > 0L) {
-          warningf("%s design '%s' passed as 'data.frame' and 'stringsAsFactors' is TRUE. Column(s) '%s' may be encoded as factors accidentally.", type, id, stri_flatten(names(design)[i]), "','")
+    Map(
+      function(id, design) {
+        if (check.factors && identical(class(design)[1L], "data.frame")) {
+          i = which(vlapply(design, is.factor))
+          if (length(i) > 0L) {
+            warningf(
+              "%s design '%s' passed as 'data.frame' and 'stringsAsFactors' is TRUE. Column(s) '%s' may be encoded as factors accidentally.",
+              type,
+              id,
+              stri_flatten(names(design)[i]),
+              "','"
+            )
+          }
         }
-      }
-      if (!is.data.table(design))
-        design = as.data.table(design)
-      i = wf(keywords %chin% names(design))
-      if (length(i) > 0L)
-        stopf("%s design %s contains reserved keyword '%s'", type, id, keywords[i])
-      design
-    }, id = names(designs), design = designs)
+        if (!is.data.table(design)) {
+          design = as.data.table(design)
+        }
+        i = wf(keywords %chin% names(design))
+        if (length(i) > 0L) {
+          stopf("%s design %s contains reserved keyword '%s'", type, id, keywords[i])
+        }
+        design
+      },
+      id = names(designs),
+      design = designs
+    )
   }
 
   increment = function(ids, n = 1L) {
@@ -156,7 +174,14 @@ addExperiments = function(prob.designs = NULL, algo.designs = NULL, repls = 1L, 
         # this is no optimization, but fixes an strange error on r-devel/windows for merging empty data.tables
         tab$def.id = NA_integer_
       } else {
-        tab = merge(reg$defs[, !c("problem", "algorithm", "prob.pars", "algo.pars")], tab, by = "pars.hash", all.x = FALSE, all.y = TRUE, sort = FALSE)
+        tab = merge(
+          reg$defs[, !c("problem", "algorithm", "prob.pars", "algo.pars")],
+          tab,
+          by = "pars.hash",
+          all.x = FALSE,
+          all.y = TRUE,
+          sort = FALSE
+        )
       }
 
       # generate def ids for new experiments
@@ -168,8 +193,9 @@ addExperiments = function(prob.designs = NULL, algo.designs = NULL, repls = 1L, 
 
       # create rows in status table for new defs and each repl and filter for defined
       tab = CJ(def.id = tab$def.id, repl = seq_len(repls_cur))[!reg$status, on = c("def.id", "repl")]
-      if (nrow(tab) < n.jobs)
+      if (nrow(tab) < n.jobs) {
         info("Skipping %i duplicated experiments ...", n.jobs - nrow(tab))
+      }
 
       if (nrow(tab) > 0L) {
         # rbind new status

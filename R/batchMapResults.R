@@ -50,8 +50,9 @@ batchMapResults = function(fun, ids = NULL, ..., more.args = list(), target, sou
   ids = convertIds(source, ids, default = .findDone(reg = source))
   assertList(more.args, names = "strict")
 
-  if (nrow(target$status) > 0L)
+  if (nrow(target$status) > 0L) {
     stop("Target registry 'target' must be empty")
+  }
 
   fns = getResultFiles(source, ids)
   names(fns) = ids$job.id

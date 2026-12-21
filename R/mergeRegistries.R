@@ -35,8 +35,9 @@
 mergeRegistries = function(source, target = getDefaultRegistry()) {
   assertRegistry(source, writeable = TRUE, sync = TRUE, running.ok = FALSE)
   assertRegistry(target, writeable = TRUE, sync = TRUE, running.ok = FALSE)
-  if (fs::path_real(source$file.dir) == fs::path_real(target$file.dir))
+  if (fs::path_real(source$file.dir) == fs::path_real(target$file.dir)) {
     stop("You must provide two different registries (using different file directories")
+  }
   hash = function(x) unlist(.mapply(function(...) digest(list(...)), x[, !"def.id"], list()))
 
   # update only jobs which are not already computed and only those which are terminated

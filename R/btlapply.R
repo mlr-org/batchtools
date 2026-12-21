@@ -33,14 +33,23 @@
 #' \dontshow{ batchtools:::example_push_temp(1) }
 #' btlapply(1:3, function(x) x^2)
 #' btmapply(function(x, y, z) x + y + z, x = 1:3, y = 1:3, more.args = list(z = 1), simplify = TRUE)
-btlapply = function(X, fun, ..., resources = list(), n.chunks = NULL, chunk.size = NULL, reg = makeRegistry(file.dir = NA)) {
+btlapply = function(
+  X,
+  fun,
+  ...,
+  resources = list(),
+  n.chunks = NULL,
+  chunk.size = NULL,
+  reg = makeRegistry(file.dir = NA)
+) {
   assertVector(X)
   assertFunction(fun)
   assertRegistry(reg, class = "Registry", writeable = TRUE)
 
   ids = batchMap(fun, X, more.args = list(...), reg = reg)
-  if (!is.null(n.chunks) || !is.null(chunk.size))
+  if (!is.null(n.chunks) || !is.null(chunk.size)) {
     ids$chunk = chunk(ids$job.id, n.chunks = n.chunks, chunk.size = chunk.size)
+  }
   submitJobs(ids = ids, resources = resources, reg = reg)
   waitForJobs(ids = ids, reg = reg)
   reduceResultsList(ids = ids, reg = reg)
@@ -52,15 +61,26 @@ btlapply = function(X, fun, ..., resources = list(), n.chunks = NULL, chunk.size
 #' @param use.names [\code{logical(1)}]\cr
 #'   Use names of the input to name the output?
 #' @rdname btlapply
-btmapply = function(fun, ..., more.args = list(), simplify = FALSE, use.names = TRUE, resources = list(), n.chunks = NULL, chunk.size = NULL, reg = makeRegistry(file.dir = NA)) {
+btmapply = function(
+  fun,
+  ...,
+  more.args = list(),
+  simplify = FALSE,
+  use.names = TRUE,
+  resources = list(),
+  n.chunks = NULL,
+  chunk.size = NULL,
+  reg = makeRegistry(file.dir = NA)
+) {
   assertFunction(fun)
   assertFlag(simplify)
   assertFlag(use.names)
   assertRegistry(reg, class = "Registry", writeable = TRUE)
 
   ids = batchMap(fun, ..., more.args = more.args, reg = reg)
-  if (!is.null(n.chunks) || !is.null(chunk.size))
+  if (!is.null(n.chunks) || !is.null(chunk.size)) {
     ids$chunk = chunk(ids$job.id, n.chunks = n.chunks, chunk.size = chunk.size)
+  }
   submitJobs(ids = ids, resources = resources, reg = reg)
   waitForJobs(ids = ids, reg = reg)
   res = reduceResultsList(ids = ids, reg = reg)
@@ -70,8 +90,9 @@ btmapply = function(fun, ..., more.args = list(), simplify = FALSE, use.names = 
     if (length(x) > 0L) {
       x = x[[1L]]
       if (is.null(names(x))) {
-        if(is.character(x))
+        if (is.character(x)) {
           names(res) = x
+        }
       } else {
         names(res) = names(x)
       }

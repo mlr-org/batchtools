@@ -11,8 +11,9 @@ test_that("waitForJobs", {
 
 test_that("waitForJobs: detection of expired jobs", {
   reg = makeTestRegistry()
-  if (is.null(reg$cluster.functions$killJob))
+  if (is.null(reg$cluster.functions$killJob)) {
     skip("Test requires killJobs")
+  }
   ids = batchMap(reg = reg, Sys.sleep, c(20, 20))
   ids$chunk = 1L
 

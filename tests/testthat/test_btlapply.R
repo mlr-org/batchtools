@@ -19,9 +19,15 @@ test_that("btmapply", {
 
   reg = makeTestRegistry()
   reg$cluster.functions = makeClusterFunctionsInteractive()
-  expect_equal(silent(btmapply(fun, x = x, y = y, n.chunks = 1, use.names = FALSE, simplify = TRUE, reg = reg)), mapply(fun, x = x, y = y, SIMPLIFY = TRUE, USE.NAMES = FALSE))
+  expect_equal(
+    silent(btmapply(fun, x = x, y = y, n.chunks = 1, use.names = FALSE, simplify = TRUE, reg = reg)),
+    mapply(fun, x = x, y = y, SIMPLIFY = TRUE, USE.NAMES = FALSE)
+  )
 
   reg = makeTestRegistry()
   reg$cluster.functions = makeClusterFunctionsInteractive()
-  expect_equal(silent(btmapply(fun, x = x, y = y, n.chunks = 1, use.names = TRUE, simplify = TRUE, reg = reg)), mapply(fun, x = x, y = y, SIMPLIFY = TRUE, USE.NAMES = TRUE))
+  expect_equal(
+    silent(btmapply(fun, x = x, y = y, n.chunks = 1, use.names = TRUE, simplify = TRUE, reg = reg)),
+    mapply(fun, x = x, y = y, SIMPLIFY = TRUE, USE.NAMES = TRUE)
+  )
 })

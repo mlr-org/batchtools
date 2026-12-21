@@ -25,8 +25,9 @@ execJob.character = function(job) {
 
 #' @export
 execJob.JobCollection = function(job) {
-  if (nrow(job$jobs) != 1L)
+  if (nrow(job$jobs) != 1L) {
     stop("You must provide a JobCollection with exactly one job")
+  }
   execJob(getJob(job, i = 1L))
 }
 
@@ -53,15 +54,23 @@ execJob.Experiment = function(job) {
 
   wrapper = function(...) job$algorithm$fun(job = job, data = job$problem$data, instance = instance, ...)
   # this needs to be cat, message outputs to stderr which R cannot capture properly
-  catf("### [bt%s]: Applying algorithm '%s' on problem '%s' for job %i (seed = %i) ...", now(), job$algo.name, job$prob.name, job$id, job$seed)
+  catf(
+    "### [bt%s]: Applying algorithm '%s' on problem '%s' for job %i (seed = %i) ...",
+    now(),
+    job$algo.name,
+    job$prob.name,
+    job$id,
+    job$seed
+  )
   with_seed(job$seed, do.call(wrapper, job$algo.pars, envir = .GlobalEnv))
 }
 
 # Print a traceback on errors in job logs. In interactive sessions (testJob()), keep a handler the user has set,
 # e.g. options(error = recover) (#289).
 localTracebackOnError = function(envir = parent.frame()) {
-  if (isInteractive() && !is.null(getOption("error")))
+  if (isInteractive() && !is.null(getOption("error"))) {
     return(invisible(NULL))
+  }
   local_options(list(error = function(e) traceback(2L)), .local_envir = envir)
 }
 

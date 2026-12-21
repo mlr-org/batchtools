@@ -67,8 +67,9 @@
 addProblem = function(name, data = NULL, fun = NULL, seed = NULL, cache = FALSE, reg = getDefaultRegistry()) {
   assertRegistry(reg, class = "ExperimentRegistry", writeable = TRUE)
   assertString(name, min.chars = 1L)
-  if (!stri_detect_regex(name, "^[[:alnum:]_.-]+$"))
+  if (!stri_detect_regex(name, "^[[:alnum:]_.-]+$")) {
     stopf("Illegal characters in problem name: %s", name)
+  }
   if (is.null(fun)) {
     fun = function(job, data, ...) data
   } else {
@@ -86,10 +87,12 @@ addProblem = function(name, data = NULL, fun = NULL, seed = NULL, cache = FALSE,
   writeRDS(prob, file = getProblemURI(reg, name), compress = reg$compress)
   reg$problems = union(reg$problems, name)
   cache.dir = getProblemCacheDir(reg, name)
-  if (fs::dir_exists(cache.dir))
+  if (fs::dir_exists(cache.dir)) {
     fs::dir_delete(cache.dir)
-  if (cache)
+  }
+  if (cache) {
     fs::dir_create(cache.dir)
+  }
   saveRegistry(reg)
   invisible(prob)
 }
@@ -112,8 +115,9 @@ removeProblems = function(name, reg = getDefaultRegistry()) {
     reg$status = reg$status[!job.ids]
     reg$problems = chsetdiff(reg$problems, nn)
     cache = getProblemCacheDir(reg, nn)
-    if (fs::dir_exists(cache))
+    if (fs::dir_exists(cache)) {
       fs::dir_delete(cache)
+    }
   }
 
   sweepRegistry(reg)
@@ -129,5 +133,8 @@ getProblemCacheDir = function(reg, name) {
 }
 
 getProblemCacheURI = function(job) {
-  fs::path(getProblemCacheDir(job, job$prob.name), sprintf("%s.rds", digest(list(job$prob.name, job$prob.pars, job$repl))))
+  fs::path(
+    getProblemCacheDir(job, job$prob.name),
+    sprintf("%s.rds", digest(list(job$prob.name, job$prob.pars, job$repl)))
+  )
 }

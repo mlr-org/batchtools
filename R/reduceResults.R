@@ -73,19 +73,22 @@ reduceResults = function(fun, ids = NULL, init, ..., reg = getDefaultRegistry())
   assertRegistry(reg, sync = TRUE)
   ids = convertIds(reg, ids, default = .findDone(reg = reg), keep.order = TRUE)
   fun = match.fun(fun)
-  if (nrow(.findNotDone(reg, ids)))
+  if (nrow(.findNotDone(reg, ids))) {
     stop("All jobs must be have been successfully computed")
+  }
 
-  if (nrow(ids) == 0L)
+  if (nrow(ids) == 0L) {
     return(if (missing(init)) NULL else init)
+  }
 
   fns = getResultFiles(reg, ids)
   if (missing(init)) {
     init = readRDS(fns[1L])
     fns = fns[-1L]
     ids = ids[-1L]
-    if (length(fns) == 0L)
+    if (length(fns) == 0L) {
       return(init)
+    }
   }
 
   pb = makeProgressBar(total = length(fns), format = "Reduce [:bar] :percent eta: :eta")
@@ -194,8 +197,9 @@ reduceResultsDataTable = function(ids = NULL, fun = NULL, ..., missing.val, reg 
   assertFunction(fun, null.ok = TRUE)
 
   results = .reduceResultsList(ids = ids, fun = fun, ..., missing.val = missing.val, reg = reg)
-  if (length(results) == 0L)
+  if (length(results) == 0L) {
     return(noIds())
+  }
   ids[, "result" := results][]
 }
 
@@ -204,18 +208,20 @@ reduceResultsDataTable = function(ids = NULL, fun = NULL, ..., missing.val, reg 
     worker = function(.res, .job, ...) .res
   } else {
     fun = match.fun(fun)
-    if ("job" %chin% names(formals(fun)))
+    if ("job" %chin% names(formals(fun))) {
       worker = function(.res, .job, ...) fun(.res, job = .job, ...)
-    else
+    } else {
       worker = function(.res, .job, ...) fun(.res, ...)
+    }
   }
 
   results = vector("list", nrow(ids))
   done = ids[.findDone(reg, ids), nomatch = 0L, which = TRUE, on = "job.id"]
 
   if (missing(missing.val)) {
-    if (length(done) != nrow(ids))
+    if (length(done) != nrow(ids)) {
       stop("All jobs must be have been successfully computed")
+    }
   } else {
     results[setdiff(seq_row(ids), done)] = list(missing.val)
   }
@@ -227,8 +233,9 @@ reduceResultsDataTable = function(ids = NULL, fun = NULL, ..., missing.val, reg 
 
     for (i in done) {
       res = worker(readRDS(fns[i]), makeJob(ids$job.id[i], reader = reader, reg = reg), ...)
-      if (!is.null(res))
+      if (!is.null(res)) {
         results[[i]] = res
+      }
       rm(res)
       pb$tick()
     }

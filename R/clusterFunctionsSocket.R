@@ -1,4 +1,5 @@
-Socket = R6Class("Socket",
+Socket = R6Class(
+  "Socket",
   cloneable = FALSE,
   public = list(
     cl = NULL,
@@ -8,7 +9,16 @@ Socket = R6Class("Socket",
       loadNamespace("snow")
       self$cl = snow::makeSOCKcluster(rep.int("localhost", ncpus))
       self$pids = character(ncpus)
-      reg.finalizer(self, function(e) if (!is.null(e$cl)) { snow::stopCluster(e$cl); self$cl = NULL }, onexit = TRUE)
+      reg.finalizer(
+        self,
+        function(e) {
+          if (!is.null(e$cl)) {
+            snow::stopCluster(e$cl)
+            self$cl = NULL
+          }
+        },
+        onexit = TRUE
+      )
     },
 
     spawn = function(jc, ...) {
@@ -18,14 +28,21 @@ Socket = R6Class("Socket",
         self$pids[self$pids == res$tag] = ""
       }
       i = wf(!nzchar(self$pids))
-      snow::sendCall(self$cl[[i]], doJobCollection, list(jc = jc, output = jc$log.file), return = FALSE, tag = jc$job.hash)
+      snow::sendCall(
+        self$cl[[i]],
+        doJobCollection,
+        list(jc = jc, output = jc$log.file),
+        return = FALSE,
+        tag = jc$job.hash
+      )
       self$pids[i] = jc$job.hash
       invisible(jc$job.hash)
     },
 
     list = function() {
-      if (is.null(self$cl))
+      if (is.null(self$cl)) {
         return(character(0L))
+      }
 
       sl = lapply(self$cl, function(x) x$con)
       finished = which(socketSelect(sl, write = FALSE, timeout = 1))
@@ -71,6 +88,12 @@ makeClusterFunctionsSocket = function(ncpus = NA_integer_, fs.latency = 65) {
     p$list()
   }
 
-  makeClusterFunctions(name = "Socket", submitJob = submitJob, listJobsRunning = listJobsRunning,
-    store.job.collection = FALSE, fs.latency = fs.latency, hooks = list(pre.sync = function(reg, fns) p$list()))
+  makeClusterFunctions(
+    name = "Socket",
+    submitJob = submitJob,
+    listJobsRunning = listJobsRunning,
+    store.job.collection = FALSE,
+    fs.latency = fs.latency,
+    hooks = list(pre.sync = function(reg, fns) p$list())
+  )
 }
