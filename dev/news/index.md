@@ -2,6 +2,10 @@
 
 ## batchtools (development version)
 
+## batchtools 0.10.0
+
+CRAN release: 2026-12-21
+
 ### Changes in behavior
 
 - batchtools now requires R \>= 4.1.0 instead of R \>= 3.0.0. This only

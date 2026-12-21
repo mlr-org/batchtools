@@ -21,7 +21,7 @@ getJobTable returns all these tables joined."><meta name="robots" content="noind
 
     <a class="navbar-brand me-2" href="../index.html">batchtools</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.9.19.9000</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.10.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -29,7 +29,8 @@ getJobTable returns all these tables joined."><meta name="robots" content="noind
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fa-file-alt"></span> Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/batchtools.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fa-file-alt"></span> Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://mlr3book.mlr-org.com"><span class="fa fa-link"></span> mlr3book</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -177,9 +178,9 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;job.id&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    job.id           submitted             started                done</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;int&gt;              &lt;POSc&gt;              &lt;POSc&gt;              &lt;POSc&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      1 2026-12-18 17:29:07 2026-12-18 17:29:07 2026-12-18 17:29:07</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:      2 2026-12-18 17:29:07 2026-12-18 17:29:07 2026-12-18 17:29:07</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:      3 2026-12-18 17:29:07 2026-12-18 17:29:07 2026-12-18 17:29:08</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      1 2026-12-21 13:42:50 2026-12-21 13:42:50 2026-12-21 13:42:50</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:      2 2026-12-21 13:42:50 2026-12-21 13:42:50 2026-12-21 13:42:50</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:      3 2026-12-21 13:42:50 2026-12-21 13:42:50 2026-12-21 13:42:50</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                      error mem.used      batch.id log.file</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                     &lt;char&gt;    &lt;num&gt;        &lt;char&gt;   &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1: Error in (function (x)  : x must be &gt; 0       NA cfInteractive     &lt;NA&gt;</span>
@@ -187,9 +188,9 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3:                                    &lt;NA&gt;       NA cfInteractive     &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                               job.hash job.name      time.queued   time.running</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                 &lt;char&gt;   &lt;char&gt;       &lt;difftime&gt;     &lt;difftime&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: job024a27a83858a73625c554358b0ba0e2     &lt;NA&gt; 0.003200054 secs 0.1561000 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: jobef8194f6c23766ada7179ae53d0842e4     &lt;NA&gt; 0.002900124 secs 0.1636000 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: job3e50e4ffe490ff8a87629ce7cc78438e     &lt;NA&gt; 0.003099918 secs 0.1548002 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: job50d3ba42b6d358d4173f65bdb7d64877     &lt;NA&gt; 0.002599955 secs 0.1428001 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: job20a4f7b5b1146dc04fc728132f0f8a0d     &lt;NA&gt; 0.002900124 secs 0.1360998 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3: job8abda9cbe84aee3ddafd7ba7992cc949     &lt;NA&gt; 0.002599955 secs 0.1538000 secs</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     job.pars resources      tags</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;list&gt;    &lt;list&gt;    &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1: &lt;list[1]&gt; &lt;list[0]&gt;      tag1</span>

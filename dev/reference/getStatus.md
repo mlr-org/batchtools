@@ -95,7 +95,7 @@ waitForJobs(reg = tmp)
 
 tab = getStatus(reg = tmp)
 print(tab)
-#> Status for 5 jobs at 2026-12-18 17:29:09:
+#> Status for 5 jobs at 2026-12-21 13:42:51:
 #>   Submitted    : 4 ( 80.0%)
 #>   -- Queued    : 0 (  0.0%)
 #>   -- Started   : 4 ( 80.0%)
@@ -114,5 +114,5 @@ str(tab)
 #>  $ running  : int 0
 #>  $ expired  : int 0
 #>  $ system   : int 0
-#>  - attr(*, ".internal.selfref")=<pointer: 0x55efbc5ec570> 
+#>  - attr(*, ".internal.selfref")=<pointer: 0x55fb01665580> 
 ```
