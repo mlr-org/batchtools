@@ -7,14 +7,14 @@
 cfReadBrewTemplate(template, comment.string = NA_character_)
 }
 \arguments{
-\item{template}{[\code{character(1)}]\cr
-Path to template file which is then passed to \code{\link[brew]{brew}}.}
+\item{template}{(\code{character(1)})\cr
+Path to template file which is then passed to \code{\link[brew:brew]{brew::brew()}}.}
 
-\item{comment.string}{[\code{character(1)}]\cr
+\item{comment.string}{(\code{character(1)})\cr
 Ignore lines starting with this string.}
 }
 \value{
-[\code{character(1)}].
+(\code{character(1)}).
 }
 \description{
 This function is only intended for use in your own cluster functions implementation.

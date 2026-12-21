@@ -5,13 +5,13 @@
 \alias{Worker}
 \title{Create a Linux-Worker}
 \format{
-An \code{\link[R6]{R6Class}} generator object
+An \code{\link[R6:R6Class]{R6::R6Class()}} generator object
 }
 \value{
-[\code{\link{Worker}}].
+(\link{Worker}).
 }
 \description{
-\code{\link[R6]{R6Class}} to create local and remote linux workers.
+\code{\link[R6:R6Class]{R6::R6Class()}} to create local and remote linux workers.
 }
 \section{Fields}{
 
@@ -28,11 +28,11 @@ An \code{\link[R6]{R6Class}} generator object
 \section{Methods}{
 
 \describe{
- \item{\code{new(nodename, ncpus, max.load)}}{Constructor.}
- \item{\code{update(reg)}}{Update the worker status.}
- \item{\code{list(reg)}}{List running jobs.}
- \item{\code{start(reg, fn, outfile)}}{Start job collection in file \dQuote{fn} and output to \dQuote{outfile}.}
- \item{\code{kill(reg, batch.id)}}{Kill job matching the \dQuote{batch.id}.}
+\item{\code{new(nodename, ncpus, max.load)}}{Constructor.}
+\item{\code{update(reg)}}{Update the worker status.}
+\item{\code{list(reg)}}{List running jobs.}
+\item{\code{start(reg, fn, outfile)}}{Start job collection in file \dQuote{fn} and output to \dQuote{outfile}.}
+\item{\code{kill(reg, batch.id)}}{Kill job matching the \dQuote{batch.id}.}
 }
 }
 

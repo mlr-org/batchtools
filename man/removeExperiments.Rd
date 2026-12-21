@@ -7,21 +7,21 @@
 removeExperiments(ids = NULL, reg = getDefaultRegistry())
 }
 \arguments{
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
 If not set, defaults to no job.
 Invalid ids are ignored.}
 
-\item{reg}{[\code{\link{ExperimentRegistry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{ExperimentRegistry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{\link[data.table]{data.table}}] of removed job ids, invisibly.
+(\code{\link[data.table:data.table]{data.table::data.table()}}) of removed job ids, invisibly.
 }
 \description{
-Remove Experiments from an \code{\link{ExperimentRegistry}}.
+Remove Experiments from an \link{ExperimentRegistry}.
 This function automatically checks if any of the jobs to remove is either pending or running.
 However, if the implemented heuristic fails, this can lead to inconsistencies in the data base.
 Use with care while jobs are running.

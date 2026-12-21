@@ -11,17 +11,17 @@ batchExport(
 )
 }
 \arguments{
-\item{export}{[\code{list}]\cr
+\item{export}{(\code{list})\cr
 Named list of objects to export.}
 
-\item{unexport}{[\code{character}]\cr
+\item{unexport}{(\code{character})\cr
 Vector of object names to unexport.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{data.table}] with name and uri to the exported objects.
+(\code{data.table}) with name and uri to the exported objects.
 }
 \description{
 Objects are saved in subdirectory \dQuote{exports} of the

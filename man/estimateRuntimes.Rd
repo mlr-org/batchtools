@@ -10,34 +10,34 @@ estimateRuntimes(tab, ..., reg = getDefaultRegistry())
 \method{print}{RuntimeEstimate}(x, n = 1L, ...)
 }
 \arguments{
-\item{tab}{[\code{\link[data.table]{data.table}}]\cr
+\item{tab}{(\code{\link[data.table:data.table]{data.table::data.table()}})\cr
 Table with column \dQuote{job.id} and additional columns to predict the runtime.
 Observed runtimes will be looked up in the registry and serve as dependent variable.
-All columns in \code{tab} except \dQuote{job.id} will be passed to \code{\link[ranger]{ranger}} as
+All columns in \code{tab} except \dQuote{job.id} will be passed to \code{\link[ranger:ranger]{ranger::ranger()}} as
 independent variables to fit the model.}
 
-\item{...}{[ANY]\cr
-Additional parameters passed to \code{\link[ranger]{ranger}}. Ignored for the \code{print} method.}
+\item{...}{(ANY)\cr
+Additional parameters passed to \code{\link[ranger:ranger]{ranger::ranger()}}. Ignored for the \code{print} method.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 
-\item{x}{[\code{RuntimeEstimate}]\cr
+\item{x}{(\code{RuntimeEstimate})\cr
 Object to print.}
 
-\item{n}{[\code{integer(1)}]\cr
+\item{n}{(\code{integer(1)})\cr
 Number of parallel jobs to assume for runtime estimation.}
 }
 \value{
-[\code{RuntimeEstimate}] which is a \code{list} with two named elements:
- \dQuote{runtimes} is a \code{\link[data.table]{data.table}} with columns \dQuote{job.id},
- \dQuote{runtime} (in seconds) and \dQuote{type} (\dQuote{estimated} if runtime is estimated,
- \dQuote{observed} if runtime was observed).
- The other element of the list named \dQuote{model} contains the fitted random forest object.
+(\code{RuntimeEstimate}) which is a \code{list} with two named elements:
+\dQuote{runtimes} is a \code{\link[data.table:data.table]{data.table::data.table()}} with columns \dQuote{job.id},
+\dQuote{runtime} (in seconds) and \dQuote{type} (\dQuote{estimated} if runtime is estimated,
+\dQuote{observed} if runtime was observed).
+The other element of the list named \dQuote{model} contains the fitted random forest object.
 }
 \description{
 Estimates the runtimes of jobs using the random forest implemented in \pkg{ranger}.
-Observed runtimes are retrieved from the \code{\link{Registry}} and runtimes are
+Observed runtimes are retrieved from the \link{Registry} and runtimes are
 predicted for unfinished jobs.
 
 The estimated remaining time is calculated in the \code{print} method.
@@ -104,5 +104,5 @@ ids[, chunk := lpt(runtime, 10)]
 print(ids[, list(runtime = sum(runtime)), by = chunk])
 }
 \seealso{
-\code{\link{binpack}} and \code{\link{lpt}} to chunk jobs according to their estimated runtimes.
+\code{\link[=binpack]{binpack()}} and \code{\link[=lpt]{lpt()}} to chunk jobs according to their estimated runtimes.
 }

@@ -7,32 +7,32 @@
 makeClusterFunctionsHyperQueue(scheduler.latency = 1, fs.latency = 65)
 }
 \arguments{
-\item{scheduler.latency}{[\code{numeric(1)}]\cr
+\item{scheduler.latency}{(\code{numeric(1)})\cr
 Time to sleep after important interactions with the scheduler to ensure a sane state.
-Currently only triggered after calling \code{\link{submitJobs}}.}
+Currently only triggered after calling \code{\link[=submitJobs]{submitJobs()}}.}
 
-\item{fs.latency}{[\code{numeric(1)}]\cr
+\item{fs.latency}{(\code{numeric(1)})\cr
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
 Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.}
 }
 \value{
-[ClusterFunctions].
+(\link{ClusterFunctions}).
 }
 \description{
 Cluster functions for HyperQueue (\url{https://it4innovations.github.io/hyperqueue/stable/}).
 
-Jobs are submitted via the HyperQueue CLI using \code{hq submit} and executed by  calling \code{Rscript -e "batchtools::doJobCollection(...)"}.
+Jobs are submitted via the HyperQueue CLI using \verb{hq submit} and executed by  calling \verb{Rscript -e "batchtools::doJobCollection(...)"}.
 The job name is set to the job hash and logs are handled internally by batchtools.
-Listing jobs uses \code{hq job list} and cancelling jobs uses \code{hq job cancel}.
+Listing jobs uses \verb{hq job list} and cancelling jobs uses \verb{hq job cancel}.
 A running HyperQueue server and workers are required.
 }
 \section{Lifetime of jobs}{
 
-\code{\link{submitJobs}} hands the jobs to the queue of the scheduler, which starts them when resources are free.
-Once \code{\link{submitJobs}} has returned, the R session can be closed and the jobs keep running.
-Check on them later from a new session with \code{\link{loadRegistry}}.
+\code{\link[=submitJobs]{submitJobs()}} hands the jobs to the queue of the scheduler, which starts them when resources are free.
+Once \code{\link[=submitJobs]{submitJobs()}} has returned, the R session can be closed and the jobs keep running.
+Check on them later from a new session with \code{\link[=loadRegistry]{loadRegistry()}}.
 }
 
 \seealso{

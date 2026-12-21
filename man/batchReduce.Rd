@@ -14,34 +14,34 @@ batchReduce(
 )
 }
 \arguments{
-\item{fun}{[\code{function(aggr, x, ...)}]\cr
+\item{fun}{(\verb{function(aggr, x, ...)})\cr
 Function to reduce \code{xs} with.}
 
-\item{xs}{[\code{vector}]\cr
+\item{xs}{(\code{vector})\cr
 Vector to reduce.}
 
-\item{init}{[ANY]\cr
-Initial object for reducing. See \code{\link[base]{Reduce}}.}
+\item{init}{(ANY)\cr
+Initial object for reducing. See \code{\link[base:Reduce]{base::Reduce()}}.}
 
-\item{chunks}{[\code{integer(length(xs))}]\cr
-Group for each element of \code{xs}. Can be generated with \code{\link{chunk}}.}
+\item{chunks}{(\code{integer(length(xs))})\cr
+Group for each element of \code{xs}. Can be generated with \code{\link[=chunk]{chunk()}}.}
 
-\item{more.args}{[\code{list}]\cr
+\item{more.args}{(\code{list})\cr
 A list of additional arguments passed to \code{fun}.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{\link[data.table]{data.table}}] with ids of added jobs stored in column \dQuote{job.id}.
+(\code{\link[data.table:data.table]{data.table::data.table()}}) with ids of added jobs stored in column \dQuote{job.id}.
 }
 \description{
-A parallel and asynchronous \code{\link[base]{Reduce}} for batch systems.
+A parallel and asynchronous \code{\link[base:Reduce]{base::Reduce()}} for batch systems.
 Note that this function only defines the computational jobs.
 Each job reduces a certain number of elements on one slave.
-The actual computation is started with \code{\link{submitJobs}}.
-Results and partial results can be collected with \code{\link{reduceResultsList}}, \code{\link{reduceResults}} or
-\code{\link{loadResult}}.
+The actual computation is started with \code{\link[=submitJobs]{submitJobs()}}.
+Results and partial results can be collected with \code{\link[=reduceResultsList]{reduceResultsList()}}, \code{\link[=reduceResults]{reduceResults()}} or
+\code{\link[=loadResult]{loadResult()}}.
 }
 \examples{
 \dontshow{ batchtools:::example_push_temp(1) }
@@ -60,5 +60,5 @@ waitForJobs(reg = tmp)
 reduceResults(fun = function(aggr, job, res) f(aggr, res), reg = tmp)
 }
 \seealso{
-\code{\link{batchMap}}
+\code{\link[=batchMap]{batchMap()}}
 }

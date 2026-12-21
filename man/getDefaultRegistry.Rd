@@ -10,8 +10,8 @@ getDefaultRegistry()
 setDefaultRegistry(reg)
 }
 \arguments{
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \description{
 \code{getDefaultRegistry} returns the registry currently set as default (or

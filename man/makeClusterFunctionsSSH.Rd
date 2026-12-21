@@ -7,21 +7,21 @@
 makeClusterFunctionsSSH(workers, fs.latency = 65)
 }
 \arguments{
-\item{workers}{[\code{list} of \code{\link{Worker}}]\cr
-List of Workers as constructed with \code{\link{Worker}}.}
+\item{workers}{(\code{list} of \link{Worker})\cr
+List of Workers as constructed with \link{Worker}.}
 
-\item{fs.latency}{[\code{numeric(1)}]\cr
+\item{fs.latency}{(\code{numeric(1)})\cr
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
 Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.}
 }
 \value{
-[\code{\link{ClusterFunctions}}].
+(\link{ClusterFunctions}).
 }
 \description{
 Jobs are spawned by starting multiple R sessions via \code{Rscript} over SSH.
-If the hostname of the \code{\link{Worker}} equals \dQuote{localhost},
+If the hostname of the \link{Worker} equals \dQuote{localhost},
 \code{Rscript} is called directly so that you do not need to have an SSH client installed.
 }
 \note{
@@ -32,10 +32,10 @@ the communication with the nodes.
 }
 \section{Lifetime of jobs}{
 
-This backend starts jobs as background processes that do not depend on the R session that calls \code{\link{submitJobs}}.
-There is no queue outside of R, so \code{\link{submitJobs}} only returns after the last job has been started.
+This backend starts jobs as background processes that do not depend on the R session that calls \code{\link[=submitJobs]{submitJobs()}}.
+There is no queue outside of R, so \code{\link[=submitJobs]{submitJobs()}} only returns after the last job has been started.
 After that, the R session can be closed and the jobs keep running.
-Check on them later from a new session with \code{\link{loadRegistry}}.
+Check on them later from a new session with \code{\link[=loadRegistry]{loadRegistry()}}.
 }
 
 \examples{

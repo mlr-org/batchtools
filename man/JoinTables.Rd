@@ -26,29 +26,29 @@ ajoin(x, y, by = NULL)
 ujoin(x, y, all.y = FALSE, by = NULL)
 }
 \arguments{
-\item{x}{[\code{\link{data.frame}}]\cr
+\item{x}{(\code{\link[=data.frame]{data.frame()}})\cr
 First data.frame to join.}
 
-\item{y}{[\code{\link{data.frame}}]\cr
+\item{y}{(\code{\link[=data.frame]{data.frame()}})\cr
 Second data.frame to join.}
 
-\item{by}{[\code{character}]\cr
+\item{by}{(\code{character})\cr
 Column name(s) of variables used to match rows in \code{x} and \code{y}.
 If not provided, a heuristic similar to the one described in the \pkg{dplyr} vignette is used:
 \enumerate{
-  \item If \code{x} is keyed, the existing key will be used if \code{y} has the same column(s).
-  \item If \code{x} is not keyed, the intersect of common column names is used if not empty.
-  \item Raise an exception.
+\item If \code{x} is keyed, the existing key will be used if \code{y} has the same column(s).
+\item If \code{x} is not keyed, the intersect of common column names is used if not empty.
+\item Raise an exception.
 }
 You may pass a named character vector to merge on columns with different names in \code{x} and
 \code{y}: \code{by = c("x.id" = "y.id")} will match \code{x}'s \dQuote{x.id} column with \code{y}'s
 \dQuote{y.id} column.}
 
-\item{all.y}{[logical(1)]\cr
+\item{all.y}{(logical(1))\cr
 Keep columns of \code{y} which are not in \code{x}?}
 }
 \value{
-[\code{\link[data.table]{data.table}}] with key identical to \code{by}.
+(\code{\link[data.table:data.table]{data.table::data.table()}}) with key identical to \code{by}.
 }
 \description{
 These helper functions perform join operations on data tables.

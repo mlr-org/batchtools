@@ -20,58 +20,58 @@ makeClusterFunctions(
 )
 }
 \arguments{
-\item{name}{[\code{character(1)}]\cr
+\item{name}{(\code{character(1)})\cr
 Name of cluster functions.}
 
-\item{submitJob}{[\code{function(reg, jc, ...)}]\cr
-Function to submit new jobs. Must return a \code{\link{SubmitJobResult}} object.
-The arguments are \code{reg} (\code{\link{Registry}}) and \code{jc} (\code{\link{JobCollection}}).}
+\item{submitJob}{(\verb{function(reg, jc, ...)})\cr
+Function to submit new jobs. Must return a \link{SubmitJobResult} object.
+The arguments are \code{reg} (\link{Registry}) and \code{jc} (\link{JobCollection}).}
 
-\item{killJob}{[\code{function(reg, batch.id)}]\cr
+\item{killJob}{(\verb{function(reg, batch.id)})\cr
 Function to kill a job on the batch system. Make sure that you definitely kill the job! Return
-value is currently ignored. Must have the arguments \code{reg} (\code{\link{Registry}}) and
+value is currently ignored. Must have the arguments \code{reg} (\link{Registry}) and
 \code{batch.id} (\code{character(1)} as returned by \code{submitJob}).
-Note that there is a helper function \code{\link{cfKillJob}} to repeatedly try to kill jobs.
+Note that there is a helper function \code{\link[=cfKillJob]{cfKillJob()}} to repeatedly try to kill jobs.
 Set \code{killJob} to \code{NULL} if killing jobs cannot be supported.}
 
-\item{listJobsQueued}{[\code{function(reg)}]\cr
+\item{listJobsQueued}{(\verb{function(reg)})\cr
 List all queued jobs on the batch system for the current user.
 Must return a character vector of batch ids, same format as they
 are returned by \code{submitJob}.
 Set \code{listJobsQueued} to \code{NULL} if listing of queued jobs is not supported.}
 
-\item{listJobsRunning}{[\code{function(reg)}]\cr
+\item{listJobsRunning}{(\verb{function(reg)})\cr
 List all running jobs on the batch system for the current user.
 Must return a character vector of batch ids, same format as they
 are returned by \code{submitJob}. It does not matter if you return a few job ids too many (e.g.
 all for the current user instead of all for the current registry), but you have to include all
-relevant ones. Must have the argument \code{reg} (\code{\link{Registry}}).
+relevant ones. Must have the argument \code{reg} (\link{Registry}).
 Set \code{listJobsRunning} to \code{NULL} if listing of running jobs is not supported.}
 
-\item{array.var}{[\code{character(1)}]\cr
+\item{array.var}{(\code{character(1)})\cr
 Name of the environment variable set by the scheduler to identify IDs of job arrays.
 Default is \code{NA} for no array support.}
 
-\item{store.job.collection}{[\code{logical(1)}]\cr
-Flag to indicate that the cluster function implementation of \code{submitJob} can not directly handle \code{\link{JobCollection}} objects.
-If set to \code{TRUE}, the \code{\link{JobCollection}} is serialized to the file system before submitting the job.}
+\item{store.job.collection}{(\code{logical(1)})\cr
+Flag to indicate that the cluster function implementation of \code{submitJob} can not directly handle \link{JobCollection} objects.
+If set to \code{TRUE}, the \link{JobCollection} is serialized to the file system before submitting the job.}
 
-\item{store.job.files}{[\code{logical(1)}]\cr
+\item{store.job.files}{(\code{logical(1)})\cr
 Flag to indicate that job files need to be stored in the file directory.
 If set to \code{FALSE} (default), the job file is created in a temporary directory, otherwise (or if the debug mode is enabled) in
 the subdirectory \code{jobs} of the \code{file.dir}.}
 
-\item{scheduler.latency}{[\code{numeric(1)}]\cr
+\item{scheduler.latency}{(\code{numeric(1)})\cr
 Time to sleep after important interactions with the scheduler to ensure a sane state.
-Currently only triggered after calling \code{\link{submitJobs}}.}
+Currently only triggered after calling \code{\link[=submitJobs]{submitJobs()}}.}
 
-\item{fs.latency}{[\code{numeric(1)}]\cr
+\item{fs.latency}{(\code{numeric(1)})\cr
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
 Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.}
 
-\item{hooks}{[\code{list}]\cr
+\item{hooks}{(\code{list})\cr
 Named list of functions which will be called on certain events like \dQuote{pre.submit} or \dQuote{post.sync}.
 See \link{Hooks}.}
 }

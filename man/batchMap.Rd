@@ -13,42 +13,42 @@ batchMap(
 )
 }
 \arguments{
-\item{fun}{[\code{function}]\cr
+\item{fun}{(\code{function})\cr
 Function to map over arguments provided via \code{...}.
 Parameters given via \code{args} or \code{...} are passed as-is, in the respective order and possibly named.
-If the function has the named formal argument \dQuote{.job}, the \code{\link{Job}} is passed to the function
+If the function has the named formal argument \dQuote{.job}, the \link{Job} is passed to the function
 on the slave.}
 
-\item{...}{[ANY]\cr
+\item{...}{(ANY)\cr
 Arguments to vectorize over (list or vector).
 Shorter vectors will be recycled (possibly with a warning if any length is not a multiple of the longest length).
 Mutually exclusive with \code{args}.
 Note that although it is possible to iterate over large objects (e.g., lists of data frames or matrices), this usually
 hurts the overall performance and thus is discouraged.}
 
-\item{args}{[\code{list} | \code{data.frame}]\cr
+\item{args}{(\code{list} | \code{data.frame})\cr
 Arguments to vectorize over as (named) list or data frame.
 Shorter vectors will be recycled (possibly with a warning if any length is not a multiple of the longest length).
 Mutually exclusive with \code{...}.}
 
-\item{more.args}{[\code{list}]\cr
+\item{more.args}{(\code{list})\cr
 A list of further arguments passed to \code{fun}.
 Default is an empty list.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{\link[data.table]{data.table}}] with ids of added jobs stored in column \dQuote{job.id}.
+(\code{\link[data.table:data.table]{data.table::data.table()}}) with ids of added jobs stored in column \dQuote{job.id}.
 }
 \description{
-A parallel and asynchronous \code{\link[base]{Map}}/\code{\link[base]{mapply}} for batch systems.
+A parallel and asynchronous \code{\link[base:Map]{base::Map()}}/\code{\link[base:mapply]{base::mapply()}} for batch systems.
 Note that this function only defines the computational jobs.
-The actual computation is started with \code{\link{submitJobs}}.
-Results and partial results can be collected with \code{\link{reduceResultsList}}, \code{\link{reduceResults}} or
-\code{\link{loadResult}}.
+The actual computation is started with \code{\link[=submitJobs]{submitJobs()}}.
+Results and partial results can be collected with \code{\link[=reduceResultsList]{reduceResultsList()}}, \code{\link[=reduceResults]{reduceResults()}} or
+\code{\link[=loadResult]{loadResult()}}.
 
-For a synchronous \code{\link[base]{Map}}-like execution, see \code{\link{btmapply}}.
+For a synchronous \code{\link[base:Map]{base::Map()}}-like execution, see \code{\link[=btmapply]{btmapply()}}.
 }
 \examples{
 \dontshow{ batchtools:::example_push_temp(3) }
@@ -72,5 +72,5 @@ getJobPars(reg = tmp)
 testJob(6, reg = tmp)
 }
 \seealso{
-\code{\link{batchReduce}}
+\code{\link[=batchReduce]{batchReduce()}}
 }

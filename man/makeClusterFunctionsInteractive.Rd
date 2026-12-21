@@ -11,27 +11,27 @@ makeClusterFunctionsInteractive(
 )
 }
 \arguments{
-\item{external}{[\code{logical(1)}]\cr
+\item{external}{(\code{logical(1)})\cr
 If set to \code{TRUE}, jobs are started in a fresh R session instead of the currently active one,
 but the session still waits for their termination.
 Default is \code{FALSE}.}
 
-\item{write.logs}{[\code{logical(1)}]\cr
+\item{write.logs}{(\code{logical(1)})\cr
 Sink the output to log files. Turning logging off can increase the speed of
 calculations but makes it very difficult to debug.
 Default is \code{TRUE}.}
 
-\item{fs.latency}{[\code{numeric(1)}]\cr
+\item{fs.latency}{(\code{numeric(1)})\cr
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
 Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.}
 }
 \value{
-[\code{\link{ClusterFunctions}}].
+(\link{ClusterFunctions}).
 }
 \description{
-All jobs are executed sequentially using the current R process in which \code{\link{submitJobs}} is called.
+All jobs are executed sequentially using the current R process in which \code{\link[=submitJobs]{submitJobs()}} is called.
 Thus, \code{submitJob} blocks the session until the job has finished.
 The main use of this \code{ClusterFunctions} implementation is to test and debug programs on a local computer.
 
@@ -40,7 +40,7 @@ and \code{killJob} is not implemented for the same reasons.
 }
 \section{Lifetime of jobs}{
 
-This backend runs jobs inside the R session that calls \code{\link{submitJobs}}, or in its child processes.
+This backend runs jobs inside the R session that calls \code{\link[=submitJobs]{submitJobs()}}, or in its child processes.
 Keep the session open until all jobs have finished, closing it can stop jobs that are still running or waiting.
 Other backends that do not depend on the R session are listed in the vignette (\code{vignette("batchtools")}).
 }

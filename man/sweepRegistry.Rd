@@ -7,8 +7,8 @@
 sweepRegistry(reg = getDefaultRegistry())
 }
 \arguments{
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \description{
 Canceled jobs and jobs submitted multiple times may leave stray files behind.

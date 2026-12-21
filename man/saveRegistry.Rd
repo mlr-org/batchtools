@@ -7,16 +7,16 @@
 saveRegistry(reg = getDefaultRegistry())
 }
 \arguments{
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{logical(1)}]: \code{TRUE} if the registry was saved,
-  \code{FALSE} otherwise (if the registry is read-only).
+(\code{logical(1)}): \code{TRUE} if the registry was saved,
+\code{FALSE} otherwise (if the registry is read-only).
 }
 \description{
 Stores the registry on the file system in its \dQuote{file.dir} (specified
-for construction in \code{\link{makeRegistry}}, can be accessed via
+for construction in \code{\link[=makeRegistry]{makeRegistry()}}, can be accessed via
 \code{reg$file.dir}).
 This function is usually called internally whenever needed.
 }

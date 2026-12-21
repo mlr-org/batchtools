@@ -7,11 +7,11 @@
 clearRegistry(reg = getDefaultRegistry())
 }
 \arguments{
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \description{
-Removes all jobs from a registry and calls \code{\link{sweepRegistry}}.
+Removes all jobs from a registry and calls \code{\link[=sweepRegistry]{sweepRegistry()}}.
 }
 \seealso{
 Other Registry:

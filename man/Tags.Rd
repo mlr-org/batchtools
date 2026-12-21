@@ -14,21 +14,21 @@ removeJobTags(ids = NULL, tags, reg = getDefaultRegistry())
 getUsedJobTags(ids = NULL, reg = getDefaultRegistry())
 }
 \arguments{
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
 If not set, defaults to all jobs.
 Invalid ids are ignored.}
 
-\item{tags}{[\code{character}]\cr
-Tags to add or remove as strings. Each tag may consist of letters, numbers, underscore and dots (pattern \dQuote{^[[:alnum:]_.]+$}).}
+\item{tags}{(\code{character})\cr
+Tags to add or remove as strings. Each tag may consist of letters, numbers, underscore and dots (pattern \verb{^[[:alnum:]_.]+$}).}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{\link[data.table]{data.table}}] with job ids affected (invisible).
+(\code{\link[data.table:data.table]{data.table::data.table()}}) with job ids affected (invisible).
 }
 \description{
 Add and remove arbitrary tags to jobs.

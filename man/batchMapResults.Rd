@@ -14,35 +14,35 @@ batchMapResults(
 )
 }
 \arguments{
-\item{fun}{[\code{function}]\cr
+\item{fun}{(\code{function})\cr
 Function which takes the result as first (unnamed) argument.}
 
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
-If not set, defaults to the return value of \code{\link{findDone}}.
+If not set, defaults to the return value of \code{\link[=findDone]{findDone()}}.
 Invalid ids are ignored.}
 
-\item{...}{[ANY]\cr
-Arguments to vectorize over (list or vector). Passed to \code{\link{batchMap}}.}
+\item{...}{(ANY)\cr
+Arguments to vectorize over (list or vector). Passed to \code{\link[=batchMap]{batchMap()}}.}
 
-\item{more.args}{[\code{list}]\cr
+\item{more.args}{(\code{list})\cr
 A list of further arguments passed to \code{fun}.
 Default is an empty list.}
 
-\item{target}{[\code{\link{Registry}}]\cr
+\item{target}{(\link{Registry})\cr
 Empty Registry where new jobs are created for.}
 
-\item{source}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{source}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{\link[data.table]{data.table}}] with ids of jobs added to \code{target}.
+(\code{\link[data.table:data.table]{data.table::data.table()}}) with ids of jobs added to \code{target}.
 }
 \description{
-This function allows you to create new computational jobs (just like \code{\link{batchMap}}) based on the results of
-a \code{\link{Registry}}.
+This function allows you to create new computational jobs (just like \code{\link[=batchMap]{batchMap()}}) based on the results of
+a \link{Registry}.
 }
 \note{
 The URI to the result files in registry \code{source} is hard coded as parameter in the \code{target} registry.

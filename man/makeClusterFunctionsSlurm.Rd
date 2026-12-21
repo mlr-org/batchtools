@@ -13,45 +13,45 @@ makeClusterFunctionsSlurm(
 )
 }
 \arguments{
-\item{template}{[\code{character(1)}]\cr
+\item{template}{(\code{character(1)})\cr
 Either a path to a \pkg{brew} template file (with extension \dQuote{tmpl}), or a short descriptive name enabling the following heuristic for the file lookup:
 \enumerate{
-  \item \dQuote{batchtools.[template].tmpl} in the path specified by the environment variable \dQuote{R_BATCHTOOLS_SEARCH_PATH}.
-  \item \dQuote{batchtools.[template].tmpl} in the current working directory.
-  \item \dQuote{[template].tmpl} in the user config directory (see \code{\link[rappdirs]{user_config_dir}}); on linux this is usually \dQuote{~/.config/batchtools/[template].tmpl}.
-  \item \dQuote{.batchtools.[template].tmpl} in the home directory.
-  \item \dQuote{[template].tmpl} in the site config directory (see \code{\link[rappdirs]{site_config_dir}}).
-  \item \dQuote{[template].tmpl} in the package installation directory in the subfolder \dQuote{templates}.
+\item \verb{batchtools.[template].tmpl} in the path specified by the environment variable \dQuote{R_BATCHTOOLS_SEARCH_PATH}.
+\item \verb{batchtools.[template].tmpl} in the current working directory.
+\item \verb{[template].tmpl} in the user config directory (see \code{\link[rappdirs:user_config_dir]{rappdirs::user_config_dir()}}); on linux this is usually \verb{~/.config/batchtools/[template].tmpl}.
+\item \verb{.batchtools.[template].tmpl} in the home directory.
+\item \verb{[template].tmpl} in the site config directory (see \code{\link[rappdirs:site_config_dir]{rappdirs::site_config_dir()}}).
+\item \verb{[template].tmpl} in the package installation directory in the subfolder \dQuote{templates}.
 }
-The template is plain text (usually a shell script) which is processed with \code{\link[brew]{brew}} for each job and then passed to the scheduler.
+The template is plain text (usually a shell script) which is processed with \code{\link[brew:brew]{brew::brew()}} for each job and then passed to the scheduler.
 batchtools does not interpret scheduler directives such as \dQuote{#SBATCH} itself.
-All fields of the \code{\link{JobCollection}} are available as variables, including the named list \code{resources} passed to \code{\link{submitJobs}}.
+All fields of the \link{JobCollection} are available as variables, including the named list \code{resources} passed to \code{\link[=submitJobs]{submitJobs()}}.
 Use \code{resources} to pass arbitrary values into the template, e.g. the name of a conda environment.
 See the section on template files in \code{vignette("batchtools")}.}
 
-\item{array.jobs}{[\code{logical(1)}]\cr
+\item{array.jobs}{(\code{logical(1)})\cr
 If array jobs are disabled on the computing site, set to \code{FALSE}.}
 
-\item{nodename}{[\code{character(1)}]\cr
+\item{nodename}{(\code{character(1)})\cr
 Nodename of the master host. All commands are sent via SSH to this host. Only works iff
 \enumerate{
-  \item{Passwordless authentication (e.g., via SSH public key authentication) is set up.}
-  \item{The file directory is shared across machines, e.g. mounted via SSHFS.}
-  \item{Either the absolute path to the \code{file.dir} is identical on the machines, or paths are provided relative to the home directory. Symbolic links should work.}
+\item{Passwordless authentication (e.g., via SSH public key authentication) is set up.}
+\item{The file directory is shared across machines, e.g. mounted via SSHFS.}
+\item{Either the absolute path to the \code{file.dir} is identical on the machines, or paths are provided relative to the home directory. Symbolic links should work.}
 }}
 
-\item{scheduler.latency}{[\code{numeric(1)}]\cr
+\item{scheduler.latency}{(\code{numeric(1)})\cr
 Time to sleep after important interactions with the scheduler to ensure a sane state.
-Currently only triggered after calling \code{\link{submitJobs}}.}
+Currently only triggered after calling \code{\link[=submitJobs]{submitJobs()}}.}
 
-\item{fs.latency}{[\code{numeric(1)}]\cr
+\item{fs.latency}{(\code{numeric(1)})\cr
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
 Usually safe to set to \code{0} to disable the heuristic, e.g. if you are working on a local file system.}
 }
 \value{
-[\code{\link{ClusterFunctions}}].
+(\link{ClusterFunctions}).
 }
 \description{
 Cluster functions for Slurm (\url{https://slurm.schedmd.com/}).
@@ -63,8 +63,8 @@ the list of running jobs is retrieved using \code{squeue}. The user must
 have the appropriate privileges to submit, delete and list jobs on the
 cluster (this is usually the case).
 
-The template file can access all resources passed to \code{\link{submitJobs}}
-as well as all variables stored in the \code{\link{JobCollection}}.
+The template file can access all resources passed to \code{\link[=submitJobs]{submitJobs()}}
+as well as all variables stored in the \link{JobCollection}.
 It is the template file's job to choose a queue for the job and handle the desired resource
 allocations.
 
@@ -73,9 +73,9 @@ otherwise the commands for listing and killing jobs will not work.
 }
 \section{Lifetime of jobs}{
 
-\code{\link{submitJobs}} hands the jobs to the queue of the scheduler, which starts them when resources are free.
-Once \code{\link{submitJobs}} has returned, the R session can be closed and the jobs keep running.
-Check on them later from a new session with \code{\link{loadRegistry}}.
+\code{\link[=submitJobs]{submitJobs()}} hands the jobs to the queue of the scheduler, which starts them when resources are free.
+Once \code{\link[=submitJobs]{submitJobs()}} has returned, the R session can be closed and the jobs keep running.
+Check on them later from a new session with \code{\link[=loadRegistry]{loadRegistry()}}.
 }
 
 \seealso{

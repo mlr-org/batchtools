@@ -11,25 +11,25 @@ summarizeExperiments(
 )
 }
 \arguments{
-\item{ids}{[\code{\link[base]{data.frame}} or \code{integer}]\cr
-A \code{\link[base]{data.frame}} (or \code{\link[data.table]{data.table}})
+\item{ids}{(\code{\link[base:data.frame]{base::data.frame()}} or \code{integer})\cr
+A \code{\link[base:data.frame]{base::data.frame()}} (or \code{\link[data.table:data.table]{data.table::data.table()}})
 with a column named \dQuote{job.id}.
 Alternatively, you may also pass a vector of integerish job ids.
 If not set, defaults to all jobs.
 Invalid ids are ignored.}
 
-\item{by}{[\code{character}]\cr
-Split the resulting table by columns of \code{\link{getJobPars}}.}
+\item{by}{(\code{character})\cr
+Split the resulting table by columns of \code{\link[=getJobPars]{getJobPars()}}.}
 
-\item{reg}{[\code{\link{ExperimentRegistry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{ExperimentRegistry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{\link[data.table]{data.table}}] of frequencies.
+(\code{\link[data.table:data.table]{data.table::data.table()}}) of frequencies.
 }
 \description{
 Returns a frequency table of defined experiments.
-See \code{\link{ExperimentRegistry}} for an example.
+See \link{ExperimentRegistry} for an example.
 }
 \seealso{
 Other Experiment:

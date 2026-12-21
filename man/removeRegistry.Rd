@@ -7,20 +7,20 @@
 removeRegistry(wait = 5, reg = getDefaultRegistry())
 }
 \arguments{
-\item{wait}{[\code{numeric(1)}]\cr
+\item{wait}{(\code{numeric(1)})\cr
 Seconds to wait before proceeding. This is a safety measure to not
 accidentally remove your precious files. Set to 0 in
 non-interactive scripts to disable this precaution.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{character(1)}]: Path of the deleted file directory.
+(\code{character(1)}): Path of the deleted file directory.
 }
 \description{
 All files will be erased from the file system, including all results.
-If you wish to remove only intermediate files, use \code{\link{sweepRegistry}}.
+If you wish to remove only intermediate files, use \code{\link[=sweepRegistry]{sweepRegistry()}}.
 }
 \examples{
 \dontshow{ batchtools:::example_push_temp(1) }

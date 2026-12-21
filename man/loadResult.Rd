@@ -7,15 +7,15 @@
 loadResult(id, reg = getDefaultRegistry())
 }
 \arguments{
-\item{id}{[\code{integer(1)} or \code{data.table}]\cr
+\item{id}{(\code{integer(1)} or \code{data.table})\cr
 Single integer to specify the job or a \code{data.table} with column \code{job.id}
 and exactly one row.}
 
-\item{reg}{[\code{\link{Registry}}]\cr
-Registry. If not explicitly passed, uses the default registry (see \code{\link{setDefaultRegistry}}).}
+\item{reg}{(\link{Registry})\cr
+Registry. If not explicitly passed, uses the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}).}
 }
 \value{
-[\code{ANY}]. The stored result.
+(\code{ANY}). The stored result.
 }
 \description{
 Loads the result of a single job.
