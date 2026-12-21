@@ -15,7 +15,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/mlr-org/batchtools/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/mlr-org/batchtools/blob/v0.10.0/inst/CITATION)
 
 Michel Lang, Bernd Bischl, Dirk Surmann (2017). batchtools: Tools for R
 to work on batch systems. The Journal of Open Source Software, 2(10).

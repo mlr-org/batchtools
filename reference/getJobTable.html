@@ -54,7 +54,7 @@ getJobTable returns all these tables joined."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Query Job Information</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/main/R/JobTables.R" class="external-link"><code>R/JobTables.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlr-org/batchtools/blob/v0.10.0/R/JobTables.R" class="external-link"><code>R/JobTables.R</code></a></small>
       <div class="d-none name"><code>getJobTable.Rd</code></div>
     </div>
 
@@ -178,19 +178,19 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;job.id&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    job.id           submitted             started                done</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;int&gt;              &lt;POSc&gt;              &lt;POSc&gt;              &lt;POSc&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      1 2026-12-18 22:49:20 2026-12-18 22:49:20 2026-12-18 22:49:20</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:      2 2026-12-18 22:49:20 2026-12-18 22:49:20 2026-12-18 22:49:20</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:      3 2026-12-18 22:49:20 2026-12-18 22:49:20 2026-12-18 22:49:21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      1 2026-12-21 13:40:03 2026-12-21 13:40:03 2026-12-21 13:40:03</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:      2 2026-12-21 13:40:03 2026-12-21 13:40:03 2026-12-21 13:40:03</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:      3 2026-12-21 13:40:03 2026-12-21 13:40:03 2026-12-21 13:40:04</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                      error mem.used      batch.id log.file</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                     &lt;char&gt;    &lt;num&gt;        &lt;char&gt;   &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1: Error in (function (x)  : x must be &gt; 0       NA cfInteractive     &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2:                                    &lt;NA&gt;       NA cfInteractive     &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3:                                    &lt;NA&gt;       NA cfInteractive     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                               job.hash job.name      time.queued time.running</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                 &lt;char&gt;   &lt;char&gt;       &lt;difftime&gt;   &lt;difftime&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: jobf53861bd71faa132135d58cedfcf0515     &lt;NA&gt; 0.006099939 secs  0.1921 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: job6025ef7311ddfb79d036594f4dc3123b     &lt;NA&gt; 0.003900051 secs  0.1963 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: job007a7be089d5d6587082abb804a8ee01     &lt;NA&gt; 0.003699780 secs  0.2451 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                               job.hash job.name      time.queued   time.running</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                 &lt;char&gt;   &lt;char&gt;       &lt;difftime&gt;     &lt;difftime&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: jobc46aa80b531856763a15b6988e0c4358     &lt;NA&gt; 0.003099918 secs 0.1549001 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: job71ef31c63ff4911c2b17b18a8e4a136d     &lt;NA&gt; 0.003000021 secs 0.1607001 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3: jobbfba99157e4592ee4e6f63cb91c2e0f2     &lt;NA&gt; 0.003000021 secs 0.2056000 secs</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     job.pars resources      tags</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;list&gt;    &lt;list&gt;    &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1: &lt;list[1]&gt; &lt;list[0]&gt;      tag1</span>
