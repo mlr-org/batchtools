@@ -35,7 +35,10 @@ checkSetup = function(reg = NULL) {
 
   conf.file = findConfFile()
   candidates = confFileCandidates()
-  unused = candidates[fs::file_access(candidates, "read") & realPath(candidates) != realPath(conf.file)]
+  readable = fs::file_access(candidates, "read")
+  unused = candidates[readable & realPath(candidates) != realPath(conf.file)]
+  # skipped although they come before the active file
+  unreadable = candidates[!readable & fs::file_exists(candidates) & cumsum(readable) == 0L]
   conf = readNewConf(conf.file)
   conf.error = if (inherits(conf, "error")) conditionMessage(conf) else NA_character_
   cf = if (is.na(conf.error)) conf$cluster.functions
@@ -43,6 +46,7 @@ checkSetup = function(reg = NULL) {
   x = list(
     conf.file = absPath(conf.file),
     conf.unused = absPath(unused),
+    conf.unreadable = absPath(unreadable),
     conf.error = conf.error,
     backend = cf$name %??% NA_character_,
     template = cf$template %??% NA_character_,
@@ -201,6 +205,13 @@ findSetupProblems = function(x, cf, reg) {
         "The configuration file '%s' cannot be loaded, so makeRegistry() and loadRegistry() fail, too: %s",
         x$conf.file,
         x$conf.error
+      )
+    },
+    if (length(x$conf.unreadable) > 0L) {
+      sprintf(
+        "The configuration file '%s' cannot be read, so it is skipped%s. Check its permissions.",
+        x$conf.unreadable,
+        if (is.na(x$conf.file)) "" else sprintf(" and '%s' is used instead", x$conf.file)
       )
     },
     if (is.na(x$conf.file)) {
