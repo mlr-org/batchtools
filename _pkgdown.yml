@@ -42,6 +42,7 @@ reference:
   - title: Overview
     contents:
       - batchtools
+      - checkSetup
   - title: Registry
     contents:
       - Registry
