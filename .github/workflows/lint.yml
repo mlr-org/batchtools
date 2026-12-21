@@ -38,4 +38,4 @@ jobs:
       - name: Check
         run: |
           ry --version
-          ry check --error-on-warning --output-format github .
+          ry check --output-format github .

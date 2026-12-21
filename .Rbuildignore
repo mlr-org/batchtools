@@ -24,3 +24,4 @@ registry/
 ^CRAN-SUBMISSION$
 ^jarl\.toml$
 ^Makefile$
+^ry\.toml$
