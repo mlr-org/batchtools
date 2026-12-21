@@ -56,7 +56,8 @@ makeExperimentRegistry = function(
   source = character(0L),
   load = character(0L),
   seed = NULL,
-  make.default = TRUE
+  make.default = TRUE,
+  overwrite = FALSE
 ) {
   reg = makeRegistry(
     file.dir = file.dir,
@@ -67,7 +68,8 @@ makeExperimentRegistry = function(
     source = source,
     load = load,
     seed = seed,
-    make.default = make.default
+    make.default = make.default,
+    overwrite = overwrite
   )
 
   fs::dir_create(fs::path(reg$file.dir, c("problems", "algorithms")))

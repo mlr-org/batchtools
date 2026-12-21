@@ -1,5 +1,9 @@
 # batchtools (development version)
 
+* `makeRegistry()` and `makeExperimentRegistry()` gain argument `overwrite` to replace an existing registry (#262).
+  The default is `FALSE`, which raises an error as before.
+* `makeRegistry()` now creates missing parent directories of `file.dir`.
+
 # batchtools 0.10.0
 
 ## Changes in behavior

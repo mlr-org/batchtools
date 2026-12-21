@@ -226,3 +226,88 @@ test_that("xz compression", {
   expect_identical(summary(fd)$class, "xzfile")
   close(fd)
 })
+
+test_that("missing parent directories of file.dir are created", {
+  d = fs::file_temp()
+  on.exit(fs::dir_delete(d))
+  reg = makeTestRegistry(file.dir = fs::path(d, "a", "registry"))
+  expect_file_exists(fs::path(d, "a", "registry", "registry.rds"))
+  expect_error(makeTestRegistry(file.dir = fs::path(d, "a", "registry")), "already exists")
+})
+
+test_that("overwrite replaces an existing registry (#262)", {
+  d = fs::file_temp()
+  on.exit(fs::dir_delete(d))
+  fd = fs::path(d, "registry")
+
+  reg = makeTestRegistry(file.dir = fd, seed = 1)
+  batchMap(identity, 1:3, reg = reg)
+  expect_error(makeTestRegistry(file.dir = fd), "already exists")
+  expect_error(makeTestRegistry(file.dir = fd, overwrite = FALSE), "already exists")
+
+  reg = silent(makeTestRegistry(file.dir = fd, seed = 2, overwrite = TRUE))
+  expect_identical(reg$seed, 2L)
+  expect_data_table(findJobs(reg = reg), nrows = 0L)
+  expect_identical(loadRegistry(fd, writeable = FALSE, make.default = FALSE)$seed, 2L)
+
+  reg = silent(makeTestExperimentRegistry(file.dir = fd, overwrite = TRUE))
+  expect_is(reg, "ExperimentRegistry")
+
+  # no-op if nothing exists yet
+  reg = silent(makeTestRegistry(file.dir = fs::path(d, "new"), overwrite = TRUE))
+  expect_file_exists(fs::path(d, "new", "registry.rds"))
+})
+
+test_that("overwrite unsets a default registry pointing to the removed one", {
+  prev = batchtools$default.registry
+  on.exit(batchtools$default.registry <- prev)
+  fd = fs::file_temp()
+  on.exit(fs::dir_delete(fd), add = TRUE)
+
+  reg = makeTestRegistry(file.dir = fd, make.default = TRUE)
+  silent(makeTestRegistry(file.dir = fd, make.default = FALSE, overwrite = TRUE))
+  expect_null(batchtools$default.registry)
+})
+
+test_that("overwrite never removes directories which are not a registry", {
+  d = fs::file_temp()
+  fs::dir_create(d)
+  on.exit(fs::dir_delete(d))
+  writeLines("precious", fs::path(d, "data.txt"))
+  expect_error(makeTestRegistry(file.dir = d, overwrite = TRUE), "does not contain a registry")
+  expect_file_exists(fs::path(d, "data.txt"))
+
+  fn = fs::path(d, "file")
+  writeLines("precious", fn)
+  expect_error(makeTestRegistry(file.dir = fn, overwrite = TRUE), "does not contain a registry")
+  expect_file_exists(fn)
+
+  # a registry containing the work.dir
+  fd = fs::path(d, "registry")
+  reg = makeTestRegistry(file.dir = fd)
+  wd = fs::dir_create(fs::path(fd, "wd"))
+  expect_error(makeTestRegistry(file.dir = fd, work.dir = wd, overwrite = TRUE), "contains the work.dir")
+  expect_directory_exists(wd)
+
+  expect_error(makeTestRegistry(file.dir = fd, overwrite = NA), "overwrite")
+})
+
+test_that("overwrite follows a symlinked file.dir", {
+  skip_on_os("windows")
+  d = fs::file_temp()
+  on.exit(fs::dir_delete(d))
+  fd = fs::path(d, "registry")
+  link = fs::path(d, "link")
+  makeTestRegistry(file.dir = fd)
+  fs::link_create(fd, link)
+  old = fs::file_create(fs::path(fd, "results", "1.rds"))
+
+  wd = fs::dir_create(fs::path(fd, "wd"))
+  expect_error(makeTestRegistry(file.dir = link, work.dir = wd, overwrite = TRUE), "contains the work.dir")
+  expect_directory_exists(wd)
+
+  reg = silent(makeTestRegistry(file.dir = link, seed = 2, overwrite = TRUE))
+  expect_true(fs::link_exists(link))
+  expect_false(fs::file_exists(old))
+  expect_identical(loadRegistry(fd, writeable = FALSE, make.default = FALSE)$seed, 2L)
+})

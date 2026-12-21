@@ -35,6 +35,7 @@
 #' @param file.dir (`character(1)`)\cr
 #'   Path where all files of the registry are saved.
 #'   Default is directory \dQuote{registry} in the current working directory.
+#'   Missing parent directories are created.
 #'   The provided path will get normalized unless it is given relative to the home directory
 #'   (i.e., starting with \dQuote{~}). Note that some templates do not handle relative paths well.
 #'
@@ -97,6 +98,11 @@
 #'   namespace and acts as default registry. You might want to switch this
 #'   off if you work with multiple registries simultaneously.
 #'   Default is `TRUE`.
+#' @param overwrite (`logical(1)`)\cr
+#'   If `TRUE` and `file.dir` already holds a registry, it is removed first, including all results.
+#'   Directories that do not contain a registry are never removed, an error is raised instead.
+#'   Queued or running jobs of the old registry are not killed and would write their results into the new one, so stop them first with [killJobs()].
+#'   Default is `FALSE`, which raises an error if `file.dir` exists.
 #' @return (`environment`) of class \dQuote{Registry} with the following slots:
 #'   \describe{
 #'     \item{`file.dir` (`path`):}{File directory.}
@@ -138,11 +144,14 @@ makeRegistry = function(
   source = character(0L),
   load = character(0L),
   seed = NULL,
-  make.default = TRUE
+  make.default = TRUE,
+  overwrite = FALSE
 ) {
   assertString(file.dir, na.ok = TRUE)
-  if (!is.na(file.dir)) {
-    assertPathForOutput(file.dir, overwrite = FALSE)
+  assertFlag(overwrite)
+  # missing parent directories are created below
+  if (!is.na(file.dir) && fs::dir_exists(fs::path_dir(file.dir))) {
+    assertPathForOutput(file.dir, overwrite = overwrite)
   }
   assertString(work.dir)
   assertDirectoryExists(work.dir, access = "r")
@@ -204,6 +213,8 @@ makeRegistry = function(
 
   if (is.na(file.dir)) {
     reg$file.dir = fs::file_temp("registry", tmp_dir = reg$temp.dir)
+  } else if (overwrite && fs::file_exists(file.dir)) {
+    removeRegistryDir(file.dir, reg$work.dir)
   }
   "!DEBUG [makeRegistry]: Creating directories in '`reg$file.dir`'"
 

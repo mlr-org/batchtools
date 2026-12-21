@@ -14,13 +14,15 @@ makeRegistry(
   source = character(0L),
   load = character(0L),
   seed = NULL,
-  make.default = TRUE
+  make.default = TRUE,
+  overwrite = FALSE
 )
 }
 \arguments{
 \item{file.dir}{(\code{character(1)})\cr
 Path where all files of the registry are saved.
 Default is directory \dQuote{registry} in the current working directory.
+Missing parent directories are created.
 The provided path will get normalized unless it is given relative to the home directory
 (i.e., starting with \dQuote{~}). Note that some templates do not handle relative paths well.
 
@@ -91,6 +93,12 @@ If set to \code{TRUE}, the created registry is saved inside the package
 namespace and acts as default registry. You might want to switch this
 off if you work with multiple registries simultaneously.
 Default is \code{TRUE}.}
+
+\item{overwrite}{(\code{logical(1)})\cr
+If \code{TRUE} and \code{file.dir} already holds a registry, it is removed first, including all results.
+Directories that do not contain a registry are never removed, an error is raised instead.
+Queued or running jobs of the old registry are not killed and would write their results into the new one, so stop them first with \code{\link[=killJobs]{killJobs()}}.
+Default is \code{FALSE}, which raises an error if \code{file.dir} exists.}
 }
 \value{
 (\code{environment}) of class \dQuote{Registry} with the following slots:
