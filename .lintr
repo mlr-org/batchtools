@@ -11,7 +11,6 @@ linters: linters_with_defaults(
       cat = "use catf()",
       stop = "use stopf()",
       warning = "use warningf()",
-      message = "use messagef()",
       # perf
       ifelse = "use fifelse()",
       rank = "use frank()"

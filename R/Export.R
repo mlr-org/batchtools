@@ -44,7 +44,7 @@ batchExport = function(export = list(), unexport = character(0L), reg = getDefau
     nn = names(export)
     fn = fs::path(path, mangle(nn))
     found = fs::file_exists(fn)
-    if (any(!found)) {
+    if (!all(found)) {
       info("Exporting new objects: '%s' ...", stri_flatten(nn[!found], "','"))
     }
     if (any(found)) {

@@ -540,7 +540,7 @@ reg = makeRegistry(file.dir = NA, seed = 1)
 ```
 Ten jobs are created, one will throw a warning and two of them will raise an exception.
 ```{r}
-flakeyFunction <- function(value) {
+flakeyFunction = function(value) {
   if (value == 5) warning("Just a simple warning")
   if (value %in% c(2, 9)) stop("Ooops.")
   value^2

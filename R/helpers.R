@@ -6,10 +6,6 @@ mergedJobs = function(reg, ids, cols) {
   }
 }
 
-auto_increment = function(ids, n = 1L) {
-  if (length(ids) == 0L) seq_len(n) else max(ids) + seq_len(n)
-}
-
 ustamp = function() {
   round(as.numeric(Sys.time()), 4L)
 }
@@ -74,11 +70,6 @@ info = function(...) {
 # formating cat()
 catf = function(..., con = "") {
   cat(stri_flatten(sprintf(...), "\n"), "\n", sep = "", file = con)
-}
-
-# formating message()
-messagef = function(..., con = "") {
-  message(sprintf(...))
 }
 
 # formating waring()
