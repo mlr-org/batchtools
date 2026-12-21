@@ -30,6 +30,7 @@ successfully killed are reset in the \link{Registry}.
 }
 \seealso{
 Other debug:
+\code{\link[=checkSetup]{checkSetup()}},
 \code{\link[=getErrorMessages]{getErrorMessages()}},
 \code{\link[=getStatus]{getStatus()}},
 \code{\link[=grepLogs]{grepLogs()}},

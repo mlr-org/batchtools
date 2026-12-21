@@ -53,6 +53,7 @@ str(tab)
 \code{\link[=findJobs]{findJobs()}}
 
 Other debug:
+\code{\link[=checkSetup]{checkSetup()}},
 \code{\link[=getErrorMessages]{getErrorMessages()}},
 \code{\link[=grepLogs]{grepLogs()}},
 \code{\link[=killJobs]{killJobs()}},

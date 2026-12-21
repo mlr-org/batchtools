@@ -40,6 +40,14 @@ test_that("conf.file is recorded, but not saved", {
   expect_output(print(reg), fs::path_file(fn), fixed = TRUE)
 })
 
+test_that("conf.file is recorded correctly if the file changes the working directory", {
+  d = fs::path_real(fs::dir_create(fs::file_temp()))
+  withr::local_dir(d)
+  writeLines(sprintf("setwd('%s')", fs::path_dir(d)), "my.conf.R")
+  reg = makeTestRegistry(conf.file = "my.conf.R")
+  expect_equal(as.character(reg$conf.file), as.character(fs::path(d, "my.conf.R")))
+})
+
 test_that("reading conf file", {
   fn = fs::file_temp("conf")
   writeLines(con = fn, "default.resources = list(walltime = 42)")

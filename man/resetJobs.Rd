@@ -29,6 +29,7 @@ Use with care while jobs are running.
 }
 \seealso{
 Other debug:
+\code{\link[=checkSetup]{checkSetup()}},
 \code{\link[=getErrorMessages]{getErrorMessages()}},
 \code{\link[=getStatus]{getStatus()}},
 \code{\link[=grepLogs]{grepLogs()}},
