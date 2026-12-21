@@ -13,55 +13,78 @@
 #' @keywords internal
 #' @export
 findConfFile = function() {
-  x = Sys.getenv("R_BATCHTOOLS_SEARCH_PATH")
-  if (nzchar(x)) {
-    x = fs::path(x, "batchtools.conf.R")
-    if (fs::file_access(x, "read")) {
-      return(fs::path_abs(x))
-    }
-  }
-
-  x = "batchtools.conf.R"
-  if (fs::file_access(x, "read")) {
-    return(fs::path_abs(x))
-  }
-
-  x = fs::path(user_config_dir("batchtools", expand = FALSE), "config.R")
-  if (fs::file_access(x, "read")) {
-    return(x)
-  }
-
-  x = fs::path("~", ".batchtools.conf.R")
-  if (fs::file_access(x, "read")) {
-    return(fs::path_abs(x))
-  }
-
-  x = fs::path(site_config_dir("batchtools"), "config.R")
-  if (fs::file_access(x, "read")) {
-    return(x)
-  }
-
-  return(NA_character_)
+  x = confFileCandidates()
+  x = x[fs::file_access(x, "read")]
+  if (length(x) == 0L) NA_character_ else x[1L]
 }
 
-setSystemConf = function(reg, conf.file) {
-  reg$cluster.functions = makeClusterFunctionsInteractive()
-  reg$default.resources = list()
-  reg$temp.dir = fs::path_temp()
-  reg$compress = "gzip"
+# in search order, a file reachable by several routes is listed once
+confFileCandidates = function() {
+  env = Sys.getenv("R_BATCHTOOLS_SEARCH_PATH")
+  x = c(
+    if (nzchar(env)) fs::path_abs(fs::path(env, "batchtools.conf.R")),
+    fs::path_abs("batchtools.conf.R"),
+    fs::path(user_config_dir("batchtools", expand = FALSE), "config.R"),
+    fs::path_abs(fs::path("~", ".batchtools.conf.R")),
+    fs::path(site_config_dir("batchtools"), "config.R")
+  )
+  x = fs::as_fs_path(x)
+  x[!duplicated(realPath(x))]
+}
+
+# fs::path_real() fails for files which do not exist
+realPath = function(x) {
+  x = fs::path_abs(x)
+  exists = fs::file_exists(x)
+  x[exists] = fs::path_real(x[exists])
+  as.character(x)
+}
+
+# creates no directories, so it can also be used without a registry
+readSystemConf = function(envir, conf.file) {
+  envir$cluster.functions = makeClusterFunctionsInteractive()
+  envir$default.resources = list()
+  envir$temp.dir = fs::path_temp()
+  envir$compress = "gzip"
 
   if (!is.na(conf.file)) {
     assertString(conf.file)
     info("Sourcing configuration file '%s' ...", conf.file)
-    sys.source(conf.file, envir = reg, keep.source = FALSE)
+    sys.source(conf.file, envir = envir, keep.source = FALSE)
 
-    assertClass(reg$cluster.functions, "ClusterFunctions")
-    assertList(reg$default.resources, names = "unique")
-    fs::dir_create(reg$temp.dir)
+    assertClass(envir$cluster.functions, "ClusterFunctions")
+    assertList(envir$default.resources, names = "unique")
   } else {
     info("No readable configuration file found")
+  }
+}
+
+setSystemConf = function(reg, conf.file) {
+  readSystemConf(reg, conf.file)
+  if (!is.na(conf.file)) {
+    fs::dir_create(reg$temp.dir)
   }
 
   # only a record, set last because the sourced file could overwrite it
   reg$conf.file = if (is.na(conf.file)) NA_character_ else as.character(fs::path_abs(conf.file))
+}
+
+# the settings a new registry would get now, or the error condition if the file is broken
+readNewConf = function(conf.file) {
+  local_options(list(batchtools.verbose = FALSE))
+  # configuration files may use and change the arguments of makeRegistry()
+  envir = new.env(parent = asNamespace("batchtools"))
+  envir$file.dir = "registry"
+  envir$work.dir = getwd()
+  envir$packages = envir$namespaces = envir$source = envir$load = character(0L)
+  envir$seed = 1L
+  envir$writeable = TRUE
+  envir$version = packageVersion("batchtools")
+  tryCatch(
+    {
+      readSystemConf(envir, conf.file)
+      envir
+    },
+    error = identity
+  )
 }
