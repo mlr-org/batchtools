@@ -11,6 +11,7 @@ local_clean_setup = function(commands = list(), env = parent.frame()) {
     R_BATCHTOOLS_SEARCH_PATH = "",
     XDG_CONFIG_HOME = d,
     HOME = d,
+    USERPROFILE = d, # home directory on Windows
     PATH = bin,
     .local_envir = env
   )
@@ -145,7 +146,7 @@ test_that("advice does not silently switch a registry to Interactive", {
   expect_true(has_problem(x, "conf.file"))
   expect_false(has_problem(x, "To apply"))
 
-  write_conf("cluster.functions = makeClusterFunctionsMulticore(2)")
+  write_conf("cluster.functions = makeClusterFunctionsInteractive()")
   x = checkSetup(reg)
   expect_true(has_problem(x, sprintf("To apply the configuration file '%s'", x$conf.file)))
 })
