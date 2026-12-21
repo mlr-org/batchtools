@@ -25,3 +25,4 @@ registry/
 ^jarl\.toml$
 ^Makefile$
 ^ry\.toml$
+^\.git-blame-ignore-revs$
