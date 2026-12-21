@@ -1,0 +1,20 @@
+# https://jarl.etiennebacher.com/reference/config-file
+# air owns formatting, jarl adds correctness checks on top of its default rules.
+[lint]
+extend-select = ["assignment"]
+ignore = [
+  # `DT[flag == TRUE]` and `DT[flag]` differ in data.table
+  "redundant_equals",
+  # deliberate in on.exit(x <- y) and while (any(i <- f()))
+  "implicit_assignment",
+]
+
+[lint.assignment]
+operator = "="
+
+[lint.per-file-ignores]
+# `<<-` records calls from inside callbacks
+"tests/testthat/test_reduceResults.R" = ["undesirable_operator"]
+# manual test code in if (FALSE)
+"tests/testthat/test_ClusterFunctionsMulticore.R" = ["unreachable_code"]
+"tests/testthat/test_ClusterFunctionsSSH.R" = ["unreachable_code"]

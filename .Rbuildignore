@@ -22,3 +22,5 @@ registry/
 ^revdep$
 ^cran-comments\.md$
 ^CRAN-SUBMISSION$
+^jarl\.toml$
+^Makefile$

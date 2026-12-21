@@ -7,10 +7,6 @@ requireNamespace("withr")
 options(datatable.rbindlist.check = "error")
 options(warnPartialMatchArgs = TRUE, warnPartialMatchAttr = TRUE, warnPartialMatchDollar = TRUE)
 
-is_on_ci = function() {
-  identical(Sys.getenv("APPVEYOR"), "True") || identical(Sys.getenv("TRAVIS"), "true")
-}
-
 getSysConf = function() {
   conf.file = findConfFile()
   if (!checkmate::testScalarNA(conf.file)) {
@@ -214,7 +210,7 @@ checkStatusIntegrity = function(reg) {
 }
 
 expect_copied = function(x, y) {
-  expect_false(data.table:::address(x) == data.table:::address(y))
+  expect_false(data.table::address(x) == data.table::address(y))
 }
 
 expect_key_set_equal = function(x, y, by = NULL) {
