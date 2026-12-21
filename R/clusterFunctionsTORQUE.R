@@ -22,12 +22,11 @@
 #' @export
 makeClusterFunctionsTORQUE = function(template = "torque", scheduler.latency = 1, fs.latency = 65) {
   # nocov start
-  template = findTemplateFile(template)
-  if (testScalarNA(template)) {
+  template.file = findTemplateFile(template)
+  if (testScalarNA(template.file)) {
     stopf("Argument 'template' (=\"%s\") must point to a readable template", template)
   }
-  template.file = template
-  template = cfReadBrewTemplate(template, "##")
+  template = cfReadBrewTemplate(template.file, "##")
 
   submitJob = function(reg, jc) {
     assertRegistry(reg, writeable = TRUE)

@@ -64,12 +64,11 @@ makeClusterFunctionsSlurm = function(
     )
   }
   states = insert(eval(formals()$states), states)
-  template = findTemplateFile(template)
-  if (testScalarNA(template)) {
+  template.file = findTemplateFile(template)
+  if (testScalarNA(template.file)) {
     stopf("Argument 'template' (=\"%s\") must point to a readable template file", template)
   }
-  template.file = template
-  template = cfReadBrewTemplate(template, "##")
+  template = cfReadBrewTemplate(template.file, "##")
   quote = if (isLocalHost(nodename)) identity else shQuote
 
   getClusters = function(reg) {

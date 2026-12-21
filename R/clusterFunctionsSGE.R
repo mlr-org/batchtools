@@ -29,12 +29,11 @@
 makeClusterFunctionsSGE = function(template = "sge", nodename = "localhost", scheduler.latency = 1, fs.latency = 65) {
   # nocov start
   assertString(nodename)
-  template = findTemplateFile(template)
-  if (testScalarNA(template)) {
+  template.file = findTemplateFile(template)
+  if (testScalarNA(template.file)) {
     stopf("Argument 'template' (=\"%s\") must point to a readable template file", template)
   }
-  template.file = template
-  template = cfReadBrewTemplate(template)
+  template = cfReadBrewTemplate(template.file)
   quote = if (isLocalHost(nodename)) identity else shQuote
 
   submitJob = function(reg, jc) {
