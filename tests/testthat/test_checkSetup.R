@@ -86,6 +86,34 @@ test_that("unused config files", {
   expect_output(print(x), "No job was submitted", fixed = TRUE)
 })
 
+test_that("unreadable config file", {
+  skip_on_os("windows")
+  local_clean_setup()
+  write_conf("")
+  fs::file_chmod("batchtools.conf.R", "000")
+  skip_if(fs::file_access("batchtools.conf.R", "read"), "running as root")
+
+  # nothing to fall back to
+  x = checkSetup()
+  expect_identical(x$conf.file, NA_character_)
+  expect_true(has_problem(x, "batchtools.conf.R' cannot be read"))
+
+  # skipped in favour of a file further down in the search order
+  writeLines("", ".batchtools.conf.R")
+  x = checkSetup()
+  expect_match(x$conf.file, "/.batchtools.conf.R", fixed = TRUE)
+  expect_match(as.character(fs::path_file(x$conf.unreadable)), "^batchtools.conf.R$")
+  expect_length(x$problems, 1)
+  expect_true(has_problem(x, sprintf("'%s' is used instead", x$conf.file)))
+
+  # does not matter if it would not be used anyway
+  fs::file_chmod("batchtools.conf.R", "644")
+  fs::file_chmod(".batchtools.conf.R", "000")
+  x = checkSetup()
+  expect_length(x$conf.unreadable, 0)
+  expect_length(x$problems, 0)
+})
+
 test_that("backend command missing", {
   local_clean_setup()
   write_conf("cluster.functions = makeClusterFunctionsSlurm('slurm-simple')")
