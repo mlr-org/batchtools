@@ -18,23 +18,23 @@ batchExport(
 
 - export:
 
-  \[`list`\]  
+  (`list`)  
   Named list of objects to export.
 
 - unexport:
 
-  \[`character`\]  
+  (`character`)  
   Vector of object names to unexport.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[`data.table`\] with name and uri to the exported objects.
+(`data.table`) with name and uri to the exported objects.
 
 ## Examples
 

@@ -1,16 +1,16 @@
 # Create a Linux-Worker
 
-[`R6Class`](https://r6.r-lib.org/reference/R6Class.html) to create local
-and remote linux workers.
+[`R6::R6Class()`](https://r6.r-lib.org/reference/R6Class.html) to create
+local and remote linux workers.
 
 ## Format
 
-An [`R6Class`](https://r6.r-lib.org/reference/R6Class.html) generator
-object
+An [`R6::R6Class()`](https://r6.r-lib.org/reference/R6Class.html)
+generator object
 
 ## Value
 
-\[`Worker`\].
+(Worker).
 
 ## Fields
 

@@ -85,17 +85,17 @@ data table or alternatively <span class="pkg">dplyr</span>'s vignette on two tab
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code>]<br>
+<dd><p>(<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame()</a></code>)<br>
 First data.frame to join.</p></dd>
 
 
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code>]<br>
+<dd><p>(<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame()</a></code>)<br>
 Second data.frame to join.</p></dd>
 
 
 <dt id="arg-by">by<a class="anchor" aria-label="anchor" href="#arg-by"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Column name(s) of variables used to match rows in <code>x</code> and <code>y</code>.
 If not provided, a heuristic similar to the one described in the <span class="pkg">dplyr</span> vignette is used:</p><ol><li><p>If <code>x</code> is keyed, the existing key will be used if <code>y</code> has the same column(s).</p></li>
 <li><p>If <code>x</code> is not keyed, the intersect of common column names is used if not empty.</p></li>
@@ -106,13 +106,13 @@ If not provided, a heuristic similar to the one described in the <span class="pk
 
 
 <dt id="arg-all-y">all.y<a class="anchor" aria-label="anchor" href="#arg-all-y"></a></dt>
-<dd><p>[logical(1)]<br>
+<dd><p>(logical(1))<br>
 Keep columns of <code>y</code> which are not in <code>x</code>?</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>] with key identical to <code>by</code>.</p>
+    <p>(<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>) with key identical to <code>by</code>.</p>
     </div>
 
     <div class="section level2">

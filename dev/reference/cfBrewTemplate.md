@@ -17,27 +17,27 @@ cfBrewTemplate(reg, text, jc)
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 - text:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   String ready to be brewed. See
-  [`cfReadBrewTemplate`](https://batchtools.mlr-org.com/dev/reference/cfReadBrewTemplate.md)
+  [`cfReadBrewTemplate()`](https://batchtools.mlr-org.com/dev/reference/cfReadBrewTemplate.md)
   to read a template from the file system.
 
 - jc:
 
-  \[[`JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)\]  
+  ([JobCollection](https://batchtools.mlr-org.com/dev/reference/JobCollection.md))  
   Will be used as environment to brew the template file in. See
-  [`JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
+  [JobCollection](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
   for a list of all available variables.
 
 ## Value
 
-\[`character(1)`\]. File path to brewed template file.
+(`character(1)`). File path to brewed template file.
 
 ## See also
 

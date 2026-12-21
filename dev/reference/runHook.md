@@ -2,7 +2,7 @@
 
 Hooks allow triggering function calls on specific events. They can be
 specified via the
-[`ClusterFunctions`](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)
+[ClusterFunctions](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)
 and are triggered on the following events:
 
 - `pre.sync`:
@@ -44,9 +44,9 @@ and are triggered on the following events:
 
   `function(reg, updates, reader, ...)`: Run after all jobs in the chunk
   are terminated on the slave. `updates` is a
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html) of
-  updates which will be merged with the
-  [`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html)
+  of updates which will be merged with the
+  [Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
   by the master. `reader` is an internal cache object.
 
 - `pre.kill`:
@@ -57,7 +57,7 @@ and are triggered on the following events:
 
   `function(reg, ids, ...)`: Run after jobs are killed. `ids` is the
   return value of
-  [`killJobs`](https://batchtools.mlr-org.com/dev/reference/killJobs.md).
+  [`killJobs()`](https://batchtools.mlr-org.com/dev/reference/killJobs.md).
 
 ## Usage
 
@@ -69,9 +69,9 @@ runHook(obj, hook, ...)
 
 - obj:
 
-  \[[Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
   \|
-  [JobCollection](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)\]  
+  [JobCollection](https://batchtools.mlr-org.com/dev/reference/JobCollection.md))  
   Registry which contains the
   [ClusterFunctions](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)
   with element “hooks” or a
@@ -80,12 +80,12 @@ runHook(obj, hook, ...)
 
 - hook:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   ID of the hook as string.
 
 - ...:
 
-  \[ANY\]  
+  (ANY)  
   Additional arguments passed to the function referenced by `hook`. See
   description.
 

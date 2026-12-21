@@ -1,15 +1,15 @@
 # Unwrap Nested Data Frames
 
 Some functions (e.g.,
-[`getJobPars`](https://batchtools.mlr-org.com/dev/reference/getJobTable.md),
-[`getJobResources`](https://batchtools.mlr-org.com/dev/reference/getJobTable.md)
+[`getJobPars()`](https://batchtools.mlr-org.com/dev/reference/getJobTable.md),
+[`getJobResources()`](https://batchtools.mlr-org.com/dev/reference/getJobTable.md)
 or
-[`reduceResultsDataTable`](https://batchtools.mlr-org.com/dev/reference/reduceResultsList.md))
+[`reduceResultsDataTable()`](https://batchtools.mlr-org.com/dev/reference/reduceResultsList.md))
 return a `data.table` with columns of type `list`. These columns can be
 unnested/unwrapped with this function. The contents of these columns
 will be transformed to a `data.table` and
-[`cbind`](https://rdrr.io/r/base/cbind.html)-ed to the input data.frame
-`x`, replacing the original nested column.
+[`base::cbind()`](https://rdrr.io/r/base/cbind.html)-ed to the input
+data.frame `x`, replacing the original nested column.
 
 ## Usage
 
@@ -23,19 +23,19 @@ flatten(x, cols = NULL, sep = NULL)
 
 - x:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html) \|
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\]  
+  ([`data.frame()`](https://rdrr.io/r/base/data.frame.html) \|
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))  
   Data frame to flatten.
 
 - cols:
 
-  \[`character`\]  
+  (`character`)  
   Columns to consider for this operation. If set to `NULL` (default),
   will operate on all columns of type “list”.
 
 - sep:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   If `NULL` (default), the column names of the additional columns will
   re-use the names of the nested `list`/`data.frame`. This may lead to
   name clashes. If you provide `sep`, the variable column name will be
@@ -43,7 +43,7 @@ flatten(x, cols = NULL, sep = NULL)
 
 ## Value
 
-\[[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\].
+([`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html)).
 
 ## Note
 

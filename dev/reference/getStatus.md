@@ -4,13 +4,13 @@ This function gives an encompassing overview over the computational
 status on your system. The status can be one or many of the following:
 
 - “defined”: Jobs which are defined via
-  [`batchMap`](https://batchtools.mlr-org.com/dev/reference/batchMap.md)
+  [`batchMap()`](https://batchtools.mlr-org.com/dev/reference/batchMap.md)
   or
-  [`addExperiments`](https://batchtools.mlr-org.com/dev/reference/addExperiments.md),
+  [`addExperiments()`](https://batchtools.mlr-org.com/dev/reference/addExperiments.md),
   but are not yet submitted.
 
 - “submitted”: Jobs which are submitted to the batch system via
-  [`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md),
+  [`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md),
   scheduled for execution.
 
 - “started”: Jobs which have been started.
@@ -35,7 +35,7 @@ status on your system. The status can be one or many of the following:
 Here, a job which terminated successfully counts towards the jobs which
 are submitted, started and done. To retrieve the corresponding job ids,
 see
-[`findJobs`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
+[`findJobs()`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
 
 ## Usage
 
@@ -47,28 +47,28 @@ getStatus(ids = NULL, reg = getDefaultRegistry())
 
 - ids:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html) or
-  `integer`\]  
-  A [`data.frame`](https://rdrr.io/r/base/data.frame.html) (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html))
+  ([`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) or
+  `integer`)  
+  A [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) (or
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
   with a column named “job.id”. Alternatively, you may also pass a
   vector of integerish job ids. If not set, defaults to all jobs.
   Invalid ids are ignored.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\]
+([`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
 (with class “Status” for printing).
 
 ## See also
 
-[`findJobs`](https://batchtools.mlr-org.com/dev/reference/findJobs.md)
+[`findJobs()`](https://batchtools.mlr-org.com/dev/reference/findJobs.md)
 
 Other debug:
 [`getErrorMessages()`](https://batchtools.mlr-org.com/dev/reference/getErrorMessages.md),
@@ -95,7 +95,7 @@ waitForJobs(reg = tmp)
 
 tab = getStatus(reg = tmp)
 print(tab)
-#> Status for 5 jobs at 2026-12-21 13:42:51:
+#> Status for 5 jobs at 2026-12-21 20:30:30:
 #>   Submitted    : 4 ( 80.0%)
 #>   -- Queued    : 0 (  0.0%)
 #>   -- Started   : 4 ( 80.0%)
@@ -114,5 +114,5 @@ str(tab)
 #>  $ running  : int 0
 #>  $ expired  : int 0
 #>  $ system   : int 0
-#>  - attr(*, ".internal.selfref")=<pointer: 0x55fb01665580> 
+#>  - attr(*, ".internal.selfref")=<pointer: 0x55e47548f580> 
 ```

@@ -6,8 +6,8 @@
     }
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Grep Log Files for a Pattern — grepLogs"><meta name="description" content="Crawls through log files and reports jobs with lines matching the pattern.
-See showLog for an example."><meta property="og:description" content="Crawls through log files and reports jobs with lines matching the pattern.
-See showLog for an example."><meta name="robots" content="noindex"></head><body>
+See showLog() for an example."><meta property="og:description" content="Crawls through log files and reports jobs with lines matching the pattern.
+See showLog() for an example."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -54,7 +54,7 @@ See showLog for an example."><meta name="robots" content="noindex"></head><body>
 
     <div class="ref-description section level2">
     <p>Crawls through log files and reports jobs with lines matching the <code>pattern</code>.
-See <code><a href="showLog.html">showLog</a></code> for an example.</p>
+See <code><a href="showLog.html">showLog()</a></code> for an example.</p>
     </div>
 
     <div class="section level2">
@@ -73,37 +73,37 @@ See <code><a href="showLog.html">showLog</a></code> for an example.</p>
 
 
 <dl><dt id="arg-ids">ids<a class="anchor" aria-label="anchor" href="#arg-ids"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> or <code>integer</code>]<br>
-A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>)
+<dd><p>(<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> or <code>integer</code>)<br>
+A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>)
 with a column named “job.id”.
 Alternatively, you may also pass a vector of integerish job ids.
-If not set, defaults to the return value of <code><a href="findJobs.html">findStarted</a></code>.
+If not set, defaults to the return value of <code><a href="findJobs.html">findStarted()</a></code>.
 Invalid ids are ignored.</p></dd>
 
 
 <dt id="arg-pattern">pattern<a class="anchor" aria-label="anchor" href="#arg-pattern"></a></dt>
-<dd><p>[<code>character(1L)</code>]<br>
+<dd><p>(<code>character(1L)</code>)<br>
 Regular expression or string (see <code>fixed</code>).</p></dd>
 
 
 <dt id="arg-ignore-case">ignore.case<a class="anchor" aria-label="anchor" href="#arg-ignore-case"></a></dt>
-<dd><p>[<code>logical(1L)</code>]<br>
+<dd><p>(<code>logical(1L)</code>)<br>
 If <code>TRUE</code> the match will be performed case insensitively.</p></dd>
 
 
 <dt id="arg-fixed">fixed<a class="anchor" aria-label="anchor" href="#arg-fixed"></a></dt>
-<dd><p>[<code>logical(1L)</code>]<br>
+<dd><p>(<code>logical(1L)</code>)<br>
 If <code>FALSE</code> (default), <code>pattern</code> is a regular expression and a fixed string otherwise.</p></dd>
 
 
 <dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
-<dd><p>[<code><a href="makeRegistry.html">Registry</a></code>]<br>
-Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry</a></code>).</p></dd>
+<dd><p>(<a href="makeRegistry.html">Registry</a>)<br>
+Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry()</a></code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>] with columns “job.id” and “message”.</p>
+    <p>(<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>) with columns “job.id” and “message”.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

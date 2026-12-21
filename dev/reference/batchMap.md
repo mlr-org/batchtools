@@ -1,19 +1,19 @@
 # Map Operation for Batch Systems
 
 A parallel and asynchronous
-[`Map`](https://rdrr.io/r/base/funprog.html)/[`mapply`](https://rdrr.io/r/base/mapply.html)
+[`base::Map()`](https://rdrr.io/r/base/funprog.html)/[`base::mapply()`](https://rdrr.io/r/base/mapply.html)
 for batch systems. Note that this function only defines the
 computational jobs. The actual computation is started with
-[`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
+[`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
 Results and partial results can be collected with
-[`reduceResultsList`](https://batchtools.mlr-org.com/dev/reference/reduceResultsList.md),
-[`reduceResults`](https://batchtools.mlr-org.com/dev/reference/reduceResults.md)
+[`reduceResultsList()`](https://batchtools.mlr-org.com/dev/reference/reduceResultsList.md),
+[`reduceResults()`](https://batchtools.mlr-org.com/dev/reference/reduceResults.md)
 or
-[`loadResult`](https://batchtools.mlr-org.com/dev/reference/loadResult.md).
+[`loadResult()`](https://batchtools.mlr-org.com/dev/reference/loadResult.md).
 
-For a synchronous [`Map`](https://rdrr.io/r/base/funprog.html)-like
-execution, see
-[`btmapply`](https://batchtools.mlr-org.com/dev/reference/btlapply.md).
+For a synchronous
+[`base::Map()`](https://rdrr.io/r/base/funprog.html)-like execution, see
+[`btmapply()`](https://batchtools.mlr-org.com/dev/reference/btlapply.md).
 
 ## Usage
 
@@ -31,17 +31,17 @@ batchMap(
 
 - fun:
 
-  \[`function`\]  
+  (`function`)  
   Function to map over arguments provided via `...`. Parameters given
   via `args` or `...` are passed as-is, in the respective order and
   possibly named. If the function has the named formal argument “.job”,
   the
-  [`Job`](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)
+  [Job](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)
   is passed to the function on the slave.
 
 - ...:
 
-  \[ANY\]  
+  (ANY)  
   Arguments to vectorize over (list or vector). Shorter vectors will be
   recycled (possibly with a warning if any length is not a multiple of
   the longest length). Mutually exclusive with `args`. Note that
@@ -51,30 +51,30 @@ batchMap(
 
 - args:
 
-  \[`list` \| `data.frame`\]  
+  (`list` \| `data.frame`)  
   Arguments to vectorize over as (named) list or data frame. Shorter
   vectors will be recycled (possibly with a warning if any length is not
   a multiple of the longest length). Mutually exclusive with `...`.
 
 - more.args:
 
-  \[`list`\]  
+  (`list`)  
   A list of further arguments passed to `fun`. Default is an empty list.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\]
+([`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
 with ids of added jobs stored in column “job.id”.
 
 ## See also
 
-[`batchReduce`](https://batchtools.mlr-org.com/dev/reference/batchReduce.md)
+[`batchReduce()`](https://batchtools.mlr-org.com/dev/reference/batchReduce.md)
 
 ## Examples
 

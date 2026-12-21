@@ -1,7 +1,7 @@
 # Execute Jobs of a JobCollection
 
 Executes every job in a
-[`JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md).
+[JobCollection](https://batchtools.mlr-org.com/dev/reference/JobCollection.md).
 This function is intended to be called on the slave.
 
 ## Usage
@@ -14,25 +14,25 @@ doJobCollection(jc, output = NULL)
 
 - jc:
 
-  \[[`JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)\]  
+  ([JobCollection](https://batchtools.mlr-org.com/dev/reference/JobCollection.md))  
   Either an object of class “JobCollection” as returned by
-  [`makeJobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
+  [`makeJobCollection()`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
   or a string with the path to file containing a “JobCollection” as RDS
   file (as stored by
-  [`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)).
+  [`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)).
 
 - output:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   Path to a file to write the output to. Defaults to `NULL` which means
   that output is written to the active
-  [`sink`](https://rdrr.io/r/base/sink.html). Do not set this if your
-  scheduler redirects output to a log file.
+  [`base::sink()`](https://rdrr.io/r/base/sink.html). Do not set this if
+  your scheduler redirects output to a log file.
 
 ## Value
 
-\[`character(1)`\]: Hash of the
-[`JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
+(`character(1)`): Hash of the
+[JobCollection](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
 executed.
 
 ## See also

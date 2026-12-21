@@ -72,16 +72,16 @@
 
 
 <dl><dt id="arg-ids">ids<a class="anchor" aria-label="anchor" href="#arg-ids"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> or <code>integer</code>]<br>
-A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>)
+<dd><p>(<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> or <code>integer</code>)<br>
+A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>)
 with a column named “job.id”.
 Alternatively, you may also pass a vector of integerish job ids.
-If not set, defaults to the return value of <code><a href="findJobs.html">findSubmitted</a></code>.
+If not set, defaults to the return value of <code><a href="findJobs.html">findSubmitted()</a></code>.
 Invalid ids are ignored.</p></dd>
 
 
 <dt id="arg-sleep">sleep<a class="anchor" aria-label="anchor" href="#arg-sleep"></a></dt>
-<dd><p>[<code>function(i)</code> | <code>numeric(1)</code>]<br>
+<dd><p>(<code>function(i)</code> | <code>numeric(1)</code>)<br>
 Parameter to control the duration to sleep between queries.
 You can pass an absolute numeric value in seconds or a <code>function(i)</code> which returns
 the number of seconds to sleep in the <code>i</code>-th iteration.
@@ -91,7 +91,7 @@ If not provided (<code>NULL</code>), tries to read the value (number/function) f
 
 
 <dt id="arg-timeout">timeout<a class="anchor" aria-label="anchor" href="#arg-timeout"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 After waiting <code>timeout</code> seconds, show a message and return
 <code>FALSE</code>. This argument may be required on some systems where, e.g.,
 expired jobs or jobs on hold are problematic to detect. If you don't want
@@ -99,7 +99,7 @@ a timeout, set this to <code>Inf</code>. Default is <code>604800</code> (one wee
 
 
 <dt id="arg-expire-after">expire.after<a class="anchor" aria-label="anchor" href="#arg-expire-after"></a></dt>
-<dd><p>[<code>integer(1)</code>]<br>
+<dd><p>(<code>integer(1)</code>)<br>
 Jobs count as “expired” if they are not found on the system but have not communicated back
 their results (or error message). This frequently happens on managed systems if the scheduler kills
 a job because the job has hit the walltime or requested more memory than reserved.
@@ -112,27 +112,27 @@ and finally defaults to <code>3</code>.</p></dd>
 
 
 <dt id="arg-stop-on-error">stop.on.error<a class="anchor" aria-label="anchor" href="#arg-stop-on-error"></a></dt>
-<dd><p>[<code>logical(1)</code>]<br>
+<dd><p>(<code>logical(1)</code>)<br>
 Immediately cancel if a job terminates with an error? Default is
 <code>FALSE</code>.</p></dd>
 
 
 <dt id="arg-stop-on-expire">stop.on.expire<a class="anchor" aria-label="anchor" href="#arg-stop-on-expire"></a></dt>
-<dd><p>[<code>logical(1)</code>]<br>
+<dd><p>(<code>logical(1)</code>)<br>
 Immediately cancel if jobs are detected to be expired? Default is <code>FALSE</code>.
 Expired jobs will then be ignored for the remainder of <code>waitForJobs()</code>.</p></dd>
 
 
 <dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
-<dd><p>[<code><a href="makeRegistry.html">Registry</a></code>]<br>
-Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry</a></code>).</p></dd>
+<dd><p>(<a href="makeRegistry.html">Registry</a>)<br>
+Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry()</a></code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code>logical(1)</code>]. Returns <code>TRUE</code> if all jobs terminated
-  successfully and <code>FALSE</code> if either the timeout is reached or at least
-  one job terminated with an exception or expired.</p>
+    <p>(<code>logical(1)</code>). Returns <code>TRUE</code> if all jobs terminated
+successfully and <code>FALSE</code> if either the timeout is reached or at least
+one job terminated with an exception or expired.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

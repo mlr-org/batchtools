@@ -15,18 +15,18 @@ cfReadBrewTemplate(template, comment.string = NA_character_)
 
 - template:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   Path to template file which is then passed to
-  [`brew`](https://rdrr.io/pkg/brew/man/brew.html).
+  [`brew::brew()`](https://rdrr.io/pkg/brew/man/brew.html).
 
 - comment.string:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   Ignore lines starting with this string.
 
 ## Value
 
-\[`character(1)`\].
+(`character(1)`).
 
 ## See also
 

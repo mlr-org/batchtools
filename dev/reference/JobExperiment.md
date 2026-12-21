@@ -2,18 +2,18 @@
 
 Jobs and Experiments are abstract objects which hold all information
 necessary to execute a single computational job for a
-[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
+[Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
 or
-[`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md),
+[ExperimentRegistry](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md),
 respectively.
 
 They can be created using the constructor `makeJob` which takes a single
 job id. Jobs and Experiments are passed to reduce functions like
-[`reduceResults`](https://batchtools.mlr-org.com/dev/reference/reduceResults.md).
+[`reduceResults()`](https://batchtools.mlr-org.com/dev/reference/reduceResults.md).
 Furthermore, Experiments can be used in the functions of the
-[`Problem`](https://batchtools.mlr-org.com/dev/reference/addProblem.md)
+[Problem](https://batchtools.mlr-org.com/dev/reference/addProblem.md)
 and
-[`Algorithm`](https://batchtools.mlr-org.com/dev/reference/addAlgorithm.md).
+[Algorithm](https://batchtools.mlr-org.com/dev/reference/addAlgorithm.md).
 Jobs and Experiments hold these information:
 
 - `job.id`:
@@ -23,14 +23,14 @@ Jobs and Experiments hold these information:
 - `pars`:
 
   Job parameters as named list. For
-  [`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md),
+  [ExperimentRegistry](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md),
   the parameters are divided into the sublists “prob.pars” and
   “algo.pars”.
 
 - `seed`:
 
   Seed which is set via
-  [`doJobCollection`](https://batchtools.mlr-org.com/dev/reference/doJobCollection.md)
+  [`doJobCollection()`](https://batchtools.mlr-org.com/dev/reference/doJobCollection.md)
   as scalar integer.
 
 - `resources`:
@@ -42,12 +42,12 @@ Jobs and Experiments hold these information:
   Path to a directory which is created exclusively for this job. You can
   store external files here. Directory is persistent between multiple
   restarts of the job and can be cleaned by calling
-  [`resetJobs`](https://batchtools.mlr-org.com/dev/reference/resetJobs.md).
+  [`resetJobs()`](https://batchtools.mlr-org.com/dev/reference/resetJobs.md).
 
 - `fun`:
 
   Job only: User function passed to
-  [`batchMap`](https://batchtools.mlr-org.com/dev/reference/batchMap.md).
+  [`batchMap()`](https://batchtools.mlr-org.com/dev/reference/batchMap.md).
 
 - `prob.name`:
 
@@ -60,7 +60,7 @@ Jobs and Experiments hold these information:
 - `problem`:
 
   Experiments only:
-  [`Problem`](https://batchtools.mlr-org.com/dev/reference/addProblem.md).
+  [Problem](https://batchtools.mlr-org.com/dev/reference/addProblem.md).
 
 - `instance`:
 
@@ -69,7 +69,7 @@ Jobs and Experiments hold these information:
 - `algorithm`:
 
   Experiments only:
-  [`Algorithm`](https://batchtools.mlr-org.com/dev/reference/addAlgorithm.md).
+  [Algorithm](https://batchtools.mlr-org.com/dev/reference/addAlgorithm.md).
 
 - `repl`:
 
@@ -81,7 +81,7 @@ first access. The realizations are cached for all slots except
 “instance” (which might be stochastic).
 
 Jobs and Experiments can be executed manually with
-[`execJob`](https://batchtools.mlr-org.com/dev/reference/execJob.md).
+[`execJob()`](https://batchtools.mlr-org.com/dev/reference/execJob.md).
 
 ## Usage
 
@@ -93,25 +93,25 @@ makeJob(id, reader = NULL, reg = getDefaultRegistry())
 
 - id:
 
-  \[`integer(1)` or `data.table`\]  
+  (`integer(1)` or `data.table`)  
   Single integer to specify the job or a `data.table` with column
   `job.id` and exactly one row.
 
 - reader:
 
-  \[`RDSReader` \| `NULL`\]  
+  (`RDSReader` \| `NULL`)  
   Reader object to retrieve files. Used internally to cache reading from
   the file system. The default (`NULL`) does not make use of caching.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[`Job` \| `Experiment`\].
+(`Job` \| `Experiment`).
 
 ## Examples
 

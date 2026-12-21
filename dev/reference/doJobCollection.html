@@ -53,7 +53,7 @@ This function is intended to be called on the slave."><meta name="robots" conten
     </div>
 
     <div class="ref-description section level2">
-    <p>Executes every job in a <code><a href="JobCollection.html">JobCollection</a></code>.
+    <p>Executes every job in a <a href="JobCollection.html">JobCollection</a>.
 This function is intended to be called on the slave.</p>
     </div>
 
@@ -67,22 +67,22 @@ This function is intended to be called on the slave.</p>
 
 
 <dl><dt id="arg-jc">jc<a class="anchor" aria-label="anchor" href="#arg-jc"></a></dt>
-<dd><p>[<code><a href="JobCollection.html">JobCollection</a></code>]<br>
+<dd><p>(<a href="JobCollection.html">JobCollection</a>)<br>
 Either an object of class “JobCollection” as returned by
-<code><a href="JobCollection.html">makeJobCollection</a></code> or a string with the path to file
-containing a “JobCollection” as RDS file (as stored by <code><a href="submitJobs.html">submitJobs</a></code>).</p></dd>
+<code><a href="JobCollection.html">makeJobCollection()</a></code> or a string with the path to file
+containing a “JobCollection” as RDS file (as stored by <code><a href="submitJobs.html">submitJobs()</a></code>).</p></dd>
 
 
 <dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
+<dd><p>(<code>character(1)</code>)<br>
 Path to a file to write the output to. Defaults to <code>NULL</code> which means
-that output is written to the active <code><a href="https://rdrr.io/r/base/sink.html" class="external-link">sink</a></code>.
+that output is written to the active <code><a href="https://rdrr.io/r/base/sink.html" class="external-link">base::sink()</a></code>.
 Do not set this if your scheduler redirects output to a log file.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code>character(1)</code>]: Hash of the <code><a href="JobCollection.html">JobCollection</a></code> executed.</p>
+    <p>(<code>character(1)</code>): Hash of the <a href="JobCollection.html">JobCollection</a> executed.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

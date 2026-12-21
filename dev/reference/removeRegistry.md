@@ -2,7 +2,7 @@
 
 All files will be erased from the file system, including all results. If
 you wish to remove only intermediate files, use
-[`sweepRegistry`](https://batchtools.mlr-org.com/dev/reference/sweepRegistry.md).
+[`sweepRegistry()`](https://batchtools.mlr-org.com/dev/reference/sweepRegistry.md).
 
 ## Usage
 
@@ -14,20 +14,20 @@ removeRegistry(wait = 5, reg = getDefaultRegistry())
 
 - wait:
 
-  \[`numeric(1)`\]  
+  (`numeric(1)`)  
   Seconds to wait before proceeding. This is a safety measure to not
   accidentally remove your precious files. Set to 0 in non-interactive
   scripts to disable this precaution.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[`character(1)`\]: Path of the deleted file directory.
+(`character(1)`): Path of the deleted file directory.
 
 ## See also
 

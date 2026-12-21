@@ -2,18 +2,18 @@
 
 This is a set of functions acting as counterparts to the sequential
 popular apply functions in base R: `btlapply` for
-[`lapply`](https://rdrr.io/r/base/lapply.html) and `btmapply` for
-[`mapply`](https://rdrr.io/r/base/mapply.html).
+[`base::lapply()`](https://rdrr.io/r/base/lapply.html) and `btmapply`
+for [`base::mapply()`](https://rdrr.io/r/base/mapply.html).
 
 Internally, jobs are created using
-[`batchMap`](https://batchtools.mlr-org.com/dev/reference/batchMap.md)
+[`batchMap()`](https://batchtools.mlr-org.com/dev/reference/batchMap.md)
 on the provided registry. If no registry is provided, a temporary
 registry (see argument `file.dir` of
-[`makeRegistry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))
+[`makeRegistry()`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))
 and
-[`batchMap`](https://batchtools.mlr-org.com/dev/reference/batchMap.md)
+[`batchMap()`](https://batchtools.mlr-org.com/dev/reference/batchMap.md)
 will be used. After all jobs are terminated (see
-[`waitForJobs`](https://batchtools.mlr-org.com/dev/reference/waitForJobs.md)),
+[`waitForJobs()`](https://batchtools.mlr-org.com/dev/reference/waitForJobs.md)),
 the results are collected and returned as a list.
 
 Note that these functions are only suitable for short and fail-safe
@@ -50,23 +50,23 @@ btmapply(
 
 - X:
 
-  \[[`vector`](https://rdrr.io/r/base/vector.html)\]  
+  ([`base::vector()`](https://rdrr.io/r/base/vector.html))  
   Vector to apply over.
 
 - fun:
 
-  \[`function`\]  
+  (`function`)  
   Function to apply.
 
 - ...:
 
-  \[`ANY`\]  
+  (`ANY`)  
   Additional arguments passed to `fun` (`btlapply`) or vectors to map
   over (`btmapply`).
 
 - resources:
 
-  \[`named list`\]  
+  (`named list`)  
   Computational resources for the jobs to submit. The actual elements of
   this list (e.g. something like “walltime” or “nodes”) depend on your
   template file, exceptions are outlined in the section 'Resources'.
@@ -80,45 +80,45 @@ btmapply(
 
 - n.chunks:
 
-  \[`integer(1)`\]  
+  (`integer(1)`)  
   Passed to
-  [`chunk`](https://batchtools.mlr-org.com/dev/reference/chunk.md)
+  [`chunk()`](https://batchtools.mlr-org.com/dev/reference/chunk.md)
   before
-  [`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
+  [`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
 
 - chunk.size:
 
-  \[`integer(1)`\]  
+  (`integer(1)`)  
   Passed to
-  [`chunk`](https://batchtools.mlr-org.com/dev/reference/chunk.md)
+  [`chunk()`](https://batchtools.mlr-org.com/dev/reference/chunk.md)
   before
-  [`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
+  [`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 - more.args:
 
-  \[`list`\]  
+  (`list`)  
   Additional arguments passed to `fun`.
 
 - simplify:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   Simplify the results using
-  [`simplify2array`](https://rdrr.io/r/base/lapply.html)?
+  [`base::simplify2array()`](https://rdrr.io/r/base/lapply.html)?
 
 - use.names:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   Use names of the input to name the output?
 
 ## Value
 
-\[`list`\] List with the results of the function call.
+(`list`) List with the results of the function call.
 
 ## Examples
 
@@ -139,7 +139,7 @@ btlapply(1:3, function(x) x^2)
 #> 
 btmapply(function(x, y, z) x + y + z, x = 1:3, y = 1:3, more.args = list(z = 1), simplify = TRUE)
 #> No readable configuration file found
-#> Created registry in '/tmp/RtmptkujDR/registry1b2a701e522' using cluster functions 'Interactive'
+#> Created registry in '/tmp/Rtmpy2WRn8/registry1c0337d1c6a0' using cluster functions 'Interactive'
 #> Adding 3 jobs ...
 #> Submitting 3 jobs in 3 chunks using cluster functions 'Interactive' ...
 #> [1] 3 5 7

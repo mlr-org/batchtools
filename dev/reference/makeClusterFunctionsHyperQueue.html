@@ -76,13 +76,13 @@ A running HyperQueue server and workers are required.</p>
 
 
 <dl><dt id="arg-scheduler-latency">scheduler.latency<a class="anchor" aria-label="anchor" href="#arg-scheduler-latency"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 Time to sleep after important interactions with the scheduler to ensure a sane state.
-Currently only triggered after calling <code><a href="submitJobs.html">submitJobs</a></code>.</p></dd>
+Currently only triggered after calling <code><a href="submitJobs.html">submitJobs()</a></code>.</p></dd>
 
 
 <dt id="arg-fs-latency">fs.latency<a class="anchor" aria-label="anchor" href="#arg-fs-latency"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
@@ -91,15 +91,15 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[ClusterFunctions].</p>
+    <p>(<a href="makeClusterFunctions.html">ClusterFunctions</a>).</p>
     </div>
     <div class="section level2">
     <h2 id="lifetime-of-jobs">Lifetime of jobs<a class="anchor" aria-label="anchor" href="#lifetime-of-jobs"></a></h2>
 
 
-<p><code><a href="submitJobs.html">submitJobs</a></code> hands the jobs to the queue of the scheduler, which starts them when resources are free.
-Once <code><a href="submitJobs.html">submitJobs</a></code> has returned, the R session can be closed and the jobs keep running.
-Check on them later from a new session with <code><a href="loadRegistry.html">loadRegistry</a></code>.</p>
+<p><code><a href="submitJobs.html">submitJobs()</a></code> hands the jobs to the queue of the scheduler, which starts them when resources are free.
+Once <code><a href="submitJobs.html">submitJobs()</a></code> has returned, the R session can be closed and the jobs keep running.
+Check on them later from a new session with <code><a href="loadRegistry.html">loadRegistry()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

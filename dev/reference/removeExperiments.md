@@ -1,7 +1,7 @@
 # Remove Experiments
 
 Remove Experiments from an
-[`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md).
+[ExperimentRegistry](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md).
 This function automatically checks if any of the jobs to remove is
 either pending or running. However, if the implemented heuristic fails,
 this can lead to inconsistencies in the data base. Use with care while
@@ -17,23 +17,23 @@ removeExperiments(ids = NULL, reg = getDefaultRegistry())
 
 - ids:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html) or
-  `integer`\]  
-  A [`data.frame`](https://rdrr.io/r/base/data.frame.html) (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html))
+  ([`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) or
+  `integer`)  
+  A [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) (or
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
   with a column named “job.id”. Alternatively, you may also pass a
   vector of integerish job ids. If not set, defaults to no job. Invalid
   ids are ignored.
 
 - reg:
 
-  \[[`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md)\]  
+  ([ExperimentRegistry](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\]
+([`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
 of removed job ids, invisibly.
 
 ## See also

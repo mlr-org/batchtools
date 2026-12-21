@@ -1,9 +1,9 @@
 # Map Over Results to Create New Jobs
 
 This function allows you to create new computational jobs (just like
-[`batchMap`](https://batchtools.mlr-org.com/dev/reference/batchMap.md))
+[`batchMap()`](https://batchtools.mlr-org.com/dev/reference/batchMap.md))
 based on the results of a
-[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md).
+[Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md).
 
 ## Usage
 
@@ -22,46 +22,46 @@ batchMapResults(
 
 - fun:
 
-  \[`function`\]  
+  (`function`)  
   Function which takes the result as first (unnamed) argument.
 
 - ids:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html) or
-  `integer`\]  
-  A [`data.frame`](https://rdrr.io/r/base/data.frame.html) (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html))
+  ([`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) or
+  `integer`)  
+  A [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) (or
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
   with a column named “job.id”. Alternatively, you may also pass a
   vector of integerish job ids. If not set, defaults to the return value
   of
-  [`findDone`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
+  [`findDone()`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
   Invalid ids are ignored.
 
 - ...:
 
-  \[ANY\]  
+  (ANY)  
   Arguments to vectorize over (list or vector). Passed to
-  [`batchMap`](https://batchtools.mlr-org.com/dev/reference/batchMap.md).
+  [`batchMap()`](https://batchtools.mlr-org.com/dev/reference/batchMap.md).
 
 - more.args:
 
-  \[`list`\]  
+  (`list`)  
   A list of further arguments passed to `fun`. Default is an empty list.
 
 - target:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Empty Registry where new jobs are created for.
 
 - source:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\]
+([`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
 with ids of jobs added to `target`.
 
 ## Note

@@ -28,17 +28,17 @@ ujoin(x, y, all.y = FALSE, by = NULL)
 
 - x:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html)\]  
+  ([`data.frame()`](https://rdrr.io/r/base/data.frame.html))  
   First data.frame to join.
 
 - y:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html)\]  
+  ([`data.frame()`](https://rdrr.io/r/base/data.frame.html))  
   Second data.frame to join.
 
 - by:
 
-  \[`character`\]  
+  (`character`)  
   Column name(s) of variables used to match rows in `x` and `y`. If not
   provided, a heuristic similar to the one described in the dplyr
   vignette is used:
@@ -57,12 +57,12 @@ ujoin(x, y, all.y = FALSE, by = NULL)
 
 - all.y:
 
-  \[logical(1)\]  
+  (logical(1))  
   Keep columns of `y` which are not in `x`?
 
 ## Value
 
-\[[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\]
+([`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
 with key identical to `by`.
 
 ## Examples

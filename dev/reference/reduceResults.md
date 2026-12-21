@@ -1,7 +1,7 @@
 # Reduce Results
 
-A version of [`Reduce`](https://rdrr.io/r/base/funprog.html) for
-[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
+A version of [`base::Reduce()`](https://rdrr.io/r/base/funprog.html) for
+[Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
 objects which iterates over finished jobs and aggregates them. All jobs
 must have terminated, an error is raised otherwise.
 
@@ -15,45 +15,45 @@ reduceResults(fun, ids = NULL, init, ..., reg = getDefaultRegistry())
 
 - fun:
 
-  \[`function`\]  
+  (`function`)  
   A function to reduce the results. The result of previous iterations
   (or the `init`) will be passed as first argument, the result of the
   i-th iteration as second. See
-  [`Reduce`](https://rdrr.io/r/base/funprog.html) for some examples. If
-  the function has the formal argument “job”, the
-  [`Job`](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)/[`Experiment`](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)
+  [`base::Reduce()`](https://rdrr.io/r/base/funprog.html) for some
+  examples. If the function has the formal argument “job”, the
+  [Job](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)/[Experiment](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)
   is also passed to the function (named).
 
 - ids:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html) or
-  `integer`\]  
-  A [`data.frame`](https://rdrr.io/r/base/data.frame.html) (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html))
+  ([`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) or
+  `integer`)  
+  A [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) (or
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
   with a column named “job.id”. Alternatively, you may also pass a
   vector of integerish job ids. If not set, defaults to the return value
   of
-  [`findDone`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
+  [`findDone()`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
   Invalid ids are ignored.
 
 - init:
 
-  \[`ANY`\]  
+  (`ANY`)  
   Initial element, as used in
-  [`Reduce`](https://rdrr.io/r/base/funprog.html). If missing, the
-  reduction uses the result of the first job as `init` and the reduction
-  starts with the second job.
+  [`base::Reduce()`](https://rdrr.io/r/base/funprog.html). If missing,
+  the reduction uses the result of the first job as `init` and the
+  reduction starts with the second job.
 
 - ...:
 
-  \[`ANY`\]  
+  (`ANY`)  
   Additional arguments passed to function `fun`.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 

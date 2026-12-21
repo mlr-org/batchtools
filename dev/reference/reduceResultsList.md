@@ -1,12 +1,12 @@
 # Apply Functions on Results
 
 Applies a function on the results of your finished jobs and thereby
-collects them in a [`list`](https://rdrr.io/r/base/list.html) or
-[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html). The
-latter requires the provided function to return a list (or `data.frame`)
-of scalar values. See
-[`rbindlist`](https://rdrr.io/pkg/data.table/man/rbindlist.html) for
-features and limitations of the aggregation.
+collects them in a [`base::list()`](https://rdrr.io/r/base/list.html) or
+[`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html).
+The latter requires the provided function to return a list (or
+`data.frame`) of scalar values. See
+[`data.table::rbindlist()`](https://rdrr.io/pkg/data.table/man/rbindlist.html)
+for features and limitations of the aggregation.
 
 If not all jobs are terminated, an error is raised unless `missing.val`
 is provided.
@@ -35,50 +35,50 @@ reduceResultsDataTable(
 
 - ids:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html) or
-  `integer`\]  
-  A [`data.frame`](https://rdrr.io/r/base/data.frame.html) (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html))
+  ([`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) or
+  `integer`)  
+  A [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) (or
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
   with a column named “job.id”. Alternatively, you may also pass a
   vector of integerish job ids. If not set, defaults to the return value
   of
-  [`findDone`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
+  [`findDone()`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
   Invalid ids are ignored.
 
 - fun:
 
-  \[`function`\]  
+  (`function`)  
   Function to apply to each result. The result is passed unnamed as
   first argument. If `NULL`, the identity is used. If the function has
   the formal argument “job”, the
-  [`Job`](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)/[`Experiment`](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)
+  [Job](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)/[Experiment](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)
   is also passed to the function.
 
 - ...:
 
-  \[`ANY`\]  
+  (`ANY`)  
   Additional arguments passed to function `fun`.
 
 - missing.val:
 
-  \[`ANY`\]  
+  (`ANY`)  
   Value to impute as result for a job which is not finished. If not
   provided and a result is missing, an exception is raised.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
 `reduceResultsList` returns a list of the results in the same order as
 the provided ids. `reduceResultsDataTable` returns a
-[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html) with
-columns “job.id” and additional result columns created via
-[`rbindlist`](https://rdrr.io/pkg/data.table/man/rbindlist.html), sorted
-by “job.id”.
+[`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html)
+with columns “job.id” and additional result columns created via
+[`data.table::rbindlist()`](https://rdrr.io/pkg/data.table/man/rbindlist.html),
+sorted by “job.id”.
 
 ## Note
 
@@ -88,7 +88,7 @@ performance.
 
 ## See also
 
-[`reduceResults`](https://batchtools.mlr-org.com/dev/reference/reduceResults.md)
+[`reduceResults()`](https://batchtools.mlr-org.com/dev/reference/reduceResults.md)
 
 Other Results:
 [`batchMapResults()`](https://batchtools.mlr-org.com/dev/reference/batchMapResults.md),

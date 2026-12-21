@@ -3,7 +3,7 @@
 `makeJobCollection` takes multiple job ids and creates an object of
 class “JobCollection” which holds all necessary information for the
 calculation with
-[`doJobCollection`](https://batchtools.mlr-org.com/dev/reference/doJobCollection.md).
+[`doJobCollection()`](https://batchtools.mlr-org.com/dev/reference/doJobCollection.md).
 It is implemented as an environment with the following variables:
 
 - file.dir:
@@ -22,7 +22,7 @@ It is implemented as an environment with the following variables:
 
 - jobs:
 
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html)
   holding individual job information. See examples.
 
 - log.file:
@@ -36,7 +36,8 @@ It is implemented as an environment with the following variables:
 - uri:
 
   Location of the job description file (saved with
-  [`saveRDS`](https://rdrr.io/r/base/readRDS.html) on the file system).
+  [`base::saveRDS()`](https://rdrr.io/r/base/readRDS.html) on the file
+  system).
 
 - seed:
 
@@ -46,12 +47,12 @@ It is implemented as an environment with the following variables:
 - packages:
 
   `character` with required packages to load via
-  [`require`](https://rdrr.io/r/base/library.html).
+  [`base::require()`](https://rdrr.io/r/base/library.html).
 
 - namespaces:
 
   `character` with required packages to load via
-  [`requireNamespace`](https://rdrr.io/r/base/ns-load.html).
+  [`base::requireNamespace()`](https://rdrr.io/r/base/ns-load.html).
 
 - source:
 
@@ -73,8 +74,9 @@ It is implemented as an environment with the following variables:
 
 If your
 [ClusterFunctions](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)
-uses a template, [`brew`](https://rdrr.io/pkg/brew/man/brew.html) will
-be executed in the environment of such a collection. Thus all variables
+uses a template,
+[`brew::brew()`](https://rdrr.io/pkg/brew/man/brew.html) will be
+executed in the environment of such a collection. Thus all variables
 available inside the job can be used in the template.
 
 ## Usage
@@ -87,29 +89,29 @@ makeJobCollection(ids = NULL, resources = list(), reg = getDefaultRegistry())
 
 - ids:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html) or
-  `integer`\]  
-  A [`data.frame`](https://rdrr.io/r/base/data.frame.html) (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html))
+  ([`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) or
+  `integer`)  
+  A [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) (or
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
   with a column named “job.id”. Alternatively, you may also pass a
   vector of integerish job ids. If not set, defaults to all jobs.
   Invalid ids are ignored.
 
 - resources:
 
-  \[`list`\]  
+  (`list`)  
   Named list of resources. Default is
   [`list()`](https://rdrr.io/r/base/list.html).
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[`JobCollection`\].
+(`JobCollection`).
 
 ## See also
 

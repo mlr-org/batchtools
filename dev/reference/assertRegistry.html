@@ -76,30 +76,30 @@ If any check fails, throws an error indicating the reason for the failure.</p>
 
 
 <dl><dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
-<dd><p>[<code><a href="makeRegistry.html">Registry</a></code>]<br>
+<dd><p>(<a href="makeRegistry.html">Registry</a>)<br>
 The object asserted to be a <code>Registry</code>.</p></dd>
 
 
 <dt id="arg-class">class<a class="anchor" aria-label="anchor" href="#arg-class"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
+<dd><p>(<code>character(1)</code>)<br>
 If <code>NULL</code> (default), <code>reg</code> must only inherit from class “Registry”.
 Otherwise check that <code>reg</code> is of class <code>class</code>.
-E.g., if set to “Registry”, a <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code> would not pass.</p></dd>
+E.g., if set to “Registry”, a <a href="makeExperimentRegistry.html">ExperimentRegistry</a> would not pass.</p></dd>
 
 
 <dt id="arg-writeable">writeable<a class="anchor" aria-label="anchor" href="#arg-writeable"></a></dt>
-<dd><p>[<code>logical(1)</code>]<br>
+<dd><p>(<code>logical(1)</code>)<br>
 Check if the registry is writeable.</p></dd>
 
 
 <dt id="arg-sync">sync<a class="anchor" aria-label="anchor" href="#arg-sync"></a></dt>
-<dd><p>[<code>logical(1)</code>]<br>
+<dd><p>(<code>logical(1)</code>)<br>
 Try to synchronize the registry by including pending results from the file system.
-See <code><a href="syncRegistry.html">syncRegistry</a></code>.</p></dd>
+See <code><a href="syncRegistry.html">syncRegistry()</a></code>.</p></dd>
 
 
 <dt id="arg-running-ok">running.ok<a class="anchor" aria-label="anchor" href="#arg-running-ok"></a></dt>
-<dd><p>[<code>logical(1)</code>]<br>
+<dd><p>(<code>logical(1)</code>)<br>
 If <code>FALSE</code> throw an error if jobs associated with the registry are currently running.</p></dd>
 
 </dl></div>

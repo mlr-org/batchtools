@@ -64,27 +64,27 @@
 
 
 <dl><dt id="arg-id">id<a class="anchor" aria-label="anchor" href="#arg-id"></a></dt>
-<dd><p>[<code>integer(1)</code> or <code>data.table</code>]<br>
+<dd><p>(<code>integer(1)</code> or <code>data.table</code>)<br>
 Single integer to specify the job or a <code>data.table</code> with column <code>job.id</code>
 and exactly one row.</p></dd>
 
 
 <dt id="arg-external">external<a class="anchor" aria-label="anchor" href="#arg-external"></a></dt>
-<dd><p>[<code>logical(1)</code>]<br>
- Run the job in an external R session? If <code>TRUE</code>, starts a fresh R
- session on the local machine to execute the job with <code><a href="execJob.html">execJob</a></code>.
- You will not be able to use debug tools like <code><a href="https://rdrr.io/r/base/traceback.html" class="external-link">traceback</a></code>
- or <code><a href="https://rdrr.io/r/base/browser.html" class="external-link">browser</a></code>.</p>
+<dd><p>(<code>logical(1)</code>)<br>
+Run the job in an external R session? If <code>TRUE</code>, starts a fresh R
+session on the local machine to execute the job with <code><a href="execJob.html">execJob()</a></code>.
+You will not be able to use debug tools like <code><a href="https://rdrr.io/r/base/traceback.html" class="external-link">base::traceback()</a></code>
+or <code><a href="https://rdrr.io/r/base/browser.html" class="external-link">base::browser()</a></code>.</p>
 <p>If <code>external</code> is set to <code>FALSE</code> (default) on the other hand,
- <code>testJob</code> will execute the job in the current R session and the usual
- debugging tools work. However, spotting missing variable declarations (as they
- are possibly resolved in the global environment) is impossible.
- Same holds for missing package dependency declarations.</p></dd>
+<code>testJob</code> will execute the job in the current R session and the usual
+debugging tools work. However, spotting missing variable declarations (as they
+are possibly resolved in the global environment) is impossible.
+Same holds for missing package dependency declarations.</p></dd>
 
 
 <dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
-<dd><p>[<code><a href="makeRegistry.html">Registry</a></code>]<br>
-Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry</a></code>).</p></dd>
+<dd><p>(<a href="makeRegistry.html">Registry</a>)<br>
+Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry()</a></code>).</p></dd>
 
 </dl></div>
     <div class="section level2">

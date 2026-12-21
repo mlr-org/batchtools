@@ -12,19 +12,19 @@ loadResult(id, reg = getDefaultRegistry())
 
 - id:
 
-  \[`integer(1)` or `data.table`\]  
+  (`integer(1)` or `data.table`)  
   Single integer to specify the job or a `data.table` with column
   `job.id` and exactly one row.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[`ANY`\]. The stored result.
+(`ANY`). The stored result.
 
 ## See also
 

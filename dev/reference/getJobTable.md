@@ -26,23 +26,23 @@ getJobTags(ids = NULL, reg = getDefaultRegistry())
 
 - ids:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html) or
-  `integer`\]  
-  A [`data.frame`](https://rdrr.io/r/base/data.frame.html) (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html))
+  ([`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) or
+  `integer`)  
+  A [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) (or
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
   with a column named “job.id”. Alternatively, you may also pass a
   vector of integerish job ids. If not set, defaults to all jobs.
   Invalid ids are ignored.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\]
+([`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
 with the following columns (not necessarily in this order):
 
 - job.id:
@@ -52,17 +52,17 @@ with the following columns (not necessarily in this order):
 - submitted:
 
   Time the job was submitted to the batch system as
-  [`POSIXct`](https://rdrr.io/r/base/DateTimeClasses.html).
+  [base::POSIXct](https://rdrr.io/r/base/DateTimeClasses.html).
 
 - started:
 
   Time the job was started on the batch system as
-  [`POSIXct`](https://rdrr.io/r/base/DateTimeClasses.html).
+  [base::POSIXct](https://rdrr.io/r/base/DateTimeClasses.html).
 
 - done:
 
   Time the job terminated (successfully or with an error) as
-  [`POSIXct`](https://rdrr.io/r/base/DateTimeClasses.html).
+  [base::POSIXct](https://rdrr.io/r/base/DateTimeClasses.html).
 
 - error:
 
@@ -87,14 +87,14 @@ with the following columns (not necessarily in this order):
 - time.queued:
 
   Time in seconds (as
-  [`difftime`](https://rdrr.io/r/base/difftime.html)) the job was
-  queued.
+  [`base::difftime()`](https://rdrr.io/r/base/difftime.html)) the job
+  was queued.
 
 - time.running:
 
   Time in seconds (as
-  [`difftime`](https://rdrr.io/r/base/difftime.html)) the job was
-  running.
+  [`base::difftime()`](https://rdrr.io/r/base/difftime.html)) the job
+  was running.
 
 - pars:
 
@@ -111,26 +111,26 @@ with the following columns (not necessarily in this order):
 - problem:
 
   Only for
-  [`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md):
+  [ExperimentRegistry](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md):
   the problem identifier.
 
 - algorithm:
 
   Only for
-  [`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md):
+  [ExperimentRegistry](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md):
   the algorithm identifier.
 
 - prob.pars:
 
   Only for
-  [`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md):
+  [ExperimentRegistry](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md):
   list of problem parameters. Get their names with
   `unique(unlist(lapply(getJobPars(reg = reg)$prob.pars, names)))`.
 
 - algo.pars:
 
   Only for
-  [`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md):
+  [ExperimentRegistry](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md):
   list of algorithm parameters, analogous to `prob.pars`.
 
 ## Examples
@@ -155,9 +155,9 @@ getJobTable(reg = tmp)
 #> Key: <job.id>
 #>    job.id           submitted             started                done
 #>     <int>              <POSc>              <POSc>              <POSc>
-#> 1:      1 2026-12-21 13:42:50 2026-12-21 13:42:50 2026-12-21 13:42:50
-#> 2:      2 2026-12-21 13:42:50 2026-12-21 13:42:50 2026-12-21 13:42:50
-#> 3:      3 2026-12-21 13:42:50 2026-12-21 13:42:50 2026-12-21 13:42:50
+#> 1:      1 2026-12-21 20:30:28 2026-12-21 20:30:28 2026-12-21 20:30:28
+#> 2:      2 2026-12-21 20:30:28 2026-12-21 20:30:28 2026-12-21 20:30:28
+#> 3:      3 2026-12-21 20:30:28 2026-12-21 20:30:28 2026-12-21 20:30:28
 #>                                      error mem.used      batch.id log.file
 #>                                     <char>    <num>        <char>   <char>
 #> 1: Error in (function (x)  : x must be > 0       NA cfInteractive     <NA>
@@ -165,9 +165,9 @@ getJobTable(reg = tmp)
 #> 3:                                    <NA>       NA cfInteractive     <NA>
 #>                               job.hash job.name      time.queued   time.running
 #>                                 <char>   <char>       <difftime>     <difftime>
-#> 1: job50d3ba42b6d358d4173f65bdb7d64877     <NA> 0.002599955 secs 0.1428001 secs
-#> 2: job20a4f7b5b1146dc04fc728132f0f8a0d     <NA> 0.002900124 secs 0.1360998 secs
-#> 3: job8abda9cbe84aee3ddafd7ba7992cc949     <NA> 0.002599955 secs 0.1538000 secs
+#> 1: jobc914293e2ba17fb80b0fe92d11ff761c     <NA> 0.003900051 secs 0.2367001 secs
+#> 2: job8a5a97efcf0215d0c5620293f5555a3f     <NA> 0.004699945 secs 0.2335000 secs
+#> 3: job137f628527fec52e58775c2109b2e876     <NA> 0.004400015 secs 0.2965999 secs
 #>     job.pars resources      tags
 #>       <list>    <list>    <char>
 #> 1: <list[1]> <list[0]>      tag1

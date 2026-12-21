@@ -1,16 +1,16 @@
 # Reduce Operation for Batch Systems
 
 A parallel and asynchronous
-[`Reduce`](https://rdrr.io/r/base/funprog.html) for batch systems. Note
-that this function only defines the computational jobs. Each job reduces
-a certain number of elements on one slave. The actual computation is
-started with
-[`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
+[`base::Reduce()`](https://rdrr.io/r/base/funprog.html) for batch
+systems. Note that this function only defines the computational jobs.
+Each job reduces a certain number of elements on one slave. The actual
+computation is started with
+[`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
 Results and partial results can be collected with
-[`reduceResultsList`](https://batchtools.mlr-org.com/dev/reference/reduceResultsList.md),
-[`reduceResults`](https://batchtools.mlr-org.com/dev/reference/reduceResults.md)
+[`reduceResultsList()`](https://batchtools.mlr-org.com/dev/reference/reduceResultsList.md),
+[`reduceResults()`](https://batchtools.mlr-org.com/dev/reference/reduceResults.md)
 or
-[`loadResult`](https://batchtools.mlr-org.com/dev/reference/loadResult.md).
+[`loadResult()`](https://batchtools.mlr-org.com/dev/reference/loadResult.md).
 
 ## Usage
 
@@ -29,45 +29,45 @@ batchReduce(
 
 - fun:
 
-  \[`function(aggr, x, ...)`\]  
+  (`function(aggr, x, ...)`)  
   Function to reduce `xs` with.
 
 - xs:
 
-  \[`vector`\]  
+  (`vector`)  
   Vector to reduce.
 
 - init:
 
-  \[ANY\]  
+  (ANY)  
   Initial object for reducing. See
-  [`Reduce`](https://rdrr.io/r/base/funprog.html).
+  [`base::Reduce()`](https://rdrr.io/r/base/funprog.html).
 
 - chunks:
 
-  \[`integer(length(xs))`\]  
+  (`integer(length(xs))`)  
   Group for each element of `xs`. Can be generated with
-  [`chunk`](https://batchtools.mlr-org.com/dev/reference/chunk.md).
+  [`chunk()`](https://batchtools.mlr-org.com/dev/reference/chunk.md).
 
 - more.args:
 
-  \[`list`\]  
+  (`list`)  
   A list of additional arguments passed to `fun`.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\]
+([`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
 with ids of added jobs stored in column “job.id”.
 
 ## See also
 
-[`batchMap`](https://batchtools.mlr-org.com/dev/reference/batchMap.md)
+[`batchMap()`](https://batchtools.mlr-org.com/dev/reference/batchMap.md)
 
 ## Examples
 

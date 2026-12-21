@@ -13,13 +13,13 @@ syncRegistry(reg = getDefaultRegistry())
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[`logical(1)`\]: `TRUE` if the state has changed, `FALSE` otherwise.
+(`logical(1)`): `TRUE` if the state has changed, `FALSE` otherwise.
 
 ## See also
 

@@ -6,9 +6,9 @@
     }
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Run OS Commands on Local or Remote Machines — runOSCommand"><meta name="description" content="This is a helper function to run arbitrary OS commands on local or remote machines.
-The interface is similar to system2, but it always returns the exit status
+The interface is similar to base::system2(), but it always returns the exit status
 and the output."><meta property="og:description" content="This is a helper function to run arbitrary OS commands on local or remote machines.
-The interface is similar to system2, but it always returns the exit status
+The interface is similar to base::system2(), but it always returns the exit status
 and the output."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -56,7 +56,7 @@ and the output."><meta name="robots" content="noindex"></head><body>
 
     <div class="ref-description section level2">
     <p>This is a helper function to run arbitrary OS commands on local or remote machines.
-The interface is similar to <code><a href="https://rdrr.io/r/base/system2.html" class="external-link">system2</a></code>, but it always returns the exit status
+The interface is similar to <code><a href="https://rdrr.io/r/base/system2.html" class="external-link">base::system2()</a></code>, but it always returns the exit status
 <em>and</em> the output.</p>
     </div>
 
@@ -77,44 +77,44 @@ The interface is similar to <code><a href="https://rdrr.io/r/base/system2.html" 
 
 
 <dl><dt id="arg-sys-cmd">sys.cmd<a class="anchor" aria-label="anchor" href="#arg-sys-cmd"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
+<dd><p>(<code>character(1)</code>)<br>
 Command to run.</p></dd>
 
 
 <dt id="arg-sys-args">sys.args<a class="anchor" aria-label="anchor" href="#arg-sys-args"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Arguments for <code>sys.cmd</code>.</p></dd>
 
 
 <dt id="arg-stdin">stdin<a class="anchor" aria-label="anchor" href="#arg-stdin"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
-Argument passed to <code><a href="https://rdrr.io/r/base/system2.html" class="external-link">system2</a></code>.</p></dd>
+<dd><p>(<code>character(1)</code>)<br>
+Argument passed to <code><a href="https://rdrr.io/r/base/system2.html" class="external-link">base::system2()</a></code>.</p></dd>
 
 
 <dt id="arg-stdout">stdout<a class="anchor" aria-label="anchor" href="#arg-stdout"></a></dt>
-<dd><p>[<code>logical(1)</code> | <code>character(1)</code>]<br>
-Argument passed to <code><a href="https://rdrr.io/r/base/system2.html" class="external-link">system2</a></code>.
+<dd><p>(<code>logical(1)</code> | <code>character(1)</code>)<br>
+Argument passed to <code><a href="https://rdrr.io/r/base/system2.html" class="external-link">base::system2()</a></code>.
 The default <code>TRUE</code> captures standard output in “output”.</p></dd>
 
 
 <dt id="arg-stderr">stderr<a class="anchor" aria-label="anchor" href="#arg-stderr"></a></dt>
-<dd><p>[<code>logical(1)</code> | <code>character(1)</code>]<br>
-Argument passed to <code><a href="https://rdrr.io/r/base/system2.html" class="external-link">system2</a></code>.
+<dd><p>(<code>logical(1)</code> | <code>character(1)</code>)<br>
+Argument passed to <code><a href="https://rdrr.io/r/base/system2.html" class="external-link">base::system2()</a></code>.
 The default <code>TRUE</code> merges standard error into “output”.
 Set to <code>NA</code> to capture standard error separately in “stderr”, so that
 informational messages of the scheduler do not end up in the output to parse.</p></dd>
 
 
 <dt id="arg-nodename">nodename<a class="anchor" aria-label="anchor" href="#arg-nodename"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
+<dd><p>(<code>character(1)</code>)<br>
 Name of the SSH node to run the command on. If set to “localhost” (default), the command
 is not piped through SSH.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code>named list</code>] with “sys.cmd”, “sys.args”, “exit.code” (integer), “output” (character)
-  and “stderr” (character, <code>NULL</code> unless <code>stderr = NA</code>).</p>
+    <p>(<code>named list</code>) with “sys.cmd”, “sys.args”, “exit.code” (integer), “output” (character)
+and “stderr” (character, <code>NULL</code> unless <code>stderr = NA</code>).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

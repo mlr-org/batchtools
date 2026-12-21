@@ -1,16 +1,16 @@
 # ExperimentRegistry Constructor
 
 `makeExperimentRegistry` constructs a special
-[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
+[Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
 which is suitable for the definition of large scale computer
 experiments.
 
 Each experiment consists of a
-[`Problem`](https://batchtools.mlr-org.com/dev/reference/addProblem.md)
+[Problem](https://batchtools.mlr-org.com/dev/reference/addProblem.md)
 and an
-[`Algorithm`](https://batchtools.mlr-org.com/dev/reference/addAlgorithm.md).
+[Algorithm](https://batchtools.mlr-org.com/dev/reference/addAlgorithm.md).
 These can be parametrized with
-[`addExperiments`](https://batchtools.mlr-org.com/dev/reference/addExperiments.md)
+[`addExperiments()`](https://batchtools.mlr-org.com/dev/reference/addExperiments.md)
 to actually define computational jobs.
 
 ## Usage
@@ -33,7 +33,7 @@ makeExperimentRegistry(
 
 - file.dir:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   Path where all files of the registry are saved. Default is directory
   “registry” in the current working directory. The provided path will
   get normalized unless it is given relative to the home directory
@@ -42,28 +42,28 @@ makeExperimentRegistry(
 
   If you pass `NA`, a temporary directory will be used. This way, you
   can create disposable registries for
-  [`btlapply`](https://batchtools.mlr-org.com/dev/reference/btlapply.md)
+  [`btlapply()`](https://batchtools.mlr-org.com/dev/reference/btlapply.md)
   or examples. By default, the temporary directory
-  [`tempdir()`](https://rdrr.io/r/base/tempfile.html) will be used. If
-  you want to use another directory, e.g. a directory which is shared
-  between nodes, you can set it in your configuration file by setting
-  the variable `temp.dir`.
+  [`base::tempdir()`](https://rdrr.io/r/base/tempfile.html) will be
+  used. If you want to use another directory, e.g. a directory which is
+  shared between nodes, you can set it in your configuration file by
+  setting the variable `temp.dir`.
 
   When jobs run on other machines (e.g., with Slurm, SGE, LSF or
   TORQUE), the `file.dir` must be on a file system shared with the
   compute nodes, e.g. in your home directory on most clusters. The
-  default [`tempdir()`](https://rdrr.io/r/base/tempfile.html) is usually
-  local to the submitting machine, so the jobs cannot access the
+  default [`base::tempdir()`](https://rdrr.io/r/base/tempfile.html) is
+  usually local to the submitting machine, so the jobs cannot access the
   registry and are reported as expired.
 
 - work.dir:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   Working directory for R process for running jobs. Defaults to the
   working directory currently set during Registry construction (see
-  [`getwd`](https://rdrr.io/r/base/getwd.html)). `loadRegistry` uses the
-  stored `work.dir`, but you may also explicitly overwrite it, e.g.,
-  after switching to another system.
+  [`base::getwd()`](https://rdrr.io/r/base/getwd.html)). `loadRegistry`
+  uses the stored `work.dir`, but you may also explicitly overwrite it,
+  e.g., after switching to another system.
 
   The provided path will get normalized unless it is given relative to
   the home directory (i.e., starting with “~”). Note that some templates
@@ -71,11 +71,11 @@ makeExperimentRegistry(
 
 - conf.file:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   Path to a configuration file which is sourced while the registry is
   created. In the configuration file you can define how batchtools
   interacts with the system via
-  [`ClusterFunctions`](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md).
+  [ClusterFunctions](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md).
   Separating the configuration of the underlying host system from the R
   code allows to easily move computation to another site.
 
@@ -110,44 +110,44 @@ makeExperimentRegistry(
 
 - packages:
 
-  \[`character`\]  
+  (`character`)  
   Packages that will always be loaded on each node. Uses
-  [`require`](https://rdrr.io/r/base/library.html) internally. Default
-  is `character(0)`.
+  [`base::require()`](https://rdrr.io/r/base/library.html) internally.
+  Default is `character(0)`.
 
 - namespaces:
 
-  \[`character`\]  
+  (`character`)  
   Same as `packages`, but the packages will not be attached. Uses
-  [`requireNamespace`](https://rdrr.io/r/base/ns-load.html) internally.
-  Default is `character(0)`.
+  [`base::requireNamespace()`](https://rdrr.io/r/base/ns-load.html)
+  internally. Default is `character(0)`.
 
 - source:
 
-  \[`character`\]  
+  (`character`)  
   Files which should be sourced on the slaves prior to executing a job.
-  Calls [`sys.source`](https://rdrr.io/r/base/sys.source.html) using the
-  [`.GlobalEnv`](https://rdrr.io/r/base/environment.html).
+  Calls [`base::sys.source()`](https://rdrr.io/r/base/sys.source.html)
+  using the [base::.GlobalEnv](https://rdrr.io/r/base/environment.html).
 
 - load:
 
-  \[`character`\]  
+  (`character`)  
   Files which should be loaded on the slaves prior to executing a job.
-  Calls [`load`](https://rdrr.io/r/base/load.html) using the
-  [`.GlobalEnv`](https://rdrr.io/r/base/environment.html).
+  Calls [`base::load()`](https://rdrr.io/r/base/load.html) using the
+  [base::.GlobalEnv](https://rdrr.io/r/base/environment.html).
 
 - seed:
 
-  \[`integer(1)`\]  
+  (`integer(1)`)  
   Start seed for jobs. Each job uses the (`seed` + `job.id`) as seed.
   Default is a random integer between 1 and 32768. Note that there is an
   additional seeding mechanism to synchronize instantiation of
-  [`Problem`](https://batchtools.mlr-org.com/dev/reference/addProblem.md)s
-  in a `ExperimentRegistry`.
+  [Problem](https://batchtools.mlr-org.com/dev/reference/addProblem.md)s
+  in a ExperimentRegistry.
 
 - make.default:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   If set to `TRUE`, the created registry is saved inside the package
   namespace and acts as default registry. You might want to switch this
   off if you work with multiple registries simultaneously. Default is
@@ -155,7 +155,7 @@ makeExperimentRegistry(
 
 ## Value
 
-\[`ExperimentRegistry`\].
+(`ExperimentRegistry`).
 
 ## Examples
 

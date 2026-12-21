@@ -19,14 +19,14 @@ makeClusterFunctionsHyperQueue(scheduler.latency = 1, fs.latency = 65)
 
 - scheduler.latency:
 
-  \[`numeric(1)`\]  
+  (`numeric(1)`)  
   Time to sleep after important interactions with the scheduler to
   ensure a sane state. Currently only triggered after calling
-  [`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
+  [`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
 
 - fs.latency:
 
-  \[`numeric(1)`\]  
+  (`numeric(1)`)  
   Expected maximum latency of the file system, in seconds. Set to a
   positive number for network file systems like NFS which enables more
   robust (but also more expensive) mechanisms to access files and
@@ -35,17 +35,17 @@ makeClusterFunctionsHyperQueue(scheduler.latency = 1, fs.latency = 65)
 
 ## Value
 
-\[ClusterFunctions\].
+([ClusterFunctions](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)).
 
 ## Lifetime of jobs
 
-[`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)
+[`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)
 hands the jobs to the queue of the scheduler, which starts them when
 resources are free. Once
-[`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)
+[`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)
 has returned, the R session can be closed and the jobs keep running.
 Check on them later from a new session with
-[`loadRegistry`](https://batchtools.mlr-org.com/dev/reference/loadRegistry.md).
+[`loadRegistry()`](https://batchtools.mlr-org.com/dev/reference/loadRegistry.md).
 
 ## See also
 

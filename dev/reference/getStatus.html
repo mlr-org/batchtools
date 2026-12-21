@@ -7,8 +7,8 @@
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Summarize the Computational Status — getStatus"><meta name="description" content="This function gives an encompassing overview over the computational status on your system.
 The status can be one or many of the following:
-&amp;#8220;defined&amp;#8221;: Jobs which are defined via batchMap or addExperiments, but are not yet submitted.
-&amp;#8220;submitted&amp;#8221;: Jobs which are submitted to the batch system via submitJobs, scheduled for execution.
+&amp;#8220;defined&amp;#8221;: Jobs which are defined via batchMap() or addExperiments(), but are not yet submitted.
+&amp;#8220;submitted&amp;#8221;: Jobs which are submitted to the batch system via submitJobs(), scheduled for execution.
 &amp;#8220;started&amp;#8221;: Jobs which have been started.
 &amp;#8220;done&amp;#8221;: Jobs which terminated successfully.
 &amp;#8220;error&amp;#8221;: Jobs which terminated with an exception.
@@ -17,10 +17,10 @@ The status can be one or many of the following:
 &amp;#8220;system&amp;#8221;: Jobs which are listed by the cluster functions to be queued or running. Not supported for all cluster functions.
 &amp;#8220;expired&amp;#8221;: Jobs which have been submitted, but vanished from the live system. Note that this is determined heuristically and may include some false positives.
 Here, a job which terminated successfully counts towards the jobs which are submitted, started and done.
-To retrieve the corresponding job ids, see findJobs."><meta property="og:description" content="This function gives an encompassing overview over the computational status on your system.
+To retrieve the corresponding job ids, see findJobs()."><meta property="og:description" content="This function gives an encompassing overview over the computational status on your system.
 The status can be one or many of the following:
-&amp;#8220;defined&amp;#8221;: Jobs which are defined via batchMap or addExperiments, but are not yet submitted.
-&amp;#8220;submitted&amp;#8221;: Jobs which are submitted to the batch system via submitJobs, scheduled for execution.
+&amp;#8220;defined&amp;#8221;: Jobs which are defined via batchMap() or addExperiments(), but are not yet submitted.
+&amp;#8220;submitted&amp;#8221;: Jobs which are submitted to the batch system via submitJobs(), scheduled for execution.
 &amp;#8220;started&amp;#8221;: Jobs which have been started.
 &amp;#8220;done&amp;#8221;: Jobs which terminated successfully.
 &amp;#8220;error&amp;#8221;: Jobs which terminated with an exception.
@@ -29,7 +29,7 @@ The status can be one or many of the following:
 &amp;#8220;system&amp;#8221;: Jobs which are listed by the cluster functions to be queued or running. Not supported for all cluster functions.
 &amp;#8220;expired&amp;#8221;: Jobs which have been submitted, but vanished from the live system. Note that this is determined heuristically and may include some false positives.
 Here, a job which terminated successfully counts towards the jobs which are submitted, started and done.
-To retrieve the corresponding job ids, see findJobs."><meta name="robots" content="noindex"></head><body>
+To retrieve the corresponding job ids, see findJobs()."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -76,8 +76,8 @@ To retrieve the corresponding job ids, see findJobs."><meta name="robots" conten
 
     <div class="ref-description section level2">
     <p>This function gives an encompassing overview over the computational status on your system.
-The status can be one or many of the following:</p><ul><li><p>“defined”: Jobs which are defined via <code><a href="batchMap.html">batchMap</a></code> or <code><a href="addExperiments.html">addExperiments</a></code>, but are not yet submitted.</p></li>
-<li><p>“submitted”: Jobs which are submitted to the batch system via <code><a href="submitJobs.html">submitJobs</a></code>, scheduled for execution.</p></li>
+The status can be one or many of the following:</p><ul><li><p>“defined”: Jobs which are defined via <code><a href="batchMap.html">batchMap()</a></code> or <code><a href="addExperiments.html">addExperiments()</a></code>, but are not yet submitted.</p></li>
+<li><p>“submitted”: Jobs which are submitted to the batch system via <code><a href="submitJobs.html">submitJobs()</a></code>, scheduled for execution.</p></li>
 <li><p>“started”: Jobs which have been started.</p></li>
 <li><p>“done”: Jobs which terminated successfully.</p></li>
 <li><p>“error”: Jobs which terminated with an exception.</p></li>
@@ -86,7 +86,7 @@ The status can be one or many of the following:</p><ul><li><p>“defined”: Job
 <li><p>“system”: Jobs which are listed by the cluster functions to be queued or running. Not supported for all cluster functions.</p></li>
 <li><p>“expired”: Jobs which have been submitted, but vanished from the live system. Note that this is determined heuristically and may include some false positives.</p></li>
 </ul><p>Here, a job which terminated successfully counts towards the jobs which are submitted, started and done.
-To retrieve the corresponding job ids, see <code><a href="findJobs.html">findJobs</a></code>.</p>
+To retrieve the corresponding job ids, see <code><a href="findJobs.html">findJobs()</a></code>.</p>
     </div>
 
     <div class="section level2">
@@ -99,8 +99,8 @@ To retrieve the corresponding job ids, see <code><a href="findJobs.html">findJob
 
 
 <dl><dt id="arg-ids">ids<a class="anchor" aria-label="anchor" href="#arg-ids"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> or <code>integer</code>]<br>
-A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>)
+<dd><p>(<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> or <code>integer</code>)<br>
+A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>)
 with a column named “job.id”.
 Alternatively, you may also pass a vector of integerish job ids.
 If not set, defaults to all jobs.
@@ -108,17 +108,17 @@ Invalid ids are ignored.</p></dd>
 
 
 <dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
-<dd><p>[<code><a href="makeRegistry.html">Registry</a></code>]<br>
-Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry</a></code>).</p></dd>
+<dd><p>(<a href="makeRegistry.html">Registry</a>)<br>
+Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry()</a></code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>] (with class “Status” for printing).</p>
+    <p>(<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>) (with class “Status” for printing).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="findJobs.html">findJobs</a></code></p>
+    <div class="dont-index"><p><code><a href="findJobs.html">findJobs()</a></code></p>
 <p>Other debug:
 <code><a href="getErrorMessages.html">getErrorMessages()</a></code>,
 <code><a href="grepLogs.html">grepLogs()</a></code>,
@@ -144,7 +144,7 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">tab</span> <span class="op">=</span> <span class="fu">getStatus</span><span class="op">(</span>reg <span class="op">=</span> <span class="va">tmp</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">tab</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Status for 5 jobs at 2026-12-21 13:42:51:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Status for 5 jobs at 2026-12-21 20:30:30:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Submitted    : 4 ( 80.0%)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   -- Queued    : 0 (  0.0%)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   -- Started   : 4 ( 80.0%)</span>
@@ -163,7 +163,7 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-out co"><span class="r-pr">#&gt;</span>  $ running  : int 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  $ expired  : int 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  $ system   : int 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - attr(*, ".internal.selfref")=&lt;pointer: 0x55fb01665580&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  - attr(*, ".internal.selfref")=&lt;pointer: 0x55e47548f580&gt; </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

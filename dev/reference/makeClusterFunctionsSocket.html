@@ -64,14 +64,14 @@
 
 
 <dl><dt id="arg-ncpus">ncpus<a class="anchor" aria-label="anchor" href="#arg-ncpus"></a></dt>
-<dd><p>[<code>integer(1)</code>]<br>
+<dd><p>(<code>integer(1)</code>)<br>
 Number of CPUs.
 Default is to use all logical cores. The total number of cores "available" can be set via the option <code>mc.cores</code>
-and defaults to the heuristic implemented in <code><a href="https://rdrr.io/r/parallel/detectCores.html" class="external-link">detectCores</a></code>.</p></dd>
+and defaults to the heuristic implemented in <code><a href="https://rdrr.io/r/parallel/detectCores.html" class="external-link">parallel::detectCores()</a></code>.</p></dd>
 
 
 <dt id="arg-fs-latency">fs.latency<a class="anchor" aria-label="anchor" href="#arg-fs-latency"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
@@ -80,13 +80,13 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="makeClusterFunctions.html">ClusterFunctions</a></code>].</p>
+    <p>(<a href="makeClusterFunctions.html">ClusterFunctions</a>).</p>
     </div>
     <div class="section level2">
     <h2 id="lifetime-of-jobs">Lifetime of jobs<a class="anchor" aria-label="anchor" href="#lifetime-of-jobs"></a></h2>
 
 
-<p>This backend runs jobs inside the R session that calls <code><a href="submitJobs.html">submitJobs</a></code>, or in its child processes.
+<p>This backend runs jobs inside the R session that calls <code><a href="submitJobs.html">submitJobs()</a></code>, or in its child processes.
 Keep the session open until all jobs have finished, closing it can stop jobs that are still running or waiting.
 Other backends that do not depend on the R session are listed in the vignette (<code><a href="../articles/batchtools.html">vignette("batchtools")</a></code>).</p>
     </div>

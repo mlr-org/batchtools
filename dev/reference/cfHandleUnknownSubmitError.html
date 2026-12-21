@@ -56,7 +56,7 @@ an informative error message containing the output of the OS command in output."
 
     <div class="ref-description section level2">
     <p>This function is only intended for use in your own cluster functions implementation.</p>
-<p>Simply constructs a <code><a href="makeSubmitJobResult.html">SubmitJobResult</a></code> object with status code 101, NA as batch id and
+<p>Simply constructs a <a href="makeSubmitJobResult.html">SubmitJobResult</a> object with status code 101, NA as batch id and
 an informative error message containing the output of the OS command in <code>output</code>.</p>
     </div>
 
@@ -70,24 +70,24 @@ an informative error message containing the output of the OS command in <code>ou
 
 
 <dl><dt id="arg-cmd">cmd<a class="anchor" aria-label="anchor" href="#arg-cmd"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
+<dd><p>(<code>character(1)</code>)<br>
 OS command used to submit the job, e.g. qsub.</p></dd>
 
 
 <dt id="arg-exit-code">exit.code<a class="anchor" aria-label="anchor" href="#arg-exit-code"></a></dt>
-<dd><p>[<code>integer(1)</code>]<br>
+<dd><p>(<code>integer(1)</code>)<br>
 Exit code of the OS command, should not be 0.</p></dd>
 
 
 <dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Output of the OS command, hopefully an informative error message.
 If these are multiple lines in a vector, they are automatically joined.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="makeSubmitJobResult.html">SubmitJobResult</a></code>].</p>
+    <p>(<a href="makeSubmitJobResult.html">SubmitJobResult</a>).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

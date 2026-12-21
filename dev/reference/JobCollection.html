@@ -6,99 +6,99 @@
     }
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="JobCollection Constructor — makeJobCollection"><meta name="description" content="makeJobCollection takes multiple job ids and creates an object of class &amp;#8220;JobCollection&amp;#8221; which holds all
-necessary information for the calculation with doJobCollection. It is implemented as an environment
+necessary information for the calculation with doJobCollection(). It is implemented as an environment
 with the following variables:
- file.dir
+file.dir
 file.dir of the Registry.
 
- work.dir
+work.dir
 work.dir of the Registry.
 
- job.hash
+job.hash
 Unique identifier of the job. Used to create names on the file system.
 
- jobs
-data.table holding individual job information. See examples.
+jobs
+data.table::data.table() holding individual job information. See examples.
 
- log.file
+log.file
 Location of the designated log file for this job.
 
- resources
+resources
 Named list of specified computational resources.
 
- uri
-Location of the job description file (saved with saveRDS on the file system).
+uri
+Location of the job description file (saved with base::saveRDS() on the file system).
 
- seed
+seed
 integer(1) Seed of the Registry.
 
- packages
-character with required packages to load via require.
+packages
+character with required packages to load via base::require().
 
- namespaces
-character with required packages to load via requireNamespace.
+namespaces
+character with required packages to load via base::requireNamespace().
 
- source
+source
 character with list of files to source before execution.
 
- load
+load
 character with list of files to load before execution.
 
- array.var
+array.var
 character(1) of the array environment variable specified by the cluster functions.
 
- array.jobs
+array.jobs
 logical(1) signaling if jobs were submitted using chunks.as.arrayjobs.
 
 
-If your ClusterFunctions uses a template, brew will be executed in the environment of such
+If your ClusterFunctions uses a template, brew::brew() will be executed in the environment of such
 a collection. Thus all variables available inside the job can be used in the template."><meta property="og:description" content="makeJobCollection takes multiple job ids and creates an object of class &amp;#8220;JobCollection&amp;#8221; which holds all
-necessary information for the calculation with doJobCollection. It is implemented as an environment
+necessary information for the calculation with doJobCollection(). It is implemented as an environment
 with the following variables:
- file.dir
+file.dir
 file.dir of the Registry.
 
- work.dir
+work.dir
 work.dir of the Registry.
 
- job.hash
+job.hash
 Unique identifier of the job. Used to create names on the file system.
 
- jobs
-data.table holding individual job information. See examples.
+jobs
+data.table::data.table() holding individual job information. See examples.
 
- log.file
+log.file
 Location of the designated log file for this job.
 
- resources
+resources
 Named list of specified computational resources.
 
- uri
-Location of the job description file (saved with saveRDS on the file system).
+uri
+Location of the job description file (saved with base::saveRDS() on the file system).
 
- seed
+seed
 integer(1) Seed of the Registry.
 
- packages
-character with required packages to load via require.
+packages
+character with required packages to load via base::require().
 
- namespaces
-character with required packages to load via requireNamespace.
+namespaces
+character with required packages to load via base::requireNamespace().
 
- source
+source
 character with list of files to source before execution.
 
- load
+load
 character with list of files to load before execution.
 
- array.var
+array.var
 character(1) of the array environment variable specified by the cluster functions.
 
- array.jobs
+array.jobs
 logical(1) signaling if jobs were submitted using chunks.as.arrayjobs.
 
 
-If your ClusterFunctions uses a template, brew will be executed in the environment of such
+If your ClusterFunctions uses a template, brew::brew() will be executed in the environment of such
 a collection. Thus all variables available inside the job can be used in the template."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -146,51 +146,51 @@ a collection. Thus all variables available inside the job can be used in the tem
 
     <div class="ref-description section level2">
     <p><code>makeJobCollection</code> takes multiple job ids and creates an object of class “JobCollection” which holds all
-necessary information for the calculation with <code><a href="doJobCollection.html">doJobCollection</a></code>. It is implemented as an environment
+necessary information for the calculation with <code><a href="doJobCollection.html">doJobCollection()</a></code>. It is implemented as an environment
 with the following variables:</p><dl><dt>file.dir</dt>
 <dd><p><code>file.dir</code> of the <a href="makeRegistry.html">Registry</a>.</p></dd>
 
- <dt>work.dir</dt>
+<dt>work.dir</dt>
 <dd><p><code>work.dir</code> of the <a href="makeRegistry.html">Registry</a>.</p></dd>
 
- <dt>job.hash</dt>
+<dt>job.hash</dt>
 <dd><p>Unique identifier of the job. Used to create names on the file system.</p></dd>
 
- <dt>jobs</dt>
-<dd><p><code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code> holding individual job information. See examples.</p></dd>
+<dt>jobs</dt>
+<dd><p><code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code> holding individual job information. See examples.</p></dd>
 
- <dt>log.file</dt>
+<dt>log.file</dt>
 <dd><p>Location of the designated log file for this job.</p></dd>
 
- <dt>resources</dt>
+<dt>resources</dt>
 <dd><p>Named list of specified computational resources.</p></dd>
 
- <dt>uri</dt>
-<dd><p>Location of the job description file (saved with <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS</a></code> on the file system).</p></dd>
+<dt>uri</dt>
+<dd><p>Location of the job description file (saved with <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">base::saveRDS()</a></code> on the file system).</p></dd>
 
- <dt>seed</dt>
+<dt>seed</dt>
 <dd><p><code>integer(1)</code> Seed of the <a href="makeRegistry.html">Registry</a>.</p></dd>
 
- <dt>packages</dt>
-<dd><p><code>character</code> with required packages to load via <code><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></code>.</p></dd>
+<dt>packages</dt>
+<dd><p><code>character</code> with required packages to load via <code><a href="https://rdrr.io/r/base/library.html" class="external-link">base::require()</a></code>.</p></dd>
 
- <dt>namespaces</dt>
-<dd><p><code>character</code> with required packages to load via <code><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></code>.</p></dd>
+<dt>namespaces</dt>
+<dd><p><code>character</code> with required packages to load via <code><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">base::requireNamespace()</a></code>.</p></dd>
 
- <dt>source</dt>
+<dt>source</dt>
 <dd><p><code>character</code> with list of files to source before execution.</p></dd>
 
- <dt>load</dt>
+<dt>load</dt>
 <dd><p><code>character</code> with list of files to load before execution.</p></dd>
 
- <dt>array.var</dt>
+<dt>array.var</dt>
 <dd><p><code>character(1)</code> of the array environment variable specified by the cluster functions.</p></dd>
 
- <dt>array.jobs</dt>
+<dt>array.jobs</dt>
 <dd><p><code>logical(1)</code> signaling if jobs were submitted using <code>chunks.as.arrayjobs</code>.</p></dd>
 
 
-</dl><p>If your <a href="makeClusterFunctions.html">ClusterFunctions</a> uses a template, <code><a href="https://rdrr.io/pkg/brew/man/brew.html" class="external-link">brew</a></code> will be executed in the environment of such
+</dl><p>If your <a href="makeClusterFunctions.html">ClusterFunctions</a> uses a template, <code><a href="https://rdrr.io/pkg/brew/man/brew.html" class="external-link">brew::brew()</a></code> will be executed in the environment of such
 a collection. Thus all variables available inside the job can be used in the template.</p>
     </div>
 
@@ -204,8 +204,8 @@ a collection. Thus all variables available inside the job can be used in the tem
 
 
 <dl><dt id="arg-ids">ids<a class="anchor" aria-label="anchor" href="#arg-ids"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> or <code>integer</code>]<br>
-A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>)
+<dd><p>(<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> or <code>integer</code>)<br>
+A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>)
 with a column named “job.id”.
 Alternatively, you may also pass a vector of integerish job ids.
 If not set, defaults to all jobs.
@@ -213,18 +213,18 @@ Invalid ids are ignored.</p></dd>
 
 
 <dt id="arg-resources">resources<a class="anchor" aria-label="anchor" href="#arg-resources"></a></dt>
-<dd><p>[<code>list</code>]<br>
+<dd><p>(<code>list</code>)<br>
 Named list of resources. Default is <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code>.</p></dd>
 
 
 <dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
-<dd><p>[<code><a href="makeRegistry.html">Registry</a></code>]<br>
-Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry</a></code>).</p></dd>
+<dd><p>(<a href="makeRegistry.html">Registry</a>)<br>
+Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry()</a></code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code>JobCollection</code>].</p>
+    <p>(<code>JobCollection</code>).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

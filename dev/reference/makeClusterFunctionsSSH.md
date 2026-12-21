@@ -2,9 +2,9 @@
 
 Jobs are spawned by starting multiple R sessions via `Rscript` over SSH.
 If the hostname of the
-[`Worker`](https://batchtools.mlr-org.com/dev/reference/Worker.md)
-equals “localhost”, `Rscript` is called directly so that you do not need
-to have an SSH client installed.
+[Worker](https://batchtools.mlr-org.com/dev/reference/Worker.md) equals
+“localhost”, `Rscript` is called directly so that you do not need to
+have an SSH client installed.
 
 ## Usage
 
@@ -16,14 +16,14 @@ makeClusterFunctionsSSH(workers, fs.latency = 65)
 
 - workers:
 
-  \[`list` of
-  [`Worker`](https://batchtools.mlr-org.com/dev/reference/Worker.md)\]  
+  (`list` of
+  [Worker](https://batchtools.mlr-org.com/dev/reference/Worker.md))  
   List of Workers as constructed with
-  [`Worker`](https://batchtools.mlr-org.com/dev/reference/Worker.md).
+  [Worker](https://batchtools.mlr-org.com/dev/reference/Worker.md).
 
 - fs.latency:
 
-  \[`numeric(1)`\]  
+  (`numeric(1)`)  
   Expected maximum latency of the file system, in seconds. Set to a
   positive number for network file systems like NFS which enables more
   robust (but also more expensive) mechanisms to access files and
@@ -32,7 +32,7 @@ makeClusterFunctionsSSH(workers, fs.latency = 65)
 
 ## Value
 
-\[[`ClusterFunctions`](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)\].
+([ClusterFunctions](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)).
 
 ## Note
 
@@ -45,13 +45,13 @@ nodes.
 
 This backend starts jobs as background processes that do not depend on
 the R session that calls
-[`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
+[`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
 There is no queue outside of R, so
-[`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)
+[`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)
 only returns after the last job has been started. After that, the R
 session can be closed and the jobs keep running. Check on them later
 from a new session with
-[`loadRegistry`](https://batchtools.mlr-org.com/dev/reference/loadRegistry.md).
+[`loadRegistry()`](https://batchtools.mlr-org.com/dev/reference/loadRegistry.md).
 
 ## See also
 

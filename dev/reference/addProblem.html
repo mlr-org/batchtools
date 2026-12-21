@@ -10,7 +10,7 @@ and a dynamic, stochastic part (fun in addProblem).
 For example, for statistical learning problems a data frame would be the static problem part while
 a resampling function would be the stochastic part which creates a problem instance.
 This instance is then typically passed to a learning algorithm like a wrapper around a statistical model
-(fun in addAlgorithm).
+(fun in addAlgorithm()).
 This function serializes all components to the file system and registers the problem in the ExperimentRegistry.
 removeProblems removes all jobs from the registry which depend on the specific problem.
 reg$problems holds the IDs of already defined problems."><meta property="og:description" content="Problems may consist of up to two parts: A static, immutable part (data in addProblem)
@@ -18,7 +18,7 @@ and a dynamic, stochastic part (fun in addProblem).
 For example, for statistical learning problems a data frame would be the static problem part while
 a resampling function would be the stochastic part which creates a problem instance.
 This instance is then typically passed to a learning algorithm like a wrapper around a statistical model
-(fun in addAlgorithm).
+(fun in addAlgorithm()).
 This function serializes all components to the file system and registers the problem in the ExperimentRegistry.
 removeProblems removes all jobs from the registry which depend on the specific problem.
 reg$problems holds the IDs of already defined problems."><meta name="robots" content="noindex"></head><body>
@@ -72,8 +72,8 @@ and a dynamic, stochastic part (<code>fun</code> in <code>addProblem</code>).
 For example, for statistical learning problems a data frame would be the static problem part while
 a resampling function would be the stochastic part which creates a problem instance.
 This instance is then typically passed to a learning algorithm like a wrapper around a statistical model
-(<code>fun</code> in <code><a href="addAlgorithm.html">addAlgorithm</a></code>).</p>
-<p>This function serializes all components to the file system and registers the problem in the <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>.</p>
+(<code>fun</code> in <code><a href="addAlgorithm.html">addAlgorithm()</a></code>).</p>
+<p>This function serializes all components to the file system and registers the problem in the <a href="makeExperimentRegistry.html">ExperimentRegistry</a>.</p>
 <p><code>removeProblems</code> removes all jobs from the registry which depend on the specific problem.
 <code>reg$problems</code> holds the IDs of already defined problems.</p>
     </div>
@@ -97,40 +97,40 @@ This instance is then typically passed to a learning algorithm like a wrapper ar
 
 
 <dl><dt id="arg-name">name<a class="anchor" aria-label="anchor" href="#arg-name"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
+<dd><p>(<code>character(1)</code>)<br>
 Unique identifier for the problem.</p></dd>
 
 
 <dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>[<code>ANY</code>]<br>
+<dd><p>(<code>ANY</code>)<br>
 Static problem part. Default is <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-fun">fun<a class="anchor" aria-label="anchor" href="#arg-fun"></a></dt>
-<dd><p>[<code>function</code>]<br>
+<dd><p>(<code>function</code>)<br>
 The function defining the stochastic problem part.
-The static part is passed to this function with name “data” and the <code><a href="JobExperiment.html">Job</a></code>/<code><a href="JobExperiment.html">Experiment</a></code>
+The static part is passed to this function with name “data” and the <a href="JobExperiment.html">Job</a>/<a href="JobExperiment.html">Experiment</a>
 is passed as “job”.
 Therefore, your function must have the formal arguments “job” and “data” (or dots <code>...</code>).
 If you do not provide a function, it defaults to a function which just returns the data part.</p></dd>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
-<dd><p>[<code>integer(1)</code>]<br>
+<dd><p>(<code>integer(1)</code>)<br>
 Start seed for this problem. This allows the “synchronization” of a stochastic
 problem across algorithms, so that different algorithms are evaluated on the same stochastic instance.
 If the problem seed is defined, the seeding mechanism works as follows:
 (1) Before the dynamic part of a problem is instantiated,
-the seed of the problem + [replication number] - 1 is set, i.e. the first
+the seed of the problem + replication number - 1 is set, i.e. the first
 replication uses the problem seed. (2) The stochastic part of the problem is
 instantiated. (3) From now on the usual experiment seed of the registry is used,
-see <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>.
+see <a href="makeExperimentRegistry.html">ExperimentRegistry</a>.
 If <code>seed</code> is set to <code>NULL</code> (default), the job seed is used to instantiate the problem and
 different algorithms see different stochastic instances of the same problem.</p></dd>
 
 
 <dt id="arg-cache">cache<a class="anchor" aria-label="anchor" href="#arg-cache"></a></dt>
-<dd><p>[<code>logical(1)</code>]<br>
+<dd><p>(<code>logical(1)</code>)<br>
 If <code>TRUE</code> and <code>seed</code> is set, problem instances will be cached on the file system.
 This assumes that each problem instance is deterministic for each combination of hyperparameter setting
 and each replication number.
@@ -138,17 +138,17 @@ This feature is experimental.</p></dd>
 
 
 <dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
-<dd><p>[<code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>]<br>
-Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry</a></code>).</p></dd>
+<dd><p>(<a href="makeExperimentRegistry.html">ExperimentRegistry</a>)<br>
+Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry()</a></code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code>Problem</code>]. Object of class “Problem” (invisibly).</p>
+    <p>(<code>Problem</code>). Object of class “Problem” (invisibly).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="addAlgorithm.html">Algorithm</a></code>, <code><a href="addExperiments.html">addExperiments</a></code></p></div>
+    <div class="dont-index"><p><a href="addAlgorithm.html">Algorithm</a>, <code><a href="addExperiments.html">addExperiments()</a></code></p></div>
     </div>
 
     <div class="section level2">

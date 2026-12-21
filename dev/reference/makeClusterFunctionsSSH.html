@@ -56,7 +56,7 @@ Rscript is called directly so that you do not need to have an SSH client install
 
     <div class="ref-description section level2">
     <p>Jobs are spawned by starting multiple R sessions via <code>Rscript</code> over SSH.
-If the hostname of the <code><a href="Worker.html">Worker</a></code> equals “localhost”,
+If the hostname of the <a href="Worker.html">Worker</a> equals “localhost”,
 <code>Rscript</code> is called directly so that you do not need to have an SSH client installed.</p>
     </div>
 
@@ -70,12 +70,12 @@ If the hostname of the <code><a href="Worker.html">Worker</a></code> equals “l
 
 
 <dl><dt id="arg-workers">workers<a class="anchor" aria-label="anchor" href="#arg-workers"></a></dt>
-<dd><p>[<code>list</code> of <code><a href="Worker.html">Worker</a></code>]<br>
-List of Workers as constructed with <code><a href="Worker.html">Worker</a></code>.</p></dd>
+<dd><p>(<code>list</code> of <a href="Worker.html">Worker</a>)<br>
+List of Workers as constructed with <a href="Worker.html">Worker</a>.</p></dd>
 
 
 <dt id="arg-fs-latency">fs.latency<a class="anchor" aria-label="anchor" href="#arg-fs-latency"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
@@ -84,7 +84,7 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="makeClusterFunctions.html">ClusterFunctions</a></code>].</p>
+    <p>(<a href="makeClusterFunctions.html">ClusterFunctions</a>).</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
@@ -97,10 +97,10 @@ the communication with the nodes.</p>
     <h2 id="lifetime-of-jobs">Lifetime of jobs<a class="anchor" aria-label="anchor" href="#lifetime-of-jobs"></a></h2>
 
 
-<p>This backend starts jobs as background processes that do not depend on the R session that calls <code><a href="submitJobs.html">submitJobs</a></code>.
-There is no queue outside of R, so <code><a href="submitJobs.html">submitJobs</a></code> only returns after the last job has been started.
+<p>This backend starts jobs as background processes that do not depend on the R session that calls <code><a href="submitJobs.html">submitJobs()</a></code>.
+There is no queue outside of R, so <code><a href="submitJobs.html">submitJobs()</a></code> only returns after the last job has been started.
 After that, the R session can be closed and the jobs keep running.
-Check on them later from a new session with <code><a href="loadRegistry.html">loadRegistry</a></code>.</p>
+Check on them later from a new session with <code><a href="loadRegistry.html">loadRegistry()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

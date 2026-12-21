@@ -12,7 +12,7 @@ bsub command. Jobs are killed using the bkill command and the
 list of running jobs is retrieved using bjobs -u $USER -w. The user
 must have the appropriate privileges to submit, delete and list jobs on the
 cluster (this is usually the case).
-The template file can access all resources passed to submitJobs
+The template file can access all resources passed to submitJobs()
 as well as all variables stored in the JobCollection.
 It is the template file's job to choose a queue for the job and handle the desired resource
 allocations."><meta property="og:description" content="Cluster functions for OpenLava.
@@ -22,7 +22,7 @@ bsub command. Jobs are killed using the bkill command and the
 list of running jobs is retrieved using bjobs -u $USER -w. The user
 must have the appropriate privileges to submit, delete and list jobs on the
 cluster (this is usually the case).
-The template file can access all resources passed to submitJobs
+The template file can access all resources passed to submitJobs()
 as well as all variables stored in the JobCollection.
 It is the template file's job to choose a queue for the job and handle the desired resource
 allocations."><meta name="robots" content="noindex"></head><body>
@@ -78,8 +78,8 @@ file is processed with brew and then submitted to the queue using the
 list of running jobs is retrieved using <code>bjobs -u $USER -w</code>. The user
 must have the appropriate privileges to submit, delete and list jobs on the
 cluster (this is usually the case).</p>
-<p>The template file can access all resources passed to <code><a href="submitJobs.html">submitJobs</a></code>
-as well as all variables stored in the <code><a href="JobCollection.html">JobCollection</a></code>.
+<p>The template file can access all resources passed to <code><a href="submitJobs.html">submitJobs()</a></code>
+as well as all variables stored in the <a href="JobCollection.html">JobCollection</a>.
 It is the template file's job to choose a queue for the job and handle the desired resource
 allocations.</p>
     </div>
@@ -98,28 +98,28 @@ allocations.</p>
 
 
 <dl><dt id="arg-template">template<a class="anchor" aria-label="anchor" href="#arg-template"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
-Either a path to a <span class="pkg">brew</span> template file (with extension “tmpl”), or a short descriptive name enabling the following heuristic for the file lookup:</p><ol><li><p>“batchtools.[template].tmpl” in the path specified by the environment variable “R_BATCHTOOLS_SEARCH_PATH”.</p></li>
-<li><p>“batchtools.[template].tmpl” in the current working directory.</p></li>
-<li><p>“[template].tmpl” in the user config directory (see <code><a href="https://rappdirs.r-lib.org/reference/user_data_dir.html" class="external-link">user_config_dir</a></code>); on linux this is usually “~/.config/batchtools/[template].tmpl”.</p></li>
-<li><p>“.batchtools.[template].tmpl” in the home directory.</p></li>
-<li><p>“[template].tmpl” in the site config directory (see <code><a href="https://rappdirs.r-lib.org/reference/site_data_dir.html" class="external-link">site_config_dir</a></code>).</p></li>
-<li><p>“[template].tmpl” in the package installation directory in the subfolder “templates”.</p></li>
-</ol><p>The template is plain text (usually a shell script) which is processed with <code><a href="https://rdrr.io/pkg/brew/man/brew.html" class="external-link">brew</a></code> for each job and then passed to the scheduler.
+<dd><p>(<code>character(1)</code>)<br>
+Either a path to a <span class="pkg">brew</span> template file (with extension “tmpl”), or a short descriptive name enabling the following heuristic for the file lookup:</p><ol><li><p><code>batchtools.[template].tmpl</code> in the path specified by the environment variable “R_BATCHTOOLS_SEARCH_PATH”.</p></li>
+<li><p><code>batchtools.[template].tmpl</code> in the current working directory.</p></li>
+<li><p><code>[template].tmpl</code> in the user config directory (see <code><a href="https://rappdirs.r-lib.org/reference/user_data_dir.html" class="external-link">rappdirs::user_config_dir()</a></code>); on linux this is usually <code>~/.config/batchtools/[template].tmpl</code>.</p></li>
+<li><p><code>.batchtools.[template].tmpl</code> in the home directory.</p></li>
+<li><p><code>[template].tmpl</code> in the site config directory (see <code><a href="https://rappdirs.r-lib.org/reference/site_data_dir.html" class="external-link">rappdirs::site_config_dir()</a></code>).</p></li>
+<li><p><code>[template].tmpl</code> in the package installation directory in the subfolder “templates”.</p></li>
+</ol><p>The template is plain text (usually a shell script) which is processed with <code><a href="https://rdrr.io/pkg/brew/man/brew.html" class="external-link">brew::brew()</a></code> for each job and then passed to the scheduler.
 batchtools does not interpret scheduler directives such as “#SBATCH” itself.
-All fields of the <code><a href="JobCollection.html">JobCollection</a></code> are available as variables, including the named list <code>resources</code> passed to <code><a href="submitJobs.html">submitJobs</a></code>.
+All fields of the <a href="JobCollection.html">JobCollection</a> are available as variables, including the named list <code>resources</code> passed to <code><a href="submitJobs.html">submitJobs()</a></code>.
 Use <code>resources</code> to pass arbitrary values into the template, e.g. the name of a conda environment.
 See the section on template files in <code><a href="../articles/batchtools.html">vignette("batchtools")</a></code>.</p></dd>
 
 
 <dt id="arg-scheduler-latency">scheduler.latency<a class="anchor" aria-label="anchor" href="#arg-scheduler-latency"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 Time to sleep after important interactions with the scheduler to ensure a sane state.
-Currently only triggered after calling <code><a href="submitJobs.html">submitJobs</a></code>.</p></dd>
+Currently only triggered after calling <code><a href="submitJobs.html">submitJobs()</a></code>.</p></dd>
 
 
 <dt id="arg-fs-latency">fs.latency<a class="anchor" aria-label="anchor" href="#arg-fs-latency"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
@@ -128,7 +128,7 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="makeClusterFunctions.html">ClusterFunctions</a></code>].</p>
+    <p>(<a href="makeClusterFunctions.html">ClusterFunctions</a>).</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
@@ -138,9 +138,9 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
     <h2 id="lifetime-of-jobs">Lifetime of jobs<a class="anchor" aria-label="anchor" href="#lifetime-of-jobs"></a></h2>
 
 
-<p><code><a href="submitJobs.html">submitJobs</a></code> hands the jobs to the queue of the scheduler, which starts them when resources are free.
-Once <code><a href="submitJobs.html">submitJobs</a></code> has returned, the R session can be closed and the jobs keep running.
-Check on them later from a new session with <code><a href="loadRegistry.html">loadRegistry</a></code>.</p>
+<p><code><a href="submitJobs.html">submitJobs()</a></code> hands the jobs to the queue of the scheduler, which starts them when resources are free.
+Once <code><a href="submitJobs.html">submitJobs()</a></code> has returned, the R session can be closed and the jobs keep running.
+Check on them later from a new session with <code><a href="loadRegistry.html">loadRegistry()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

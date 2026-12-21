@@ -501,7 +501,7 @@ submitted jobs can be checked with
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-21 13:43:29:
+    ## Status for 10 jobs at 2026-12-21 20:31:25:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -1027,7 +1027,7 @@ raise an exception.
 
 ``` r
 
-flakeyFunction <- function(value) {
+flakeyFunction = function(value) {
   if (value == 5) warning("Just a simple warning")
   if (value %in% c(2, 9)) stop("Ooops.")
   value^2
@@ -1094,7 +1094,7 @@ to display a summary of the current state of the system.
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-21 13:43:32:
+    ## Status for 10 jobs at 2026-12-21 20:31:30:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)

@@ -26,35 +26,35 @@ makeClusterFunctions(
 
 - name:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   Name of cluster functions.
 
 - submitJob:
 
-  \[`function(reg, jc, ...)`\]  
+  (`function(reg, jc, ...)`)  
   Function to submit new jobs. Must return a
-  [`SubmitJobResult`](https://batchtools.mlr-org.com/dev/reference/makeSubmitJobResult.md)
+  [SubmitJobResult](https://batchtools.mlr-org.com/dev/reference/makeSubmitJobResult.md)
   object. The arguments are `reg`
-  ([`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))
   and `jc`
-  ([`JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)).
+  ([JobCollection](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)).
 
 - killJob:
 
-  \[`function(reg, batch.id)`\]  
+  (`function(reg, batch.id)`)  
   Function to kill a job on the batch system. Make sure that you
   definitely kill the job! Return value is currently ignored. Must have
   the arguments `reg`
-  ([`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))
   and `batch.id` (`character(1)` as returned by `submitJob`). Note that
   there is a helper function
-  [`cfKillJob`](https://batchtools.mlr-org.com/dev/reference/cfKillJob.md)
+  [`cfKillJob()`](https://batchtools.mlr-org.com/dev/reference/cfKillJob.md)
   to repeatedly try to kill jobs. Set `killJob` to `NULL` if killing
   jobs cannot be supported.
 
 - listJobsQueued:
 
-  \[`function(reg)`\]  
+  (`function(reg)`)  
   List all queued jobs on the batch system for the current user. Must
   return a character vector of batch ids, same format as they are
   returned by `submitJob`. Set `listJobsQueued` to `NULL` if listing of
@@ -62,36 +62,36 @@ makeClusterFunctions(
 
 - listJobsRunning:
 
-  \[`function(reg)`\]  
+  (`function(reg)`)  
   List all running jobs on the batch system for the current user. Must
   return a character vector of batch ids, same format as they are
   returned by `submitJob`. It does not matter if you return a few job
   ids too many (e.g. all for the current user instead of all for the
   current registry), but you have to include all relevant ones. Must
   have the argument `reg`
-  ([`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)).
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)).
   Set `listJobsRunning` to `NULL` if listing of running jobs is not
   supported.
 
 - array.var:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   Name of the environment variable set by the scheduler to identify IDs
   of job arrays. Default is `NA` for no array support.
 
 - store.job.collection:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   Flag to indicate that the cluster function implementation of
   `submitJob` can not directly handle
-  [`JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
+  [JobCollection](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
   objects. If set to `TRUE`, the
-  [`JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
+  [JobCollection](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
   is serialized to the file system before submitting the job.
 
 - store.job.files:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   Flag to indicate that job files need to be stored in the file
   directory. If set to `FALSE` (default), the job file is created in a
   temporary directory, otherwise (or if the debug mode is enabled) in
@@ -99,14 +99,14 @@ makeClusterFunctions(
 
 - scheduler.latency:
 
-  \[`numeric(1)`\]  
+  (`numeric(1)`)  
   Time to sleep after important interactions with the scheduler to
   ensure a sane state. Currently only triggered after calling
-  [`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
+  [`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
 
 - fs.latency:
 
-  \[`numeric(1)`\]  
+  (`numeric(1)`)  
   Expected maximum latency of the file system, in seconds. Set to a
   positive number for network file systems like NFS which enables more
   robust (but also more expensive) mechanisms to access files and
@@ -115,7 +115,7 @@ makeClusterFunctions(
 
 - hooks:
 
-  \[`list`\]  
+  (`list`)  
   Named list of functions which will be called on certain events like
   “pre.submit” or “post.sync”. See
   [Hooks](https://batchtools.mlr-org.com/dev/reference/runHook.md).

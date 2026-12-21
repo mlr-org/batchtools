@@ -82,27 +82,27 @@ with the package.</p>
 
 
 <dl><dt id="arg-name">name<a class="anchor" aria-label="anchor" href="#arg-name"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
+<dd><p>(<code>character(1)</code>)<br>
 Name of cluster functions.</p></dd>
 
 
 <dt id="arg-submitjob">submitJob<a class="anchor" aria-label="anchor" href="#arg-submitjob"></a></dt>
-<dd><p>[<code>function(reg, jc, ...)</code>]<br>
-Function to submit new jobs. Must return a <code><a href="makeSubmitJobResult.html">SubmitJobResult</a></code> object.
-The arguments are <code>reg</code> (<code><a href="makeRegistry.html">Registry</a></code>) and <code>jc</code> (<code><a href="JobCollection.html">JobCollection</a></code>).</p></dd>
+<dd><p>(<code>function(reg, jc, ...)</code>)<br>
+Function to submit new jobs. Must return a <a href="makeSubmitJobResult.html">SubmitJobResult</a> object.
+The arguments are <code>reg</code> (<a href="makeRegistry.html">Registry</a>) and <code>jc</code> (<a href="JobCollection.html">JobCollection</a>).</p></dd>
 
 
 <dt id="arg-killjob">killJob<a class="anchor" aria-label="anchor" href="#arg-killjob"></a></dt>
-<dd><p>[<code>function(reg, batch.id)</code>]<br>
+<dd><p>(<code>function(reg, batch.id)</code>)<br>
 Function to kill a job on the batch system. Make sure that you definitely kill the job! Return
-value is currently ignored. Must have the arguments <code>reg</code> (<code><a href="makeRegistry.html">Registry</a></code>) and
+value is currently ignored. Must have the arguments <code>reg</code> (<a href="makeRegistry.html">Registry</a>) and
 <code>batch.id</code> (<code>character(1)</code> as returned by <code>submitJob</code>).
-Note that there is a helper function <code><a href="cfKillJob.html">cfKillJob</a></code> to repeatedly try to kill jobs.
+Note that there is a helper function <code><a href="cfKillJob.html">cfKillJob()</a></code> to repeatedly try to kill jobs.
 Set <code>killJob</code> to <code>NULL</code> if killing jobs cannot be supported.</p></dd>
 
 
 <dt id="arg-listjobsqueued">listJobsQueued<a class="anchor" aria-label="anchor" href="#arg-listjobsqueued"></a></dt>
-<dd><p>[<code>function(reg)</code>]<br>
+<dd><p>(<code>function(reg)</code>)<br>
 List all queued jobs on the batch system for the current user.
 Must return a character vector of batch ids, same format as they
 are returned by <code>submitJob</code>.
@@ -110,42 +110,42 @@ Set <code>listJobsQueued</code> to <code>NULL</code> if listing of queued jobs i
 
 
 <dt id="arg-listjobsrunning">listJobsRunning<a class="anchor" aria-label="anchor" href="#arg-listjobsrunning"></a></dt>
-<dd><p>[<code>function(reg)</code>]<br>
+<dd><p>(<code>function(reg)</code>)<br>
 List all running jobs on the batch system for the current user.
 Must return a character vector of batch ids, same format as they
 are returned by <code>submitJob</code>. It does not matter if you return a few job ids too many (e.g.
 all for the current user instead of all for the current registry), but you have to include all
-relevant ones. Must have the argument <code>reg</code> (<code><a href="makeRegistry.html">Registry</a></code>).
+relevant ones. Must have the argument <code>reg</code> (<a href="makeRegistry.html">Registry</a>).
 Set <code>listJobsRunning</code> to <code>NULL</code> if listing of running jobs is not supported.</p></dd>
 
 
 <dt id="arg-array-var">array.var<a class="anchor" aria-label="anchor" href="#arg-array-var"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
+<dd><p>(<code>character(1)</code>)<br>
 Name of the environment variable set by the scheduler to identify IDs of job arrays.
 Default is <code>NA</code> for no array support.</p></dd>
 
 
 <dt id="arg-store-job-collection">store.job.collection<a class="anchor" aria-label="anchor" href="#arg-store-job-collection"></a></dt>
-<dd><p>[<code>logical(1)</code>]<br>
-Flag to indicate that the cluster function implementation of <code>submitJob</code> can not directly handle <code><a href="JobCollection.html">JobCollection</a></code> objects.
-If set to <code>TRUE</code>, the <code><a href="JobCollection.html">JobCollection</a></code> is serialized to the file system before submitting the job.</p></dd>
+<dd><p>(<code>logical(1)</code>)<br>
+Flag to indicate that the cluster function implementation of <code>submitJob</code> can not directly handle <a href="JobCollection.html">JobCollection</a> objects.
+If set to <code>TRUE</code>, the <a href="JobCollection.html">JobCollection</a> is serialized to the file system before submitting the job.</p></dd>
 
 
 <dt id="arg-store-job-files">store.job.files<a class="anchor" aria-label="anchor" href="#arg-store-job-files"></a></dt>
-<dd><p>[<code>logical(1)</code>]<br>
+<dd><p>(<code>logical(1)</code>)<br>
 Flag to indicate that job files need to be stored in the file directory.
 If set to <code>FALSE</code> (default), the job file is created in a temporary directory, otherwise (or if the debug mode is enabled) in
 the subdirectory <code>jobs</code> of the <code>file.dir</code>.</p></dd>
 
 
 <dt id="arg-scheduler-latency">scheduler.latency<a class="anchor" aria-label="anchor" href="#arg-scheduler-latency"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 Time to sleep after important interactions with the scheduler to ensure a sane state.
-Currently only triggered after calling <code><a href="submitJobs.html">submitJobs</a></code>.</p></dd>
+Currently only triggered after calling <code><a href="submitJobs.html">submitJobs()</a></code>.</p></dd>
 
 
 <dt id="arg-fs-latency">fs.latency<a class="anchor" aria-label="anchor" href="#arg-fs-latency"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
@@ -153,7 +153,7 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
 
 
 <dt id="arg-hooks">hooks<a class="anchor" aria-label="anchor" href="#arg-hooks"></a></dt>
-<dd><p>[<code>list</code>]<br>
+<dd><p>(<code>list</code>)<br>
 Named list of functions which will be called on certain events like “pre.submit” or “post.sync”.
 See <a href="runHook.html">Hooks</a>.</p></dd>
 

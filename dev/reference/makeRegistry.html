@@ -10,33 +10,33 @@ All communication transactions are processed via the file system:
 All information required to run a job is stored as JobCollection in a file in
 a subdirectory of the file.dir directory.
 Each job stores its results as well as computational status information (start time, end time, error message, ...)
-also on the file system, which is regularly parsed and merged by the main R session using syncRegistry.
-After integrating the new information into the Registry, the Registry is serialized to the file system via saveRegistry.
-Both syncRegistry and saveRegistry are called whenever required internally.
+also on the file system, which is regularly parsed and merged by the main R session using syncRegistry().
+After integrating the new information into the Registry, the Registry is serialized to the file system via saveRegistry().
+Both syncRegistry() and saveRegistry() are called whenever required internally.
 Therefore it should be safe to quit the R session at any time.
-Work can later be resumed by calling loadRegistry which de-serializes the registry from
+Work can later be resumed by calling loadRegistry() which de-serializes the registry from
 the file system.
 The registry created last is saved in the package namespace (unless make.default is set to
-FALSE) and can be retrieved via getDefaultRegistry.
+FALSE) and can be retrieved via getDefaultRegistry().
 Canceled jobs and jobs submitted multiple times may leave stray files behind.
-These can be swept using sweepRegistry.
-clearRegistry completely erases all jobs from a registry, including log files and results,
+These can be swept using sweepRegistry().
+clearRegistry() completely erases all jobs from a registry, including log files and results,
 and thus allows you to start over."><meta property="og:description" content="makeRegistry constructs the inter-communication object for all functions in batchtools.
 All communication transactions are processed via the file system:
 All information required to run a job is stored as JobCollection in a file in
 a subdirectory of the file.dir directory.
 Each job stores its results as well as computational status information (start time, end time, error message, ...)
-also on the file system, which is regularly parsed and merged by the main R session using syncRegistry.
-After integrating the new information into the Registry, the Registry is serialized to the file system via saveRegistry.
-Both syncRegistry and saveRegistry are called whenever required internally.
+also on the file system, which is regularly parsed and merged by the main R session using syncRegistry().
+After integrating the new information into the Registry, the Registry is serialized to the file system via saveRegistry().
+Both syncRegistry() and saveRegistry() are called whenever required internally.
 Therefore it should be safe to quit the R session at any time.
-Work can later be resumed by calling loadRegistry which de-serializes the registry from
+Work can later be resumed by calling loadRegistry() which de-serializes the registry from
 the file system.
 The registry created last is saved in the package namespace (unless make.default is set to
-FALSE) and can be retrieved via getDefaultRegistry.
+FALSE) and can be retrieved via getDefaultRegistry().
 Canceled jobs and jobs submitted multiple times may leave stray files behind.
-These can be swept using sweepRegistry.
-clearRegistry completely erases all jobs from a registry, including log files and results,
+These can be swept using sweepRegistry().
+clearRegistry() completely erases all jobs from a registry, including log files and results,
 and thus allows you to start over."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -85,20 +85,20 @@ and thus allows you to start over."><meta name="robots" content="noindex"></head
     <div class="ref-description section level2">
     <p><code>makeRegistry</code> constructs the inter-communication object for all functions in <code>batchtools</code>.
 All communication transactions are processed via the file system:
-All information required to run a job is stored as <code><a href="JobCollection.html">JobCollection</a></code> in a file in
+All information required to run a job is stored as <a href="JobCollection.html">JobCollection</a> in a file in
 a subdirectory of the <code>file.dir</code> directory.
 Each job stores its results as well as computational status information (start time, end time, error message, ...)
-also on the file system, which is regularly parsed and merged by the main R session using <code><a href="syncRegistry.html">syncRegistry</a></code>.
-After integrating the new information into the Registry, the Registry is serialized to the file system via <code><a href="saveRegistry.html">saveRegistry</a></code>.
-Both <code><a href="syncRegistry.html">syncRegistry</a></code> and <code><a href="saveRegistry.html">saveRegistry</a></code> are called whenever required internally.
+also on the file system, which is regularly parsed and merged by the main R session using <code><a href="syncRegistry.html">syncRegistry()</a></code>.
+After integrating the new information into the Registry, the Registry is serialized to the file system via <code><a href="saveRegistry.html">saveRegistry()</a></code>.
+Both <code><a href="syncRegistry.html">syncRegistry()</a></code> and <code><a href="saveRegistry.html">saveRegistry()</a></code> are called whenever required internally.
 Therefore it should be safe to quit the R session at any time.
-Work can later be resumed by calling <code><a href="loadRegistry.html">loadRegistry</a></code> which de-serializes the registry from
+Work can later be resumed by calling <code><a href="loadRegistry.html">loadRegistry()</a></code> which de-serializes the registry from
 the file system.</p>
 <p>The registry created last is saved in the package namespace (unless <code>make.default</code> is set to
-<code>FALSE</code>) and can be retrieved via <code><a href="getDefaultRegistry.html">getDefaultRegistry</a></code>.</p>
+<code>FALSE</code>) and can be retrieved via <code><a href="getDefaultRegistry.html">getDefaultRegistry()</a></code>.</p>
 <p>Canceled jobs and jobs submitted multiple times may leave stray files behind.
-These can be swept using <code><a href="sweepRegistry.html">sweepRegistry</a></code>.
-<code><a href="clearRegistry.html">clearRegistry</a></code> completely erases all jobs from a registry, including log files and results,
+These can be swept using <code><a href="sweepRegistry.html">sweepRegistry()</a></code>.
+<code><a href="clearRegistry.html">clearRegistry()</a></code> completely erases all jobs from a registry, including log files and results,
 and thus allows you to start over.</p>
     </div>
 
@@ -122,84 +122,84 @@ and thus allows you to start over.</p>
 
 
 <dl><dt id="arg-file-dir">file.dir<a class="anchor" aria-label="anchor" href="#arg-file-dir"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
-  Path where all files of the registry are saved.
-  Default is directory “registry” in the current working directory.
-  The provided path will get normalized unless it is given relative to the home directory
-  (i.e., starting with “~”). Note that some templates do not handle relative paths well.</p>
+<dd><p>(<code>character(1)</code>)<br>
+Path where all files of the registry are saved.
+Default is directory “registry” in the current working directory.
+The provided path will get normalized unless it is given relative to the home directory
+(i.e., starting with “~”). Note that some templates do not handle relative paths well.</p>
 <p>If you pass <code>NA</code>, a temporary directory will be used.
-  This way, you can create disposable registries for <code><a href="btlapply.html">btlapply</a></code> or examples.
-  By default, the temporary directory <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code> will be used.
-  If you want to use another directory, e.g. a directory which is shared between nodes,
-  you can set it in your configuration file by setting the variable <code>temp.dir</code>.</p>
+This way, you can create disposable registries for <code><a href="btlapply.html">btlapply()</a></code> or examples.
+By default, the temporary directory <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">base::tempdir()</a></code> will be used.
+If you want to use another directory, e.g. a directory which is shared between nodes,
+you can set it in your configuration file by setting the variable <code>temp.dir</code>.</p>
 <p>When jobs run on other machines (e.g., with Slurm, SGE, LSF or TORQUE), the <code>file.dir</code> must be
-  on a file system shared with the compute nodes, e.g. in your home directory on most clusters.
-  The default <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code> is usually local to the submitting machine,
-  so the jobs cannot access the registry and are reported as expired.</p></dd>
+on a file system shared with the compute nodes, e.g. in your home directory on most clusters.
+The default <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">base::tempdir()</a></code> is usually local to the submitting machine,
+so the jobs cannot access the registry and are reported as expired.</p></dd>
 
 
 <dt id="arg-work-dir">work.dir<a class="anchor" aria-label="anchor" href="#arg-work-dir"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
-  Working directory for R process for running jobs.
-  Defaults to the working directory currently set during Registry construction (see <code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd</a></code>).
-  <code>loadRegistry</code> uses the stored <code>work.dir</code>, but you may also explicitly overwrite it,
-  e.g., after switching to another system.</p>
+<dd><p>(<code>character(1)</code>)<br>
+Working directory for R process for running jobs.
+Defaults to the working directory currently set during Registry construction (see <code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">base::getwd()</a></code>).
+<code>loadRegistry</code> uses the stored <code>work.dir</code>, but you may also explicitly overwrite it,
+e.g., after switching to another system.</p>
 <p>The provided path will get normalized unless it is given relative to the home directory
-  (i.e., starting with “~”). Note that some templates do not handle relative paths well.</p></dd>
+(i.e., starting with “~”). Note that some templates do not handle relative paths well.</p></dd>
 
 
 <dt id="arg-conf-file">conf.file<a class="anchor" aria-label="anchor" href="#arg-conf-file"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
-  Path to a configuration file which is sourced while the registry is created.
-  In the configuration file you can define how <span class="pkg">batchtools</span> interacts with the system via <code><a href="makeClusterFunctions.html">ClusterFunctions</a></code>.
-  Separating the configuration of the underlying host system from the R code allows to easily move computation to another site.</p>
+<dd><p>(<code>character(1)</code>)<br>
+Path to a configuration file which is sourced while the registry is created.
+In the configuration file you can define how <span class="pkg">batchtools</span> interacts with the system via <a href="makeClusterFunctions.html">ClusterFunctions</a>.
+Separating the configuration of the underlying host system from the R code allows to easily move computation to another site.</p>
 <p>The file lookup is implemented in the internal (but exported) function <code>findConfFile</code> which returns the first file found of the following candidates:</p><ol><li><p>File “batchtools.conf.R” in the path specified by the environment variable “R_BATCHTOOLS_SEARCH_PATH”.</p></li>
 <li><p>File “batchtools.conf.R” in the current working directory.</p></li>
 <li><p>File “config.R” in the user configuration directory as reported by <code>rappdirs::user_config_dir("batchtools", expand = FALSE)</code> (depending on OS, e.g., on linux this usually resolves to “~/.config/batchtools/config.R”).</p></li>
 <li><p>“.batchtools.conf.R” in the home directory (“~”).</p></li>
 <li><p>“config.R” in the site config directory as reported by <code>rappdirs::site_config_dir("batchtools")</code> (depending on OS). This file can be used for admins to set sane defaults for a computation site.</p></li>
 </ol><p>Set to <code>NA</code> if you want to suppress reading any configuration file.
-  If a configuration file is found, it gets sourced inside the environment of the registry after the defaults for all variables are set.
-  Therefore you can set and overwrite slots, e.g. <code>default.resources = list(walltime = 3600)</code> to set default resources or “max.concurrent.jobs” to
-  limit the number of jobs allowed to run simultaneously on the system.</p></dd>
+If a configuration file is found, it gets sourced inside the environment of the registry after the defaults for all variables are set.
+Therefore you can set and overwrite slots, e.g. <code>default.resources = list(walltime = 3600)</code> to set default resources or “max.concurrent.jobs” to
+limit the number of jobs allowed to run simultaneously on the system.</p></dd>
 
 
 <dt id="arg-packages">packages<a class="anchor" aria-label="anchor" href="#arg-packages"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Packages that will always be loaded on each node.
-Uses <code><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></code> internally.
+Uses <code><a href="https://rdrr.io/r/base/library.html" class="external-link">base::require()</a></code> internally.
 Default is <code>character(0)</code>.</p></dd>
 
 
 <dt id="arg-namespaces">namespaces<a class="anchor" aria-label="anchor" href="#arg-namespaces"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Same as <code>packages</code>, but the packages will not be attached.
-Uses <code><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></code> internally.
+Uses <code><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">base::requireNamespace()</a></code> internally.
 Default is <code>character(0)</code>.</p></dd>
 
 
 <dt id="arg-source">source<a class="anchor" aria-label="anchor" href="#arg-source"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Files which should be sourced on the slaves prior to executing a job.
-Calls <code><a href="https://rdrr.io/r/base/sys.source.html" class="external-link">sys.source</a></code> using the <code><a href="https://rdrr.io/r/base/environment.html" class="external-link">.GlobalEnv</a></code>.</p></dd>
+Calls <code><a href="https://rdrr.io/r/base/sys.source.html" class="external-link">base::sys.source()</a></code> using the <a href="https://rdrr.io/r/base/environment.html" class="external-link">base::.GlobalEnv</a>.</p></dd>
 
 
 <dt id="arg-load">load<a class="anchor" aria-label="anchor" href="#arg-load"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Files which should be loaded on the slaves prior to executing a job.
-Calls <code><a href="https://rdrr.io/r/base/load.html" class="external-link">load</a></code> using the <code><a href="https://rdrr.io/r/base/environment.html" class="external-link">.GlobalEnv</a></code>.</p></dd>
+Calls <code><a href="https://rdrr.io/r/base/load.html" class="external-link">base::load()</a></code> using the <a href="https://rdrr.io/r/base/environment.html" class="external-link">base::.GlobalEnv</a>.</p></dd>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
-<dd><p>[<code>integer(1)</code>]<br>
+<dd><p>(<code>integer(1)</code>)<br>
 Start seed for jobs. Each job uses the (<code>seed</code> + <code>job.id</code>) as seed.
 Default is a random integer between 1 and 32768.
 Note that there is an additional seeding mechanism to synchronize instantiation of
-<code><a href="addProblem.html">Problem</a></code>s in a <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>.</p></dd>
+<a href="addProblem.html">Problem</a>s in a <a href="makeExperimentRegistry.html">ExperimentRegistry</a>.</p></dd>
 
 
 <dt id="arg-make-default">make.default<a class="anchor" aria-label="anchor" href="#arg-make-default"></a></dt>
-<dd><p>[<code>logical(1)</code>]<br>
+<dd><p>(<code>logical(1)</code>)<br>
 If set to <code>TRUE</code>, the created registry is saved inside the package
 namespace and acts as default registry. You might want to switch this
 off if you work with multiple registries simultaneously.
@@ -208,47 +208,47 @@ Default is <code>TRUE</code>.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code>environment</code>] of class “Registry” with the following slots:</p><dl><dt><code>file.dir</code> [path]:</dt>
+    <p>(<code>environment</code>) of class “Registry” with the following slots:</p><dl><dt><code>file.dir</code> (<code>path</code>):</dt>
 <dd><p>File directory.</p></dd>
 
-    <dt><code>work.dir</code> [path]:</dt>
+<dt><code>work.dir</code> (<code>path</code>):</dt>
 <dd><p>Working directory.</p></dd>
 
-    <dt><code>temp.dir</code> [path]:</dt>
+<dt><code>temp.dir</code> (<code>path</code>):</dt>
 <dd><p>Temporary directory. Used if <code>file.dir</code> is <code>NA</code> to create temporary registries.</p></dd>
 
-    <dt><code>packages</code> [character()]:</dt>
+<dt><code>packages</code> (<code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code>):</dt>
 <dd><p>Packages to load on the slaves.</p></dd>
 
-    <dt><code>namespaces</code> [character()]:</dt>
+<dt><code>namespaces</code> (<code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code>):</dt>
 <dd><p>Namespaces to load on the slaves.</p></dd>
 
-    <dt><code>seed</code> [integer(1)]:</dt>
+<dt><code>seed</code> (<code>integer(1)</code>):</dt>
 <dd><p>Registry seed. Before each job is executed, the seed <code>seed + job.id</code> is set.</p></dd>
 
-    <dt><code>cluster.functions</code> [cluster.functions]:</dt>
-<dd><p>Usually set in your <code>conf.file</code>. Set via a call to <code><a href="makeClusterFunctions.html">makeClusterFunctions</a></code>. See example.</p></dd>
+<dt><code>cluster.functions</code> (<code>cluster.functions</code>):</dt>
+<dd><p>Usually set in your <code>conf.file</code>. Set via a call to <code><a href="makeClusterFunctions.html">makeClusterFunctions()</a></code>. See example.</p></dd>
 
-    <dt><code>default.resources</code> [named list()]:</dt>
+<dt><code>default.resources</code> (<code>named list()</code>):</dt>
 <dd><p>Usually set in your <code>conf.file</code>. Named list of default resources.</p></dd>
 
-    <dt><code>max.concurrent.jobs</code> [integer(1)]:</dt>
+<dt><code>max.concurrent.jobs</code> (<code>integer(1)</code>):</dt>
 <dd><p>Usually set in your <code>conf.file</code>. Maximum number of concurrent jobs for a single user and current registry on the system.
-      <code><a href="submitJobs.html">submitJobs</a></code> will try to respect this setting. The resource “max.concurrent.jobs” has higher precedence.</p></dd>
+<code><a href="submitJobs.html">submitJobs()</a></code> will try to respect this setting. The resource “max.concurrent.jobs” has higher precedence.</p></dd>
 
-    <dt><code>defs</code> [data.table]:</dt>
+<dt><code>defs</code> (<code>data.table</code>):</dt>
 <dd><p>Table with job definitions (i.e. parameters).</p></dd>
 
-    <dt><code>status</code> [data.table]:</dt>
-<dd><p>Table holding information about the computational status. Also see <code><a href="getJobTable.html">getJobStatus</a></code>.</p></dd>
+<dt><code>status</code> (<code>data.table</code>):</dt>
+<dd><p>Table holding information about the computational status. Also see <code><a href="getJobTable.html">getJobStatus()</a></code>.</p></dd>
 
-    <dt><code>resources</code> [data.table]:</dt>
-<dd><p>Table holding information about the computational resources used for the job. Also see <code><a href="getJobTable.html">getJobResources</a></code>.</p></dd>
+<dt><code>resources</code> (<code>data.table</code>):</dt>
+<dd><p>Table holding information about the computational resources used for the job. Also see <code><a href="getJobTable.html">getJobResources()</a></code>.</p></dd>
 
-    <dt><code>tags</code> [data.table]:</dt>
+<dt><code>tags</code> (<code>data.table</code>):</dt>
 <dd><p>Table holding information about tags. See <a href="Tags.html">Tags</a>.</p></dd>
 
-    <dt><code>hash</code> [character(1)]:</dt>
+<dt><code>hash</code> (<code>character(1)</code>):</dt>
 <dd><p>Unique hash which changes each time the registry gets saved to the file system. Can be utilized to invalidate the cache of <span class="pkg">knitr</span>.</p></dd>
 
 
@@ -256,22 +256,22 @@ Default is <code>TRUE</code>.</p></dd>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Currently <span class="pkg">batchtools</span> understands the following options set via the configuration file:</p><dl><dt><code>cluster.functions</code>:</dt>
-<dd><p>As returned by a constructor, e.g. <code><a href="makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm</a></code>.</p></dd>
+<dd><p>As returned by a constructor, e.g. <code><a href="makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm()</a></code>.</p></dd>
 
-  <dt><code>default.resources</code>:</dt>
-<dd><p>List of resources to use. Will be overruled by resources specified via <code><a href="submitJobs.html">submitJobs</a></code>.</p></dd>
+<dt><code>default.resources</code>:</dt>
+<dd><p>List of resources to use. Will be overruled by resources specified via <code><a href="submitJobs.html">submitJobs()</a></code>.</p></dd>
 
-  <dt><code>temp.dir</code>:</dt>
+<dt><code>temp.dir</code>:</dt>
 <dd><p>Path to directory to use for temporary registries.</p></dd>
 
-  <dt><code>sleep</code>:</dt>
-<dd><p>Custom sleep function. See <code><a href="waitForJobs.html">waitForJobs</a></code>.</p></dd>
+<dt><code>sleep</code>:</dt>
+<dd><p>Custom sleep function. See <code><a href="waitForJobs.html">waitForJobs()</a></code>.</p></dd>
 
-  <dt><code>expire.after</code>:</dt>
-<dd><p>Number of iterations before treating jobs as expired in <code><a href="waitForJobs.html">waitForJobs</a></code>.</p></dd>
+<dt><code>expire.after</code>:</dt>
+<dd><p>Number of iterations before treating jobs as expired in <code><a href="waitForJobs.html">waitForJobs()</a></code>.</p></dd>
 
-  <dt><code>compress</code>:</dt>
-<dd><p>Compression algorithm to use via <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS</a></code>.</p></dd>
+<dt><code>compress</code>:</dt>
+<dd><p>Compression algorithm to use via <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS()</a></code>.</p></dd>
 
 
 </dl></div>

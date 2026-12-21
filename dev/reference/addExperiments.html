@@ -82,47 +82,47 @@ E.g., if you have two problems <code>p1</code> and <code>p2</code> and three alg
 
 
 <dl><dt id="arg-prob-designs">prob.designs<a class="anchor" aria-label="anchor" href="#arg-prob-designs"></a></dt>
-<dd><p>[named list of <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code>]<br>
-Named list of data frames (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>).
+<dd><p>(named list of <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code>)<br>
+Named list of data frames (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>).
 The name must match the problem name while the column names correspond to parameters of the problem.
 If <code>NULL</code>, experiments for all defined problems without any parameters are added.</p></dd>
 
 
 <dt id="arg-algo-designs">algo.designs<a class="anchor" aria-label="anchor" href="#arg-algo-designs"></a></dt>
-<dd><p>[named list of <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code> or <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code>]<br>
-Named list of data frames (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>).
+<dd><p>(named list of <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code> or <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code>)<br>
+Named list of data frames (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>).
 The name must match the algorithm name while the column names correspond to parameters of the algorithm.
 If <code>NULL</code>, experiments for all defined algorithms without any parameters are added.</p></dd>
 
 
 <dt id="arg-repls">repls<a class="anchor" aria-label="anchor" href="#arg-repls"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer()</a></code>]<br>
-Number of replications for each problem design in `prob.designs` (automatically replicated to
+<dd><p>(<code><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer()</a></code>)<br>
+Number of replications for each problem design in <code>prob.designs</code> (automatically replicated to
 the correct length).</p></dd>
 
 
 <dt id="arg-combine">combine<a class="anchor" aria-label="anchor" href="#arg-combine"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
+<dd><p>(<code>character(1)</code>)<br>
 How to combine the rows of a single problem design with the rows of a single algorithm design?
 Default is “crossprod” which combines each row of the problem design with each row of the algorithm design
-in a cross-product fashion. Set to “bind” to just <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></code> the tables of
+in a cross-product fashion. Set to “bind” to just <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">base::cbind()</a></code> the tables of
 problem and algorithm designs where the shorter table is repeated if necessary.</p></dd>
 
 
 <dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
-<dd><p>[<code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>]<br>
-Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry</a></code>).</p></dd>
+<dd><p>(<a href="makeExperimentRegistry.html">ExperimentRegistry</a>)<br>
+Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry()</a></code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>] with ids of added jobs stored in column “job.id”.</p>
+    <p>(<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>) with ids of added jobs stored in column “job.id”.</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
     <p>R's <code>data.frame</code> converts character vectors to factors by default in R versions prior to 4.0.0 which frequently resulted in problems using <code>addExperiments</code>.
 Therefore, this function will warn about factor variables if the following conditions hold:</p><ol><li><p>R version is &lt; 4.0.0</p></li>
-<li><p>The design is passed as a <code>data.frame</code>, not a <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code> or <code><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></code>.</p></li>
+<li><p>The design is passed as a <code>data.frame</code>, not a <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code> or <code><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble::tibble()</a></code>.</p></li>
 <li><p>The option “stringsAsFactors” is not set or set to <code>TRUE</code>.</p></li>
 </ol></div>
     <div class="section level2">

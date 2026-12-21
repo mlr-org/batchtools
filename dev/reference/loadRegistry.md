@@ -3,7 +3,7 @@
 Loads a registry from its `file.dir`.
 
 Objects previously exported with
-[`batchExport`](https://batchtools.mlr-org.com/dev/reference/batchExport.md)
+[`batchExport()`](https://batchtools.mlr-org.com/dev/reference/batchExport.md)
 are automatically loaded into the global environment when the registry
 is loaded. Existing objects with the same names may be overwritten.
 
@@ -14,7 +14,7 @@ template can be applied by calling `loadRegistry()` again instead of
 recreating the registry.
 
 Only jobs submitted with
-[`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)
+[`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)
 after reloading the registry use the updated configuration. Jobs that
 have already been submitted or queued are not affected. Multiple R
 sessions accessing the same registry simultaneously can lead to database
@@ -55,7 +55,7 @@ loadRegistry(
 
 - file.dir:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   Path where all files of the registry are saved. Default is directory
   “registry” in the current working directory. The provided path will
   get normalized unless it is given relative to the home directory
@@ -64,28 +64,28 @@ loadRegistry(
 
   If you pass `NA`, a temporary directory will be used. This way, you
   can create disposable registries for
-  [`btlapply`](https://batchtools.mlr-org.com/dev/reference/btlapply.md)
+  [`btlapply()`](https://batchtools.mlr-org.com/dev/reference/btlapply.md)
   or examples. By default, the temporary directory
-  [`tempdir()`](https://rdrr.io/r/base/tempfile.html) will be used. If
-  you want to use another directory, e.g. a directory which is shared
-  between nodes, you can set it in your configuration file by setting
-  the variable `temp.dir`.
+  [`base::tempdir()`](https://rdrr.io/r/base/tempfile.html) will be
+  used. If you want to use another directory, e.g. a directory which is
+  shared between nodes, you can set it in your configuration file by
+  setting the variable `temp.dir`.
 
   When jobs run on other machines (e.g., with Slurm, SGE, LSF or
   TORQUE), the `file.dir` must be on a file system shared with the
   compute nodes, e.g. in your home directory on most clusters. The
-  default [`tempdir()`](https://rdrr.io/r/base/tempfile.html) is usually
-  local to the submitting machine, so the jobs cannot access the
+  default [`base::tempdir()`](https://rdrr.io/r/base/tempfile.html) is
+  usually local to the submitting machine, so the jobs cannot access the
   registry and are reported as expired.
 
 - work.dir:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   Working directory for R process for running jobs. Defaults to the
   working directory currently set during Registry construction (see
-  [`getwd`](https://rdrr.io/r/base/getwd.html)). `loadRegistry` uses the
-  stored `work.dir`, but you may also explicitly overwrite it, e.g.,
-  after switching to another system.
+  [`base::getwd()`](https://rdrr.io/r/base/getwd.html)). `loadRegistry`
+  uses the stored `work.dir`, but you may also explicitly overwrite it,
+  e.g., after switching to another system.
 
   The provided path will get normalized unless it is given relative to
   the home directory (i.e., starting with “~”). Note that some templates
@@ -93,11 +93,11 @@ loadRegistry(
 
 - conf.file:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   Path to a configuration file which is sourced while the registry is
   created. In the configuration file you can define how batchtools
   interacts with the system via
-  [`ClusterFunctions`](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md).
+  [ClusterFunctions](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md).
   Separating the configuration of the underlying host system from the R
   code allows to easily move computation to another site.
 
@@ -132,7 +132,7 @@ loadRegistry(
 
 - make.default:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   If set to `TRUE`, the created registry is saved inside the package
   namespace and acts as default registry. You might want to switch this
   off if you work with multiple registries simultaneously. Default is
@@ -140,12 +140,12 @@ loadRegistry(
 
 - writeable:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   Loads the registry in read-write mode. Default is `FALSE`.
 
 ## Value
 
-\[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\].
+([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)).
 
 ## See also
 

@@ -12,19 +12,19 @@ testJob(id, external = FALSE, reg = getDefaultRegistry())
 
 - id:
 
-  \[`integer(1)` or `data.table`\]  
+  (`integer(1)` or `data.table`)  
   Single integer to specify the job or a `data.table` with column
   `job.id` and exactly one row.
 
 - external:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   Run the job in an external R session? If `TRUE`, starts a fresh R
   session on the local machine to execute the job with
-  [`execJob`](https://batchtools.mlr-org.com/dev/reference/execJob.md).
+  [`execJob()`](https://batchtools.mlr-org.com/dev/reference/execJob.md).
   You will not be able to use debug tools like
-  [`traceback`](https://rdrr.io/r/base/traceback.html) or
-  [`browser`](https://rdrr.io/r/base/browser.html).
+  [`base::traceback()`](https://rdrr.io/r/base/traceback.html) or
+  [`base::browser()`](https://rdrr.io/r/base/browser.html).
 
   If `external` is set to `FALSE` (default) on the other hand, `testJob`
   will execute the job in the current R session and the usual debugging
@@ -34,9 +34,9 @@ testJob(id, external = FALSE, reg = getDefaultRegistry())
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 

@@ -28,5 +28,5 @@ findConfFile()
 
 ## Value
 
-\[`character(1)`\] Path to the configuration file or `NA` if no
+(`character(1)`) Path to the configuration file or `NA` if no
 configuration file was found.

@@ -2,7 +2,7 @@
 
 Stores the registry on the file system in its “file.dir” (specified for
 construction in
-[`makeRegistry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md),
+[`makeRegistry()`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md),
 can be accessed via `reg$file.dir`). This function is usually called
 internally whenever needed.
 
@@ -16,14 +16,14 @@ saveRegistry(reg = getDefaultRegistry())
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[`logical(1)`\]: `TRUE` if the registry was saved, `FALSE` otherwise
-(if the registry is read-only).
+(`logical(1)`): `TRUE` if the registry was saved, `FALSE` otherwise (if
+the registry is read-only).
 
 ## See also
 

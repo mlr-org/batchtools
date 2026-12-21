@@ -1,8 +1,8 @@
 # Inspect Log Files
 
 `showLog` opens the log in the pager. For customization, see
-[`file.show`](https://rdrr.io/r/base/file.show.html). `getLog` returns
-the log as character vector.
+[`base::file.show()`](https://rdrr.io/r/base/file.show.html). `getLog`
+returns the log as character vector.
 
 ## Usage
 
@@ -16,19 +16,19 @@ getLog(id, reg = getDefaultRegistry(), missing.as.empty = FALSE)
 
 - id:
 
-  \[`integer(1)` or `data.table`\]  
+  (`integer(1)` or `data.table`)  
   Single integer to specify the job or a `data.table` with column
   `job.id` and exactly one row.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 - missing.as.empty:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   Only used by `getLog`. If `TRUE`, return an empty character vector if
   the log file does not exist (yet). Default is `FALSE`, which throws an
   error.
@@ -69,7 +69,7 @@ submitJobs(reg = tmp)
 waitForJobs(reg = tmp)
 #> [1] FALSE
 getStatus(reg = tmp)
-#> Status for 5 jobs at 2026-12-21 13:43:22:
+#> Status for 5 jobs at 2026-12-21 20:31:16:
 #>   Submitted    : 5 (100.0%)
 #>   -- Queued    : 0 (  0.0%)
 #>   -- Started   : 5 (100.0%)

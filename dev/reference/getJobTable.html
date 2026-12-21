@@ -84,8 +84,8 @@ with the resources which were set to submit the jobs, and <code>getJobTags</code
 
 
 <dl><dt id="arg-ids">ids<a class="anchor" aria-label="anchor" href="#arg-ids"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> or <code>integer</code>]<br>
-A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>)
+<dd><p>(<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> or <code>integer</code>)<br>
+A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>)
 with a column named “job.id”.
 Alternatively, you may also pass a vector of integerish job ids.
 If not set, defaults to all jobs.
@@ -93,66 +93,66 @@ Invalid ids are ignored.</p></dd>
 
 
 <dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
-<dd><p>[<code><a href="makeRegistry.html">Registry</a></code>]<br>
-Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry</a></code>).</p></dd>
+<dd><p>(<a href="makeRegistry.html">Registry</a>)<br>
+Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry()</a></code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>] with the following columns (not necessarily in this order):</p><dl><dt>job.id</dt>
+    <p>(<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>) with the following columns (not necessarily in this order):</p><dl><dt>job.id</dt>
 <dd><p>Unique Job ID as integer.</p></dd>
 
-    <dt>submitted</dt>
-<dd><p>Time the job was submitted to the batch system as <code><a href="https://rdrr.io/r/base/DateTimeClasses.html" class="external-link">POSIXct</a></code>.</p></dd>
+<dt>submitted</dt>
+<dd><p>Time the job was submitted to the batch system as <a href="https://rdrr.io/r/base/DateTimeClasses.html" class="external-link">base::POSIXct</a>.</p></dd>
 
-    <dt>started</dt>
-<dd><p>Time the job was started on the batch system as <code><a href="https://rdrr.io/r/base/DateTimeClasses.html" class="external-link">POSIXct</a></code>.</p></dd>
+<dt>started</dt>
+<dd><p>Time the job was started on the batch system as <a href="https://rdrr.io/r/base/DateTimeClasses.html" class="external-link">base::POSIXct</a>.</p></dd>
 
-    <dt>done</dt>
-<dd><p>Time the job terminated (successfully or with an error) as <code><a href="https://rdrr.io/r/base/DateTimeClasses.html" class="external-link">POSIXct</a></code>.</p></dd>
+<dt>done</dt>
+<dd><p>Time the job terminated (successfully or with an error) as <a href="https://rdrr.io/r/base/DateTimeClasses.html" class="external-link">base::POSIXct</a>.</p></dd>
 
-    <dt>error</dt>
+<dt>error</dt>
 <dd><p>Either <code>NA</code> if the job terminated successfully or the error message.</p></dd>
 
-    <dt>mem.used</dt>
+<dt>mem.used</dt>
 <dd><p>Estimate of the memory usage.</p></dd>
 
-    <dt>batch.id</dt>
+<dt>batch.id</dt>
 <dd><p>Batch ID as reported by the scheduler.</p></dd>
 
-    <dt>log.file</dt>
+<dt>log.file</dt>
 <dd><p>Log file. If missing, defaults to <code>[job.hash].log</code>.</p></dd>
 
-    <dt>job.hash</dt>
+<dt>job.hash</dt>
 <dd><p>Unique string identifying the job or chunk.</p></dd>
 
-    <dt>time.queued</dt>
-<dd><p>Time in seconds (as <code><a href="https://rdrr.io/r/base/difftime.html" class="external-link">difftime</a></code>) the job was queued.</p></dd>
+<dt>time.queued</dt>
+<dd><p>Time in seconds (as <code><a href="https://rdrr.io/r/base/difftime.html" class="external-link">base::difftime()</a></code>) the job was queued.</p></dd>
 
-    <dt>time.running</dt>
-<dd><p>Time in seconds (as <code><a href="https://rdrr.io/r/base/difftime.html" class="external-link">difftime</a></code>) the job was running.</p></dd>
+<dt>time.running</dt>
+<dd><p>Time in seconds (as <code><a href="https://rdrr.io/r/base/difftime.html" class="external-link">base::difftime()</a></code>) the job was running.</p></dd>
 
-    <dt>pars</dt>
+<dt>pars</dt>
 <dd><p>List of parameters/arguments for this job.</p></dd>
 
-    <dt>resources</dt>
+<dt>resources</dt>
 <dd><p>List of computational resources set for this job.</p></dd>
 
-    <dt>tags</dt>
+<dt>tags</dt>
 <dd><p>Tags as joined string, delimited by “,”.</p></dd>
 
-    <dt>problem</dt>
-<dd><p>Only for <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>: the problem identifier.</p></dd>
+<dt>problem</dt>
+<dd><p>Only for <a href="makeExperimentRegistry.html">ExperimentRegistry</a>: the problem identifier.</p></dd>
 
-    <dt>algorithm</dt>
-<dd><p>Only for <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>: the algorithm identifier.</p></dd>
+<dt>algorithm</dt>
+<dd><p>Only for <a href="makeExperimentRegistry.html">ExperimentRegistry</a>: the algorithm identifier.</p></dd>
 
-    <dt>prob.pars</dt>
-<dd><p>Only for <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>: list of problem parameters.
-      Get their names with <code>unique(unlist(lapply(getJobPars(reg = reg)$prob.pars, names)))</code>.</p></dd>
+<dt>prob.pars</dt>
+<dd><p>Only for <a href="makeExperimentRegistry.html">ExperimentRegistry</a>: list of problem parameters.
+Get their names with <code>unique(unlist(lapply(getJobPars(reg = reg)$prob.pars, names)))</code>.</p></dd>
 
-    <dt>algo.pars</dt>
-<dd><p>Only for <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>: list of algorithm parameters, analogous to <code>prob.pars</code>.</p></dd>
+<dt>algo.pars</dt>
+<dd><p>Only for <a href="makeExperimentRegistry.html">ExperimentRegistry</a>: list of algorithm parameters, analogous to <code>prob.pars</code>.</p></dd>
 
 
 </dl></div>
@@ -178,9 +178,9 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;job.id&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    job.id           submitted             started                done</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;int&gt;              &lt;POSc&gt;              &lt;POSc&gt;              &lt;POSc&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      1 2026-12-21 13:42:50 2026-12-21 13:42:50 2026-12-21 13:42:50</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:      2 2026-12-21 13:42:50 2026-12-21 13:42:50 2026-12-21 13:42:50</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:      3 2026-12-21 13:42:50 2026-12-21 13:42:50 2026-12-21 13:42:50</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      1 2026-12-21 20:30:28 2026-12-21 20:30:28 2026-12-21 20:30:28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:      2 2026-12-21 20:30:28 2026-12-21 20:30:28 2026-12-21 20:30:28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:      3 2026-12-21 20:30:28 2026-12-21 20:30:28 2026-12-21 20:30:28</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                      error mem.used      batch.id log.file</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                     &lt;char&gt;    &lt;num&gt;        &lt;char&gt;   &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1: Error in (function (x)  : x must be &gt; 0       NA cfInteractive     &lt;NA&gt;</span>
@@ -188,9 +188,9 @@ Registry. If not explicitly passed, uses the default registry (see <code><a href
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3:                                    &lt;NA&gt;       NA cfInteractive     &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                               job.hash job.name      time.queued   time.running</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                 &lt;char&gt;   &lt;char&gt;       &lt;difftime&gt;     &lt;difftime&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: job50d3ba42b6d358d4173f65bdb7d64877     &lt;NA&gt; 0.002599955 secs 0.1428001 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: job20a4f7b5b1146dc04fc728132f0f8a0d     &lt;NA&gt; 0.002900124 secs 0.1360998 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: job8abda9cbe84aee3ddafd7ba7992cc949     &lt;NA&gt; 0.002599955 secs 0.1538000 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: jobc914293e2ba17fb80b0fe92d11ff761c     &lt;NA&gt; 0.003900051 secs 0.2367001 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: job8a5a97efcf0215d0c5620293f5555a3f     &lt;NA&gt; 0.004699945 secs 0.2335000 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3: job137f628527fec52e58775c2109b2e876     &lt;NA&gt; 0.004400015 secs 0.2965999 secs</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     job.pars resources      tags</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;list&gt;    &lt;list&gt;    &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1: &lt;list[1]&gt; &lt;list[0]&gt;      tag1</span>

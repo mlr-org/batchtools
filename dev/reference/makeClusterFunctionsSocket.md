@@ -12,15 +12,15 @@ makeClusterFunctionsSocket(ncpus = NA_integer_, fs.latency = 65)
 
 - ncpus:
 
-  \[`integer(1)`\]  
+  (`integer(1)`)  
   Number of CPUs. Default is to use all logical cores. The total number
   of cores "available" can be set via the option `mc.cores` and defaults
   to the heuristic implemented in
-  [`detectCores`](https://rdrr.io/r/parallel/detectCores.html).
+  [`parallel::detectCores()`](https://rdrr.io/r/parallel/detectCores.html).
 
 - fs.latency:
 
-  \[`numeric(1)`\]  
+  (`numeric(1)`)  
   Expected maximum latency of the file system, in seconds. Set to a
   positive number for network file systems like NFS which enables more
   robust (but also more expensive) mechanisms to access files and
@@ -29,12 +29,12 @@ makeClusterFunctionsSocket(ncpus = NA_integer_, fs.latency = 65)
 
 ## Value
 
-\[[`ClusterFunctions`](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)\].
+([ClusterFunctions](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)).
 
 ## Lifetime of jobs
 
 This backend runs jobs inside the R session that calls
-[`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md),
+[`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md),
 or in its child processes. Keep the session open until all jobs have
 finished, closing it can stop jobs that are still running or waiting.
 Other backends that do not depend on the R session are listed in the

@@ -20,19 +20,19 @@ waitForJobs(
 
 - ids:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html) or
-  `integer`\]  
-  A [`data.frame`](https://rdrr.io/r/base/data.frame.html) (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html))
+  ([`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) or
+  `integer`)  
+  A [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) (or
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
   with a column named “job.id”. Alternatively, you may also pass a
   vector of integerish job ids. If not set, defaults to the return value
   of
-  [`findSubmitted`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
+  [`findSubmitted()`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
   Invalid ids are ignored.
 
 - sleep:
 
-  \[`function(i)` \| `numeric(1)`\]  
+  (`function(i)` \| `numeric(1)`)  
   Parameter to control the duration to sleep between queries. You can
   pass an absolute numeric value in seconds or a `function(i)` which
   returns the number of seconds to sleep in the `i`-th iteration. If not
@@ -42,7 +42,7 @@ waitForJobs(
 
 - timeout:
 
-  \[`numeric(1)`\]  
+  (`numeric(1)`)  
   After waiting `timeout` seconds, show a message and return `FALSE`.
   This argument may be required on some systems where, e.g., expired
   jobs or jobs on hold are problematic to detect. If you don't want a
@@ -50,7 +50,7 @@ waitForJobs(
 
 - expire.after:
 
-  \[`integer(1)`\]  
+  (`integer(1)`)  
   Jobs count as “expired” if they are not found on the system but have
   not communicated back their results (or error message). This
   frequently happens on managed systems if the scheduler kills a job
@@ -65,25 +65,25 @@ waitForJobs(
 
 - stop.on.error:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   Immediately cancel if a job terminates with an error? Default is
   `FALSE`.
 
 - stop.on.expire:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   Immediately cancel if jobs are detected to be expired? Default is
   `FALSE`. Expired jobs will then be ignored for the remainder of
   `waitForJobs()`.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[`logical(1)`\]. Returns `TRUE` if all jobs terminated successfully and
+(`logical(1)`). Returns `TRUE` if all jobs terminated successfully and
 `FALSE` if either the timeout is reached or at least one job terminated
 with an exception or expired.

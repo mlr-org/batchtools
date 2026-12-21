@@ -54,7 +54,7 @@ See ExperimentRegistry for an example."><meta name="robots" content="noindex"></
 
     <div class="ref-description section level2">
     <p>Returns a frequency table of defined experiments.
-See <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code> for an example.</p>
+See <a href="makeExperimentRegistry.html">ExperimentRegistry</a> for an example.</p>
     </div>
 
     <div class="section level2">
@@ -71,8 +71,8 @@ See <code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code> fo
 
 
 <dl><dt id="arg-ids">ids<a class="anchor" aria-label="anchor" href="#arg-ids"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> or <code>integer</code>]<br>
-A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>)
+<dd><p>(<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> or <code>integer</code>)<br>
+A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>)
 with a column named “job.id”.
 Alternatively, you may also pass a vector of integerish job ids.
 If not set, defaults to all jobs.
@@ -80,18 +80,18 @@ Invalid ids are ignored.</p></dd>
 
 
 <dt id="arg-by">by<a class="anchor" aria-label="anchor" href="#arg-by"></a></dt>
-<dd><p>[<code>character</code>]<br>
-Split the resulting table by columns of <code><a href="getJobTable.html">getJobPars</a></code>.</p></dd>
+<dd><p>(<code>character</code>)<br>
+Split the resulting table by columns of <code><a href="getJobTable.html">getJobPars()</a></code>.</p></dd>
 
 
 <dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
-<dd><p>[<code><a href="makeExperimentRegistry.html">ExperimentRegistry</a></code>]<br>
-Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry</a></code>).</p></dd>
+<dd><p>(<a href="makeExperimentRegistry.html">ExperimentRegistry</a>)<br>
+Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry()</a></code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>] of frequencies.</p>
+    <p>(<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>) of frequencies.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

@@ -3,11 +3,11 @@
 Submits defined jobs to the batch system.
 
 After submitting the jobs, you can use
-[`waitForJobs`](https://batchtools.mlr-org.com/dev/reference/waitForJobs.md)
+[`waitForJobs()`](https://batchtools.mlr-org.com/dev/reference/waitForJobs.md)
 to wait for the termination of jobs or call
-[`reduceResultsList`](https://batchtools.mlr-org.com/dev/reference/reduceResultsList.md)/[`reduceResults`](https://batchtools.mlr-org.com/dev/reference/reduceResults.md)
+[`reduceResultsList()`](https://batchtools.mlr-org.com/dev/reference/reduceResultsList.md)/[`reduceResults()`](https://batchtools.mlr-org.com/dev/reference/reduceResults.md)
 to collect partial results. The progress can be monitored with
-[`getStatus`](https://batchtools.mlr-org.com/dev/reference/getStatus.md).
+[`getStatus()`](https://batchtools.mlr-org.com/dev/reference/getStatus.md).
 
 ## Usage
 
@@ -24,19 +24,19 @@ submitJobs(
 
 - ids:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html) or
-  `integer`\]  
-  A [`data.frame`](https://rdrr.io/r/base/data.frame.html) (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html))
+  ([`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) or
+  `integer`)  
+  A [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) (or
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
   with a column named “job.id”. Alternatively, you may also pass a
   vector of integerish job ids. If not set, defaults to the return value
   of
-  [`findNotSubmitted`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
+  [`findNotSubmitted()`](https://batchtools.mlr-org.com/dev/reference/findJobs.md).
   Invalid ids are ignored.
 
 - resources:
 
-  \[`named list`\]  
+  (`named list`)  
   Computational resources for the jobs to submit. The actual elements of
   this list (e.g. something like “walltime” or “nodes”) depend on your
   template file, exceptions are outlined in the section 'Resources'.
@@ -50,7 +50,7 @@ submitJobs(
 
 - sleep:
 
-  \[`function(i)` \| `numeric(1)`\]  
+  (`function(i)` \| `numeric(1)`)  
   Parameter to control the duration to sleep between temporary errors.
   You can pass an absolute numeric value in seconds or a `function(i)`
   which returns the number of seconds to sleep in the `i`-th iteration
@@ -61,13 +61,13 @@ submitJobs(
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\]
+([`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
 with columns “job.id” and “chunk”.
 
 ## Note
@@ -109,7 +109,7 @@ nomenclature to avoid confusion:
 - pp.size::
 
   Maximum size of the pointer protection stack, see
-  [`Memory`](https://rdrr.io/r/base/Memory.html).
+  [base::Memory](https://rdrr.io/r/base/Memory.html).
 
 - blas.threads::
 
@@ -148,9 +148,9 @@ thousands of jobs simultaneously. To chunk jobs together, job ids must
 be provided as `data.frame` with columns “job.id” and “chunk” (integer).
 All jobs with the same chunk number will be executed sequentially inside
 the same batch job. The utility functions
-[`chunk`](https://batchtools.mlr-org.com/dev/reference/chunk.md),
-[`binpack`](https://batchtools.mlr-org.com/dev/reference/chunk.md) and
-[`lpt`](https://batchtools.mlr-org.com/dev/reference/chunk.md) can
+[`chunk()`](https://batchtools.mlr-org.com/dev/reference/chunk.md),
+[`binpack()`](https://batchtools.mlr-org.com/dev/reference/chunk.md) and
+[`lpt()`](https://batchtools.mlr-org.com/dev/reference/chunk.md) can
 assist in grouping jobs.
 
 ## Array Jobs
@@ -158,7 +158,7 @@ assist in grouping jobs.
 If your cluster supports array jobs, you can set the resource
 `chunks.as.arrayjobs` to `TRUE` in order to execute chunks as job arrays
 on the cluster. For each chunk of size `n`, batchtools creates a
-[`JobCollection`](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
+[JobCollection](https://batchtools.mlr-org.com/dev/reference/JobCollection.md)
 of (possibly heterogeneous) jobs which is submitted to the scheduler as
 a single array job with `n` repetitions. For each repetition, the
 `JobCollection` is first read from the file system, then subsetted to
@@ -181,7 +181,7 @@ If requested, `submitJobs` tries to limit the number of concurrent jobs
 of the user by waiting until jobs terminate before submitting new ones.
 This can be controlled by setting “max.concurrent.jobs” in the
 configuration file (see
-[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))
+[Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))
 or by setting the resource “max.concurrent.jobs” to the maximum number
 of jobs to run simultaneously. If both are set, the setting via the
 resource takes precedence over the setting in the configuration. A chunk
@@ -194,10 +194,11 @@ for how to throttle a Slurm array job.
 ## Measuring Memory
 
 Setting the resource `measure.memory` to `TRUE` turns on memory
-measurement: [`gc`](https://rdrr.io/r/base/gc.html) is called directly
-before and after the job and the difference is stored in the internal
-database. Note that this is just a rough estimate and does neither work
-reliably for external code like C/C++ nor in combination with threading.
+measurement: [`base::gc()`](https://rdrr.io/r/base/gc.html) is called
+directly before and after the job and the difference is stored in the
+internal database. Note that this is just a rough estimate and does
+neither work reliably for external code like C/C++ nor in combination
+with threading.
 
 ## Inner Parallelization
 
@@ -207,26 +208,27 @@ parallelization.
 
 The first package is parallelMap. If you set the resource “pm.backend”
 to “multicore”, “socket” or “mpi”,
-[`parallelStart`](https://parallelmap.mlr-org.com/reference/parallelStart.html)
+[`parallelMap::parallelStart()`](https://parallelmap.mlr-org.com/reference/parallelStart.html)
 is called on the slave before the first job in the chunk is started and
-[`parallelStop`](https://parallelmap.mlr-org.com/reference/parallelStop.html)
+[`parallelMap::parallelStop()`](https://parallelmap.mlr-org.com/reference/parallelStop.html)
 is called after the last job terminated. This way, the resources for
 inner parallelization can be set and get automatically stored just like
 other computational resources. The function provided by the user just
 has to call
-[`parallelMap`](https://parallelmap.mlr-org.com/reference/parallelMap.html)
+[`parallelMap::parallelMap()`](https://parallelmap.mlr-org.com/reference/parallelMap.html)
 to start parallelization using the preconfigured backend.
 
 To control the number of CPUs, you have to set the resource `ncpus`.
 Otherwise `ncpus` defaults to the number of available CPUs (as reported
-by [`detectCores`](https://rdrr.io/r/parallel/detectCores.html)) on the
-executing machine for multicore and socket mode and defaults to the
-return value of
-[`mpi.universe.size`](https://rdrr.io/pkg/Rmpi/man/mpi.universe.size.html)`-1`
+by
+[`parallel::detectCores()`](https://rdrr.io/r/parallel/detectCores.html))
+on the executing machine for multicore and socket mode and defaults to
+the return value of
+[`Rmpi::mpi.universe.size()`](https://rdrr.io/pkg/Rmpi/man/mpi.universe.size.html)` - 1`
 for MPI. Your template must be set up to handle the parallelization,
 e.g. request the right number of CPUs or start R with `mpirun`. You may
 pass further options like `level` to
-[`parallelStart`](https://parallelmap.mlr-org.com/reference/parallelStart.html)
+[`parallelMap::parallelStart()`](https://parallelmap.mlr-org.com/reference/parallelStart.html)
 via the named list “pm.opts”.
 
 The second supported parallelization backend is foreach. If you set the
@@ -237,8 +239,8 @@ used to determine the number of CPUs.
 
 Neither the namespace of parallelMap nor the namespace of foreach is
 attached. You have to do this manually via
-[`library`](https://rdrr.io/r/base/library.html) or let the registry
-load the packages for you.
+[`base::library()`](https://rdrr.io/r/base/library.html) or let the
+registry load the packages for you.
 
 ## Examples
 
@@ -268,7 +270,7 @@ submitJobs(ids, reg = tmp)
 waitForJobs(ids, reg = tmp)
 #> [1] FALSE
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-21 13:43:23:
+#> Status for 20 jobs at 2026-12-21 20:31:17:
 #>   Submitted    : 10 ( 50.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 10 ( 50.0%)
@@ -283,7 +285,7 @@ file.create(fn)
 submitJobs(findErrors(ids, reg = tmp), reg = tmp)
 #> Submitting 5 jobs in 5 chunks using cluster functions 'Interactive' ...
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-21 13:43:23:
+#> Status for 20 jobs at 2026-12-21 20:31:17:
 #>   Submitted    : 10 ( 50.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 10 ( 50.0%)
@@ -297,7 +299,7 @@ ids = findNotSubmitted(reg = tmp)
 submitJobs(ids, reg = tmp)
 #> Submitting 10 jobs in 10 chunks using cluster functions 'Interactive' ...
 getStatus(reg = tmp)
-#> Status for 20 jobs at 2026-12-21 13:43:23:
+#> Status for 20 jobs at 2026-12-21 20:31:18:
 #>   Submitted    : 20 (100.0%)
 #>   -- Queued    :  0 (  0.0%)
 #>   -- Started   : 20 (100.0%)
@@ -405,20 +407,20 @@ print(unwrap(info))
 #> Key: <job.id>
 #>    job.id mem.used     n     p
 #>     <int>    <num> <num> <num>
-#> 1:      1 164.9864 1e+04    10
-#> 2:      2 164.9872 1e+04    50
-#> 3:      3 164.9871 1e+05    10
-#> 4:      4 164.9875 1e+05    50
+#> 1:      1 165.0666 1e+04    10
+#> 2:      2 165.0674 1e+04    50
+#> 3:      3 165.0672 1e+05    10
+#> 4:      4 165.0676 1e+05    50
 
 # Combine job info with results -> each job is aggregated using mean()
 unwrap(ijoin(info, reduceResultsDataTable(fun = function(res) list(res = mean(res)), reg = tmp)))
 #> Key: <job.id>
 #>    job.id mem.used     n     p       res
 #>     <int>    <num> <num> <num>     <num>
-#> 1:      1 164.9864 1e+04    10 0.5005778
-#> 2:      2 164.9872 1e+04    50 0.4992527
-#> 3:      3 164.9871 1e+05    10 0.5000026
-#> 4:      4 164.9875 1e+05    50 0.4999301
+#> 1:      1 165.0666 1e+04    10 0.5005778
+#> 2:      2 165.0674 1e+04    50 0.4992527
+#> 3:      3 165.0672 1e+05    10 0.5000026
+#> 4:      4 165.0676 1e+05    50 0.4999301
 
 ### Example 3: Multicore execution on the slave
 tmp = makeRegistry(file.dir = NA, make.default = FALSE)

@@ -6,9 +6,9 @@
     }
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Create a SubmitJobResult — makeSubmitJobResult"><meta name="description" content="This function is only intended for use in your own cluster functions implementation.
-Use this function in your implementation of makeClusterFunctions to create a return
+Use this function in your implementation of makeClusterFunctions() to create a return
 value for the submitJob function."><meta property="og:description" content="This function is only intended for use in your own cluster functions implementation.
-Use this function in your implementation of makeClusterFunctions to create a return
+Use this function in your implementation of makeClusterFunctions() to create a return
 value for the submitJob function."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -56,7 +56,7 @@ value for the submitJob function."><meta name="robots" content="noindex"></head>
 
     <div class="ref-description section level2">
     <p>This function is only intended for use in your own cluster functions implementation.</p>
-<p>Use this function in your implementation of <code><a href="makeClusterFunctions.html">makeClusterFunctions</a></code> to create a return
+<p>Use this function in your implementation of <code><a href="makeClusterFunctions.html">makeClusterFunctions()</a></code> to create a return
 value for the <code>submitJob</code> function.</p>
     </div>
 
@@ -75,34 +75,34 @@ value for the <code>submitJob</code> function.</p>
 
 
 <dl><dt id="arg-status">status<a class="anchor" aria-label="anchor" href="#arg-status"></a></dt>
-<dd><p>[<code>integer(1)</code>]<br>
+<dd><p>(<code>integer(1)</code>)<br>
 Launch status of job. 0 means success, codes between 1 and 100 are temporary errors and any
 error greater than 100 is a permanent failure.</p></dd>
 
 
 <dt id="arg-batch-id">batch.id<a class="anchor" aria-label="anchor" href="#arg-batch-id"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code>]<br>
+<dd><p>(<code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code>)<br>
 Unique id of this job on batch system, as given by the batch system.
 Must be globally unique so that the job can be terminated using just this information.
 For array jobs, this may be a vector of length equal to the number of jobs in the array.</p></dd>
 
 
 <dt id="arg-log-file">log.file<a class="anchor" aria-label="anchor" href="#arg-log-file"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code>]<br>
+<dd><p>(<code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code>)<br>
 Log file. If <code>NA</code>, defaults to <code>[job.hash].log</code>.
 Some cluster functions set this for array jobs.</p></dd>
 
 
 <dt id="arg-msg">msg<a class="anchor" aria-label="anchor" href="#arg-msg"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
+<dd><p>(<code>character(1)</code>)<br>
 Optional error message in case <code>status</code> is not equal to 0. Default is “OK”,
 “TEMPERROR”, “ERROR”, depending on <code>status</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code>SubmitJobResult</code>]. A list, containing
-  <code>status</code>, <code>batch.id</code> and <code>msg</code>.</p>
+    <p>(SubmitJobResult). A list, containing
+<code>status</code>, <code>batch.id</code> and <code>msg</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

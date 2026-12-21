@@ -25,50 +25,51 @@ addExperiments(
 
 - prob.designs:
 
-  \[named list of
-  [`data.frame`](https://rdrr.io/r/base/data.frame.html)\]  
+  (named list of
+  [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html))  
   Named list of data frames (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)).
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html)).
   The name must match the problem name while the column names correspond
   to parameters of the problem. If `NULL`, experiments for all defined
   problems without any parameters are added.
 
 - algo.designs:
 
-  \[named list of
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html) or
-  [`data.frame`](https://rdrr.io/r/base/data.frame.html)\]  
+  (named list of
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html)
+  or [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html))  
   Named list of data frames (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)).
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html)).
   The name must match the algorithm name while the column names
   correspond to parameters of the algorithm. If `NULL`, experiments for
   all defined algorithms without any parameters are added.
 
 - repls:
 
-  \[[`integer()`](https://rdrr.io/r/base/integer.html)\]  
-  Number of replications for each problem design in \`prob.designs\`
+  ([`integer()`](https://rdrr.io/r/base/integer.html))  
+  Number of replications for each problem design in `prob.designs`
   (automatically replicated to the correct length).
 
 - combine:
 
-  \[`character(1)`\]  
+  (`character(1)`)  
   How to combine the rows of a single problem design with the rows of a
   single algorithm design? Default is “crossprod” which combines each
   row of the problem design with each row of the algorithm design in a
   cross-product fashion. Set to “bind” to just
-  [`cbind`](https://rdrr.io/r/base/cbind.html) the tables of problem and
-  algorithm designs where the shorter table is repeated if necessary.
+  [`base::cbind()`](https://rdrr.io/r/base/cbind.html) the tables of
+  problem and algorithm designs where the shorter table is repeated if
+  necessary.
 
 - reg:
 
-  \[[`ExperimentRegistry`](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md)\]  
+  ([ExperimentRegistry](https://batchtools.mlr-org.com/dev/reference/makeExperimentRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 ## Value
 
-\[[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\]
+([`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
 with ids of added jobs stored in column “job.id”.
 
 ## Note
@@ -81,8 +82,9 @@ variables if the following conditions hold:
 1.  R version is \< 4.0.0
 
 2.  The design is passed as a `data.frame`, not a
-    [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)
-    or [`tibble`](https://tibble.tidyverse.org/reference/tibble.html).
+    [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html)
+    or
+    [`tibble::tibble()`](https://tibble.tidyverse.org/reference/tibble.html).
 
 3.  The option “stringsAsFactors” is not set or set to `TRUE`.
 

@@ -1,7 +1,7 @@
 # Execute a Single Job
 
 Executes a single job (as created by
-[`makeJob`](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md))
+[`makeJob()`](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md))
 and returns its result. Also works for Experiments.
 
 ## Usage
@@ -14,9 +14,9 @@ execJob(job)
 
 - job:
 
-  \[[`Job`](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)
+  ([Job](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)
   \|
-  [`Experiment`](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md)\]  
+  [Experiment](https://batchtools.mlr-org.com/dev/reference/JobExperiment.md))  
   Job/Experiment to execute.
 
 ## Value

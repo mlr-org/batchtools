@@ -3,17 +3,17 @@
 These functions are used to find and filter jobs, depending on either
 their parameters (`findJobs` and `findExperiments`), their tags
 (`findTagged`), or their computational status (all other functions, see
-[`getStatus`](https://batchtools.mlr-org.com/dev/reference/getStatus.md)
+[`getStatus()`](https://batchtools.mlr-org.com/dev/reference/getStatus.md)
 for an overview).
 
 Note that `findQueued`, `findRunning`, `findOnSystem` and `findExpired`
 are somewhat heuristic and may report misleading results, depending on
 the state of the system and the
-[`ClusterFunctions`](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)
+[ClusterFunctions](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md)
 implementation.
 
 See
-[`JoinTables`](https://batchtools.mlr-org.com/dev/reference/JoinTables.md)
+[JoinTables](https://batchtools.mlr-org.com/dev/reference/JoinTables.md)
 for convenient set operations (unions, intersects, differences) on
 tables with job ids.
 
@@ -63,80 +63,80 @@ findTagged(tags = character(0L), ids = NULL, reg = getDefaultRegistry())
 
 - expr:
 
-  \[`expression`\]  
+  (`expression`)  
   Predicate expression evaluated in the job parameters. Jobs for which
   `expr` evaluates to `TRUE` are returned.
 
 - ids:
 
-  \[[`data.frame`](https://rdrr.io/r/base/data.frame.html) or
-  `integer`\]  
-  A [`data.frame`](https://rdrr.io/r/base/data.frame.html) (or
-  [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html))
+  ([`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) or
+  `integer`)  
+  A [`base::data.frame()`](https://rdrr.io/r/base/data.frame.html) (or
+  [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
   with a column named “job.id”. Alternatively, you may also pass a
   vector of integerish job ids. If not set, defaults to all jobs.
   Invalid ids are ignored.
 
 - reg:
 
-  \[[`Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)\]  
+  ([Registry](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md))  
   Registry. If not explicitly passed, uses the default registry (see
-  [`setDefaultRegistry`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
+  [`setDefaultRegistry()`](https://batchtools.mlr-org.com/dev/reference/getDefaultRegistry.md)).
 
 - prob.name:
 
-  \[`character`\]  
+  (`character`)  
   Exact name of the problem (no substring matching). If not provided,
   all problems are matched.
 
 - prob.pattern:
 
-  \[`character`\]  
+  (`character`)  
   Regular expression pattern to match problem names. If not provided,
   all problems are matched.
 
 - algo.name:
 
-  \[`character`\]  
+  (`character`)  
   Exact name of the algorithm (no substring matching). If not provided,
   all algorithms are matched.
 
 - algo.pattern:
 
-  \[`character`\]  
+  (`character`)  
   Regular expression pattern to match algorithm names. If not provided,
   all algorithms are matched.
 
 - prob.pars:
 
-  \[`expression`\]  
+  (`expression`)  
   Predicate expression evaluated in the problem parameters.
 
 - algo.pars:
 
-  \[`expression`\]  
+  (`expression`)  
   Predicate expression evaluated in the algorithm parameters.
 
 - repls:
 
-  \[`integer`\]  
+  (`integer`)  
   Whitelist of replication numbers. If not provided, all replications
   are matched.
 
 - tags:
 
-  \[`character`\]  
+  (`character`)  
   Return jobs which are tagged with any of the tags provided.
 
 ## Value
 
-\[[`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)\]
+([`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html))
 with column “job.id” containing matched jobs.
 
 ## See also
 
-[`getStatus`](https://batchtools.mlr-org.com/dev/reference/getStatus.md)
-[`JoinTables`](https://batchtools.mlr-org.com/dev/reference/JoinTables.md)
+[`getStatus()`](https://batchtools.mlr-org.com/dev/reference/getStatus.md)
+[JoinTables](https://batchtools.mlr-org.com/dev/reference/JoinTables.md)
 
 ## Examples
 

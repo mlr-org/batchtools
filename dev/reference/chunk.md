@@ -3,7 +3,7 @@
 Jobs can be partitioned into “chunks” to be executed sequentially on the
 computational nodes. Chunks are defined by providing a data frame with
 columns “job.id” and “chunk” (integer) to
-[`submitJobs`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
+[`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md).
 All jobs with the same chunk number will be grouped together on one node
 to form a single computational job.
 
@@ -19,7 +19,7 @@ algorithm. As a result, the maximum sum of elements is minimized.
 elements does not exceed the upper limit provided by `chunk.size`.
 
 See examples of
-[`estimateRuntimes`](https://batchtools.mlr-org.com/dev/reference/estimateRuntimes.md)
+[`estimateRuntimes()`](https://batchtools.mlr-org.com/dev/reference/estimateRuntimes.md)
 for an application of `binpack` and `lpt`.
 
 ## Usage
@@ -36,13 +36,13 @@ binpack(x, chunk.size = max(x))
 
 - x:
 
-  \[`numeric`\]  
+  (`numeric`)  
   For `chunk` an atomic vector (usually the `job.id`). For `binpack` and
   `lpt`, the weights to group.
 
 - n.chunks:
 
-  \[`integer(1)`\]  
+  (`integer(1)`)  
   Requested number of chunks. The function `chunk` distributes the
   number of elements in `x` evenly while `lpt` tries to even out the sum
   of elements in each chunk. If more chunks than necessary are
@@ -51,23 +51,23 @@ binpack(x, chunk.size = max(x))
 
 - chunk.size:
 
-  \[`integer(1)`\]  
+  (`integer(1)`)  
   Requested chunk size for each single chunk. For `chunk` this is the
   number of elements in `x`, for `binpack` the size is determined by the
   sum of values in `x`. Mutually exclusive with `n.chunks`.
 
 - shuffle:
 
-  \[`logical(1)`\]  
+  (`logical(1)`)  
   Shuffles the groups. Default is `TRUE`.
 
 ## Value
 
-\[`integer`\] giving the chunk number for each element of `x`.
+(`integer`) giving the chunk number for each element of `x`.
 
 ## See also
 
-[`estimateRuntimes`](https://batchtools.mlr-org.com/dev/reference/estimateRuntimes.md)
+[`estimateRuntimes()`](https://batchtools.mlr-org.com/dev/reference/estimateRuntimes.md)
 
 ## Examples
 

@@ -6,8 +6,8 @@
     }
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="ClusterFunctions for Parallel Multicore Execution — makeClusterFunctionsMulticore"><meta name="description" content="Jobs are spawned asynchronously using the functions mcparallel and mccollect (both in parallel).
-Does not work on Windows, use makeClusterFunctionsSocket instead."><meta property="og:description" content="Jobs are spawned asynchronously using the functions mcparallel and mccollect (both in parallel).
-Does not work on Windows, use makeClusterFunctionsSocket instead."><meta name="robots" content="noindex"></head><body>
+Does not work on Windows, use makeClusterFunctionsSocket() instead."><meta property="og:description" content="Jobs are spawned asynchronously using the functions mcparallel and mccollect (both in parallel).
+Does not work on Windows, use makeClusterFunctionsSocket() instead."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -54,7 +54,7 @@ Does not work on Windows, use makeClusterFunctionsSocket instead."><meta name="r
 
     <div class="ref-description section level2">
     <p>Jobs are spawned asynchronously using the functions <code>mcparallel</code> and <code>mccollect</code> (both in <span class="pkg">parallel</span>).
-Does not work on Windows, use <code><a href="makeClusterFunctionsSocket.html">makeClusterFunctionsSocket</a></code> instead.</p>
+Does not work on Windows, use <code><a href="makeClusterFunctionsSocket.html">makeClusterFunctionsSocket()</a></code> instead.</p>
     </div>
 
     <div class="section level2">
@@ -67,14 +67,14 @@ Does not work on Windows, use <code><a href="makeClusterFunctionsSocket.html">ma
 
 
 <dl><dt id="arg-ncpus">ncpus<a class="anchor" aria-label="anchor" href="#arg-ncpus"></a></dt>
-<dd><p>[<code>integer(1)</code>]<br>
+<dd><p>(<code>integer(1)</code>)<br>
 Number of CPUs.
 Default is to use all logical cores. The total number of cores "available" can be set via the option <code>mc.cores</code>
-and defaults to the heuristic implemented in <code><a href="https://rdrr.io/r/parallel/detectCores.html" class="external-link">detectCores</a></code>.</p></dd>
+and defaults to the heuristic implemented in <code><a href="https://rdrr.io/r/parallel/detectCores.html" class="external-link">parallel::detectCores()</a></code>.</p></dd>
 
 
 <dt id="arg-fs-latency">fs.latency<a class="anchor" aria-label="anchor" href="#arg-fs-latency"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
@@ -83,13 +83,13 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="makeClusterFunctions.html">ClusterFunctions</a></code>].</p>
+    <p>(<a href="makeClusterFunctions.html">ClusterFunctions</a>).</p>
     </div>
     <div class="section level2">
     <h2 id="lifetime-of-jobs">Lifetime of jobs<a class="anchor" aria-label="anchor" href="#lifetime-of-jobs"></a></h2>
 
 
-<p>This backend runs jobs inside the R session that calls <code><a href="submitJobs.html">submitJobs</a></code>, or in its child processes.
+<p>This backend runs jobs inside the R session that calls <code><a href="submitJobs.html">submitJobs()</a></code>, or in its child processes.
 Keep the session open until all jobs have finished, closing it can stop jobs that are still running or waiting.
 Other backends that do not depend on the R session are listed in the vignette (<code><a href="../articles/batchtools.html">vignette("batchtools")</a></code>).</p>
     </div>

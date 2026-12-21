@@ -7,12 +7,12 @@
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Find and Filter Jobs — findJobs"><meta name="description" content="These functions are used to find and filter jobs, depending on either their parameters (findJobs and
 findExperiments), their tags (findTagged), or their computational status (all other functions,
-see getStatus for an overview).
+see getStatus() for an overview).
 Note that findQueued, findRunning, findOnSystem and findExpired are somewhat heuristic
 and may report misleading results, depending on the state of the system and the ClusterFunctions implementation.
 See JoinTables for convenient set operations (unions, intersects, differences) on tables with job ids."><meta property="og:description" content="These functions are used to find and filter jobs, depending on either their parameters (findJobs and
 findExperiments), their tags (findTagged), or their computational status (all other functions,
-see getStatus for an overview).
+see getStatus() for an overview).
 Note that findQueued, findRunning, findOnSystem and findExpired are somewhat heuristic
 and may report misleading results, depending on the state of the system and the ClusterFunctions implementation.
 See JoinTables for convenient set operations (unions, intersects, differences) on tables with job ids."><meta name="robots" content="noindex"></head><body>
@@ -63,10 +63,10 @@ See JoinTables for convenient set operations (unions, intersects, differences) o
     <div class="ref-description section level2">
     <p>These functions are used to find and filter jobs, depending on either their parameters (<code>findJobs</code> and
 <code>findExperiments</code>), their tags (<code>findTagged</code>), or their computational status (all other functions,
-see <code><a href="getStatus.html">getStatus</a></code> for an overview).</p>
+see <code><a href="getStatus.html">getStatus()</a></code> for an overview).</p>
 <p>Note that <code>findQueued</code>, <code>findRunning</code>, <code>findOnSystem</code> and <code>findExpired</code> are somewhat heuristic
-and may report misleading results, depending on the state of the system and the <code><a href="makeClusterFunctions.html">ClusterFunctions</a></code> implementation.</p>
-<p>See <code><a href="JoinTables.html">JoinTables</a></code> for convenient set operations (unions, intersects, differences) on tables with job ids.</p>
+and may report misleading results, depending on the state of the system and the <a href="makeClusterFunctions.html">ClusterFunctions</a> implementation.</p>
+<p>See <a href="JoinTables.html">JoinTables</a> for convenient set operations (unions, intersects, differences) on tables with job ids.</p>
     </div>
 
     <div class="section level2">
@@ -115,14 +115,14 @@ and may report misleading results, depending on the state of the system and the 
 
 
 <dl><dt id="arg-expr">expr<a class="anchor" aria-label="anchor" href="#arg-expr"></a></dt>
-<dd><p>[<code>expression</code>]<br>
+<dd><p>(<code>expression</code>)<br>
 Predicate expression evaluated in the job parameters.
 Jobs for which <code>expr</code> evaluates to <code>TRUE</code> are returned.</p></dd>
 
 
 <dt id="arg-ids">ids<a class="anchor" aria-label="anchor" href="#arg-ids"></a></dt>
-<dd><p>[<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> or <code>integer</code>]<br>
-A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>)
+<dd><p>(<code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> or <code>integer</code>)<br>
+A <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">base::data.frame()</a></code> (or <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>)
 with a column named “job.id”.
 Alternatively, you may also pass a vector of integerish job ids.
 If not set, defaults to all jobs.
@@ -130,61 +130,61 @@ Invalid ids are ignored.</p></dd>
 
 
 <dt id="arg-reg">reg<a class="anchor" aria-label="anchor" href="#arg-reg"></a></dt>
-<dd><p>[<code><a href="makeRegistry.html">Registry</a></code>]<br>
-Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry</a></code>).</p></dd>
+<dd><p>(<a href="makeRegistry.html">Registry</a>)<br>
+Registry. If not explicitly passed, uses the default registry (see <code><a href="getDefaultRegistry.html">setDefaultRegistry()</a></code>).</p></dd>
 
 
 <dt id="arg-prob-name">prob.name<a class="anchor" aria-label="anchor" href="#arg-prob-name"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Exact name of the problem (no substring matching).
 If not provided, all problems are matched.</p></dd>
 
 
 <dt id="arg-prob-pattern">prob.pattern<a class="anchor" aria-label="anchor" href="#arg-prob-pattern"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Regular expression pattern to match problem names.
 If not provided, all problems are matched.</p></dd>
 
 
 <dt id="arg-algo-name">algo.name<a class="anchor" aria-label="anchor" href="#arg-algo-name"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Exact name of the algorithm (no substring matching).
 If not provided, all algorithms are matched.</p></dd>
 
 
 <dt id="arg-algo-pattern">algo.pattern<a class="anchor" aria-label="anchor" href="#arg-algo-pattern"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Regular expression pattern to match algorithm names.
 If not provided, all algorithms are matched.</p></dd>
 
 
 <dt id="arg-prob-pars">prob.pars<a class="anchor" aria-label="anchor" href="#arg-prob-pars"></a></dt>
-<dd><p>[<code>expression</code>]<br>
+<dd><p>(<code>expression</code>)<br>
 Predicate expression evaluated in the problem parameters.</p></dd>
 
 
 <dt id="arg-algo-pars">algo.pars<a class="anchor" aria-label="anchor" href="#arg-algo-pars"></a></dt>
-<dd><p>[<code>expression</code>]<br>
+<dd><p>(<code>expression</code>)<br>
 Predicate expression evaluated in the algorithm parameters.</p></dd>
 
 
 <dt id="arg-repls">repls<a class="anchor" aria-label="anchor" href="#arg-repls"></a></dt>
-<dd><p>[<code>integer</code>]<br>
+<dd><p>(<code>integer</code>)<br>
 Whitelist of replication numbers. If not provided, all replications are matched.</p></dd>
 
 
 <dt id="arg-tags">tags<a class="anchor" aria-label="anchor" href="#arg-tags"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Return jobs which are tagged with any of the tags provided.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></code>] with column “job.id” containing matched jobs.</p>
+    <p>(<code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code>) with column “job.id” containing matched jobs.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="getStatus.html">getStatus</a></code> <code><a href="JoinTables.html">JoinTables</a></code></p></div>
+    <div class="dont-index"><p><code><a href="getStatus.html">getStatus()</a></code> <a href="JoinTables.html">JoinTables</a></p></div>
     </div>
 
     <div class="section level2">

@@ -10,15 +10,15 @@ The submitJob function executes
 docker [docker.args] run --detach=true [image.args] [resources] [image] [cmd].
 Arguments docker.args, image.args and image can be set on construction.
 The resources part takes the named resources ncpus and memory
-from submitJobs and maps them to the arguments --cpu-shares and --memory
+from submitJobs() and maps them to the arguments --cpu-shares and --memory
 (in Megabytes). The resource threads is mapped to the environment variables &amp;#8220;OMP_NUM_THREADS&amp;#8221;
 and &amp;#8220;OPENBLAS_NUM_THREADS&amp;#8221;.
-To reliably identify jobs in the swarm, jobs are labeled with &amp;#8220;batchtools=[job.hash]&amp;#8221; and named
+To reliably identify jobs in the swarm, jobs are labeled with batchtools=[job.hash] and named
 using the current login name (label &amp;#8220;user&amp;#8221;) and the job hash (label &amp;#8220;batchtools&amp;#8221;).
 listJobsRunning uses docker [docker.args] ps --format={{.ID}} to filter for running jobs.
 killJob uses docker [docker.args] kill [batch.id] to kill jobs.
 These cluster functions use a Hook to remove finished jobs before a new submit and every time the Registry
-is synchronized (using syncRegistry).
+is synchronized (using syncRegistry()).
 This is currently required because docker does not remove terminated containers automatically.
 Use docker ps -a --filter 'label=batchtools' --filter 'status=exited' to identify and remove terminated
 containers manually (or use a cron job)."><meta property="og:description" content="Cluster functions for Docker/Docker Swarm (https://docs.docker.com/engine/swarm/).
@@ -26,15 +26,15 @@ The submitJob function executes
 docker [docker.args] run --detach=true [image.args] [resources] [image] [cmd].
 Arguments docker.args, image.args and image can be set on construction.
 The resources part takes the named resources ncpus and memory
-from submitJobs and maps them to the arguments --cpu-shares and --memory
+from submitJobs() and maps them to the arguments --cpu-shares and --memory
 (in Megabytes). The resource threads is mapped to the environment variables &amp;#8220;OMP_NUM_THREADS&amp;#8221;
 and &amp;#8220;OPENBLAS_NUM_THREADS&amp;#8221;.
-To reliably identify jobs in the swarm, jobs are labeled with &amp;#8220;batchtools=[job.hash]&amp;#8221; and named
+To reliably identify jobs in the swarm, jobs are labeled with batchtools=[job.hash] and named
 using the current login name (label &amp;#8220;user&amp;#8221;) and the job hash (label &amp;#8220;batchtools&amp;#8221;).
 listJobsRunning uses docker [docker.args] ps --format={{.ID}} to filter for running jobs.
 killJob uses docker [docker.args] kill [batch.id] to kill jobs.
 These cluster functions use a Hook to remove finished jobs before a new submit and every time the Registry
-is synchronized (using syncRegistry).
+is synchronized (using syncRegistry()).
 This is currently required because docker does not remove terminated containers automatically.
 Use docker ps -a --filter 'label=batchtools' --filter 'status=exited' to identify and remove terminated
 containers manually (or use a cron job)."><meta name="robots" content="noindex"></head><body>
@@ -88,15 +88,15 @@ containers manually (or use a cron job)."><meta name="robots" content="noindex">
 <code>docker [docker.args] run --detach=true [image.args] [resources] [image] [cmd]</code>.
 Arguments <code>docker.args</code>, <code>image.args</code> and <code>image</code> can be set on construction.
 The <code>resources</code> part takes the named resources <code>ncpus</code> and <code>memory</code>
-from <code><a href="submitJobs.html">submitJobs</a></code> and maps them to the arguments <code>--cpu-shares</code> and <code>--memory</code>
+from <code><a href="submitJobs.html">submitJobs()</a></code> and maps them to the arguments <code>--cpu-shares</code> and <code>--memory</code>
 (in Megabytes). The resource <code>threads</code> is mapped to the environment variables “OMP_NUM_THREADS”
 and “OPENBLAS_NUM_THREADS”.
-To reliably identify jobs in the swarm, jobs are labeled with “batchtools=[job.hash]” and named
+To reliably identify jobs in the swarm, jobs are labeled with <code>batchtools=[job.hash]</code> and named
 using the current login name (label “user”) and the job hash (label “batchtools”).</p>
 <p><code>listJobsRunning</code> uses <code>docker [docker.args] ps --format={{.ID}}</code> to filter for running jobs.</p>
 <p><code>killJob</code> uses <code>docker [docker.args] kill [batch.id]</code> to kill jobs.</p>
 <p>These cluster functions use a <a href="runHook.html">Hook</a> to remove finished jobs before a new submit and every time the <a href="makeRegistry.html">Registry</a>
-is synchronized (using <code><a href="syncRegistry.html">syncRegistry</a></code>).
+is synchronized (using <code><a href="syncRegistry.html">syncRegistry()</a></code>).
 This is currently required because docker does not remove terminated containers automatically.
 Use <code>docker ps -a --filter 'label=batchtools' --filter 'status=exited'</code> to identify and remove terminated
 containers manually (or use a cron job).</p>
@@ -118,28 +118,28 @@ containers manually (or use a cron job).</p>
 
 
 <dl><dt id="arg-image">image<a class="anchor" aria-label="anchor" href="#arg-image"></a></dt>
-<dd><p>[<code>character(1)</code>]<br>
+<dd><p>(<code>character(1)</code>)<br>
 Name of the docker image to run.</p></dd>
 
 
 <dt id="arg-docker-args">docker.args<a class="anchor" aria-label="anchor" href="#arg-docker-args"></a></dt>
-<dd><p>[<code>character</code>]<br>
-Additional arguments passed to “docker” *before* the command (“run”, “ps” or “kill”) to execute (e.g., the docker host).</p></dd>
+<dd><p>(<code>character</code>)<br>
+Additional arguments passed to “docker” <em>before</em> the command (“run”, “ps” or “kill”) to execute (e.g., the docker host).</p></dd>
 
 
 <dt id="arg-image-args">image.args<a class="anchor" aria-label="anchor" href="#arg-image-args"></a></dt>
-<dd><p>[<code>character</code>]<br>
+<dd><p>(<code>character</code>)<br>
 Additional arguments passed to “docker run” (e.g., to define mounts or environment variables).</p></dd>
 
 
 <dt id="arg-scheduler-latency">scheduler.latency<a class="anchor" aria-label="anchor" href="#arg-scheduler-latency"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 Time to sleep after important interactions with the scheduler to ensure a sane state.
-Currently only triggered after calling <code><a href="submitJobs.html">submitJobs</a></code>.</p></dd>
+Currently only triggered after calling <code><a href="submitJobs.html">submitJobs()</a></code>.</p></dd>
 
 
 <dt id="arg-fs-latency">fs.latency<a class="anchor" aria-label="anchor" href="#arg-fs-latency"></a></dt>
-<dd><p>[<code>numeric(1)</code>]<br>
+<dd><p>(<code>numeric(1)</code>)<br>
 Expected maximum latency of the file system, in seconds.
 Set to a positive number for network file systems like NFS which enables more robust (but also more expensive) mechanisms to
 access files and directories.
@@ -148,16 +148,16 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>[<code><a href="makeClusterFunctions.html">ClusterFunctions</a></code>].</p>
+    <p>(<a href="makeClusterFunctions.html">ClusterFunctions</a>).</p>
     </div>
     <div class="section level2">
     <h2 id="lifetime-of-jobs">Lifetime of jobs<a class="anchor" aria-label="anchor" href="#lifetime-of-jobs"></a></h2>
 
 
-<p>This backend starts jobs as background processes that do not depend on the R session that calls <code><a href="submitJobs.html">submitJobs</a></code>.
-There is no queue outside of R, so <code><a href="submitJobs.html">submitJobs</a></code> only returns after the last job has been started.
+<p>This backend starts jobs as background processes that do not depend on the R session that calls <code><a href="submitJobs.html">submitJobs()</a></code>.
+There is no queue outside of R, so <code><a href="submitJobs.html">submitJobs()</a></code> only returns after the last job has been started.
 After that, the R session can be closed and the jobs keep running.
-Check on them later from a new session with <code><a href="loadRegistry.html">loadRegistry</a></code>.</p>
+Check on them later from a new session with <code><a href="loadRegistry.html">loadRegistry()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
