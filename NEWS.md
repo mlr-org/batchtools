@@ -1,5 +1,7 @@
 # batchtools (development version)
 
+* `makeClusterFunctionsSlurm()` gains argument `states` to set the job state codes passed to `squeue`, for Slurm versions that do not know all of the default codes (#300).
+
 # batchtools 0.10.0
 
 ## Changes in behavior

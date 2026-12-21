@@ -18,9 +18,22 @@
 #' Note that you might have to specify the cluster name here if you do not want to use the default,
 #' otherwise the commands for listing and killing jobs will not work.
 #'
+#' The job state codes passed to `squeue --states` differ between Slurm releases.
+#' If listing jobs fails with \dQuote{Invalid job state specified}, your Slurm version does not know one of the default codes.
+#' Remove the offending code via `states`, e.g. in your configuration file (see [makeRegistry()]):
+#' \preformatted{cluster.functions = makeClusterFunctionsSlurm("slurm-simple", states = list(
+#'   running = c("R", "S", "CG", "RS", "SO", "ST")
+#' ))}
+#' The codes your site accepts are listed in that error message and in `man squeue`.
+#'
 #' @template template
 #' @param array.jobs (`logical(1)`)\cr
 #'  If array jobs are disabled on the computing site, set to `FALSE`.
+#' @param states (`list`)\cr
+#'  Named list with elements \dQuote{queued} and \dQuote{running}, each a character vector of Slurm job state codes.
+#'  Jobs in these states are reported as queued or running, respectively.
+#'  An element you leave out keeps its default.
+#'  The defaults work with current Slurm releases, see the description above for older ones.
 #' @template nodename
 #' @inheritParams makeClusterFunctions
 #' @return ([ClusterFunctions]).
@@ -32,11 +45,25 @@ makeClusterFunctionsSlurm = function(
   array.jobs = TRUE,
   nodename = "localhost",
   scheduler.latency = 1,
-  fs.latency = 65
+  fs.latency = 65,
+  states = list(queued = c("PD", "CF", "RF", "RH", "RQ", "SE"), running = c("R", "S", "CG", "RS", "SI", "SO", "ST"))
 ) {
   # nocov start
   assertFlag(array.jobs)
   assertString(nodename)
+  assertList(states, names = "unique")
+  assertNames(names(states), subset.of = c("queued", "running"))
+  # codes end up in a shell command line
+  for (nm in names(states)) {
+    assertCharacter(
+      states[[nm]],
+      any.missing = FALSE,
+      min.len = 1L,
+      pattern = "^[[:alnum:]_]+$",
+      .var.name = sprintf("states$%s", nm)
+    )
+  }
+  states = insert(eval(formals()$states), states)
   template = findTemplateFile(template)
   if (testScalarNA(template)) {
     stopf("Argument 'template' (=\"%s\") must point to a readable template file", template)
@@ -103,6 +130,12 @@ makeClusterFunctionsSlurm = function(
     }
     res = runOSCommand("squeue", args, nodename = nodename)
     if (res$exit.code > 0L) {
+      if (any(stri_detect_fixed(res$output, "Invalid job state specified"))) {
+        OSError(
+          "Listing of jobs failed, adapt argument 'states' of makeClusterFunctionsSlurm() to your Slurm version",
+          res
+        )
+      }
       OSError("Listing of jobs failed", res)
     }
     if (length(clusters)) tail(res$output, -1L) else res$output
@@ -114,12 +147,12 @@ makeClusterFunctionsSlurm = function(
   # Querying by RD (RESV_DEL_HOLD) status throwing error on slurm v20.11.4
 
   listJobsQueued = function(reg) {
-    args = c(quote("--user=$USER"), "--states=PD,CF,RF,RH,RQ,SE")
+    args = c(quote("--user=$USER"), sprintf("--states=%s", stri_flatten(states$queued, ",")))
     listJobs(reg, args)
   }
 
   listJobsRunning = function(reg) {
-    args = c(quote("--user=$USER"), "--states=R,S,CG,RS,SI,SO,ST")
+    args = c(quote("--user=$USER"), sprintf("--states=%s", stri_flatten(states$running, ",")))
     listJobs(reg, args)
   }
 
