@@ -1,0 +1,16 @@
+Bootstrap: docker
+From: rocker/r-ver:4.5.2
+
+# Minimal image for submitting and running batchtools jobs from a container.
+# No Slurm or munge inside: the container submits with `ssh <login node> sbatch ...` via nodename.
+# Build: apptainer build --fakeroot batchtools.sif batchtools.def (or build elsewhere and copy the .sif)
+
+%post
+    apt-get update && apt-get install -y --no-install-recommends openssh-client build-essential && apt-get clean
+    Rscript -e 'install.packages("pak"); pak::pak(c("mlr-org/batchtools", "data.table"))'
+
+%environment
+    # The host environment is passed into the container, including R_LIBS from ~/batchtools-dev/.envrc.
+    # Host libraries are built for the host R, so keep the container R to its own library.
+    unset R_LIBS
+    export R_LIBS_USER=/nonexistent
