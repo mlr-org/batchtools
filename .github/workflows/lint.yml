@@ -1,0 +1,41 @@
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+name: lint
+
+permissions:
+  contents: read
+
+jobs:
+  jarl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # pinned, so new rules cannot break unrelated pull requests
+      - uses: etiennebacher/setup-jarl@v0.1.1
+        with:
+          version: 0.7.1
+
+  ry:
+    name: ry (informational)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install ry
+        run: |
+          curl --proto '=https' --tlsv1.2 -LsSf \
+            https://github.com/sims1253/ry/releases/latest/download/ry-cli-installer.sh | sh
+
+      - name: Check
+        run: |
+          ry --version
+          ry check --error-on-warning --output-format github .
