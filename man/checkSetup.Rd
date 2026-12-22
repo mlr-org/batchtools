@@ -12,7 +12,9 @@ Registry to compare with the current configuration.
 Defaults to the default registry (see \code{\link[=setDefaultRegistry]{setDefaultRegistry()}}). If there is none, only new registries are covered.}
 }
 \value{
-List of class \dQuote{SetupInfo} with the reported values. The problems are in the character vector \code{problems}.
+List of class \dQuote{SetupInfo} with the reported values.
+The problems are in the character vector \code{problems}.
+The character vector \code{notes} has information which does not need any action, e.g. that \code{\link[=loadRegistry]{loadRegistry()}} would use a different configuration file than the one the registry was created with.
 }
 \description{
 Shows which configuration file, cluster functions and template are in effect, and what \code{\link[=submitJobs]{submitJobs()}} would do now.
@@ -26,13 +28,12 @@ The report covers two things:
 \describe{
 \item{New registries}{What \code{\link[=makeRegistry]{makeRegistry()}} would use if called now, from the current working directory.
 To find out, the configuration file is run, just like \code{\link[=makeRegistry]{makeRegistry()}} and \code{\link[=loadRegistry]{loadRegistry()}} do.
-If it defines workers for \code{\link[=makeClusterFunctionsSSH]{makeClusterFunctionsSSH()}}, this includes connecting to them, and \code{\link[=makeClusterFunctionsSocket]{makeClusterFunctionsSocket()}} starts its worker processes.
+If it defines workers for \code{\link[=makeClusterFunctionsSSH]{makeClusterFunctionsSSH()}}, this includes connecting to them, and \code{\link[=makeClusterFunctionsSocket]{makeClusterFunctionsSocket()}} starts its worker processes, which run until the next garbage collection (see \code{\link[=gc]{gc()}}).
 A configuration file which cannot be run is reported as an error.}
 \item{Current registry}{What \code{reg} uses. This is relevant for \code{\link[=submitJobs]{submitJobs()}} if you already have a registry.}
 }
 }
 \examples{
-\dontshow{ batchtools:::example_push_temp(1) }
 checkSetup()
 }
 \seealso{

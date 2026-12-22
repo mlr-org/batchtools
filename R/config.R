@@ -46,9 +46,13 @@ unreadableConfMessage = function(unreadable, conf.file) {
 # in search order, a file reachable by several routes is listed once
 confFileCandidates = function() {
   env = Sys.getenv("R_BATCHTOOLS_SEARCH_PATH")
+  local = c(if (nzchar(env)) fs::path(env, "batchtools.conf.R"), "batchtools.conf.R")
+  if (is.null(getwd())) {
+    # the working directory was deleted
+    local = local[fs::is_absolute_path(local)]
+  }
   x = c(
-    if (nzchar(env)) fs::path_abs(fs::path(env, "batchtools.conf.R")),
-    fs::path_abs("batchtools.conf.R"),
+    fs::path_abs(local),
     fs::path(user_config_dir("batchtools", expand = FALSE), "config.R"),
     fs::path_abs(fs::path("~", ".batchtools.conf.R")),
     fs::path(site_config_dir("batchtools"), "config.R")
@@ -99,6 +103,9 @@ setSystemConf = function(reg, conf.file) {
 # the settings a new registry would get now, or the error condition if the file is broken
 readNewConf = function(conf.file) {
   local_options(list(batchtools.verbose = FALSE))
+  if (!is.null(getwd())) {
+    local_dir(getwd()) # the file could change it
+  }
   # configuration files may use and change the arguments of makeRegistry()
   envir = new.env(parent = asNamespace("batchtools"))
   envir$file.dir = "registry"

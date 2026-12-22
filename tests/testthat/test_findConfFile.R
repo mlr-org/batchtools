@@ -36,6 +36,11 @@ test_that("readNewConf", {
   expect_match(conditionMessage(readNewConf(fn)), "broken config")
   writeLines("default.resources = 1", fn)
   expect_match(conditionMessage(readNewConf(fn)), "default.resources")
+
+  wd = getwd()
+  writeLines("setwd(tempdir())", fn)
+  readNewConf(fn)
+  expect_equal(getwd(), wd)
   expect_equal(readNewConf(NA_character_)$cluster.functions$name, "Interactive")
 })
 
@@ -62,4 +67,16 @@ test_that("skipped unreadable config file gives a warning", {
   fs::file_chmod("batchtools.conf.R", "644")
   fs::file_chmod(".batchtools.conf.R", "000")
   expect_no_warning(makeTestRegistry())
+})
+
+test_that("findConfFile works if the working directory was deleted", {
+  skip_on_os(c("windows", "mac", "solaris"))
+  d = fs::path_real(fs::dir_create(fs::file_temp()))
+  gone = fs::dir_create(fs::path(d, "gone"))
+  writeLines("", fs::path(d, "batchtools.conf.R"))
+  withr::local_envvar(R_BATCHTOOLS_SEARCH_PATH = d)
+  withr::local_dir(gone)
+  fs::dir_delete(gone)
+  skip_if(!is.null(getwd()), "working directory still available")
+  expect_equal(findConfFile(), fs::path(d, "batchtools.conf.R"))
 })
