@@ -2,6 +2,7 @@
 #'
 #' @description
 #' Starts a single job on the local machine.
+#' To test if jobs run on your cluster at all, see [probeSetup()].
 #'
 #' @template id
 #' @param external (`logical(1)`)\cr

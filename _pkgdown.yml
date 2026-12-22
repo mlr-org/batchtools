@@ -43,6 +43,7 @@ reference:
     contents:
       - batchtools
       - sitrep
+      - probeSetup
   - title: Registry
     contents:
       - Registry

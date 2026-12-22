@@ -31,6 +31,7 @@ Returns the result of the job if successful.
 }
 \description{
 Starts a single job on the local machine.
+To test if jobs run on your cluster at all, see \code{\link[=probeSetup]{probeSetup()}}.
 }
 \examples{
 \dontshow{ batchtools:::example_push_temp(1) }

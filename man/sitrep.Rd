@@ -23,6 +23,7 @@ The output can be pasted into bug reports, but check it for confidential paths o
 
 No job is submitted and nothing is written to the file system.
 Thus, a setup without reported problems can still fail to run jobs, e.g. if the compute nodes cannot access the registry.
+Use \code{\link[=probeSetup]{probeSetup()}} to submit a small test job.
 
 The report covers two things:
 \describe{

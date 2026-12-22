@@ -2,6 +2,8 @@
 
 * `makeClusterFunctionsSlurm()` gains argument `states` to set the job state codes passed to `squeue`, for Slurm versions that do not know all of the default codes (#300).
 * New function `sitrep()` shows which configuration file, cluster functions and template are in effect, and lists common problems, without submitting a job (#144).
+* New function `probeSetup()` submits a small test job with your configuration file, template and default resources, and reports whether it ran, or which step failed and why.
+  If the cluster is busy, the job can be continued, restarted or cancelled later (#144).
 * Registries and cluster functions show the path of their configuration file and template when printed.
   The paths are stored in `reg$conf.file` and `reg$cluster.functions$template`, only as a record: changing them has no effect (#144).
 * `makeRegistry()` and `loadRegistry()` warn if they skip a configuration file because it cannot be read, and use another one or the defaults instead.

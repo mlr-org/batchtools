@@ -1,23 +1,80 @@
-#' @title Probe the Setup of batchtools with a Small Job
+#' @title Probe the Setup: Run a Small Test Job
 #'
 #' @description
 #' Submits one small job the same way as your own jobs, waits for it, and reports whether it ran.
+#' If not, the report says which step failed and shows the end of the log file.
+#' Use it before you submit real work on a new cluster, or after you changed the configuration file or the template.
+#'
+#' [sitrep()] shows which settings are in effect without submitting a job.
+#' To run one of your own jobs without the scheduler, see [testJob()].
+#'
+#' @details
+#' The job uses your configuration file, template and default resources, because these are what is tested.
+#' It only returns the name of the node, the versions of R and batchtools, and the library paths.
+#'
+#' The files of the job are in the folder \file{.batchtools-test} in the current working directory, or next to the registry `reg`.
+#' The folder is deleted if the job ran or was cancelled.
+#' It is kept if the job failed, until the next call, and while the job is pending.
+#' The default registry is neither used nor changed.
+#'
+#' @section Pending jobs:
+#' On a busy cluster, the job can wait in the queue for longer than `timeout`.
+#' This is not an error: the status is \dQuote{pending} and the job stays in the queue.
+#' Call `probeSetup()` again from the same directory to continue waiting, also in a new R session.
+#' The same works if you interrupt the function while it waits.
+#' With `pending = "restart"` or `pending = "cancel"`, the job is cancelled first.
+#' Jobs of [makeClusterFunctionsMulticore()] and [makeClusterFunctionsSocket()] can only be continued in the same R session.
 #'
 #' @param resources (named `list()`)\cr
-#'   Computational resources for the job, see [submitJobs()].
+#'   Computational resources for the job, in addition to your default resources. See [submitJobs()].
 #' @param timeout (`numeric(1)`)\cr
-#'   Seconds to wait for the job.
+#'   Seconds to wait for the job, including the time to submit it. Default is 5 minutes.
+#'   If the job is gone without a result, its files can still be on their way.
+#'   The function then waits for the `fs.latency` of the cluster functions (see [makeClusterFunctions()]), also beyond the timeout.
 #' @param pending (`character(1)`)\cr
-#'   What to do with a job of an earlier call which has not finished yet.
+#'   What to do if the job of an earlier call is still pending:
+#'   \dQuote{continue} to wait for it (default), \dQuote{restart} to cancel it and submit a new one, or \dQuote{cancel} to cancel it and clean up.
 #' @param reg ([Registry])\cr
-#'   Registry whose settings are used.
-#' @return List of class \dQuote{SetupProbe}.
+#'   Use the cluster functions, default resources, packages and source files of this registry, instead of what a new registry would use.
+#'   The registry is not changed.
+#' @return List of class \dQuote{SetupProbe}. The most important elements are
+#'   \describe{
+#'     \item{`status`}{\dQuote{ok}, \dQuote{failed}, \dQuote{pending} or \dQuote{cancelled}.}
+#'     \item{`problems`}{Character vector with the problems found.}
+#'     \item{`notes`}{Character vector with information which does not need any action, e.g. if the node uses another version of R.}
+#'     \item{`log`}{Lines of the log file, or `NULL` if there is none.}
+#'     \item{`job`}{What the job returned, or `NULL`.}
+#'     \item{`file.dir`}{Folder with the files of the job, or `NA` if it was deleted.}
+#'   }
 #' @family debug
 #' @export
+#' @examples
+#' \dontshow{
+#' wd = setwd(tempdir())
+#' }
+#' reg = makeRegistry(file.dir = NA, conf.file = NA, make.default = FALSE)
+#' probeSetup(reg = reg)
+#' \dontshow{
+#' setwd(wd)
+#' }
+#' \dontrun{
+#' # with the settings of your configuration file
+#' probeSetup()
+#'
+#' # with other resources
+#' probeSetup(resources = list(walltime = 60, partition = "short"))
+#'
+#' # the cluster is busy, try again later
+#' probeSetup(pending = "cancel")
+#' }
 probeSetup = function(resources = list(), timeout = 300, pending = "continue", reg = NULL) {
   assertList(resources, names = "strict")
   assertNumber(timeout, lower = 0)
   assertChoice(pending, c("continue", "restart", "cancel"))
+  if (!is.null(reg)) {
+    # not assertRegistry(), it can switch the registry to read-only
+    assertClass(reg, "Registry")
+  }
   verbose = getOption("batchtools.verbose", TRUE)
   local_options(list(batchtools.verbose = FALSE, batchtools.progress = FALSE))
   # creating and saving a registry draws random numbers
@@ -36,7 +93,16 @@ runProbe = function(resources, timeout, pending, reg, verbose) {
     conf.file = settings$conf.file,
     resources = insert(as.list(settings$default.resources), resources),
     batch.id = NA_character_,
-    steps = c(Configuration = if (is.na(settings$error)) pathOrNone(settings$conf.file) else "failed"),
+    registry = if (is.null(reg)) NA_character_ else as.character(reg$file.dir),
+    steps = c(
+      Configuration = if (!is.null(reg)) {
+        sprintf("from registry '%s'", reg$file.dir)
+      } else if (is.na(settings$error)) {
+        pathOrNone(settings$conf.file)
+      } else {
+        "failed"
+      }
+    ),
     problems = settings$problems,
     notes = character(0L),
     log = NULL,
@@ -133,7 +199,9 @@ awaitProbe = function(probe, dir, info, backend, deadline, say) {
 }
 
 probeDir = function(reg) {
-  as.character(fs::path_abs(fs::path(getwd(), ".batchtools-test")))
+  # next to 'reg', because its file system is what matters
+  parent = if (is.null(reg)) getwd() else fs::path_dir(fs::path_abs(reg$file.dir))
+  as.character(fs::path_abs(fs::path(parent, ".batchtools-test")))
 }
 
 # The folder is deleted by probeSetup(), so it must not be mistaken for something of the user.
@@ -167,7 +235,10 @@ deleteProbeDir = function(dir) {
   registry = fs::path(dir, "registry")
   ok = try(
     {
-      if (fs::dir_exists(registry)) {
+      if (fs::link_exists(registry)) {
+        # dir_delete() would empty the directory behind it
+        fs::link_delete(registry)
+      } else if (fs::dir_exists(registry)) {
         fs::dir_delete(registry)
       }
       fs::dir_delete(dir)
@@ -207,15 +278,16 @@ openProbeRegistry = function(dir, settings) {
 # submitJobs() repeats temporary errors without a limit
 submitProbe = function(reg, resources, deadline) {
   submitJob = reg$cluster.functions$submitJob
-  reason = "the limit of 'max.concurrent.jobs' is reached"
+  last = new.env(parent = emptyenv())
+  last$msg = "the limit of 'max.concurrent.jobs' is reached"
   reg$cluster.functions$submitJob = function(reg, jc) {
     res = submitJob(reg = reg, jc = jc)
-    reason <<- res$msg
+    last$msg = res$msg
     res
   }
   sleep = function(i) {
     if (Sys.time() >= deadline) {
-      stopf("The scheduler did not accept the job in time: %s", reason)
+      stopf("The scheduler did not accept the job in time: %s", last$msg)
     }
     min(i, 5, max(as.numeric(difftime(deadline, Sys.time(), units = "secs")), 0.1))
   }
@@ -251,8 +323,12 @@ trimDot = function(x) {
   sub("[.[:space:]]+$", "", x)
 }
 
-# what a new registry would use
+# of 'reg', or what a new registry would use
 getProbeSettings = function(reg) {
+  if (!is.null(reg)) {
+    settings = list(conf.file = reg$conf.file %??% NA_character_, error = NA_character_, problems = character(0L))
+    return(c(settings, copyProbeSettings(reg)))
+  }
   found = lookupConfFile()
   conf = readNewConf(found$file)
   settings = list(
@@ -489,6 +565,9 @@ compareVersions = function(result) {
 }
 
 formatSeconds = function(x) {
+  if (x >= 120 && x %% 60 == 0) {
+    return(sprintf("%i minutes", as.integer(x / 60)))
+  }
   sprintf("%i second%s", as.integer(round(x)), if (round(x) == 1) "" else "s")
 }
 
@@ -515,10 +594,16 @@ print.SetupProbe = function(x, ...) {
   }
   if (x$status == "pending") {
     catf("The job is not finished yet. This is not an error, e.g. the cluster can be busy.")
-    catf("Use one of these calls from the same directory:")
-    catf("  %-33s wait for it again", "probeSetup()")
-    catf("  %-33s cancel it and submit a new one", "probeSetup(pending = \"restart\")")
-    catf("  %-33s cancel it and clean up", "probeSetup(pending = \"cancel\")")
+    has.reg = !is.na(x$registry)
+    catf(if (has.reg) "Next, use one of:" else "Next, use one of these from the same directory:")
+    calls = sprintf(
+      "probeSetup(%s)",
+      vcapply(list(NULL, "pending = \"restart\"", "pending = \"cancel\""), function(arg) {
+        stri_flatten(c(arg, if (has.reg) "reg = reg"), ", ")
+      })
+    )
+    what = c("wait for the job again", "cancel it and submit a new one", "cancel it and clean up")
+    catf("  %s  # %s", stri_pad_right(calls, max(nchar(calls))), what)
   }
   if (!is.na(x$file.dir)) {
     catf("Files are kept in '%s'", x$file.dir)

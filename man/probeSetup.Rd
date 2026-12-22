@@ -2,28 +2,84 @@
 % Please edit documentation in R/probeSetup.R
 \name{probeSetup}
 \alias{probeSetup}
-\title{Probe the Setup of batchtools with a Small Job}
+\title{Probe the Setup: Run a Small Test Job}
 \usage{
 probeSetup(resources = list(), timeout = 300, pending = "continue", reg = NULL)
 }
 \arguments{
 \item{resources}{(named \code{list()})\cr
-Computational resources for the job, see \code{\link[=submitJobs]{submitJobs()}}.}
+Computational resources for the job, in addition to your default resources. See \code{\link[=submitJobs]{submitJobs()}}.}
 
 \item{timeout}{(\code{numeric(1)})\cr
-Seconds to wait for the job.}
+Seconds to wait for the job, including the time to submit it. Default is 5 minutes.
+If the job is gone without a result, its files can still be on their way.
+The function then waits for the \code{fs.latency} of the cluster functions (see \code{\link[=makeClusterFunctions]{makeClusterFunctions()}}), also beyond the timeout.}
 
 \item{pending}{(\code{character(1)})\cr
-What to do with a job of an earlier call which has not finished yet.}
+What to do if the job of an earlier call is still pending:
+\dQuote{continue} to wait for it (default), \dQuote{restart} to cancel it and submit a new one, or \dQuote{cancel} to cancel it and clean up.}
 
 \item{reg}{(\link{Registry})\cr
-Registry whose settings are used.}
+Use the cluster functions, default resources, packages and source files of this registry, instead of what a new registry would use.
+The registry is not changed.}
 }
 \value{
-List of class \dQuote{SetupProbe}.
+List of class \dQuote{SetupProbe}. The most important elements are
+\describe{
+\item{\code{status}}{\dQuote{ok}, \dQuote{failed}, \dQuote{pending} or \dQuote{cancelled}.}
+\item{\code{problems}}{Character vector with the problems found.}
+\item{\code{notes}}{Character vector with information which does not need any action, e.g. if the node uses another version of R.}
+\item{\code{log}}{Lines of the log file, or \code{NULL} if there is none.}
+\item{\code{job}}{What the job returned, or \code{NULL}.}
+\item{\code{file.dir}}{Folder with the files of the job, or \code{NA} if it was deleted.}
+}
 }
 \description{
 Submits one small job the same way as your own jobs, waits for it, and reports whether it ran.
+If not, the report says which step failed and shows the end of the log file.
+Use it before you submit real work on a new cluster, or after you changed the configuration file or the template.
+
+\code{\link[=sitrep]{sitrep()}} shows which settings are in effect without submitting a job.
+To run one of your own jobs without the scheduler, see \code{\link[=testJob]{testJob()}}.
+}
+\details{
+The job uses your configuration file, template and default resources, because these are what is tested.
+It only returns the name of the node, the versions of R and batchtools, and the library paths.
+
+The files of the job are in the folder \file{.batchtools-test} in the current working directory, or next to the registry \code{reg}.
+The folder is deleted if the job ran or was cancelled.
+It is kept if the job failed, until the next call, and while the job is pending.
+The default registry is neither used nor changed.
+}
+\section{Pending jobs}{
+
+On a busy cluster, the job can wait in the queue for longer than \code{timeout}.
+This is not an error: the status is \dQuote{pending} and the job stays in the queue.
+Call \code{probeSetup()} again from the same directory to continue waiting, also in a new R session.
+The same works if you interrupt the function while it waits.
+With \code{pending = "restart"} or \code{pending = "cancel"}, the job is cancelled first.
+Jobs of \code{\link[=makeClusterFunctionsMulticore]{makeClusterFunctionsMulticore()}} and \code{\link[=makeClusterFunctionsSocket]{makeClusterFunctionsSocket()}} can only be continued in the same R session.
+}
+
+\examples{
+\dontshow{
+wd = setwd(tempdir())
+}
+reg = makeRegistry(file.dir = NA, conf.file = NA, make.default = FALSE)
+probeSetup(reg = reg)
+\dontshow{
+setwd(wd)
+}
+\dontrun{
+# with the settings of your configuration file
+probeSetup()
+
+# with other resources
+probeSetup(resources = list(walltime = 60, partition = "short"))
+
+# the cluster is busy, try again later
+probeSetup(pending = "cancel")
+}
 }
 \seealso{
 Other debug:

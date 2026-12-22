@@ -165,6 +165,7 @@ test_that("only the last lines of the log are printed", {
   x = setClasses(
     list(
       status = "failed",
+      registry = NA_character_,
       backend = "Slurm",
       workers = NULL,
       steps = c(Finished = "no"),
@@ -262,6 +263,17 @@ test_that("folder which was not created by probeSetup() is not touched", {
     expect_error(probeSetup(pending = pending), "was not created by probeSetup()", fixed = TRUE)
   }
   expect_equal(readLines(".batchtools-test/registry/bar"), "foo")
+})
+
+test_that("symbolic link inside the folder is not followed", {
+  skip_on_os("windows")
+  local_clean_setup()
+  fs::dir_create(c("other", ".batchtools-test"))
+  writeLines("foo", "other/bar")
+  saveRDS(list(created.by = "probeSetup", status = "failed"), ".batchtools-test/probe.rds")
+  fs::link_create(fs::path_abs("other"), ".batchtools-test/registry")
+  expect_equal(probeSetup()$status, "ok")
+  expect_equal(readLines("other/bar"), "foo")
 })
 
 test_that("symbolic link is not followed", {
@@ -402,4 +414,51 @@ test_that("jobs of Multicore are only known to the same session", {
   expect_equal(probeSetup(timeout = 0)$status, "pending")
   writeLines("", "go")
   expect_equal(probeSetup(timeout = 60)$status, "ok")
+})
+
+test_that("settings of an existing registry", {
+  local_clean_setup()
+  write_conf("stop('not used')")
+  fs::dir_create("project")
+  reg = makeRegistry(fs::path_abs("project/reg"), conf.file = NA_character_, make.default = FALSE)
+  reg$default.resources = list(walltime = 60)
+  reg$packages = "notInstalled"
+  saveRegistry(reg)
+
+  for (writeable in c(TRUE, FALSE)) {
+    reg$writeable = writeable
+    before = as.list.environment(reg, all.names = TRUE)
+    status = data.table::copy(reg$status)
+    files = function() fs::dir_info(reg$file.dir, recurse = TRUE)[, c("path", "size", "modification_time")]
+    files.before = files()
+    x = probeSetup(reg = reg)
+    expect_equal(x$status, "failed")
+    expect_true(has_problem(x, "notInstalled"))
+    expect_equal(x$resources, list(walltime = 60))
+    expect_equal(x$file.dir, as.character(fs::path_abs("project/.batchtools-test")))
+    expect_output(print(x), "project/reg", fixed = TRUE)
+    expect_false(fs::dir_exists(".batchtools-test"))
+    after = as.list.environment(reg, all.names = TRUE)
+    expect_identical(after[order(names(after))], before[order(names(before))])
+    expect_equal(reg$status, status)
+    expect_identical(files(), files.before)
+  }
+
+  expect_error(probeSetup(reg = "foo"), "Registry")
+  # the default registry is not used
+  batchtools$default.registry = reg
+  expect_true(has_problem(probeSetup(), "not used"))
+})
+
+test_that("pending job of an existing registry", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  reg = makeRegistry(fs::path_abs("reg"), make.default = FALSE)
+  x = probeSetup(timeout = 0, reg = reg)
+  expect_equal(x$status, "pending")
+  expect_output(print(x), "probeSetup(pending = \"cancel\", reg = reg)", fixed = TRUE)
+  expect_output(print(x), "probeSetup(reg = reg)", fixed = TRUE)
+  expect_equal(nrow(reg$status), 0)
+  expect_equal(probeSetup(pending = "cancel", reg = reg)$status, "cancelled")
+  expect_equal(queue$cancelled(), "101")
 })

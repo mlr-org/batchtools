@@ -7,6 +7,7 @@
 #'
 #' No job is submitted and nothing is written to the file system.
 #' Thus, a setup without reported problems can still fail to run jobs, e.g. if the compute nodes cannot access the registry.
+#' Use [probeSetup()] to submit a small test job.
 #'
 #' The report covers two things:
 #' \describe{
@@ -105,7 +106,7 @@ print.SetupInfo = function(x, ...) {
     printMessages("Notes", x$notes)
   }
   if (length(x$problems) == 0L) {
-    catf("No problems found. No job was submitted, so this does not show that jobs run.")
+    catf("No problems found. No job was submitted, use probeSetup() to test if jobs run.")
   } else {
     printMessages("Problems", x$problems)
   }
