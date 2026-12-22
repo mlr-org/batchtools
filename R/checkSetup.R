@@ -12,7 +12,7 @@
 #' \describe{
 #'   \item{New registries}{What [makeRegistry()] would use if called now, from the current working directory.
 #'     To find out, the configuration file is run, just like [makeRegistry()] and [loadRegistry()] do.
-#'     If it defines workers for [makeClusterFunctionsSSH()], this includes connecting to them, and [makeClusterFunctionsSocket()] starts its worker processes.
+#'     If it defines workers for [makeClusterFunctionsSSH()], this includes connecting to them, and [makeClusterFunctionsSocket()] starts its worker processes, which run until the next garbage collection (see [gc()]).
 #'     A configuration file which cannot be run is reported as an error.}
 #'   \item{Current registry}{What `reg` uses. This is relevant for [submitJobs()] if you already have a registry.}
 #' }
@@ -20,11 +20,12 @@
 #' @param reg ([Registry])\cr
 #'   Registry to compare with the current configuration.
 #'   Defaults to the default registry (see [setDefaultRegistry()]). If there is none, only new registries are covered.
-#' @return List of class \dQuote{SetupInfo} with the reported values. The problems are in the character vector `problems`.
+#' @return List of class \dQuote{SetupInfo} with the reported values.
+#'   The problems are in the character vector `problems`.
+#'   The character vector `notes` has information which does not need any action, e.g. that [loadRegistry()] would use a different configuration file than the one the registry was created with.
 #' @family debug
 #' @export
 #' @examples
-#' \dontshow{ batchtools:::example_push_temp(1) }
 #' checkSetup()
 checkSetup = function(reg = NULL) {
   reg = reg %??% batchtools$default.registry
@@ -65,7 +66,9 @@ checkSetup = function(reg = NULL) {
       os = stri_flatten(Sys.info()[c("sysname", "release")], " ")
     )
   )
-  x$problems = findSetupProblems(x, cf, reg)
+  own.conf = hasOwnConf(x)
+  x$notes = if (own.conf) ownConfNote(x, cf, reg) else character(0L)
+  x$problems = findSetupProblems(x, cf, reg, own.conf)
   setClasses(x, "SetupInfo")
 }
 
@@ -103,13 +106,19 @@ print.SetupInfo = function(x, ...) {
   }
   catf("  Versions   : batchtools %s, R %s, %s", x$system[["batchtools"]], x$system[["R"]], x$system[["os"]])
 
+  printMessages = function(title, messages) {
+    catf(title)
+    for (msg in messages) {
+      catf("%s", stri_flatten(strwrap(msg, width = 80L, initial = "  * ", prefix = "    "), "\n"))
+    }
+  }
+  if (length(x$notes) > 0L) {
+    printMessages("Notes", x$notes)
+  }
   if (length(x$problems) == 0L) {
     catf("No problems found. No job was submitted, so this does not show that jobs run.")
   } else {
-    catf("Problems")
-    for (problem in x$problems) {
-      catf("%s", stri_flatten(strwrap(problem, width = 80L, initial = "  * ", prefix = "    "), "\n"))
-    }
+    printMessages("Problems", x$problems)
   }
   invisible(x)
 }
@@ -123,8 +132,14 @@ local.backends = c("Interactive", "Multicore", "Socket", "Processx")
 
 formatBackend = function(name, workers) {
   if (name %chin% local.backends) {
-    n = workers %??% 1L
-    n = if (n == 1L) "1 job at a time" else sprintf("up to %i parallel jobs", n)
+    n = if (name == "Interactive") 1L else workers
+    n = if (is.null(n)) {
+      "jobs run"
+    } else if (n == 1L) {
+      "1 job at a time"
+    } else {
+      sprintf("up to %i parallel jobs", n)
+    }
     return(sprintf("%s, %s on this machine, not on a cluster", name, n))
   }
   if (length(workers) == 0L) {
@@ -143,10 +158,12 @@ formatResources = function(resources) {
 # arguments of the built-in constructors are only available in the enclosure of their functions
 getConstructorArg = function(cf, name) {
   envir = if (is.function(cf$submitJob)) environment(cf$submitJob)
-  if (is.null(envir) || identical(envir, globalenv())) {
-    return(NULL)
-  }
-  get0(name, envir = envir, inherits = FALSE)
+  # custom functions can use the same names for something else, also if defined in a configuration file
+  is.builtin = !is.null(envir) &&
+    !identical(envir, emptyenv()) &&
+    identical(parent.env(envir), topenv()) &&
+    !exists("default.resources", envir = envir, inherits = FALSE)
+  if (is.builtin) get0(name, envir = envir, inherits = FALSE)
 }
 
 # number of jobs which run in parallel on this machine or on each SSH worker, NULL if a scheduler decides
@@ -194,7 +211,45 @@ findSchedulerCommands = function(backends) {
   })
 }
 
-findSetupProblems = function(x, cf, reg) {
+# the registry uses another file than the one found now, usually because the user set 'conf.file'
+hasOwnConf = function(x) {
+  fn = x$registry$conf.file
+  !is.null(fn) && !is.na(fn) && !identical(realPath(fn), realPath(x$conf.file))
+}
+
+ownConfNote = function(x, cf, reg) {
+  if (is.null(cf)) {
+    return(character(0L))
+  }
+  differs = setdiff(findRegistryDifferences(x, cf, reg), "configuration file")
+  sprintf(
+    "The current registry uses the configuration file '%s'. %s%s. Set the argument 'conf.file' of loadRegistry() to keep using the same file.",
+    x$registry$conf.file,
+    if (is.na(x$conf.file)) {
+      "loadRegistry() finds no configuration file from here and would switch it to 'Interactive'"
+    } else {
+      sprintf("From here, loadRegistry() would use '%s' instead", x$conf.file)
+    },
+    if (length(differs) > 0L) sprintf(" (different %s)", stri_flatten(differs, ", ")) else ""
+  )
+}
+
+# does not run the file
+findConfProblem = function(conf.file) {
+  if (!fs::file_access(conf.file, "read")) {
+    return(sprintf("The configuration file '%s' of the current registry cannot be read.", conf.file))
+  }
+  ok = try(parse(conf.file, keep.source = FALSE), silent = TRUE)
+  if (is.error(ok)) {
+    sprintf(
+      "The configuration file '%s' of the current registry cannot be parsed: %s",
+      conf.file,
+      conditionMessage(attr(ok, "condition"))
+    )
+  }
+}
+
+findSetupProblems = function(x, cf, reg, own.conf) {
   problems = c(
     if (!is.na(x$conf.error)) {
       sprintf(
@@ -204,10 +259,11 @@ findSetupProblems = function(x, cf, reg) {
       )
     },
     unreadableConfMessage(x$conf.unreadable, x$conf.file),
-    if (is.na(x$conf.file)) {
+    if (is.na(x$conf.file) && !own.conf) {
       "No configuration file found, so new registries use the default: jobs run one after another in this R session. See vignette(\"batchtools\"), section \"Setup\"."
     },
-    if (!is.null(cf)) findBackendProblems(cf, "new registries", x$commands)
+    # without a file, the note about the file of the registry covers this
+    if (!is.null(cf) && !(is.na(x$conf.file) && own.conf)) findBackendProblems(cf, "new registries", x$commands)
   )
   if (is.null(reg)) {
     return(as.character(problems))
@@ -217,9 +273,10 @@ findSetupProblems = function(x, cf, reg) {
     problems = c(problems, findBackendProblems(reg$cluster.functions, "the current registry", x$commands))
   }
 
-  differs = if (!is.null(cf)) findRegistryDifferences(x, cf, reg)
+  differs = if (!is.null(cf) && !own.conf) findRegistryDifferences(x, cf, reg)
   as.character(c(
     problems,
+    if (own.conf) findConfProblem(x$registry$conf.file),
     if (length(differs) > 0L) {
       sprintf(
         "The current registry does not match the current configuration (different %s). submitJobs() uses the settings of the registry. %s",

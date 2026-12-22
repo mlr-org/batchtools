@@ -130,7 +130,8 @@ test_that("registry differs from config", {
   x = checkSetup(reg)
   expect_equal(x$registry$backend, "Interactive")
   expect_equal(x$backend, "Multicore")
-  expect_true(has_problem(x, "registry"))
+  expect_true(has_problem(x, "does not match the current configuration"))
+  expect_length(x$notes, 0)
   expect_output(print(x), "Current registry")
 
   # same backend and file, but the file was edited after the registry was created
@@ -165,18 +166,58 @@ test_that("getWorkers", {
   expect_equal(getWorkers(cf), c(localhost = 2L))
 })
 
-test_that("advice does not silently switch a registry to Interactive", {
-  local_clean_setup()
+test_that("registry with its own config file is a note, not a problem", {
+  skip_on_os("windows")
+  local_clean_setup(list(sbatch = "echo slurm 25.11.0"))
   writeLines("cluster.functions = makeClusterFunctionsSlurm('slurm-simple')", "slurm.R")
-  reg = makeTestRegistry(conf.file = "slurm.R")
-  x = checkSetup(reg)
-  expect_true(has_problem(x, "would switch it to 'Interactive'"))
-  expect_true(has_problem(x, "conf.file"))
-  expect_false(has_problem(x, "To apply"))
+  reg = makeRegistry(fs::path(getwd(), "reg"), conf.file = "slurm.R", make.default = FALSE)
+  # the tests run in tempdir(), which is reported for schedulers
+  other_problems = function(x) grep("tempdir()", x$problems, fixed = TRUE, invert = TRUE, value = TRUE)
 
-  write_conf("cluster.functions = makeClusterFunctionsInteractive()")
+  # loadRegistry() finds no file
   x = checkSetup(reg)
-  expect_true(has_problem(x, sprintf("To apply the configuration file '%s'", x$conf.file)))
+  expect_length(other_problems(x), 0)
+  expect_length(x$notes, 1)
+  expect_match(x$notes, "slurm.R", fixed = TRUE)
+  expect_match(x$notes, "switch it to 'Interactive'", fixed = TRUE)
+  expect_output(print(x), "Notes.*slurm.R.*Problems")
+
+  # loadRegistry() finds another file
+  write_conf("cluster.functions = makeClusterFunctionsSlurm('slurm-simple', nodename = 'login')")
+  x = checkSetup(reg)
+  expect_length(other_problems(x), 0)
+  expect_length(x$notes, 1)
+  expect_match(x$notes, x$conf.file, fixed = TRUE)
+  expect_match(x$notes, "different nodename", fixed = TRUE)
+
+  # without a registry, a missing file is still a problem
+  fs::file_delete("batchtools.conf.R")
+  expect_true(has_problem(checkSetup(), "No configuration file found"))
+})
+
+test_that("unusable config file of the registry is a problem", {
+  local_clean_setup()
+  writeLines("default.resources = list(walltime = 60)", "own.R")
+  reg = makeTestRegistry(conf.file = "own.R")
+  expect_length(checkSetup(reg)$problems, 0)
+  writeLines("default.resources = list(", "own.R")
+  expect_true(has_problem(checkSetup(reg), "own.R' of the current registry cannot be parsed"))
+  fs::file_delete("own.R")
+  expect_true(has_problem(checkSetup(reg), "own.R' of the current registry cannot be read"))
+})
+
+test_that("registry is not changed", {
+  local_clean_setup()
+  write_conf("default.resources = list(walltime = 60)")
+  reg = makeTestRegistry(conf.file = NA_character_)
+  reg$writeable = FALSE
+  files = function() fs::dir_info(reg$file.dir, recurse = TRUE)[, c("path", "size", "modification_time")]
+  before = as.list.environment(reg, all.names = TRUE)
+  files.before = files()
+  expect_true(has_problem(checkSetup(reg), "does not match"))
+  after = as.list.environment(reg, all.names = TRUE)
+  expect_identical(after[order(names(after))], before[order(names(before))])
+  expect_identical(files(), files.before)
 })
 
 test_that("outdated registry is reported", {
@@ -242,4 +283,19 @@ test_that("custom cluster functions defined in the global environment", {
   withr::defer(rm("nodename", envir = globalenv()))
   reg$cluster.functions = makeClusterFunctions("Slurm", submitJob = submitJob)
   expect_s3_class(checkSetup(reg), "SetupInfo")
+})
+
+test_that("custom cluster functions defined in the config file", {
+  local_clean_setup()
+  custom = function(name, ...) {
+    write_conf(..., sprintf("cluster.functions = makeClusterFunctions('%s', submitJob = function(reg, jc) NULL)", name))
+    x = checkSetup()
+    expect_identical(x$conf.error, NA_character_)
+    expect_null(x$workers)
+    capture.output(print(x))
+  }
+  out = custom("Multicore", "ncpus = 'many'")
+  expect_false(any(grepl("at a time", out)))
+  custom("SSH", "workers = c('a', 'b')")
+  custom("Slurm", "nodename = c('a', 'b')")
 })

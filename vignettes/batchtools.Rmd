@@ -159,6 +159,7 @@ checkSetup()
 ```
 It also lists common problems, e.g. if no configuration file was found and jobs would run in your R session although the machine has a scheduler.
 Run it from the directory you work in, because a `batchtools.conf.R` there takes precedence over the one in your home directory.
+If you created your registry with another configuration file via the argument `conf.file`, a note tells you which file `loadRegistry()` would use without it.
 No job is submitted, so run a small test job next to see if jobs run on your cluster.
 
 ## Registry Location
