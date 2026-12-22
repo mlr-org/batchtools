@@ -200,3 +200,206 @@ test_that("submission error", {
   expect_true(has_problem(x, "sbatch"))
   expect_false(has_problem(x, "walltime' is not set"))
 })
+
+test_that("queued job stays pending and can be continued, restarted and cancelled", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  x = probeSetup(timeout = 1)
+  expect_equal(x$status, "pending")
+  expect_identical(x$problems, character(0))
+  expect_equal(x$batch.id, "101")
+  expect_match(x$steps[["Started"]], "queue")
+  expect_output(print(x), "probeSetup(pending = \"cancel\")", fixed = TRUE)
+  expect_output(print(x), x$file.dir, fixed = TRUE)
+
+  queue$start()
+  x = probeSetup(timeout = 0)
+  expect_equal(x$steps[["Started"]], "yes")
+  forgetProbe() # as in a new R session
+  x = probeSetup(timeout = 0)
+  expect_equal(x$status, "pending")
+  expect_equal(x$batch.id, "101")
+  expect_equal(queue$submitted(), 1)
+  expect_length(x$notes, 0)
+  expect_match(probeSetup(list(ncpus = 2), timeout = 0)$notes, "'resources'", fixed = TRUE)
+
+  x = probeSetup(timeout = 0, pending = "restart")
+  expect_equal(x$batch.id, "102")
+  expect_equal(queue$cancelled(), "101")
+
+  forgetProbe()
+  x = probeSetup(pending = "cancel")
+  expect_equal(x$status, "cancelled")
+  expect_equal(queue$cancelled(), c("101", "102"))
+  expect_false(fs::dir_exists(".batchtools-test"))
+  # nothing to cancel is not an error
+  x = probeSetup(pending = "cancel")
+  expect_equal(x$status, "cancelled")
+  expect_output(print(x), "cancelled")
+  expect_equal(queue$submitted(), 2)
+})
+
+test_that("pending job which is gone at the next call", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  probeSetup(timeout = 0)
+  queue$vanish()
+  x = probeSetup(timeout = 0)
+  expect_equal(x$status, "failed")
+  expect_true(has_problem(x, "probably cannot access"))
+  # a failed probe is replaced
+  x = probeSetup(timeout = 0)
+  expect_equal(x$status, "pending")
+  expect_equal(x$batch.id, "102")
+  expect_length(queue$cancelled(), 0)
+})
+
+test_that("folder which was not created by probeSetup() is not touched", {
+  local_clean_setup()
+  fs::dir_create(".batchtools-test/registry")
+  writeLines("foo", ".batchtools-test/registry/bar")
+  for (pending in c("continue", "restart", "cancel")) {
+    expect_error(probeSetup(pending = pending), "was not created by probeSetup()", fixed = TRUE)
+  }
+  expect_equal(readLines(".batchtools-test/registry/bar"), "foo")
+})
+
+test_that("symbolic link is not followed", {
+  skip_on_os("windows")
+  local_clean_setup()
+  fs::dir_create("other")
+  saveRDS(list(created.by = "probeSetup", status = "failed"), "other/probe.rds")
+  fs::link_create(fs::path_abs("other"), ".batchtools-test")
+  expect_error(probeSetup(), "was not created by probeSetup()", fixed = TRUE)
+  expect_true(fs::file_exists("other/probe.rds"))
+})
+
+test_that("backend changed while a job is pending", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  probeSetup(timeout = 0)
+  slurm = readLines("batchtools.conf.R")
+  write_conf("cluster.functions = makeClusterFunctionsInteractive()")
+  for (pending in c("continue", "restart", "cancel")) {
+    expect_error(probeSetup(pending = pending), "job 101.*Slurm.*Interactive")
+  }
+  expect_length(queue$cancelled(), 0)
+  write_conf(slurm)
+  expect_equal(probeSetup(pending = "cancel")$status, "cancelled")
+  expect_equal(queue$cancelled(), "101")
+})
+
+test_that("broken configuration does not touch a pending job", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  probeSetup(timeout = 0)
+  slurm = readLines("batchtools.conf.R")
+  write_conf("stop('broken config')")
+  x = probeSetup(pending = "cancel")
+  expect_equal(x$status, "failed")
+  expect_true(has_problem(x, "broken config"))
+  write_conf(slurm)
+  expect_equal(probeSetup(timeout = 0)$batch.id, "101")
+})
+
+test_that("submission stops at the timeout", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler("sleep = 0")
+  queue$fail("sbatch", "Socket timed out on send/recv operation")
+  time = system.time(x <- probeSetup(timeout = 1))[["elapsed"]]
+  expect_lt(time, 20)
+  expect_equal(x$status, "failed")
+  expect_true(has_problem(x, "did not accept the job"))
+  expect_true(has_problem(x, "Socket timed out"))
+  queue$repair("sbatch")
+  expect_equal(probeSetup(timeout = 0)$status, "pending")
+})
+
+test_that("interrupted wait can be continued", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  interrupt = structure(class = c("interrupt", "condition"), list(message = "", call = NULL))
+  with_mocked_bindings(
+    tryCatch(probeSetup(), interrupt = function(e) NULL),
+    getProbeState = function(reg) stop(interrupt),
+    .package = "batchtools"
+  )
+  forgetProbe()
+  x = probeSetup(timeout = 0)
+  expect_equal(x$status, "pending")
+  expect_equal(x$batch.id, "101")
+  expect_equal(queue$submitted(), 1)
+})
+
+test_that("interrupted before the job was submitted", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  interrupt = structure(class = c("interrupt", "condition"), list(message = "", call = NULL))
+  with_mocked_bindings(
+    tryCatch(probeSetup(), interrupt = function(e) NULL),
+    submitJobs = function(...) stop(interrupt),
+    .package = "batchtools"
+  )
+  x = probeSetup(timeout = 0)
+  expect_equal(x$batch.id, "101")
+  expect_equal(queue$submitted(), 1)
+})
+
+test_that("files which arrive late", {
+  local_clean_setup()
+  # the job is gone at once, its files are only there after some queries
+  write_conf(
+    "state = new.env()",
+    "state$n = 0",
+    "cluster.functions = makeClusterFunctions('Late',",
+    "  submitJob = function(reg, jc) { state$jc = jc; makeSubmitJobResult(0L, 'job1') },",
+    "  listJobsRunning = function(reg) {",
+    "    state$n = state$n + 1",
+    "    if (state$n == 3) doJobCollection(state$jc, output = state$jc$log.file)",
+    "    character(0)",
+    "  },",
+    "  store.job.collection = FALSE, fs.latency = 20)"
+  )
+  x = probeSetup(timeout = 0)
+  expect_equal(x$status, "ok")
+})
+
+test_that("jobs cannot be listed", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  probeSetup(timeout = 0)
+  queue$fail("squeue", "slurm_load_jobs error")
+  x = probeSetup(timeout = 60)
+  expect_equal(x$status, "failed")
+  expect_true(has_problem(x, "slurm_load_jobs error"))
+  expect_true(has_problem(x, "101"))
+  expect_true(fs::dir_exists(".batchtools-test"))
+  # still known, so it can be cancelled later
+  queue$repair("squeue")
+  expect_equal(probeSetup(pending = "cancel")$status, "cancelled")
+  expect_equal(queue$cancelled(), "101")
+})
+
+test_that("job cannot be cancelled", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  probeSetup(timeout = 0)
+  queue$fail("scancel", "")
+  expect_error(probeSetup(pending = "cancel"), "101")
+  expect_true(fs::dir_exists(".batchtools-test"))
+  queue$repair("scancel")
+  expect_equal(probeSetup(pending = "cancel")$status, "cancelled")
+})
+
+test_that("jobs of Multicore are only known to the same session", {
+  skip_on_os(c("windows", "solaris"))
+  local_clean_setup()
+  write_conf(
+    "cluster.functions = makeClusterFunctionsMulticore(1)",
+    "source = 'wait.R'"
+  )
+  writeLines("while (!file.exists('go')) Sys.sleep(0.1)", "wait.R")
+  expect_equal(probeSetup(timeout = 0)$status, "pending")
+  writeLines("", "go")
+  expect_equal(probeSetup(timeout = 60)$status, "ok")
+})

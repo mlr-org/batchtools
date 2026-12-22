@@ -25,7 +25,9 @@ probeSetup = function(resources = list(), timeout = 300, pending = "continue", r
 }
 
 runProbe = function(resources, timeout, pending, reg, verbose) {
+  say = function(...) if (verbose) message(sprintf(...))
   dir = probeDir(reg)
+  old = readProbeInfo(dir)
   settings = getProbeSettings(reg)
   x = list(
     status = "failed",
@@ -51,23 +53,54 @@ runProbe = function(resources, timeout, pending, reg, verbose) {
   }
 
   if (!is.na(settings$error)) {
-    return(finish())
+    return(finish(file.dir = if (is.null(old)) NA_character_ else dir))
   }
 
-  if (fs::dir_exists(dir)) {
-    deleteProbeDir(dir)
+  probe = if (identical(old$status, "pending")) openProbeRegistry(dir, settings)
+  # not submitted if the earlier call was interrupted before
+  if (!is.null(probe) && !is.na(probe$status$submitted[1L])) {
+    batch.id = probe$status$batch.id[1L]
+    if (!identical(old$backend, x$backend)) {
+      stopf(
+        "The test job %s was submitted with '%s', but the backend is '%s' now. Use the earlier configuration to continue or cancel it, or cancel it yourself and delete the folder '%s'.",
+        batch.id,
+        old$backend,
+        x$backend,
+        dir
+      )
+    }
+    if (pending == "continue") {
+      say("Waiting up to %s for the test job %s ...", formatSeconds(timeout), batch.id)
+      if (length(resources) > 0L) {
+        x$notes = "The argument 'resources' is ignored, because the job was submitted by an earlier call. Use pending = \"restart\" to submit a new one."
+      }
+      return(do.call(finish, awaitProbe(probe, dir, old, x$backend, Sys.time() + timeout, say)))
+    }
+    say("Cancelling the test job %s ...", batch.id)
+    cancelProbe(probe, batch.id, dir)
   }
-  ok = try(createProbeDir(dir), silent = TRUE)
+
+  if (!is.null(old) && !deleteProbeDir(dir)) {
+    stopf("The folder '%s' of an earlier call cannot be deleted. Delete it yourself and try again.", dir)
+  }
+  if (pending == "cancel") {
+    return(finish(status = "cancelled"))
+  }
+
+  info = list(created.by = "probeSetup", status = "pending", backend = x$backend)
+  ok = try(createProbeDir(dir, info), silent = TRUE)
   if (is.error(ok)) {
     return(finish(
       problems = sprintf("The folder '%s' cannot be created: %s", dir, conditionMessage(attr(ok, "condition")))
     ))
   }
 
+  deadline = Sys.time() + timeout
+  say("Submitting a test job with '%s' and waiting up to %s ...", x$backend, formatSeconds(timeout))
   probe = makeProbeRegistry(dir, settings)
-  # the only warning is about a temporary directory, which the result of the job answers
-  submitted = try(suppressWarnings(submitJobs(resources = resources, reg = probe)), silent = TRUE)
+  submitted = submitProbe(probe, resources, deadline)
   if (is.error(submitted)) {
+    saveProbeInfo(dir, info, "failed")
     return(finish(
       steps = c(Submitted = "no"),
       problems = sprintf(
@@ -78,27 +111,144 @@ runProbe = function(resources, timeout, pending, reg, verbose) {
       file.dir = dir
     ))
   }
-  state = waitForProbe(probe, Sys.time() + timeout)
-  res = explainProbe(state, x$backend, dir)
+  do.call(finish, awaitProbe(probe, dir, info, x$backend, deadline, say))
+}
+
+# waits, and returns the elements of the result which depend on the job
+awaitProbe = function(probe, dir, info, backend, deadline, say) {
+  state = waitForProbe(probe, deadline, say)
+  res = explainProbe(state, backend, dir)
+  res$file.dir = dir
   if (res$status == "ok") {
-    deleteProbeDir(dir)
-  } else {
-    res$file.dir = dir
+    saveProbeInfo(dir, info, "ok")
+    if (deleteProbeDir(dir)) {
+      res$file.dir = NA_character_
+    } else {
+      res$notes = c(res$notes, "The folder of the test job cannot be deleted completely.")
+    }
+  } else if (res$status == "failed" && state$status != "unknown") {
+    saveProbeInfo(dir, info, "failed")
   }
-  do.call(finish, c(res, list(batch.id = state$batch.id, log = state$log, job = state$result)))
+  c(res, list(batch.id = state$batch.id, log = state$log, job = state$result))
 }
 
 probeDir = function(reg) {
   as.character(fs::path_abs(fs::path(getwd(), ".batchtools-test")))
 }
 
-createProbeDir = function(dir) {
+# The folder is deleted by probeSetup(), so it must not be mistaken for something of the user.
+# NULL if there is no folder.
+readProbeInfo = function(dir) {
+  is.link = fs::link_exists(dir)
+  if (!is.link && !fs::file_exists(dir)) {
+    return(NULL)
+  }
+  info = if (!is.link) try(suppressWarnings(readRDS(fs::path(dir, "probe.rds"))), silent = TRUE)
+  if (is.list(info) && identical(info$created.by, "probeSetup")) {
+    return(info)
+  }
+  stopf("'%s' already exists, but was not created by probeSetup(). Move or delete it first.", dir)
+}
+
+saveProbeInfo = function(dir, info, status = info$status) {
+  info$status = status
+  writeRDS(info, fs::path(dir, "probe.rds"))
+}
+
+createProbeDir = function(dir, info) {
   fs::dir_create(dir)
+  saveProbeInfo(dir, info)
   writeLines("*", fs::path(dir, ".gitignore"))
 }
 
+# the marker file goes last, because files still in use can stay behind on network file systems
 deleteProbeDir = function(dir) {
-  fs::dir_delete(dir)
+  forgetProbe()
+  registry = fs::path(dir, "registry")
+  ok = try(
+    {
+      if (fs::dir_exists(registry)) {
+        fs::dir_delete(registry)
+      }
+      fs::dir_delete(dir)
+    },
+    silent = TRUE
+  )
+  !is.error(ok)
+}
+
+forgetProbe = function() {
+  batchtools$probe = NULL
+}
+
+# Jobs of Multicore and Socket are only known to the cluster functions which submitted them
+openProbeRegistry = function(dir, settings) {
+  file.dir = fs::path(dir, "registry")
+  fn = fs::path(file.dir, "registry.rds")
+  if (!fs::file_exists(fn)) {
+    return(NULL)
+  }
+  reg = batchtools$probe
+  if (!is.null(reg) && identical(realPath(reg$file.dir), realPath(file.dir)) && file_mtime(fn) == reg$mtime) {
+    return(reg)
+  }
+
+  # not loadRegistry(), it loads packages and source files into this session
+  reg = readRegistry(file.dir)
+  reg$file.dir = file.dir
+  reg$writeable = TRUE
+  reg$mtime = file_mtime(fn)
+  alloc.col(reg$status, ncol(reg$status))
+  applyProbeSettings(reg, settings)
+  batchtools$probe = reg
+  reg
+}
+
+# submitJobs() repeats temporary errors without a limit
+submitProbe = function(reg, resources, deadline) {
+  submitJob = reg$cluster.functions$submitJob
+  reason = "the limit of 'max.concurrent.jobs' is reached"
+  reg$cluster.functions$submitJob = function(reg, jc) {
+    res = submitJob(reg = reg, jc = jc)
+    reason <<- res$msg
+    res
+  }
+  sleep = function(i) {
+    if (Sys.time() >= deadline) {
+      stopf("The scheduler did not accept the job in time: %s", reason)
+    }
+    min(i, 5, max(as.numeric(difftime(deadline, Sys.time(), units = "secs")), 0.1))
+  }
+  # the only warning is about a temporary directory, which the result of the job answers
+  res = try(suppressWarnings(submitJobs(resources = resources, sleep = sleep, reg = reg)), silent = TRUE)
+  reg$cluster.functions$submitJob = submitJob
+  res
+}
+
+cancelProbe = function(reg, batch.id, dir) {
+  ok = try(
+    {
+      if (getProbeState(reg)$status %chin% c("queued", "running")) {
+        tab = suppressWarnings(killJobs(reg = reg))
+        if (!all(tab$killed)) {
+          stop("the backend reported an error")
+        }
+      }
+    },
+    silent = TRUE
+  )
+  if (is.error(ok)) {
+    stopf(
+      "The test job %s cannot be cancelled: %s. Try again, or cancel it yourself and delete the folder '%s'.",
+      batch.id,
+      trimDot(conditionMessage(attr(ok, "condition"))),
+      dir
+    )
+  }
+}
+
+trimDot = function(x) {
+  sub("[.[:space:]]+$", "", x)
 }
 
 # what a new registry would use
@@ -117,7 +267,7 @@ getProbeSettings = function(reg) {
       sprintf(
         "The configuration file '%s' cannot be loaded, so no job was submitted: %s. See sitrep() for details.",
         settings$conf.file,
-        stri_trim_right(settings$error, "[^.\\p{White_Space}]")
+        trimDot(settings$error)
       )
     )
     return(settings)
@@ -143,9 +293,14 @@ makeProbeRegistry = function(dir, settings) {
   # the configuration file is not run a second time
   reg = makeRegistry(fs::path(dir, "registry"), conf.file = NA_character_, make.default = FALSE, seed = 1L)
   # set afterwards, so that packages and source files are only loaded by the job
-  list2env(settings[setdiff(names(settings), c("conf.file", "error", "problems"))], reg)
+  applyProbeSettings(reg, settings)
   batchMap(probeJob, 1L, reg = reg)
+  batchtools$probe = reg
   reg
+}
+
+applyProbeSettings = function(reg, settings) {
+  list2env(settings[setdiff(names(settings), c("conf.file", "error", "problems"))], reg)
 }
 
 probeJob = function(i) {
@@ -159,23 +314,76 @@ probeJob = function(i) {
 # does not depend on the version of batchtools on the node
 environment(probeJob) = baseenv()
 
-waitForProbe = function(reg, deadline) {
-  assertRegistry(reg, sync = TRUE)
-  getProbeState(reg)
+waitForProbe = function(reg, deadline, say) {
+  latency = reg$cluster.functions$fs.latency
+  gone = NULL
+  n.errors = 0L
+  i = 0L
+
+  repeat {
+    state = tryCatch(getProbeState(reg), error = function(e) {
+      list(
+        status = "unknown",
+        batch.id = reg$status$batch.id[1L],
+        error = conditionMessage(e),
+        seconds = NA_real_,
+        log = NULL,
+        result = NULL
+      )
+    })
+    now = Sys.time()
+
+    if (state$status %chin% c("done", "error")) {
+      return(state)
+    }
+    n.errors = if (state$status == "unknown") n.errors + 1L else 0L
+    if (state$status == "expired") {
+      if (is.null(gone)) {
+        gone = now
+        if (latency > 1) {
+          say("The job is gone, waiting up to %s for its files ...", formatSeconds(latency))
+        }
+      }
+      # at least one more look, the job can end between reading its files and listing the jobs
+      if (difftime(now, gone, units = "secs") >= max(latency, 1)) {
+        return(state)
+      }
+    } else {
+      gone = NULL
+      if (now >= deadline || n.errors > 3L) {
+        return(state)
+      }
+    }
+
+    pause = min(1 + i / 2, 5)
+    if (is.null(gone)) {
+      pause = min(pause, max(as.numeric(difftime(deadline, now, units = "secs")), 0.1))
+    }
+    Sys.sleep(pause)
+    i = i + 1L
+  }
 }
 
 getProbeState = function(reg) {
+  suppressWarnings(assertRegistry(reg, sync = TRUE))
   tab = reg$status[1L]
   log.file = getLogFiles(reg, 1L)
-  result = if (!is.na(tab$done) && is.na(tab$error)) try(readRDS(getResultFiles(reg, 1L)), silent = TRUE)
+  result = NULL
+
+  if (is.na(tab$done)) {
+    batch.ids = getBatchIds(reg)
+    status = if (nrow(batch.ids) > 0L) batch.ids$status[1L] else "expired"
+  } else if (is.na(tab$error)) {
+    status = "done"
+    fn = getResultFiles(reg, 1L)
+    waitForFile(fn, reg$cluster.functions$fs.latency, must.work = FALSE)
+    result = try(suppressWarnings(readRDS(fn)), silent = TRUE)
+  } else {
+    status = "error"
+  }
+
   list(
-    status = if (is.na(tab$done)) {
-      "expired"
-    } else if (is.na(tab$error)) {
-      "done"
-    } else {
-      "error"
-    },
+    status = status,
     batch.id = tab$batch.id,
     error = tab$error,
     # the clocks of the machines can differ
@@ -201,6 +409,16 @@ explainProbe = function(state, backend, dir) {
     state$status,
     queued = list(status = "pending", steps = steps("not yet, still in the queue", "not yet")),
     running = list(status = "pending", steps = steps("yes", "not yet")),
+    unknown = list(
+      status = "failed",
+      steps = steps("unknown", "unknown"),
+      problems = sprintf(
+        "The job was submitted, but '%s' cannot list its jobs: %s. The job %s may still be waiting or running, so probeSetup() keeps it and continues with it if called again.",
+        backend,
+        trimDot(state$error),
+        state$batch.id
+      )
+    ),
     expired = list(
       status = "failed",
       steps = steps(if (has.bt) "yes" else "unknown", "no"),
@@ -294,6 +512,13 @@ print.SetupProbe = function(x, ...) {
   if (x$status == "failed" && length(x$log) > 0L) {
     catf("End of the log")
     catf("  %s", tail(x$log, 5L))
+  }
+  if (x$status == "pending") {
+    catf("The job is not finished yet. This is not an error, e.g. the cluster can be busy.")
+    catf("Use one of these calls from the same directory:")
+    catf("  %-33s wait for it again", "probeSetup()")
+    catf("  %-33s cancel it and submit a new one", "probeSetup(pending = \"restart\")")
+    catf("  %-33s cancel it and clean up", "probeSetup(pending = \"cancel\")")
   }
   if (!is.na(x$file.dir)) {
     catf("Files are kept in '%s'", x$file.dir)
