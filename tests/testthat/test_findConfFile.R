@@ -58,9 +58,9 @@ test_that("skipped unreadable config file gives a warning", {
   expect_match(reg$conf.file, "/.batchtools.conf.R", fixed = TRUE)
   expect_warning(loadRegistry(reg$file.dir, make.default = FALSE), "is used instead")
 
-  # explicit choice, and checkSetup() lists it as a problem
+  # explicit choice, and sitrep() lists it as a problem
   expect_no_warning(makeTestRegistry(conf.file = NA_character_))
-  expect_no_warning(x <- checkSetup(reg))
+  expect_no_warning(x <- sitrep(reg))
   expect_length(x$conf.unreadable, 1)
 
   # would not be used anyway

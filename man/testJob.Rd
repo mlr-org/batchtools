@@ -43,12 +43,12 @@ testJob(2, reg = tmp)
 }
 \seealso{
 Other debug:
-\code{\link[=checkSetup]{checkSetup()}},
 \code{\link[=getErrorMessages]{getErrorMessages()}},
 \code{\link[=getStatus]{getStatus()}},
 \code{\link[=grepLogs]{grepLogs()}},
 \code{\link[=killJobs]{killJobs()}},
 \code{\link[=resetJobs]{resetJobs()}},
-\code{\link[=showLog]{showLog()}}
+\code{\link[=showLog]{showLog()}},
+\code{\link[=sitrep]{sitrep()}}
 }
 \concept{debug}

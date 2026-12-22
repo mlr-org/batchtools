@@ -30,12 +30,12 @@ successfully killed are reset in the \link{Registry}.
 }
 \seealso{
 Other debug:
-\code{\link[=checkSetup]{checkSetup()}},
 \code{\link[=getErrorMessages]{getErrorMessages()}},
 \code{\link[=getStatus]{getStatus()}},
 \code{\link[=grepLogs]{grepLogs()}},
 \code{\link[=resetJobs]{resetJobs()}},
 \code{\link[=showLog]{showLog()}},
+\code{\link[=sitrep]{sitrep()}},
 \code{\link[=testJob]{testJob()}}
 }
 \concept{debug}
