@@ -20,6 +20,7 @@ S3method(print,JobCollection)
 S3method(print,Registry)
 S3method(print,RuntimeEstimate)
 S3method(print,SetupInfo)
+S3method(print,SetupProbe)
 S3method(print,Status)
 S3method(print,SubmitJobResult)
 S3method(runHook,JobCollection)
@@ -100,6 +101,7 @@ export(makeJobCollection)
 export(makeRegistry)
 export(makeSubmitJobResult)
 export(ojoin)
+export(probeSetup)
 export(reduceResults)
 export(reduceResultsDataTable)
 export(reduceResultsList)
@@ -152,6 +154,7 @@ importFrom(withr,
   local_options,
   with_dir,
   with_options,
+  with_preserve_seed,
   with_seed
 )
 useDynLib(batchtools,c_binpack)

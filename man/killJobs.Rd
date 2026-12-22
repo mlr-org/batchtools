@@ -33,6 +33,7 @@ Other debug:
 \code{\link[=getErrorMessages]{getErrorMessages()}},
 \code{\link[=getStatus]{getStatus()}},
 \code{\link[=grepLogs]{grepLogs()}},
+\code{\link[=probeSetup]{probeSetup()}},
 \code{\link[=resetJobs]{resetJobs()}},
 \code{\link[=showLog]{showLog()}},
 \code{\link[=sitrep]{sitrep()}},

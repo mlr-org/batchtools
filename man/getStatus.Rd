@@ -56,6 +56,7 @@ Other debug:
 \code{\link[=getErrorMessages]{getErrorMessages()}},
 \code{\link[=grepLogs]{grepLogs()}},
 \code{\link[=killJobs]{killJobs()}},
+\code{\link[=probeSetup]{probeSetup()}},
 \code{\link[=resetJobs]{resetJobs()}},
 \code{\link[=showLog]{showLog()}},
 \code{\link[=sitrep]{sitrep()}},

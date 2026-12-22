@@ -42,6 +42,7 @@ Other debug:
 \code{\link[=getStatus]{getStatus()}},
 \code{\link[=grepLogs]{grepLogs()}},
 \code{\link[=killJobs]{killJobs()}},
+\code{\link[=probeSetup]{probeSetup()}},
 \code{\link[=resetJobs]{resetJobs()}},
 \code{\link[=showLog]{showLog()}},
 \code{\link[=testJob]{testJob()}}

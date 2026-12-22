@@ -101,12 +101,6 @@ print.SetupInfo = function(x, ...) {
   catf("  Scheduler  : %s", if (length(x$commands) == 0L) "no command found" else stri_flatten(x$commands, ", "))
   catf("  Versions   : batchtools %s, R %s, %s", x$system[["batchtools"]], x$system[["R"]], x$system[["os"]])
 
-  printMessages = function(title, messages) {
-    catf(title)
-    for (msg in messages) {
-      catf("%s", stri_flatten(strwrap(msg, width = 80L, initial = "  * ", prefix = "    "), "\n"))
-    }
-  }
   if (length(x$notes) > 0L) {
     printMessages("Notes", x$notes)
   }
@@ -116,6 +110,13 @@ print.SetupInfo = function(x, ...) {
     printMessages("Problems", x$problems)
   }
   invisible(x)
+}
+
+printMessages = function(title, messages) {
+  catf("%s", title)
+  for (msg in messages) {
+    catf("%s", stri_flatten(strwrap(msg, width = 80L, initial = "  * ", prefix = "    "), "\n"))
+  }
 }
 
 local.backends = c("Interactive", "Multicore", "Socket", "Processx")
