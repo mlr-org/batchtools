@@ -101,12 +101,22 @@ test_that("explainProbe", {
     expect_failed(explain("expired", log), "batchtools is not installed")
   }
   for (log in list("module: command not found", character(0))) {
-    expect_failed(explain("expired", log), "before R started")
+    expect_failed(explain("expired", log), "before batchtools started")
   }
   expect_failed(
     explain("expired", c(bt, "slurmstepd: error: *** JOB 7 ON c1 CANCELLED AT 2026-12-22 DUE TO TIME LIMIT ***")),
     "walltime"
   )
+  # messages in the language of the user
+  expect_failed(explain("expired", "slurm_script: Zeile 15: Rscript: Kommando nicht gefunden."), "R was not found")
+  expect_failed(explain("expired", "es gibt kein Paket namens 'batchtools'"), "batchtools is not installed")
+  expect_failed(explain("expired", "there is no package called 'data.table'"), "'data.table'")
+  log = "/opt/R/lib/R/bin/exec/R: error while loading shared libraries: libblas.so.3: No such file or directory"
+  expect_failed(explain("expired", log), "libblas.so.3")
+  expect_failed(explain("expired", c("Error: package or namespace load failed", "Halted")), "R started")
+  expect_failed(explain("expired", c(bt, "TERM_OWNER: job killed by owner.")), "TERM_OWNER")
+  expect_failed(explain("expired", c(bt, "TERM_CPULIMIT: job killed after reaching LSF CPU usage limit.")), "CPU time")
+  expect_failed(explain("expired", c(bt, "TERM_MEMLIMIT: job killed after reaching memory limit.")), "more memory")
   # reached before batchtools started
   expect_failed(explain("expired", "error: *** JOB 7 ON c1 CANCELLED DUE TO TIME LIMIT ***"), "walltime")
   expect_failed(
@@ -193,7 +203,7 @@ test_that("submission error", {
   expect_equal(x$status, "failed")
   expect_match(x$steps[["Submitted"]], "no")
   expect_true(has_problem(x, "Resource 'walltime' is not set"))
-  expect_true(has_problem(x, "ncpus = 1"))
+  expect_match(x$steps[["Resources"]], "ncpus = 1", fixed = TRUE)
   expect_true(fs::dir_exists(".batchtools-test"))
 
   skip_on_os("windows")
@@ -310,6 +320,7 @@ test_that("broken configuration does not touch a pending job", {
   x = probeSetup(pending = "cancel")
   expect_equal(x$status, "failed")
   expect_true(has_problem(x, "broken config"))
+  expect_match(x$notes, "still pending")
   write_conf(slurm)
   expect_equal(probeSetup(timeout = 0)$batch.id, "101")
 })
@@ -323,6 +334,7 @@ test_that("submission stops at the timeout", {
   expect_equal(x$status, "failed")
   expect_true(has_problem(x, "did not accept the job"))
   expect_true(has_problem(x, "Socket timed out"))
+  expect_true(has_problem(x, "try again later"))
   queue$repair("sbatch")
   expect_equal(probeSetup(timeout = 0)$status, "pending")
 })
@@ -333,7 +345,7 @@ test_that("interrupted wait can be continued", {
   interrupt = structure(class = c("interrupt", "condition"), list(message = "", call = NULL))
   with_mocked_bindings(
     tryCatch(probeSetup(), interrupt = function(e) NULL),
-    getProbeState = function(reg) stop(interrupt),
+    getProbeState = function(...) stop(interrupt),
     .package = "batchtools"
   )
   forgetProbe()
@@ -461,4 +473,107 @@ test_that("pending job of an existing registry", {
   expect_equal(nrow(reg$status), 0)
   expect_equal(probeSetup(pending = "cancel", reg = reg)$status, "cancelled")
   expect_equal(queue$cancelled(), "101")
+})
+
+test_that("wrong backend in a new session, then the right one again", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  probeSetup(timeout = 0)
+  forgetProbe()
+  slurm = readLines("batchtools.conf.R")
+  write_conf("cluster.functions = makeClusterFunctionsInteractive()")
+  expect_error(probeSetup(), "job 101")
+  write_conf(slurm)
+  expect_equal(probeSetup(timeout = 0)$status, "pending")
+  expect_equal(probeSetup(pending = "cancel")$status, "cancelled")
+  expect_equal(queue$cancelled(), "101")
+})
+
+test_that("corrected configuration is used for a pending job", {
+  skip_on_os("windows")
+  local_fake_scheduler()
+  probeSetup(timeout = 0)
+  conf = readLines("batchtools.conf.R")
+  write_conf(conf, "cluster.functions$listJobsRunning = function(reg) stop('wrong states')")
+  expect_true(has_problem(probeSetup(timeout = 0), "wrong states"))
+  write_conf(conf)
+  expect_equal(probeSetup(timeout = 0)$status, "pending")
+})
+
+test_that("job which is not found is not reported as cancelled without a note", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  probeSetup(timeout = 0)
+  queue$vanish()
+  x = probeSetup(pending = "cancel")
+  expect_equal(x$status, "cancelled")
+  expect_match(x$notes, "101 was not found, so nothing was cancelled")
+  expect_length(queue$cancelled(), 0)
+})
+
+test_that("job of Multicore in another session", {
+  skip_on_os(c("windows", "solaris"))
+  local_clean_setup()
+  write_conf("cluster.functions = makeClusterFunctionsMulticore(1)", "source = 'wait.R'")
+  writeLines("while (!file.exists('go')) Sys.sleep(0.1)", "wait.R")
+  probeSetup(timeout = 0)
+  forgetProbe()
+  x = probeSetup(timeout = 0)
+  expect_equal(x$status, "failed")
+  expect_true(has_problem(x, "another R session"))
+  writeLines("", "go")
+  Sys.sleep(2)
+  expect_equal(probeSetup(timeout = 0)$status, "ok")
+})
+
+test_that("folder of another user", {
+  local_clean_setup()
+  fs::dir_create(".batchtools-test")
+  saveRDS(list(created.by = "probeSetup", status = "failed", user = "colleague"), ".batchtools-test/probe.rds")
+  expect_error(probeSetup(), "colleague")
+  expect_true(fs::dir_exists(".batchtools-test"))
+})
+
+test_that("no timeout", {
+  local_clean_setup()
+  write_conf("")
+  expect_equal(probeSetup(timeout = Inf)$status, "ok")
+  expect_message(withr::with_options(list(batchtools.verbose = TRUE), probeSetup(timeout = Inf)), "until it is done")
+})
+
+test_that("folder cannot be filled", {
+  local_clean_setup()
+  write_conf("")
+  with_mocked_bindings(
+    x <- probeSetup(),
+    saveProbeInfo = function(...) stop("disk full"),
+    .package = "batchtools"
+  )
+  expect_true(has_problem(x, "disk full"))
+  expect_equal(probeSetup()$status, "ok")
+})
+
+test_that("working directory was deleted", {
+  skip_on_os(c("windows", "solaris"))
+  d = local_clean_setup()
+  gone = fs::dir_create("gone")
+  withr::with_dir(gone, {
+    fs::dir_delete(fs::path(d, "gone"))
+    expect_error(probeSetup(), "working directory does not exist")
+  })
+})
+
+test_that("interrupt during the submission does not lose the job", {
+  skip_on_os("windows")
+  queue = local_fake_scheduler()
+  # raised by submitJobs() right after the scheduler accepted the job
+  write_conf(
+    readLines("batchtools.conf.R"),
+    "cluster.functions$hooks = list(post.submit.job = function(reg, ...) if (file.exists('int')) stop(structure(class = c('interrupt', 'condition'), list(message = '', call = NULL))))"
+  )
+  writeLines("", "int")
+  tryCatch(probeSetup(), interrupt = function(e) NULL)
+  fs::file_delete("int")
+  expect_equal(probeSetup(timeout = 0)$batch.id, "101")
+  expect_equal(queue$submitted(), 1)
 })

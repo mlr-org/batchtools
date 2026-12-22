@@ -19,7 +19,7 @@
 #'
 #' @section Pending jobs:
 #' On a busy cluster, the job can wait in the queue for longer than `timeout`.
-#' This is not an error: the status is \dQuote{pending} and the job stays in the queue.
+#' This is usually not an error: the status is \dQuote{pending} and the job stays in the queue.
 #' Call `probeSetup()` again from the same directory to continue waiting, also in a new R session.
 #' The same works if you interrupt the function while it waits.
 #' With `pending = "restart"` or `pending = "cancel"`, the job is cancelled first.
@@ -28,9 +28,10 @@
 #' @param resources (named `list()`)\cr
 #'   Computational resources for the job, in addition to your default resources. See [submitJobs()].
 #' @param timeout (`numeric(1)`)\cr
-#'   Seconds to wait for the job, including the time to submit it. Default is 5 minutes.
+#'   Seconds to wait for the job, including the time to submit it. Default is 5 minutes, use `Inf` for no limit.
 #'   If the job is gone without a result, its files can still be on their way.
 #'   The function then waits for the `fs.latency` of the cluster functions (see [makeClusterFunctions()]), also beyond the timeout.
+#'   With [makeClusterFunctionsMulticore()] and a registry `reg` whose jobs use all CPUs, submitting has to wait for one of them.
 #' @param pending (`character(1)`)\cr
 #'   What to do if the job of an earlier call is still pending:
 #'   \dQuote{continue} to wait for it (default), \dQuote{restart} to cancel it and submit a new one, or \dQuote{cancel} to cancel it and clean up.
@@ -119,7 +120,13 @@ runProbe = function(resources, timeout, pending, reg, verbose) {
   }
 
   if (!is.na(settings$error)) {
-    return(finish(file.dir = if (is.null(old)) NA_character_ else dir))
+    if (is.null(old)) {
+      return(finish())
+    }
+    return(finish(
+      notes = if (old$status == "pending") "The test job of an earlier call is still pending. It was not touched.",
+      file.dir = dir
+    ))
   }
 
   probe = if (identical(old$status, "pending")) openProbeRegistry(dir, settings)
@@ -136,14 +143,14 @@ runProbe = function(resources, timeout, pending, reg, verbose) {
       )
     }
     if (pending == "continue") {
-      say("Waiting up to %s for the test job %s ...", formatSeconds(timeout), batch.id)
+      say("Waiting for the test job %s, %s ...", batch.id, formatTimeout(timeout))
       if (length(resources) > 0L) {
         x$notes = "The argument 'resources' is ignored, because the job was submitted by an earlier call. Use pending = \"restart\" to submit a new one."
       }
       return(do.call(finish, awaitProbe(probe, dir, old, x$backend, Sys.time() + timeout, say)))
     }
     say("Cancelling the test job %s ...", batch.id)
-    cancelProbe(probe, batch.id, dir)
+    x$notes = cancelProbe(probe, batch.id, dir)
   }
 
   if (!is.null(old) && !deleteProbeDir(dir)) {
@@ -153,27 +160,25 @@ runProbe = function(resources, timeout, pending, reg, verbose) {
     return(finish(status = "cancelled"))
   }
 
-  info = list(created.by = "probeSetup", status = "pending", backend = x$backend)
+  info = list(created.by = "probeSetup", status = "pending", backend = x$backend, user = Sys.info()[["user"]])
   ok = try(createProbeDir(dir, info), silent = TRUE)
   if (is.error(ok)) {
+    # without the marker file, the next call would not recognize it
+    try(if (fs::dir_exists(dir)) fs::dir_delete(dir), silent = TRUE)
     return(finish(
       problems = sprintf("The folder '%s' cannot be created: %s", dir, conditionMessage(attr(ok, "condition")))
     ))
   }
 
   deadline = Sys.time() + timeout
-  say("Submitting a test job with '%s' and waiting up to %s ...", x$backend, formatSeconds(timeout))
+  say("Submitting a test job with '%s', %s ...", x$backend, formatTimeout(timeout))
   probe = makeProbeRegistry(dir, settings)
   submitted = submitProbe(probe, resources, deadline)
   if (is.error(submitted)) {
     saveProbeInfo(dir, info, "failed")
     return(finish(
-      steps = c(Submitted = "no"),
-      problems = sprintf(
-        "The job could not be submitted: %s\nResources: %s",
-        conditionMessage(attr(submitted, "condition")),
-        formatResources(x$resources)
-      ),
+      steps = c(Submitted = "no", Resources = formatResources(x$resources)),
+      problems = sprintf("The job could not be submitted: %s", conditionMessage(attr(submitted, "condition"))),
       file.dir = dir
     ))
   }
@@ -192,7 +197,7 @@ awaitProbe = function(probe, dir, info, backend, deadline, say) {
     } else {
       res$notes = c(res$notes, "The folder of the test job cannot be deleted completely.")
     }
-  } else if (res$status == "failed" && state$status != "unknown") {
+  } else if (res$status == "failed" && state$status %chnin% c("unknown", "unreachable")) {
     saveProbeInfo(dir, info, "failed")
   }
   c(res, list(batch.id = state$batch.id, log = state$log, job = state$result))
@@ -200,7 +205,11 @@ awaitProbe = function(probe, dir, info, backend, deadline, say) {
 
 probeDir = function(reg) {
   # next to 'reg', because its file system is what matters
-  parent = if (is.null(reg)) getwd() else fs::path_dir(fs::path_abs(reg$file.dir))
+  parent = if (is.null(reg)) {
+    getwd() %??% stopf("The working directory does not exist anymore.")
+  } else {
+    fs::path_dir(fs::path_abs(reg$file.dir))
+  }
   as.character(fs::path_abs(fs::path(parent, ".batchtools-test")))
 }
 
@@ -213,6 +222,11 @@ readProbeInfo = function(dir) {
   }
   info = if (!is.link) try(suppressWarnings(readRDS(fs::path(dir, "probe.rds"))), silent = TRUE)
   if (is.list(info) && identical(info$created.by, "probeSetup")) {
+    # e.g. in the project folder of a group
+    user = Sys.info()[["user"]]
+    if (!identical(info$user %??% user, user)) {
+      stopf("The folder '%s' belongs to a test job of the user '%s'. Use another working directory.", dir, info$user)
+    }
     return(info)
   }
   stopf("'%s' already exists, but was not created by probeSetup(). Move or delete it first.", dir)
@@ -252,15 +266,21 @@ forgetProbe = function() {
   batchtools$probe = NULL
 }
 
-# Jobs of Multicore and Socket are only known to the cluster functions which submitted them
 openProbeRegistry = function(dir, settings) {
   file.dir = fs::path(dir, "registry")
   fn = fs::path(file.dir, "registry.rds")
   if (!fs::file_exists(fn)) {
     return(NULL)
   }
+  backend = settings$cluster.functions$name
   reg = batchtools$probe
-  if (!is.null(reg) && identical(realPath(reg$file.dir), realPath(file.dir)) && file_mtime(fn) == reg$mtime) {
+  if (
+    backend %chin%
+      session.backends &&
+      identical(reg$cluster.functions$name, backend) &&
+      identical(realPath(reg$file.dir), realPath(file.dir)) &&
+      file_mtime(fn) == reg$mtime
+  ) {
     return(reg)
   }
 
@@ -271,7 +291,7 @@ openProbeRegistry = function(dir, settings) {
   reg$mtime = file_mtime(fn)
   alloc.col(reg$status, ncol(reg$status))
   applyProbeSettings(reg, settings)
-  batchtools$probe = reg
+  reg$probe.unreachable = backend %chin% session.backends
   reg
 }
 
@@ -281,13 +301,25 @@ submitProbe = function(reg, resources, deadline) {
   last = new.env(parent = emptyenv())
   last$msg = "the limit of 'max.concurrent.jobs' is reached"
   reg$cluster.functions$submitJob = function(reg, jc) {
-    res = submitJob(reg = reg, jc = jc)
+    # submitJobs() saves the registry, also if the interrupt comes right after this
+    suspendInterrupts({
+      res = submitJob(reg = reg, jc = jc)
+      if (res$status == 0L) {
+        reg$status[
+          1L,
+          c("submitted", "batch.id", "log.file", "job.hash") := list(ustamp(), res$batch.id, res$log.file, jc$job.hash)
+        ]
+      }
+    })
     last$msg = res$msg
     res
   }
   sleep = function(i) {
     if (Sys.time() >= deadline) {
-      stopf("The scheduler did not accept the job in time: %s", last$msg)
+      stopf(
+        "The scheduler did not accept the job in time: %s. You may have too many jobs in the queue, or the scheduler is busy, so try again later.",
+        trimDot(last$msg)
+      )
     }
     min(i, 5, max(as.numeric(difftime(deadline, Sys.time(), units = "secs")), 0.1))
   }
@@ -297,10 +329,12 @@ submitProbe = function(reg, resources, deadline) {
   res
 }
 
+# returns a note if there was nothing to cancel
 cancelProbe = function(reg, batch.id, dir) {
   ok = try(
     {
-      if (getProbeState(reg)$status %chin% c("queued", "running")) {
+      status = getProbeState(reg)$status
+      if (status %chin% c("queued", "running")) {
         tab = suppressWarnings(killJobs(reg = reg))
         if (!all(tab$killed)) {
           stop("the backend reported an error")
@@ -317,6 +351,19 @@ cancelProbe = function(reg, batch.id, dir) {
       dir
     )
   }
+  switch(
+    status,
+    # not cancelled blindly, on another cluster this can be the id of a different job
+    expired = sprintf(
+      "The job %s was not found, so nothing was cancelled. If you changed the configuration in the meantime, check that it is not in the queue anymore.",
+      batch.id
+    ),
+    unreachable = sprintf(
+      "The job %s was started in another R session, so it was not cancelled. It ends on its own.",
+      batch.id
+    ),
+    character(0L)
+  )
 }
 
 trimDot = function(x) {
@@ -397,7 +444,7 @@ waitForProbe = function(reg, deadline, say) {
   i = 0L
 
   repeat {
-    state = tryCatch(getProbeState(reg), error = function(e) {
+    state = tryCatch(getProbeState(reg, say), error = function(e) {
       list(
         status = "unknown",
         batch.id = reg$status$batch.id[1L],
@@ -409,7 +456,7 @@ waitForProbe = function(reg, deadline, say) {
     })
     now = Sys.time()
 
-    if (state$status %chin% c("done", "error")) {
+    if (state$status %chin% c("done", "error", "unreachable")) {
       return(state)
     }
     n.errors = if (state$status == "unknown") n.errors + 1L else 0L
@@ -440,7 +487,7 @@ waitForProbe = function(reg, deadline, say) {
   }
 }
 
-getProbeState = function(reg) {
+getProbeState = function(reg, say = function(...) NULL) {
   suppressWarnings(assertRegistry(reg, sync = TRUE))
   tab = reg$status[1L]
   log.file = getLogFiles(reg, 1L)
@@ -448,11 +495,21 @@ getProbeState = function(reg) {
 
   if (is.na(tab$done)) {
     batch.ids = getBatchIds(reg)
-    status = if (nrow(batch.ids) > 0L) batch.ids$status[1L] else "expired"
+    status = if (nrow(batch.ids) > 0L) {
+      batch.ids$status[1L]
+    } else if (isTRUE(reg$probe.unreachable)) {
+      "unreachable"
+    } else {
+      "expired"
+    }
   } else if (is.na(tab$error)) {
     status = "done"
     fn = getResultFiles(reg, 1L)
-    waitForFile(fn, reg$cluster.functions$fs.latency, must.work = FALSE)
+    latency = reg$cluster.functions$fs.latency
+    if (latency > 1 && !fs::file_exists(fn)) {
+      say("The job is done, waiting up to %s for its result ...", formatSeconds(latency))
+    }
+    waitForFile(fn, latency, must.work = FALSE)
     result = try(suppressWarnings(readRDS(fn)), silent = TRUE)
   } else {
     status = "error"
@@ -495,6 +552,14 @@ explainProbe = function(state, backend, dir) {
         state$batch.id
       )
     ),
+    unreachable = list(
+      status = "failed",
+      steps = steps("unknown", "unknown"),
+      problems = sprintf(
+        "The job was started in another R session. With '%s', only that session can see if it still runs. Call probeSetup() there or try again later, or use pending = \"restart\" to submit a new one.",
+        backend
+      )
+    ),
     expired = list(
       status = "failed",
       steps = steps(if (has.bt) "yes" else "unknown", "no"),
@@ -525,31 +590,65 @@ explainExpired = function(log, has.bt, backend, dir) {
       dir
     ))
   }
-  found = function(pattern) any(stri_detect_regex(log, pattern, case_insensitive = TRUE))
+  first = function(pattern) {
+    log[stri_detect_regex(log, pattern, case_insensitive = TRUE)][1L]
+  }
+  found = function(pattern) !is.na(first(pattern))
+  # the most common messages in some languages, because schedulers can pass on the locale of the user
+  not.found = "(not found|no such file|nicht gefunden|introuvable|aucun fichier)"
+  no.package = "(there is no package called|kein Paket namens|aucun package nomm.) ."
 
-  if (!has.bt && found("\\bR(script)?(\\.exe)?['\"]?: .*(not found|no such file)")) {
-    return(
-      "R was not found on the node. The template probably has to make it available first, e.g. with 'module load R'."
-    )
+  if (!has.bt) {
+    line = first("error while loading shared libraries")
+    if (!is.na(line)) {
+      return(sprintf(
+        "R was found on the node, but cannot start because a system library is missing there: '%s'. The template probably has to load the same modules as you do here.",
+        stri_trim_both(line)
+      ))
+    }
+    if (found(paste0("\\bR(script)?(\\.exe)?['\"]?: .*", not.found))) {
+      return(
+        "R was not found on the node. The template probably has to make it available first, e.g. with 'module load R'."
+      )
+    }
+    if (found(paste0(no.package, "batchtools\\b"))) {
+      return(
+        "R was found on the node, but batchtools is not installed there, or in a library which R does not use on the node. Compare the output of .libPaths() here and in a job."
+      )
+    }
+    line = first(no.package)
+    if (!is.na(line)) {
+      package = stri_match_last_regex(line, paste0(no.package, "([[:alnum:].]+)"), case_insensitive = TRUE)[, 3L]
+      return(sprintf(
+        "R started on the node, but batchtools could not be loaded, because the package '%s' is not installed there.",
+        package
+      ))
+    }
   }
-  if (!has.bt && found("there is no package called .batchtools")) {
-    return(
-      "R was found on the node, but batchtools is not installed there, or in a library which R does not use on the node. Compare the output of .libPaths() here and in a job."
-    )
-  }
+
   if (found("due to time limit|TERM_RUNLIMIT|walltime .*exceeded")) {
     return("The job reached its walltime before it was finished. Request more with the resource 'walltime'.")
   }
-  if (found("\\bkilled\\b|oom.kill|out of memory|TERM_MEMLIMIT")) {
+  if (found("TERM_CPULIMIT")) {
+    return("The job reached the limit for its CPU time before it was finished.")
+  }
+  term = stri_extract_first_regex(first("TERM_[A-Z]+"), "TERM_[A-Z]+")
+  if (!is.na(term) && term %chnin% c("TERM_MEMLIMIT", "TERM_SWAP")) {
+    return(sprintf("The job was stopped by the scheduler or by a user (%s). See the end of its log.", term))
+  }
+  if (found("\\bkilled\\b|oom.kill|out of memory|TERM_MEMLIMIT|TERM_SWAP")) {
     return("The job was killed, probably because it needed more memory than requested. See the end of its log.")
   }
-  if (!has.bt) {
-    return(sprintf(
-      "The job stopped before R started batchtools, probably because of a command in the template for '%s'. See the end of its log.",
-      backend
-    ))
+  if (has.bt) {
+    return("The job started, but was stopped before it was finished. See the end of its log for the reason.")
   }
-  "The job started, but was stopped before it was finished. See the end of its log for the reason."
+  if (found("^(Error|Fehler|Erreur)\\b")) {
+    return("R started on the node, but stopped before batchtools started. See the end of its log for the error.")
+  }
+  sprintf(
+    "The job stopped before batchtools started, e.g. because of a command in the template for '%s'. See the end of its log for the reason.",
+    backend
+  )
 }
 
 compareVersions = function(result) {
@@ -569,6 +668,10 @@ formatSeconds = function(x) {
     return(sprintf("%i minutes", as.integer(x / 60)))
   }
   sprintf("%i second%s", as.integer(round(x)), if (round(x) == 1) "" else "s")
+}
+
+formatTimeout = function(x) {
+  if (is.infinite(x)) "waiting until it is done" else sprintf("waiting up to %s", formatSeconds(x))
 }
 
 pathOrNone = function(x) {
@@ -593,7 +696,8 @@ print.SetupProbe = function(x, ...) {
     catf("  %s", tail(x$log, 5L))
   }
   if (x$status == "pending") {
-    catf("The job is not finished yet. This is not an error, e.g. the cluster can be busy.")
+    catf("The job is not finished yet. This is usually not an error, the cluster can be busy.")
+    catf("If it never starts, ask your scheduler for the reason, e.g. with 'squeue' or 'qstat'.")
     has.reg = !is.na(x$registry)
     catf(if (has.reg) "Next, use one of:" else "Next, use one of these from the same directory:")
     calls = sprintf(

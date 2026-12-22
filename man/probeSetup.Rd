@@ -11,9 +11,10 @@ probeSetup(resources = list(), timeout = 300, pending = "continue", reg = NULL)
 Computational resources for the job, in addition to your default resources. See \code{\link[=submitJobs]{submitJobs()}}.}
 
 \item{timeout}{(\code{numeric(1)})\cr
-Seconds to wait for the job, including the time to submit it. Default is 5 minutes.
+Seconds to wait for the job, including the time to submit it. Default is 5 minutes, use \code{Inf} for no limit.
 If the job is gone without a result, its files can still be on their way.
-The function then waits for the \code{fs.latency} of the cluster functions (see \code{\link[=makeClusterFunctions]{makeClusterFunctions()}}), also beyond the timeout.}
+The function then waits for the \code{fs.latency} of the cluster functions (see \code{\link[=makeClusterFunctions]{makeClusterFunctions()}}), also beyond the timeout.
+With \code{\link[=makeClusterFunctionsMulticore]{makeClusterFunctionsMulticore()}} and a registry \code{reg} whose jobs use all CPUs, submitting has to wait for one of them.}
 
 \item{pending}{(\code{character(1)})\cr
 What to do if the job of an earlier call is still pending:
@@ -54,7 +55,7 @@ The default registry is neither used nor changed.
 \section{Pending jobs}{
 
 On a busy cluster, the job can wait in the queue for longer than \code{timeout}.
-This is not an error: the status is \dQuote{pending} and the job stays in the queue.
+This is usually not an error: the status is \dQuote{pending} and the job stays in the queue.
 Call \code{probeSetup()} again from the same directory to continue waiting, also in a new R session.
 The same works if you interrupt the function while it waits.
 With \code{pending = "restart"} or \code{pending = "cancel"}, the job is cancelled first.

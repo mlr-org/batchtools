@@ -121,6 +121,8 @@ printMessages = function(title, messages) {
 }
 
 local.backends = c("Interactive", "Multicore", "Socket", "Processx")
+# only the cluster functions which submitted a job know it
+session.backends = setdiff(local.backends, "Interactive")
 
 formatBackend = function(name, workers) {
   if (name %chin% local.backends) {
