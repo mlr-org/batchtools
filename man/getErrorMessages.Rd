@@ -44,12 +44,12 @@ getErrorMessages(ids, missing.as.error = TRUE, reg = tmp)
 }
 \seealso{
 Other debug:
-\code{\link[=checkSetup]{checkSetup()}},
 \code{\link[=getStatus]{getStatus()}},
 \code{\link[=grepLogs]{grepLogs()}},
 \code{\link[=killJobs]{killJobs()}},
 \code{\link[=resetJobs]{resetJobs()}},
 \code{\link[=showLog]{showLog()}},
+\code{\link[=sitrep]{sitrep()}},
 \code{\link[=testJob]{testJob()}}
 }
 \concept{debug}

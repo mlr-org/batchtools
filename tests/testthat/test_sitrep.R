@@ -26,7 +26,7 @@ has_problem = function(x, pattern) any(grepl(pattern, x$problems, fixed = TRUE))
 
 test_that("no config file", {
   local_clean_setup()
-  x = checkSetup()
+  x = sitrep()
   expect_s3_class(x, "SetupInfo")
   expect_identical(x$conf.file, NA_character_)
   expect_equal(x$backend, "Interactive")
@@ -40,16 +40,16 @@ test_that("no config file", {
 test_that("scheduler available but not used", {
   skip_on_os("windows")
   local_clean_setup(list(sbatch = "echo slurm 25.11.0"))
-  x = checkSetup()
+  x = sitrep()
   expect_equal(x$commands[["sbatch"]], "slurm 25.11.0")
   expect_true(has_problem(x, "sbatch"))
   write_conf("cluster.functions = makeClusterFunctionsMulticore(3)")
-  x = checkSetup()
+  x = sitrep()
   expect_equal(x$workers, 3L)
   expect_output(print(x), "3 parallel jobs", fixed = TRUE)
   expect_true(has_problem(x, "sbatch"))
   write_conf("cluster.functions = makeClusterFunctionsSlurm('slurm-simple')")
-  x = checkSetup()
+  x = sitrep()
   expect_length(x$problems, 0)
   expect_match(x$template, "slurm-simple.tmpl", fixed = TRUE)
 })
@@ -57,7 +57,7 @@ test_that("scheduler available but not used", {
 test_that("failing or silent version query", {
   skip_on_os("windows")
   local_clean_setup(list(sbatch = "exit 1", bsub = "exit 0"))
-  x = checkSetup()
+  x = sitrep()
   expect_identical(x$commands, c(sbatch = NA_character_, bsub = NA_character_))
   expect_output(print(x), "version unknown")
 })
@@ -65,19 +65,19 @@ test_that("failing or silent version query", {
 test_that("broken config or missing template come first", {
   local_clean_setup()
   write_conf("stop('broken config')")
-  x = checkSetup()
+  x = sitrep()
   expect_match(x$conf.error, "broken config")
   expect_match(x$problems[1L], "broken config")
   expect_output(print(x), "ERROR", fixed = TRUE)
   write_conf("cluster.functions = makeClusterFunctionsSlurm('nope')")
-  expect_match(checkSetup()$problems[1L], "nope")
+  expect_match(sitrep()$problems[1L], "nope")
 })
 
 test_that("unused config files", {
   local_clean_setup()
   write_conf("default.resources = list(walltime = 60)")
   writeLines("", ".batchtools.conf.R") # HOME is the working directory
-  x = checkSetup()
+  x = sitrep()
   expect_equal(as.character(fs::path_file(x$conf.file)), "batchtools.conf.R")
   expect_equal(as.character(fs::path_file(x$conf.unused)), ".batchtools.conf.R")
   expect_equal(x$resources, list(walltime = 60))
@@ -94,13 +94,13 @@ test_that("unreadable config file", {
   skip_if(fs::file_access("batchtools.conf.R", "read"), "running as root")
 
   # nothing to fall back to
-  x = checkSetup()
+  x = sitrep()
   expect_identical(x$conf.file, NA_character_)
   expect_true(has_problem(x, "batchtools.conf.R' cannot be read"))
 
   # skipped in favour of a file further down in the search order
   writeLines("", ".batchtools.conf.R")
-  x = checkSetup()
+  x = sitrep()
   expect_match(x$conf.file, "/.batchtools.conf.R", fixed = TRUE)
   expect_match(as.character(fs::path_file(x$conf.unreadable)), "^batchtools.conf.R$")
   expect_length(x$problems, 1)
@@ -109,7 +109,7 @@ test_that("unreadable config file", {
   # does not matter if it would not be used anyway
   fs::file_chmod("batchtools.conf.R", "644")
   fs::file_chmod(".batchtools.conf.R", "000")
-  x = checkSetup()
+  x = sitrep()
   expect_length(x$conf.unreadable, 0)
   expect_length(x$problems, 0)
 })
@@ -117,9 +117,9 @@ test_that("unreadable config file", {
 test_that("backend command missing", {
   local_clean_setup()
   write_conf("cluster.functions = makeClusterFunctionsSlurm('slurm-simple')")
-  expect_true(has_problem(checkSetup(), "sbatch"))
+  expect_true(has_problem(sitrep(), "sbatch"))
   write_conf("cluster.functions = makeClusterFunctionsSlurm('slurm-simple', nodename = 'login')")
-  expect_false(has_problem(checkSetup(), "sbatch"))
+  expect_false(has_problem(sitrep(), "sbatch"))
 })
 
 test_that("registry differs from config", {
@@ -127,7 +127,7 @@ test_that("registry differs from config", {
   local_clean_setup()
   reg = makeTestRegistry(conf.file = NA_character_)
   write_conf("cluster.functions = makeClusterFunctionsMulticore(2)")
-  x = checkSetup(reg)
+  x = sitrep(reg)
   expect_equal(x$registry$backend, "Interactive")
   expect_equal(x$backend, "Multicore")
   expect_true(has_problem(x, "does not match the current configuration"))
@@ -136,18 +136,18 @@ test_that("registry differs from config", {
 
   # same backend and file, but the file was edited after the registry was created
   reg = makeTestRegistry()
-  expect_length(checkSetup(reg)$problems, 0)
+  expect_length(sitrep(reg)$problems, 0)
   write_conf("cluster.functions = makeClusterFunctionsMulticore(4)")
-  expect_true(has_problem(checkSetup(reg), "number of parallel jobs"))
+  expect_true(has_problem(sitrep(reg), "number of parallel jobs"))
 
   reg$cluster.functions = makeClusterFunctionsInteractive()
   rm("conf.file", envir = reg) # registry from an older version
-  expect_equal(checkSetup(reg)$registry$backend, "Interactive")
+  expect_equal(sitrep(reg)$registry$backend, "Interactive")
   batchtools$default.registry = reg
-  expect_equal(checkSetup()$registry$file.dir, reg$file.dir)
+  expect_equal(sitrep()$registry$file.dir, reg$file.dir)
 
   fs::dir_delete(reg$file.dir)
-  expect_true(has_problem(checkSetup(), "does not exist"))
+  expect_true(has_problem(sitrep(), "does not exist"))
 })
 
 test_that("temporary registry with a scheduler", {
@@ -155,7 +155,7 @@ test_that("temporary registry with a scheduler", {
   local_clean_setup(list(sbatch = "echo slurm 25.11.0"))
   write_conf("cluster.functions = makeClusterFunctionsSlurm('slurm-simple')")
   reg = makeTestRegistry()
-  expect_true(has_problem(checkSetup(reg), "tempdir()"))
+  expect_true(has_problem(sitrep(reg), "tempdir()"))
 })
 
 test_that("getWorkers", {
@@ -175,7 +175,7 @@ test_that("registry with its own config file is a note, not a problem", {
   other_problems = function(x) grep("tempdir()", x$problems, fixed = TRUE, invert = TRUE, value = TRUE)
 
   # loadRegistry() finds no file
-  x = checkSetup(reg)
+  x = sitrep(reg)
   expect_length(other_problems(x), 0)
   expect_length(x$notes, 1)
   expect_match(x$notes, "slurm.R", fixed = TRUE)
@@ -184,7 +184,7 @@ test_that("registry with its own config file is a note, not a problem", {
 
   # loadRegistry() finds another file
   write_conf("cluster.functions = makeClusterFunctionsSlurm('slurm-simple', nodename = 'login')")
-  x = checkSetup(reg)
+  x = sitrep(reg)
   expect_length(other_problems(x), 0)
   expect_length(x$notes, 1)
   expect_match(x$notes, x$conf.file, fixed = TRUE)
@@ -192,18 +192,18 @@ test_that("registry with its own config file is a note, not a problem", {
 
   # without a registry, a missing file is still a problem
   fs::file_delete("batchtools.conf.R")
-  expect_true(has_problem(checkSetup(), "No configuration file found"))
+  expect_true(has_problem(sitrep(), "No configuration file found"))
 })
 
 test_that("unusable config file of the registry is a problem", {
   local_clean_setup()
   writeLines("default.resources = list(walltime = 60)", "own.R")
   reg = makeTestRegistry(conf.file = "own.R")
-  expect_length(checkSetup(reg)$problems, 0)
+  expect_length(sitrep(reg)$problems, 0)
   writeLines("default.resources = list(", "own.R")
-  expect_true(has_problem(checkSetup(reg), "own.R' of the current registry cannot be parsed"))
+  expect_true(has_problem(sitrep(reg), "own.R' of the current registry cannot be parsed"))
   fs::file_delete("own.R")
-  expect_true(has_problem(checkSetup(reg), "own.R' of the current registry cannot be read"))
+  expect_true(has_problem(sitrep(reg), "own.R' of the current registry cannot be read"))
 })
 
 test_that("registry is not changed", {
@@ -214,7 +214,7 @@ test_that("registry is not changed", {
   files = function() fs::dir_info(reg$file.dir, recurse = TRUE)[, c("path", "size", "modification_time")]
   before = as.list.environment(reg, all.names = TRUE)
   files.before = files()
-  expect_true(has_problem(checkSetup(reg), "does not match"))
+  expect_true(has_problem(sitrep(reg), "does not match"))
   after = as.list.environment(reg, all.names = TRUE)
   expect_identical(after[order(names(after))], before[order(names(before))])
   expect_identical(files(), files.before)
@@ -234,15 +234,15 @@ test_that("outdated registry is reported", {
   write_slurm_conf("short")
   reg = makeRegistry(dir, make.default = FALSE)
   differs = function() {
-    x = checkSetup(reg)$problems
+    x = sitrep(reg)$problems
     sub(".*\\(different (.*?)\\).*", "\\1", grep("does not match", x, value = TRUE), perl = TRUE)
   }
   expect_equal(differs(), character(0))
 
   write_slurm_conf("long")
   expect_equal(differs(), "default resources")
-  expect_equal(checkSetup(reg)$registry$resources$partition, "short")
-  expect_output(print(checkSetup(reg)), "partition = \"short\"", fixed = TRUE)
+  expect_equal(sitrep(reg)$registry$resources$partition, "short")
+  expect_output(print(sitrep(reg)), "partition = \"short\"", fixed = TRUE)
   # the order does not matter
   write_slurm_conf("short")
   reg$default.resources = rev(reg$default.resources)
@@ -258,20 +258,20 @@ test_that("local backends are never shown as a cluster", {
   skip_on_os("windows")
   local_clean_setup()
   write_conf("default.resources = list(walltime = 60)")
-  x = checkSetup()
+  x = sitrep()
   expect_length(x$problems, 0)
   expect_output(print(x), "on this machine, not on a cluster", fixed = TRUE)
   write_conf("cluster.functions = makeClusterFunctionsMulticore(2)")
-  expect_output(print(checkSetup()), "2 parallel jobs on this machine, not on a cluster", fixed = TRUE)
+  expect_output(print(sitrep()), "2 parallel jobs on this machine, not on a cluster", fixed = TRUE)
   write_conf("cluster.functions = makeClusterFunctionsSlurm('slurm-simple')")
-  expect_false(any(grepl("not on a cluster", capture.output(print(checkSetup())))))
+  expect_false(any(grepl("not on a cluster", capture.output(print(sitrep())))))
 })
 
 test_that("problems is always a character vector", {
   local_clean_setup()
   write_conf("")
-  expect_identical(checkSetup()$problems, character(0))
-  expect_identical(checkSetup(makeTestRegistry())$problems, character(0))
+  expect_identical(sitrep()$problems, character(0))
+  expect_identical(sitrep(makeTestRegistry())$problems, character(0))
 })
 
 test_that("custom cluster functions defined in the global environment", {
@@ -282,14 +282,14 @@ test_that("custom cluster functions defined in the global environment", {
   assign("nodename", 1:2, envir = globalenv())
   withr::defer(rm("nodename", envir = globalenv()))
   reg$cluster.functions = makeClusterFunctions("Slurm", submitJob = submitJob)
-  expect_s3_class(checkSetup(reg), "SetupInfo")
+  expect_s3_class(sitrep(reg), "SetupInfo")
 })
 
 test_that("custom cluster functions defined in the config file", {
   local_clean_setup()
   custom = function(name, ...) {
     write_conf(..., sprintf("cluster.functions = makeClusterFunctions('%s', submitJob = function(reg, jc) NULL)", name))
-    x = checkSetup()
+    x = sitrep()
     expect_identical(x$conf.error, NA_character_)
     expect_null(x$workers)
     capture.output(print(x))

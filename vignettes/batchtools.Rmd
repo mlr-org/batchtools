@@ -153,9 +153,9 @@ See the documentation on `?Registry` for a more complete list of supported confi
 
 ## Check Your Setup
 
-`checkSetup()` shows which configuration file, cluster functions and template are in effect:
+`sitrep()` shows which configuration file, cluster functions and template are in effect:
 ```{r, eval = FALSE}
-checkSetup()
+sitrep()
 ```
 It also lists common problems, e.g. if no configuration file was found and jobs would run in your R session although the machine has a scheduler.
 Run it from the directory you work in, because a `batchtools.conf.R` there takes precedence over the one in your home directory.

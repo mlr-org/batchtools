@@ -42,7 +42,7 @@ reference:
   - title: Overview
     contents:
       - batchtools
-      - checkSetup
+      - sitrep
   - title: Registry
     contents:
       - Registry

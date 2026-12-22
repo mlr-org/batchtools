@@ -52,12 +52,12 @@ grepLogs(pattern = "warning", ignore.case = TRUE, reg = tmp)
 }
 \seealso{
 Other debug:
-\code{\link[=checkSetup]{checkSetup()}},
 \code{\link[=getErrorMessages]{getErrorMessages()}},
 \code{\link[=getStatus]{getStatus()}},
 \code{\link[=grepLogs]{grepLogs()}},
 \code{\link[=killJobs]{killJobs()}},
 \code{\link[=resetJobs]{resetJobs()}},
+\code{\link[=sitrep]{sitrep()}},
 \code{\link[=testJob]{testJob()}}
 }
 \concept{debug}

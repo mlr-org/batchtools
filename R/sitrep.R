@@ -1,4 +1,4 @@
-#' @title Check the Setup of batchtools
+#' @title Situation Report: Check the Setup of batchtools
 #'
 #' @description
 #' Shows which configuration file, cluster functions and template are in effect, and what [submitJobs()] would do now.
@@ -26,8 +26,8 @@
 #' @family debug
 #' @export
 #' @examples
-#' checkSetup()
-checkSetup = function(reg = NULL) {
+#' sitrep()
+sitrep = function(reg = NULL) {
   reg = reg %??% batchtools$default.registry
   if (!is.null(reg)) {
     # not assertRegistry(), it can switch the registry to read-only
