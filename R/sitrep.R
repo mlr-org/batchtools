@@ -41,9 +41,8 @@ sitrep = function(reg = NULL) {
   cf = if (is.na(conf.error)) conf$cluster.functions
 
   x = list(
-    conf.file = absPath(conf.file),
-    conf.unused = absPath(found$unused),
-    conf.unreadable = absPath(found$unreadable),
+    conf.file = as.character(conf.file),
+    conf.unreadable = as.character(found$unreadable),
     conf.error = conf.error,
     backend = cf$name %??% NA_character_,
     template = cf$template %??% NA_character_,
@@ -66,9 +65,13 @@ sitrep = function(reg = NULL) {
       os = stri_flatten(Sys.info()[c("sysname", "release")], " ")
     )
   )
-  own.conf = hasOwnConf(x)
-  x$notes = if (own.conf) ownConfNote(x, cf, reg) else character(0L)
-  x$problems = findSetupProblems(x, cf, reg, own.conf)
+  # the registry uses another file than the one found now, usually because the user set 'conf.file'
+  own.conf = !is.null(reg$conf.file) &&
+    !is.na(reg$conf.file) &&
+    !identical(realPath(reg$conf.file), realPath(x$conf.file))
+  mismatch = if (!is.null(reg) && !is.null(cf)) findRegistryMismatch(x, cf, reg, own.conf)
+  x$notes = as.character(if (own.conf) mismatch)
+  x$problems = findSetupProblems(x, cf, reg, own.conf, if (!own.conf) mismatch)
   setClasses(x, "SetupInfo")
 }
 
@@ -78,9 +81,6 @@ print.SetupInfo = function(x, ...) {
   catf("  Config file: %s", if (is.na(x$conf.file)) "none found" else x$conf.file)
   if (!is.na(x$conf.error)) {
     catf("  ERROR: %s", x$conf.error)
-  }
-  for (fn in x$conf.unused) {
-    catf("    not used : %s", fn)
   }
   if (is.na(x$conf.error)) {
     catf("  Backend    : %s", formatBackend(x$backend, x$workers))
@@ -98,12 +98,7 @@ print.SetupInfo = function(x, ...) {
   }
 
   catf("System")
-  if (length(x$commands) == 0L) {
-    catf("  Scheduler  : no command found")
-  } else {
-    version = ifelse(is.na(x$commands), "version unknown", x$commands)
-    catf("  Scheduler  : %s", stri_flatten(sprintf("%s (%s)", names(x$commands), version), ", "))
-  }
+  catf("  Scheduler  : %s", if (length(x$commands) == 0L) "no command found" else stri_flatten(x$commands, ", "))
   catf("  Versions   : batchtools %s, R %s, %s", x$system[["batchtools"]], x$system[["R"]], x$system[["os"]])
 
   printMessages = function(title, messages) {
@@ -121,11 +116,6 @@ print.SetupInfo = function(x, ...) {
     printMessages("Problems", x$problems)
   }
   invisible(x)
-}
-
-absPath = function(x) {
-  x[!is.na(x)] = fs::path_abs(x[!is.na(x)])
-  as.character(x)
 }
 
 local.backends = c("Interactive", "Multicore", "Socket", "Processx")
@@ -179,58 +169,55 @@ getWorkers = function(cf) {
   NULL
 }
 
-# command to submit jobs, and how to query its version
-scheduler.commands = list(
-  Slurm = list(submit = "sbatch", version = c("sbatch", "--version")),
-  LSF = list(submit = "bsub", version = c("bsub", "-V")),
-  OpenLava = list(submit = "bsub", version = c("bsub", "-V")),
-  SGE = list(submit = "qsub", version = c("qstat", "-help")),
-  TORQUE = list(submit = "qsub", version = c("qstat", "--version")),
-  HyperQueue = list(submit = "hq", version = c("hq", "--version")),
-  Docker = list(submit = "docker", version = c("docker", "--version"))
+# command to submit jobs
+scheduler.commands = c(
+  Slurm = "sbatch",
+  LSF = "bsub",
+  OpenLava = "bsub",
+  SGE = "qsub",
+  TORQUE = "qsub",
+  HyperQueue = "hq",
+  Docker = "docker"
 )
 
 findSchedulerCommands = function(backends) {
   # hq and docker are also installed on machines where jobs are not supposed to use them
-  cmds = c("sbatch", "bsub", "qsub")
-  used = scheduler.commands[chintersect(unique(as.character(backends)), names(scheduler.commands))]
-  cmds = unique(c(cmds, vcapply(used, "[[", "submit", use.names = FALSE)))
-  cmds = cmds[nzchar(Sys.which(cmds))]
-
-  vcapply(cmds, function(cmd) {
-    # qsub belongs to SGE and TORQUE, which need different queries
-    query = Find(function(s) s$submit == cmd, used) %??%
-      if (cmd != "qsub") Find(function(s) s$submit == cmd, scheduler.commands)
-    if (is.null(query)) {
-      return(NA_character_)
-    }
-    res = runOSCommand(query$version[1L], query$version[-1L])
-    output = stri_trim_both(res$output)
-    output = output[nzchar(output)]
-    if (res$exit.code == 0L && length(output) > 0L) output[1L] else NA_character_
-  })
+  used = scheduler.commands[chintersect(as.character(backends), names(scheduler.commands))]
+  cmds = unique(c("sbatch", "bsub", "qsub", used))
+  cmds[nzchar(Sys.which(cmds))]
 }
 
-# the registry uses another file than the one found now, usually because the user set 'conf.file'
-hasOwnConf = function(x) {
-  fn = x$registry$conf.file
-  !is.null(fn) && !is.na(fn) && !identical(realPath(fn), realPath(x$conf.file))
-}
-
-ownConfNote = function(x, cf, reg) {
-  if (is.null(cf)) {
-    return(character(0L))
+# what loadRegistry() would change: a note if the registry has its own configuration file, a problem otherwise
+findRegistryMismatch = function(x, cf, reg, own.conf) {
+  differs = findRegistryDifferences(x, cf, reg)
+  if (own.conf) {
+    differs = setdiff(differs, "configuration file")
+  } else if (length(differs) == 0L) {
+    return(NULL)
   }
-  differs = setdiff(findRegistryDifferences(x, cf, reg), "configuration file")
+  differs = if (length(differs) > 0L) sprintf(" (different %s)", stri_flatten(differs, ", ")) else ""
   sprintf(
-    "The current registry uses the configuration file '%s'. %s%s. Set the argument 'conf.file' of loadRegistry() to keep using the same file.",
-    x$registry$conf.file,
-    if (is.na(x$conf.file)) {
-      "loadRegistry() finds no configuration file from here and would switch it to 'Interactive'"
+    "%s %s",
+    if (own.conf) {
+      sprintf(
+        "The current registry uses the configuration file '%s', not the current configuration%s.",
+        x$registry$conf.file,
+        differs
+      )
     } else {
-      sprintf("From here, loadRegistry() would use '%s' instead", x$conf.file)
+      sprintf(
+        "The current registry does not match the current configuration%s. submitJobs() uses the settings of the registry.",
+        differs
+      )
     },
-    if (length(differs) > 0L) sprintf(" (different %s)", stri_flatten(differs, ", ")) else ""
+    if (is.na(x$conf.file)) {
+      "From here, loadRegistry() finds no configuration file and would switch it to 'Interactive'. Set its argument 'conf.file' to avoid this."
+    } else {
+      sprintf(
+        "From here, loadRegistry() would apply the configuration file '%s'. Set its argument 'conf.file' to use another one.",
+        x$conf.file
+      )
+    }
   )
 }
 
@@ -249,7 +236,7 @@ findConfProblem = function(conf.file) {
   }
 }
 
-findSetupProblems = function(x, cf, reg, own.conf) {
+findSetupProblems = function(x, cf, reg, own.conf, mismatch) {
   problems = c(
     if (!is.na(x$conf.error)) {
       sprintf(
@@ -273,24 +260,10 @@ findSetupProblems = function(x, cf, reg, own.conf) {
     problems = c(problems, findBackendProblems(reg$cluster.functions, "the current registry", x$commands))
   }
 
-  differs = if (!is.null(cf) && !own.conf) findRegistryDifferences(x, cf, reg)
   as.character(c(
     problems,
     if (own.conf) findConfProblem(x$registry$conf.file),
-    if (length(differs) > 0L) {
-      sprintf(
-        "The current registry does not match the current configuration (different %s). submitJobs() uses the settings of the registry. %s",
-        stri_flatten(differs, ", "),
-        if (is.na(x$conf.file)) {
-          "Loading the registry again from here would switch it to 'Interactive', because no configuration file is found. Set the argument 'conf.file' of loadRegistry() to avoid this."
-        } else {
-          sprintf(
-            "To apply the configuration file '%s', load the registry again with loadRegistry(file.dir, writeable = TRUE). To use another one, set its argument 'conf.file'.",
-            x$conf.file
-          )
-        }
-      )
-    },
+    mismatch,
     if (!fs::dir_exists(reg$file.dir)) {
       sprintf("The directory of the current registry does not exist: '%s'.", reg$file.dir)
     } else if (isTempRegistryOnScheduler(reg)) {
@@ -302,19 +275,14 @@ findSetupProblems = function(x, cf, reg, own.conf) {
 findRegistryDifferences = function(x, cf, reg) {
   reg.cf = reg$cluster.functions
   sorted = function(x) if (length(x) == 0L) list() else x[order(names(x))]
-  same.arg = function(name) identical(getConstructorArg(reg.cf, name), getConstructorArg(cf, name))
-  same.backend = identical(reg.cf$name, cf$name)
   # older versions did not record the paths
   same.file = is.null(reg$conf.file) || identical(realPath(x$registry$conf.file), realPath(x$conf.file))
   same.template = is.null(reg.cf$template) || identical(x$registry$template, x$template)
 
   differs = c(
     "configuration file" = !same.file,
-    "backend" = !same.backend,
+    "backend" = !identical(reg.cf$name, cf$name),
     "template" = !same.template,
-    # the template is read when the cluster functions are created
-    "template content" = same.backend && same.template && !same.arg("template"),
-    "nodename" = same.backend && !same.arg("nodename"),
     "default resources" = !identical(sorted(reg$default.resources), sorted(x$resources), ignore.environment = TRUE),
     "number of parallel jobs" = !identical(x$registry$workers, x$workers)
   )
@@ -322,9 +290,9 @@ findRegistryDifferences = function(x, cf, reg) {
 }
 
 findBackendProblems = function(cf, who, commands) {
-  available = chintersect(names(commands), c("sbatch", "bsub", "qsub"))
+  available = chintersect(commands, c("sbatch", "bsub", "qsub"))
   is.local = cf$name %chin% local.backends
-  submit = scheduler.commands[[cf$name]]$submit
+  submit = scheduler.commands[cf$name]
   nodename = getConstructorArg(cf, "nodename")
   c(
     if (is.local && length(available) > 0L) {
@@ -335,7 +303,7 @@ findBackendProblems = function(cf, who, commands) {
         cf$name
       )
     },
-    if (!is.null(submit) && submit %chnin% names(commands) && isLocalHost(nodename)) {
+    if (!is.na(submit) && submit %chnin% commands && isLocalHost(nodename)) {
       sprintf("The backend of %s is %s, but its command '%s' is not available on this machine.", who, cf$name, submit)
     }
   )
