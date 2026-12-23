@@ -26,7 +26,6 @@ lookupConfFile = function() {
   readable = fs::file_access(x, "read")
   list(
     file = if (any(readable)) x[readable][1L] else NA_character_,
-    unused = x[readable][-1L],
     # skipped although they come before the file which is used
     unreadable = x[!readable & fs::file_exists(x) & cumsum(readable) == 0L]
   )

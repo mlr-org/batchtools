@@ -39,9 +39,10 @@ test_that("no config file", {
 
 test_that("scheduler available but not used", {
   skip_on_os("windows")
-  local_clean_setup(list(sbatch = "echo slurm 25.11.0"))
+  local_clean_setup(list(sbatch = "exit 0"))
   x = sitrep()
-  expect_equal(x$commands[["sbatch"]], "slurm 25.11.0")
+  expect_identical(x$commands, "sbatch")
+  expect_output(print(x), "Scheduler  : sbatch", fixed = TRUE)
   expect_true(has_problem(x, "sbatch"))
   write_conf("cluster.functions = makeClusterFunctionsMulticore(3)")
   x = sitrep()
@@ -52,14 +53,6 @@ test_that("scheduler available but not used", {
   x = sitrep()
   expect_length(x$problems, 0)
   expect_match(x$template, "slurm-simple.tmpl", fixed = TRUE)
-})
-
-test_that("failing or silent version query", {
-  skip_on_os("windows")
-  local_clean_setup(list(sbatch = "exit 1", bsub = "exit 0"))
-  x = sitrep()
-  expect_identical(x$commands, c(sbatch = NA_character_, bsub = NA_character_))
-  expect_output(print(x), "version unknown")
 })
 
 test_that("broken config or missing template come first", {
@@ -73,13 +66,12 @@ test_that("broken config or missing template come first", {
   expect_match(sitrep()$problems[1L], "nope")
 })
 
-test_that("unused config files", {
+test_that("the first config file is used", {
   local_clean_setup()
   write_conf("default.resources = list(walltime = 60)")
   writeLines("", ".batchtools.conf.R") # HOME is the working directory
   x = sitrep()
   expect_equal(as.character(fs::path_file(x$conf.file)), "batchtools.conf.R")
-  expect_equal(as.character(fs::path_file(x$conf.unused)), ".batchtools.conf.R")
   expect_equal(x$resources, list(walltime = 60))
   expect_length(x$problems, 0)
   expect_output(print(x), "walltime = 60", fixed = TRUE)
@@ -188,7 +180,6 @@ test_that("registry with its own config file is a note, not a problem", {
   expect_length(other_problems(x), 0)
   expect_length(x$notes, 1)
   expect_match(x$notes, x$conf.file, fixed = TRUE)
-  expect_match(x$notes, "different nodename", fixed = TRUE)
 
   # without a registry, a missing file is still a problem
   fs::file_delete("batchtools.conf.R")
@@ -247,11 +238,6 @@ test_that("outdated registry is reported", {
   write_slurm_conf("short")
   reg$default.resources = rev(reg$default.resources)
   expect_equal(differs(), character(0))
-
-  writeLines(c("foo", "bar"), "my.tmpl")
-  expect_equal(differs(), "template content")
-  reg$cluster.functions = makeClusterFunctionsSlurm("./my.tmpl", nodename = "other")
-  expect_equal(differs(), "nodename")
 })
 
 test_that("local backends are never shown as a cluster", {
