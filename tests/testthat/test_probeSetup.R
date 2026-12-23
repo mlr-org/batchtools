@@ -226,7 +226,6 @@ test_that("queued job stays pending and can be continued, restarted and cancelle
   queue$start()
   x = probeSetup(timeout = 0)
   expect_equal(x$steps[["Started"]], "yes")
-  batchtools$probe = NULL # as in a new R session
   x = probeSetup(timeout = 0)
   expect_equal(x$status, "pending")
   expect_equal(x$batch.id, "101")
@@ -238,7 +237,6 @@ test_that("queued job stays pending and can be continued, restarted and cancelle
   expect_equal(x$batch.id, "102")
   expect_equal(queue$cancelled(), "101")
 
-  batchtools$probe = NULL
   x = probeSetup(pending = "cancel")
   expect_equal(x$status, "cancelled")
   expect_equal(queue$cancelled(), c("101", "102"))
@@ -348,7 +346,6 @@ test_that("interrupted wait can be continued", {
     getProbeState = function(...) stop(interrupt),
     .package = "batchtools"
   )
-  batchtools$probe = NULL
   x = probeSetup(timeout = 0)
   expect_equal(x$status, "pending")
   expect_equal(x$batch.id, "101")
@@ -415,19 +412,6 @@ test_that("job cannot be cancelled", {
   expect_equal(probeSetup(pending = "cancel")$status, "cancelled")
 })
 
-test_that("jobs of Multicore are only known to the same session", {
-  skip_on_os(c("windows", "solaris"))
-  local_clean_setup()
-  write_conf(
-    "cluster.functions = makeClusterFunctionsMulticore(1)",
-    "source = 'wait.R'"
-  )
-  writeLines("while (!file.exists('go')) Sys.sleep(0.1)", "wait.R")
-  expect_equal(probeSetup(timeout = 0)$status, "pending")
-  writeLines("", "go")
-  expect_equal(probeSetup(timeout = 60)$status, "ok")
-})
-
 test_that("settings of an existing registry", {
   local_clean_setup()
   write_conf("stop('not used')")
@@ -475,11 +459,10 @@ test_that("pending job of an existing registry", {
   expect_equal(queue$cancelled(), "101")
 })
 
-test_that("wrong backend in a new session, then the right one again", {
+test_that("wrong backend, then the right one again", {
   skip_on_os("windows")
   queue = local_fake_scheduler()
   probeSetup(timeout = 0)
-  batchtools$probe = NULL
   slurm = readLines("batchtools.conf.R")
   write_conf("cluster.functions = makeClusterFunctionsInteractive()")
   expect_error(probeSetup(), "job 101")
@@ -511,16 +494,15 @@ test_that("job which is not found is not reported as cancelled without a note", 
   expect_length(queue$cancelled(), 0)
 })
 
-test_that("job of Multicore in another session", {
+test_that("running job of Multicore cannot be seen by a later call", {
   skip_on_os(c("windows", "solaris"))
   local_clean_setup()
   write_conf("cluster.functions = makeClusterFunctionsMulticore(1)", "source = 'wait.R'")
   writeLines("while (!file.exists('go')) Sys.sleep(0.1)", "wait.R")
   probeSetup(timeout = 0)
-  batchtools$probe = NULL
   x = probeSetup(timeout = 0)
   expect_equal(x$status, "failed")
-  expect_true(has_problem(x, "another R session"))
+  expect_true(has_problem(x, "cannot see if the job still runs"))
   writeLines("", "go")
   Sys.sleep(2)
   expect_equal(probeSetup(timeout = 0)$status, "ok")

@@ -23,7 +23,8 @@
 #' Call `probeSetup()` again from the same directory to continue waiting, also in a new R session.
 #' The same works if you interrupt the function while it waits.
 #' With `pending = "restart"` or `pending = "cancel"`, the job is cancelled first.
-#' Jobs of [makeClusterFunctionsMulticore()] and [makeClusterFunctionsSocket()] can only be continued in the same R session.
+#' A later call cannot see or cancel a job of [makeClusterFunctionsMulticore()] or [makeClusterFunctionsSocket()] which is still running.
+#' Call `probeSetup()` again when the job is done, or use `pending = "restart"`.
 #'
 #' @param resources (named `list()`)\cr
 #'   Computational resources for the job, in addition to your default resources. See [submitJobs()].
@@ -246,7 +247,6 @@ saveProbeInfo = function(dir, info, status = info$status) {
 
 # the marker file goes last, because files still in use can stay behind on network file systems
 deleteProbeDir = function(dir) {
-  batchtools$probe = NULL
   registry = fs::path(dir, "registry")
   ok = try(
     {
@@ -270,17 +270,6 @@ openProbeRegistry = function(dir, settings) {
     return(NULL)
   }
   backend = settings$cluster.functions$name
-  reg = batchtools$probe
-  if (
-    backend %chin%
-      session.backends &&
-      identical(reg$cluster.functions$name, backend) &&
-      identical(realPath(reg$file.dir), realPath(file.dir)) &&
-      file_mtime(fn) == reg$mtime
-  ) {
-    return(reg)
-  }
-
   # not loadRegistry(), it loads packages and source files into this session
   reg = readRegistry(file.dir)
   reg$file.dir = file.dir
@@ -288,7 +277,8 @@ openProbeRegistry = function(dir, settings) {
   reg$mtime = file_mtime(fn)
   alloc.col(reg$status, ncol(reg$status))
   applyProbeSettings(reg, settings)
-  reg$probe.unreachable = backend %chin% session.backends
+  # these only know the jobs which their own cluster functions started
+  reg$probe.unreachable = backend %chin% c("Multicore", "Socket", "Processx")
   reg
 }
 
@@ -356,7 +346,8 @@ cancelProbe = function(reg, batch.id, dir) {
       batch.id
     ),
     unreachable = sprintf(
-      "The job %s was started in another R session, so it was not cancelled. It ends on its own.",
+      "With '%s', a later call cannot cancel the job %s. It ends on its own.",
+      reg$cluster.functions$name,
       batch.id
     ),
     character(0L)
@@ -415,7 +406,6 @@ makeProbeRegistry = function(dir, settings) {
   # set afterwards, so that packages and source files are only loaded by the job
   applyProbeSettings(reg, settings)
   batchMap(probeJob, 1L, reg = reg)
-  batchtools$probe = reg
   reg
 }
 
@@ -553,7 +543,7 @@ explainProbe = function(state, backend, dir) {
       status = "failed",
       steps = steps("unknown", "unknown"),
       problems = sprintf(
-        "The job was started in another R session. With '%s', only that session can see if it still runs. Call probeSetup() there or try again later, or use pending = \"restart\" to submit a new one.",
+        "With '%s', a later call cannot see if the job still runs. Call probeSetup() again when it is done, or use pending = \"restart\" to submit a new one.",
         backend
       )
     ),

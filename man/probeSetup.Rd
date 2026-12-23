@@ -59,7 +59,8 @@ This is usually not an error: the status is \dQuote{pending} and the job stays i
 Call \code{probeSetup()} again from the same directory to continue waiting, also in a new R session.
 The same works if you interrupt the function while it waits.
 With \code{pending = "restart"} or \code{pending = "cancel"}, the job is cancelled first.
-Jobs of \code{\link[=makeClusterFunctionsMulticore]{makeClusterFunctionsMulticore()}} and \code{\link[=makeClusterFunctionsSocket]{makeClusterFunctionsSocket()}} can only be continued in the same R session.
+A later call cannot see or cancel a job of \code{\link[=makeClusterFunctionsMulticore]{makeClusterFunctionsMulticore()}} or \code{\link[=makeClusterFunctionsSocket]{makeClusterFunctionsSocket()}} which is still running.
+Call \code{probeSetup()} again when the job is done, or use \code{pending = "restart"}.
 }
 
 \examples{
