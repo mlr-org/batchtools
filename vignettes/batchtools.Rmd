@@ -160,7 +160,16 @@ sitrep()
 It also lists common problems, e.g. if no configuration file was found and jobs would run in your R session although the machine has a scheduler.
 Run it from the directory you work in, because a `batchtools.conf.R` there takes precedence over the one in your home directory.
 If you created your registry with another configuration file via the argument `conf.file`, a note tells you which file `loadRegistry()` would use without it.
-No job is submitted, so run a small test job next to see if jobs run on your cluster.
+No job is submitted.
+
+`probeSetup()` goes one step further and submits a small test job with the same settings:
+```{r, eval = FALSE}
+probeSetup()
+```
+It waits up to 5 minutes and then tells you on which node the job ran, or which step failed and what the log file says.
+If the cluster is busy, the job stays in the queue.
+Call `probeSetup()` again from the same directory to continue waiting, or `probeSetup(pending = "cancel")` to give up.
+The files of the test job are in the folder `.batchtools-test`, which is deleted as soon as the job ran.
 
 ## Registry Location
 

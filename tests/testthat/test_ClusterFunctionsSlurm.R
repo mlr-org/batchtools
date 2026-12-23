@@ -82,3 +82,71 @@ test_that("squeue accepts default and custom states", {
   cf = makeClusterFunctionsSlurm(template = template, states = list(queued = "PD", running = "XX"))
   expect_error(cf$listJobsRunning(reg), "Invalid job state specified")
 })
+
+# 'edit' changes the lines of the template
+local_slurm_probe = function(edit = identity, env = parent.frame()) {
+  d = fs::dir_create(fs::file_temp(tmp_dir = "/home/tester"))
+  withr::defer(fs::dir_delete(d), envir = env)
+  withr::local_dir(d, .local_envir = env)
+  template = system.file("templates", "slurm-simple.tmpl", package = "batchtools")
+  writeLines(edit(readLines(template)), "probe.tmpl")
+  writeLines(
+    c(
+      "cluster.functions = makeClusterFunctionsSlurm('./probe.tmpl', fs.latency = 5)",
+      "default.resources = list(walltime = 60, memory = 100, ncpus = 1)"
+    ),
+    "batchtools.conf.R"
+  )
+}
+hold = function(x) append(x, "#SBATCH --hold", after = grep("^#SBATCH", x)[1L])
+
+test_that("probeSetup: job runs", {
+  skip_if_not_scheduler("slurm")
+  local_slurm_probe()
+  x = silent(probeSetup(timeout = 60))
+  expect_equal(x$status, "ok")
+  expect_match(x$batch.id, "^[0-9]+$")
+  expect_string(x$job$node, min.chars = 1L)
+  expect_length(x$problems, 0)
+  expect_false(fs::dir_exists(".batchtools-test"))
+})
+
+test_that("probeSetup: job waits in the queue", {
+  skip_if_not_scheduler("slurm")
+  local_slurm_probe(hold)
+  x = silent(probeSetup(timeout = 2))
+  expect_equal(x$status, "pending")
+  expect_equal(silent(probeSetup(timeout = 0))$batch.id, x$batch.id)
+  expect_equal(silent(probeSetup(pending = "cancel"))$status, "cancelled")
+  expect_false(x$batch.id %in% runOSCommand("squeue", c("--noheader", "--format=%i"))$output)
+  expect_false(fs::dir_exists(".batchtools-test"))
+})
+
+test_that("probeSetup: R not found on the node", {
+  skip_if_not_scheduler("slurm")
+  local_slurm_probe(function(x) sub("^Rscript", "/opt/missing/Rscript", x))
+  x = silent(probeSetup(timeout = 60))
+  expect_equal(x$status, "failed")
+  expect_match(x$problems, "R was not found")
+})
+
+test_that("probeSetup: partition does not exist", {
+  skip_if_not_scheduler("slurm")
+  local_slurm_probe()
+  x = silent(probeSetup(list(partition = "nope"), timeout = 60))
+  expect_equal(x$status, "failed")
+  expect_match(x$problems, "invalid partition")
+})
+
+test_that("probeSetup: folder is not accessible for the job", {
+  skip_if_not_scheduler("slurm")
+  local_slurm_probe(hold)
+  x = silent(probeSetup(timeout = 1))
+  fs::file_chmod(".batchtools-test", "000")
+  runOSCommand("scontrol", c("release", x$batch.id))
+  expect_true(waitUntil(function() !x$batch.id %in% runOSCommand("squeue", c("--noheader", "--format=%i"))$output))
+  fs::file_chmod(".batchtools-test", "755")
+  x = silent(probeSetup(timeout = 10))
+  expect_equal(x$status, "failed")
+  expect_match(x$problems, "probably cannot access")
+})
