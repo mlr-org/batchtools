@@ -76,6 +76,7 @@ Other debug:
 [`killJobs()`](https://batchtools.mlr-org.com/dev/reference/killJobs.md),
 [`resetJobs()`](https://batchtools.mlr-org.com/dev/reference/resetJobs.md),
 [`showLog()`](https://batchtools.mlr-org.com/dev/reference/showLog.md),
+[`sitrep()`](https://batchtools.mlr-org.com/dev/reference/sitrep.md),
 [`testJob()`](https://batchtools.mlr-org.com/dev/reference/testJob.md)
 
 ## Examples
@@ -95,7 +96,7 @@ waitForJobs(reg = tmp)
 
 tab = getStatus(reg = tmp)
 print(tab)
-#> Status for 5 jobs at 2026-12-21 21:34:20:
+#> Status for 5 jobs at 2026-12-23 02:35:56:
 #>   Submitted    : 4 ( 80.0%)
 #>   -- Queued    : 0 (  0.0%)
 #>   -- Started   : 4 ( 80.0%)
@@ -114,5 +115,5 @@ str(tab)
 #>  $ running  : int 0
 #>  $ expired  : int 0
 #>  $ system   : int 0
-#>  - attr(*, ".internal.selfref")=<pointer: 0x55b76c227580> 
+#>  - attr(*, ".internal.selfref")=<pointer: 0x557c844e5580> 
 ```

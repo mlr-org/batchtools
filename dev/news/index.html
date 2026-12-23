@@ -53,6 +53,12 @@
 <h2 class="pkg-version" data-toc-text="development version" id="batchtools-development-version">batchtools (development version)<a class="anchor" aria-label="anchor" href="#batchtools-development-version"></a></h2>
 <ul><li>
 <code><a href="../reference/makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm()</a></code> gains argument <code>states</code> to set the job state codes passed to <code>squeue</code>, for Slurm versions that do not know all of the default codes (<a href="https://github.com/mlr-org/batchtools/issues/300" class="external-link">#300</a>).</li>
+<li>New function <code><a href="../reference/sitrep.html">sitrep()</a></code> shows which configuration file, cluster functions and template are in effect, and lists common problems, without submitting a job (<a href="https://github.com/mlr-org/batchtools/issues/144" class="external-link">#144</a>).</li>
+<li>Registries and cluster functions show the path of their configuration file and template when printed. The paths are stored in <code>reg$conf.file</code> and <code>reg$cluster.functions$template</code>, only as a record: changing them has no effect (<a href="https://github.com/mlr-org/batchtools/issues/144" class="external-link">#144</a>).</li>
+<li>
+<code><a href="../reference/makeRegistry.html">makeRegistry()</a></code> and <code><a href="../reference/loadRegistry.html">loadRegistry()</a></code> warn if they skip a configuration file because it cannot be read, and use another one or the defaults instead.</li>
+<li>
+<code><a href="../reference/makeClusterFunctionsSlurm.html">makeClusterFunctionsSlurm()</a></code> and the other template-based cluster functions name the template in the error message if it cannot be found, instead of <code>NA</code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.10.0" id="batchtools-0100">batchtools 0.10.0<a class="anchor" aria-label="anchor" href="#batchtools-0100"></a></h2><p class="text-muted">CRAN release: 2026-12-21</p>

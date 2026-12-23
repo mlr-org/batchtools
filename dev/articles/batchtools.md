@@ -232,6 +232,27 @@ See the documentation on
 [`?Registry`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
 for a more complete list of supported configuration options.
 
+### Check Your Setup
+
+[`sitrep()`](https://batchtools.mlr-org.com/dev/reference/sitrep.md)
+shows which configuration file, cluster functions and template are in
+effect:
+
+``` r
+
+sitrep()
+```
+
+It also lists common problems, e.g. if no configuration file was found
+and jobs would run in your R session although the machine has a
+scheduler. Run it from the directory you work in, because a
+`batchtools.conf.R` there takes precedence over the one in your home
+directory. If you created your registry with another configuration file
+via the argument `conf.file`, a note tells you which file
+[`loadRegistry()`](https://batchtools.mlr-org.com/dev/reference/loadRegistry.md)
+would use without it. No job is submitted, so run a small test job next
+to see if jobs run on your cluster.
+
 ### Registry Location
 
 The examples below use `file.dir = NA` so that they run on any machine
@@ -501,7 +522,7 @@ submitted jobs can be checked with
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-21 21:35:09:
+    ## Status for 10 jobs at 2026-12-23 02:36:48:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)
@@ -1094,7 +1115,7 @@ to display a summary of the current state of the system.
 getStatus()
 ```
 
-    ## Status for 10 jobs at 2026-12-21 21:35:13:
+    ## Status for 10 jobs at 2026-12-23 02:36:52:
     ##   Submitted    : 10 (100.0%)
     ##   -- Queued    :  0 (  0.0%)
     ##   -- Started   : 10 (100.0%)

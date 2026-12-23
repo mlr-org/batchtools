@@ -18,7 +18,8 @@ makeClusterFunctions(
   store.job.files = FALSE,
   scheduler.latency = 0,
   fs.latency = 0,
-  hooks = list()
+  hooks = list(),
+  template = NA_character_
 )
 ```
 
@@ -119,6 +120,14 @@ makeClusterFunctions(
   Named list of functions which will be called on certain events like
   “pre.submit” or “post.sync”. See
   [Hooks](https://batchtools.mlr-org.com/dev/reference/runHook.md).
+
+- template:
+
+  (`character(1)`)  
+  Path to the template file the cluster functions were created from, or
+  `NA` if there is none. This is only a record for printing and
+  debugging. Changing it has no effect, create new cluster functions to
+  use another template.
 
 ## See also
 

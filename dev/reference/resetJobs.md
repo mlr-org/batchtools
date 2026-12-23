@@ -46,4 +46,5 @@ Other debug:
 [`grepLogs()`](https://batchtools.mlr-org.com/dev/reference/grepLogs.md),
 [`killJobs()`](https://batchtools.mlr-org.com/dev/reference/killJobs.md),
 [`showLog()`](https://batchtools.mlr-org.com/dev/reference/showLog.md),
+[`sitrep()`](https://batchtools.mlr-org.com/dev/reference/sitrep.md),
 [`testJob()`](https://batchtools.mlr-org.com/dev/reference/testJob.md)

@@ -14,6 +14,8 @@ the registry is loaded. This also reloads the cluster functions configured
 there, so changes to the configuration or to a referenced scheduler template
 can be applied by calling loadRegistry() again instead of recreating
 the registry.
+The file used when the registry was created is not remembered.
+If conf.file is not set, it is searched for again, starting in the current working directory, and may be a different one.
 Only jobs submitted with submitJobs() after reloading the registry
 use the updated configuration. Jobs that have already been submitted or
 queued are not affected.
@@ -35,6 +37,8 @@ the registry is loaded. This also reloads the cluster functions configured
 there, so changes to the configuration or to a referenced scheduler template
 can be applied by calling loadRegistry() again instead of recreating
 the registry.
+The file used when the registry was created is not remembered.
+If conf.file is not set, it is searched for again, starting in the current working directory, and may be a different one.
 Only jobs submitted with submitJobs() after reloading the registry
 use the updated configuration. Jobs that have already been submitted or
 queued are not affected.
@@ -101,7 +105,9 @@ objects with the same names may be overwritten.</p>
 the registry is loaded. This also reloads the cluster functions configured
 there, so changes to the configuration or to a referenced scheduler template
 can be applied by calling <code>loadRegistry()</code> again instead of recreating
-the registry.</p>
+the registry.
+The file used when the registry was created is not remembered.
+If <code>conf.file</code> is not set, it is searched for again, starting in the current working directory, and may be a different one.</p>
 <p>Only jobs submitted with <code><a href="submitJobs.html">submitJobs()</a></code> after reloading the registry
 use the updated configuration. Jobs that have already been submitted or
 queued are not affected.

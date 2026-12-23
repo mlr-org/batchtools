@@ -6,6 +6,24 @@
   gains argument `states` to set the job state codes passed to `squeue`,
   for Slurm versions that do not know all of the default codes
   ([\#300](https://github.com/mlr-org/batchtools/issues/300)).
+- New function
+  [`sitrep()`](https://batchtools.mlr-org.com/dev/reference/sitrep.md)
+  shows which configuration file, cluster functions and template are in
+  effect, and lists common problems, without submitting a job
+  ([\#144](https://github.com/mlr-org/batchtools/issues/144)).
+- Registries and cluster functions show the path of their configuration
+  file and template when printed. The paths are stored in
+  `reg$conf.file` and `reg$cluster.functions$template`, only as a
+  record: changing them has no effect
+  ([\#144](https://github.com/mlr-org/batchtools/issues/144)).
+- [`makeRegistry()`](https://batchtools.mlr-org.com/dev/reference/makeRegistry.md)
+  and
+  [`loadRegistry()`](https://batchtools.mlr-org.com/dev/reference/loadRegistry.md)
+  warn if they skip a configuration file because it cannot be read, and
+  use another one or the defaults instead.
+- [`makeClusterFunctionsSlurm()`](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctionsSlurm.md)
+  and the other template-based cluster functions name the template in
+  the error message if it cannot be found, instead of `NA`.
 
 ## batchtools 0.10.0
 

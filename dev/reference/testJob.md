@@ -50,7 +50,8 @@ Other debug:
 [`grepLogs()`](https://batchtools.mlr-org.com/dev/reference/grepLogs.md),
 [`killJobs()`](https://batchtools.mlr-org.com/dev/reference/killJobs.md),
 [`resetJobs()`](https://batchtools.mlr-org.com/dev/reference/resetJobs.md),
-[`showLog()`](https://batchtools.mlr-org.com/dev/reference/showLog.md)
+[`showLog()`](https://batchtools.mlr-org.com/dev/reference/showLog.md),
+[`sitrep()`](https://batchtools.mlr-org.com/dev/reference/sitrep.md)
 
 ## Examples
 

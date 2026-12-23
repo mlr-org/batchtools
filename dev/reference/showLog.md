@@ -45,6 +45,7 @@ Other debug:
 [`grepLogs()`](https://batchtools.mlr-org.com/dev/reference/grepLogs.md),
 [`killJobs()`](https://batchtools.mlr-org.com/dev/reference/killJobs.md),
 [`resetJobs()`](https://batchtools.mlr-org.com/dev/reference/resetJobs.md),
+[`sitrep()`](https://batchtools.mlr-org.com/dev/reference/sitrep.md),
 [`testJob()`](https://batchtools.mlr-org.com/dev/reference/testJob.md)
 
 ## Examples
@@ -69,7 +70,7 @@ submitJobs(reg = tmp)
 waitForJobs(reg = tmp)
 #> [1] FALSE
 getStatus(reg = tmp)
-#> Status for 5 jobs at 2026-12-21 21:35:01:
+#> Status for 5 jobs at 2026-12-23 02:36:39:
 #>   Submitted    : 5 (100.0%)
 #>   -- Queued    : 0 (  0.0%)
 #>   -- Started   : 5 (100.0%)

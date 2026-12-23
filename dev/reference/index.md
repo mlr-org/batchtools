@@ -5,6 +5,8 @@
 - [`batchtools`](https://batchtools.mlr-org.com/dev/reference/batchtools-package.md)
   [`batchtools-package`](https://batchtools.mlr-org.com/dev/reference/batchtools-package.md)
   : batchtools: Tools for Computation on Batch Systems
+- [`sitrep()`](https://batchtools.mlr-org.com/dev/reference/sitrep.md) :
+  Situation Report: Check the Setup of batchtools
 
 ## Registry
 

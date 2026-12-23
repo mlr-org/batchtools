@@ -73,7 +73,8 @@ with the package.</p>
 <span>  store.job.files <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  scheduler.latency <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  fs.latency <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  hooks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  hooks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  template <span class="op">=</span> <span class="cn">NA_character_</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -156,6 +157,13 @@ Usually safe to set to <code>0</code> to disable the heuristic, e.g. if you are 
 <dd><p>(<code>list</code>)<br>
 Named list of functions which will be called on certain events like “pre.submit” or “post.sync”.
 See <a href="runHook.html">Hooks</a>.</p></dd>
+
+
+<dt id="arg-template">template<a class="anchor" aria-label="anchor" href="#arg-template"></a></dt>
+<dd><p>(<code>character(1)</code>)<br>
+Path to the template file the cluster functions were created from, or <code>NA</code> if there is none.
+This is only a record for printing and debugging.
+Changing it has no effect, create new cluster functions to use another template.</p></dd>
 
 </dl></div>
     <div class="section level2">

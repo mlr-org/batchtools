@@ -20,6 +20,9 @@ the following locations:
     file can be used for admins to set sane defaults for a computation
     site.
 
+A file which exists but cannot be read is skipped with a warning if it
+comes before the file which is used.
+
 ## Usage
 
 ``` r

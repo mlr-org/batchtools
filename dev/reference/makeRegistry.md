@@ -210,6 +210,15 @@ makeRegistry(
   [`makeClusterFunctions()`](https://batchtools.mlr-org.com/dev/reference/makeClusterFunctions.md).
   See example.
 
+- `conf.file` (`character(1)`)::
+
+  Configuration file sourced when the registry was created or loaded,
+  `NA` if there was none. This is only a record for printing and
+  debugging: changing it has no effect, and it is not stored on the file
+  system.
+  [`loadRegistry()`](https://batchtools.mlr-org.com/dev/reference/loadRegistry.md)
+  looks for a configuration file again and records the one it finds.
+
 - `default.resources` (`named list()`)::
 
   Usually set in your `conf.file`. Named list of default resources.
@@ -301,6 +310,7 @@ tmp = makeRegistry(file.dir = NA, make.default = FALSE)
 print(tmp)
 #> Job Registry
 #>   Backend  : Interactive
+#>   Config   : -
 #>   File dir : /tmp/batchtools-example/reg
 #>   Work dir : /home/runner/work/batchtools/batchtools/docs/dev/reference
 #>   Jobs     : 0

@@ -11,7 +11,9 @@ The configuration file specified by `conf.file` is sourced each time the
 registry is loaded. This also reloads the cluster functions configured
 there, so changes to the configuration or to a referenced scheduler
 template can be applied by calling `loadRegistry()` again instead of
-recreating the registry.
+recreating the registry. The file used when the registry was created is
+not remembered. If `conf.file` is not set, it is searched for again,
+starting in the current working directory, and may be a different one.
 
 Only jobs submitted with
 [`submitJobs()`](https://batchtools.mlr-org.com/dev/reference/submitJobs.md)

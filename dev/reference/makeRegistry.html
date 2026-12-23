@@ -229,6 +229,11 @@ Default is <code>TRUE</code>.</p></dd>
 <dt><code>cluster.functions</code> (<code>cluster.functions</code>):</dt>
 <dd><p>Usually set in your <code>conf.file</code>. Set via a call to <code><a href="makeClusterFunctions.html">makeClusterFunctions()</a></code>. See example.</p></dd>
 
+<dt><code>conf.file</code> (<code>character(1)</code>):</dt>
+<dd><p>Configuration file sourced when the registry was created or loaded, <code>NA</code> if there was none.
+This is only a record for printing and debugging: changing it has no effect, and it is not stored on the file system.
+<code><a href="loadRegistry.html">loadRegistry()</a></code> looks for a configuration file again and records the one it finds.</p></dd>
+
 <dt><code>default.resources</code> (<code>named list()</code>):</dt>
 <dd><p>Usually set in your <code>conf.file</code>. Named list of default resources.</p></dd>
 
@@ -295,6 +300,7 @@ Default is <code>TRUE</code>.</p></dd>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">tmp</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Job Registry</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Backend  : Interactive</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Config   : -</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   File dir : /tmp/batchtools-example/reg</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Work dir : /home/runner/work/batchtools/batchtools/docs/dev/reference</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Jobs     : 0</span>

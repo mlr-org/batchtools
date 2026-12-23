@@ -11,15 +11,13 @@ File &amp;#8220;batchtools.conf.R&amp;#8221; in the current working directory.
 File &amp;#8220;config.R&amp;#8221; in the user configuration directory as reported by rappdirs::user_config_dir(&quot;batchtools&quot;, expand = FALSE) (depending on OS, e.g., on linux this usually resolves to &amp;#8220;~/.config/batchtools/config.R&amp;#8221;).
 &amp;#8220;.batchtools.conf.R&amp;#8221; in the home directory (&amp;#8220;~&amp;#8221;).
 &amp;#8220;config.R&amp;#8221; in the site config directory as reported by rappdirs::site_config_dir(&quot;batchtools&quot;) (depending on OS). This file can be used for admins to set sane defaults for a computation site.
-
-"><meta property="og:description" content="This function returns the path to the first configuration file found in the following locations:
+A file which exists but cannot be read is skipped with a warning if it comes before the file which is used."><meta property="og:description" content="This function returns the path to the first configuration file found in the following locations:
 File &amp;#8220;batchtools.conf.R&amp;#8221; in the path specified by the environment variable &amp;#8220;R_BATCHTOOLS_SEARCH_PATH&amp;#8221;.
 File &amp;#8220;batchtools.conf.R&amp;#8221; in the current working directory.
 File &amp;#8220;config.R&amp;#8221; in the user configuration directory as reported by rappdirs::user_config_dir(&quot;batchtools&quot;, expand = FALSE) (depending on OS, e.g., on linux this usually resolves to &amp;#8220;~/.config/batchtools/config.R&amp;#8221;).
 &amp;#8220;.batchtools.conf.R&amp;#8221; in the home directory (&amp;#8220;~&amp;#8221;).
 &amp;#8220;config.R&amp;#8221; in the site config directory as reported by rappdirs::site_config_dir(&quot;batchtools&quot;) (depending on OS). This file can be used for admins to set sane defaults for a computation site.
-
-"><meta name="robots" content="noindex"></head><body>
+A file which exists but cannot be read is skipped with a warning if it comes before the file which is used."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -70,7 +68,8 @@ File &amp;#8220;config.R&amp;#8221; in the user configuration directory as repor
 <li><p>File “config.R” in the user configuration directory as reported by <code>rappdirs::user_config_dir("batchtools", expand = FALSE)</code> (depending on OS, e.g., on linux this usually resolves to “~/.config/batchtools/config.R”).</p></li>
 <li><p>“.batchtools.conf.R” in the home directory (“~”).</p></li>
 <li><p>“config.R” in the site config directory as reported by <code>rappdirs::site_config_dir("batchtools")</code> (depending on OS). This file can be used for admins to set sane defaults for a computation site.</p></li>
-</ol></div>
+</ol><p>A file which exists but cannot be read is skipped with a warning if it comes before the file which is used.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
