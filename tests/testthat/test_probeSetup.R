@@ -226,7 +226,7 @@ test_that("queued job stays pending and can be continued, restarted and cancelle
   queue$start()
   x = probeSetup(timeout = 0)
   expect_equal(x$steps[["Started"]], "yes")
-  forgetProbe() # as in a new R session
+  batchtools$probe = NULL # as in a new R session
   x = probeSetup(timeout = 0)
   expect_equal(x$status, "pending")
   expect_equal(x$batch.id, "101")
@@ -238,7 +238,7 @@ test_that("queued job stays pending and can be continued, restarted and cancelle
   expect_equal(x$batch.id, "102")
   expect_equal(queue$cancelled(), "101")
 
-  forgetProbe()
+  batchtools$probe = NULL
   x = probeSetup(pending = "cancel")
   expect_equal(x$status, "cancelled")
   expect_equal(queue$cancelled(), c("101", "102"))
@@ -348,7 +348,7 @@ test_that("interrupted wait can be continued", {
     getProbeState = function(...) stop(interrupt),
     .package = "batchtools"
   )
-  forgetProbe()
+  batchtools$probe = NULL
   x = probeSetup(timeout = 0)
   expect_equal(x$status, "pending")
   expect_equal(x$batch.id, "101")
@@ -479,7 +479,7 @@ test_that("wrong backend in a new session, then the right one again", {
   skip_on_os("windows")
   queue = local_fake_scheduler()
   probeSetup(timeout = 0)
-  forgetProbe()
+  batchtools$probe = NULL
   slurm = readLines("batchtools.conf.R")
   write_conf("cluster.functions = makeClusterFunctionsInteractive()")
   expect_error(probeSetup(), "job 101")
@@ -517,7 +517,7 @@ test_that("job of Multicore in another session", {
   write_conf("cluster.functions = makeClusterFunctionsMulticore(1)", "source = 'wait.R'")
   writeLines("while (!file.exists('go')) Sys.sleep(0.1)", "wait.R")
   probeSetup(timeout = 0)
-  forgetProbe()
+  batchtools$probe = NULL
   x = probeSetup(timeout = 0)
   expect_equal(x$status, "failed")
   expect_true(has_problem(x, "another R session"))

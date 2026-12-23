@@ -99,7 +99,7 @@ runProbe = function(resources, timeout, pending, reg, verbose) {
       Configuration = if (!is.null(reg)) {
         sprintf("from registry '%s'", reg$file.dir)
       } else if (is.na(settings$error)) {
-        pathOrNone(settings$conf.file)
+        if (is.na(settings$conf.file)) "none found" else settings$conf.file
       } else {
         "failed"
       }
@@ -161,7 +161,14 @@ runProbe = function(resources, timeout, pending, reg, verbose) {
   }
 
   info = list(created.by = "probeSetup", status = "pending", backend = x$backend, user = Sys.info()[["user"]])
-  ok = try(createProbeDir(dir, info), silent = TRUE)
+  ok = try(
+    {
+      fs::dir_create(dir)
+      saveProbeInfo(dir, info)
+      writeLines("*", fs::path(dir, ".gitignore"))
+    },
+    silent = TRUE
+  )
   if (is.error(ok)) {
     # without the marker file, the next call would not recognize it
     try(if (fs::dir_exists(dir)) fs::dir_delete(dir), silent = TRUE)
@@ -237,15 +244,9 @@ saveProbeInfo = function(dir, info, status = info$status) {
   writeRDS(info, fs::path(dir, "probe.rds"))
 }
 
-createProbeDir = function(dir, info) {
-  fs::dir_create(dir)
-  saveProbeInfo(dir, info)
-  writeLines("*", fs::path(dir, ".gitignore"))
-}
-
 # the marker file goes last, because files still in use can stay behind on network file systems
 deleteProbeDir = function(dir) {
-  forgetProbe()
+  batchtools$probe = NULL
   registry = fs::path(dir, "registry")
   ok = try(
     {
@@ -260,10 +261,6 @@ deleteProbeDir = function(dir) {
     silent = TRUE
   )
   !is.error(ok)
-}
-
-forgetProbe = function() {
-  batchtools$probe = NULL
 }
 
 openProbeRegistry = function(dir, settings) {
@@ -674,10 +671,6 @@ formatTimeout = function(x) {
   if (is.infinite(x)) "waiting until it is done" else sprintf("waiting up to %s", formatSeconds(x))
 }
 
-pathOrNone = function(x) {
-  if (is.na(x)) "none found" else x
-}
-
 #' @export
 print.SetupProbe = function(x, ...) {
   catf("Probe of the setup: %s", x$status)
@@ -700,12 +693,11 @@ print.SetupProbe = function(x, ...) {
     catf("If it never starts, ask your scheduler for the reason, e.g. with 'squeue' or 'qstat'.")
     has.reg = !is.na(x$registry)
     catf(if (has.reg) "Next, use one of:" else "Next, use one of these from the same directory:")
-    calls = sprintf(
-      "probeSetup(%s)",
-      vcapply(list(NULL, "pending = \"restart\"", "pending = \"cancel\""), function(arg) {
-        stri_flatten(c(arg, if (has.reg) "reg = reg"), ", ")
-      })
-    )
+    calls = c("", "pending = \"restart\"", "pending = \"cancel\"")
+    if (has.reg) {
+      calls = sub("^, ", "", paste0(calls, ", reg = reg"))
+    }
+    calls = sprintf("probeSetup(%s)", calls)
     what = c("wait for the job again", "cancel it and submit a new one", "cancel it and clean up")
     catf("  %s  # %s", stri_pad_right(calls, max(nchar(calls))), what)
   }
